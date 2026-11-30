@@ -1,0 +1,34 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {
+      "path": "tests/test_scheduled_refresh.py",
+      "language": "python",
+      "sizeLines": 90,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_seed_demo_data.py",
+      "language": "python",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_seed_incremental_orders.py",
+      "language": "python",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "tests/test_scheduled_refresh.py": [
+      "pipelines/run_scheduled_refresh.py"
+    ],
+    "tests/test_seed_demo_data.py": [
+      "scripts/seed_demo_data.py"
+    ],
+    "tests/test_seed_incremental_orders.py": [
+      "scripts/seed_incremental_orders.py"
+    ]
+  }
+}

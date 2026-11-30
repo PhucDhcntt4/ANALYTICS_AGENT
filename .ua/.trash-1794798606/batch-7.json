@@ -1,0 +1,257 @@
+{
+  "nodes": [
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100353.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100353.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100353.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:03:53.971881+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100623.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100623.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100623.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:06:23.251890+07:00, gồm 7 ca: 5 đạt và 2 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100954.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100954.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100954.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:09:54.476192+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101014.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101014.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101014.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:10:14.087219+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101351.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101351.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101351.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:13:51.776393+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101508.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101508.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101508.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:15:08.497729+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101819.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101819.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101819.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:18:19.121994+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_102758.json",
+      "type": "config",
+      "name": "golden_eval_20261111_102758.json",
+      "filePath": "evaluation/results/golden_eval_20261111_102758.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:27:58.580495+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_103118.json",
+      "type": "config",
+      "name": "golden_eval_20261111_103118.json",
+      "filePath": "evaluation/results/golden_eval_20261111_103118.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:31:18.425018+07:00, gồm 7 ca: 7 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_105623.json",
+      "type": "config",
+      "name": "golden_eval_20261111_105623.json",
+      "filePath": "evaluation/results/golden_eval_20261111_105623.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:56:23.680205+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110023.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110023.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110023.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:00:23.207526+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110246.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110246.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110246.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:02:46.056789+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110511.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110511.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110511.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:05:11.724147+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_111217.json",
+      "type": "config",
+      "name": "golden_eval_20261111_111217.json",
+      "filePath": "evaluation/results/golden_eval_20261111_111217.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:12:17.700584+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_111511.json",
+      "type": "config",
+      "name": "golden_eval_20261111_111511.json",
+      "filePath": "evaluation/results/golden_eval_20261111_111511.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:15:11.723313+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_112105.json",
+      "type": "config",
+      "name": "golden_eval_20261111_112105.json",
+      "filePath": "evaluation/results/golden_eval_20261111_112105.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:21:05.137404+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_113245.json",
+      "type": "config",
+      "name": "golden_eval_20261111_113245.json",
+      "filePath": "evaluation/results/golden_eval_20261111_113245.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:32:45.930480+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_113724.json",
+      "type": "config",
+      "name": "golden_eval_20261111_113724.json",
+      "filePath": "evaluation/results/golden_eval_20261111_113724.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:37:24.518382+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    }
+  ],
+  "edges": []
+}

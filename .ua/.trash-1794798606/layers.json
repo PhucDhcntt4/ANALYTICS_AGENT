@@ -1,0 +1,190 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Giao diện Analytics Client UI",
+    "description": "Giao diện web, backend Starlette, MCP client và các module JavaScript/CSS phục vụ trải nghiệm hỏi đáp phân tích.",
+    "nodeIds": [
+      "file:analytics_client_ui/__init__.py",
+      "file:analytics_client_ui/backend/__init__.py",
+      "file:analytics_client_ui/backend/app/__init__.py",
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/main.py",
+      "file:analytics_client_ui/backend/app/schemas.py",
+      "file:analytics_client_ui/frontend/assets/styles.css",
+      "file:analytics_client_ui/frontend/index.html",
+      "file:analytics_client_ui/frontend/js/api.js",
+      "file:analytics_client_ui/frontend/js/app.js",
+      "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "file:analytics_client_ui/frontend/js/config.js",
+      "file:analytics_client_ui/frontend/js/formatters.js"
+    ]
+  },
+  {
+    "id": "layer:ai-agent",
+    "name": "Lõi AI Analytics Agent",
+    "description": "Điều phối Gemini, bảo vệ và thực thi DuckDB SQL trên Parquet, cung cấp công cụ phân tích và MCP Server.",
+    "nodeIds": [
+      "file:src/__init__.py",
+      "file:src/agent.py",
+      "file:src/answerer.py",
+      "file:src/config.py",
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_executor.py",
+      "file:src/duckdb_runtime.py",
+      "file:src/duckdb_schema_tools.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:src/mcp_server.py",
+      "file:src/planner.py",
+      "file:src/prompt_loader.py",
+      "file:src/semantic.py",
+      "file:src/tools.py"
+    ]
+  },
+  {
+    "id": "layer:semantic-prompts",
+    "name": "Ngữ nghĩa và Prompt AI",
+    "description": "Định nghĩa catalog dữ liệu, KPI nghiệp vụ và các system prompt an toàn cho planner cùng answerer.",
+    "nodeIds": [
+      "config:semantics/dataset_catalog.yaml",
+      "config:semantics/demo_catalog.yaml",
+      "document:prompts/result_answerer.txt",
+      "document:prompts/sql_planner.txt"
+    ]
+  },
+  {
+    "id": "layer:data-pipeline",
+    "name": "Pipeline Xuất và Làm mới Dữ liệu",
+    "description": "Xuất dữ liệu PostgreSQL sang Parquet, làm mới phân vùng, lập lịch worker và quản lý kết nối nguồn bằng SQLAlchemy.",
+    "nodeIds": [
+      "file:pipelines/__init__.py",
+      "file:pipelines/export_orders.py",
+      "file:pipelines/export_products.py",
+      "file:pipelines/export_sales_items.py",
+      "file:pipelines/export_stores.py",
+      "file:pipelines/refresh_recent_partitions.py",
+      "file:pipelines/refresh_worker.py",
+      "file:pipelines/run_scheduled_refresh.py",
+      "file:pipelines/source_config.py",
+      "file:pipelines/source_database.py"
+    ]
+  },
+  {
+    "id": "layer:data",
+    "name": "Mô hình và Khởi tạo Dữ liệu SQL",
+    "description": "Định nghĩa database, bảng nguồn, analytics view, quyền chỉ đọc và truy vấn kiểm chứng cho dữ liệu demo PostgreSQL.",
+    "nodeIds": [
+      "table:sql/00_create_database.sql:00_create_database",
+      "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "table:sql/01_create_demo_schema.sql:analytics.products",
+      "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "table:sql/03_verify_demo.sql:03_verify_demo"
+    ]
+  },
+  {
+    "id": "layer:operations",
+    "name": "CLI Vận hành và Chẩn đoán",
+    "description": "Cung cấp các entry point để khởi tạo dữ liệu, chạy Agent/planner, seed dữ liệu và kiểm tra catalog hoặc kết nối.",
+    "nodeIds": [
+      "file:init_db.py",
+      "file:scripts/ask_direct.py",
+      "file:scripts/check_database.py",
+      "file:scripts/inspect_schema.py",
+      "file:scripts/run_planner.py",
+      "file:scripts/seed_demo_data.py",
+      "file:scripts/seed_incremental_orders.py",
+      "file:scripts/show_catalog.py"
+    ]
+  },
+  {
+    "id": "layer:evaluation",
+    "name": "Đánh giá và Hồi quy AI",
+    "description": "Lưu golden cases, kết quả đánh giá lịch sử và công cụ hồi quy chất lượng lập kế hoạch SQL cùng câu trả lời nghiệp vụ.",
+    "nodeIds": [
+      "config:evaluation/golden_cases.yaml",
+      "config:evaluation/results/golden_eval_20261111_100353.json",
+      "config:evaluation/results/golden_eval_20261111_100623.json",
+      "config:evaluation/results/golden_eval_20261111_100954.json",
+      "config:evaluation/results/golden_eval_20261111_101014.json",
+      "config:evaluation/results/golden_eval_20261111_101351.json",
+      "config:evaluation/results/golden_eval_20261111_101508.json",
+      "config:evaluation/results/golden_eval_20261111_101819.json",
+      "config:evaluation/results/golden_eval_20261111_102758.json",
+      "config:evaluation/results/golden_eval_20261111_103118.json",
+      "config:evaluation/results/golden_eval_20261111_105623.json",
+      "config:evaluation/results/golden_eval_20261111_110023.json",
+      "config:evaluation/results/golden_eval_20261111_110246.json",
+      "config:evaluation/results/golden_eval_20261111_110511.json",
+      "config:evaluation/results/golden_eval_20261111_111217.json",
+      "config:evaluation/results/golden_eval_20261111_111511.json",
+      "config:evaluation/results/golden_eval_20261111_112105.json",
+      "config:evaluation/results/golden_eval_20261111_113245.json",
+      "config:evaluation/results/golden_eval_20261111_113724.json",
+      "file:scripts/run_golden_eval.py"
+    ]
+  },
+  {
+    "id": "layer:test",
+    "name": "Kiểm thử và Đối soát Chất lượng",
+    "description": "Bao phủ Pytest, smoke test, kiểm thử tích hợp và các phép đối soát PostgreSQL–Parquet cho Agent, pipeline, MCP và UI.",
+    "nodeIds": [
+      "file:analytics_client_ui/backend/tests/test_api.py",
+      "file:scripts/test_connection.py",
+      "file:scripts/test_dataset_catalog.py",
+      "file:scripts/test_duckdb_runtime.py",
+      "file:scripts/test_duckdb.py",
+      "file:scripts/test_executor.py",
+      "file:scripts/test_mcp_client.py",
+      "file:scripts/test_orders_parquet.py",
+      "file:scripts/test_products_parquet.py",
+      "file:scripts/test_sales_items_parquet.py",
+      "file:scripts/test_stores_parquet.py",
+      "file:tests/test_agent.py",
+      "file:tests/test_answerer.py",
+      "file:tests/test_duckdb_executor.py",
+      "file:tests/test_duckdb_schema_tools.py",
+      "file:tests/test_duckdb_sql_guard.py",
+      "file:tests/test_mcp_server.py",
+      "file:tests/test_planner.py",
+      "file:tests/test_prompt_loader.py",
+      "file:tests/test_refresh_recent_partitions.py",
+      "file:tests/test_refresh_worker.py",
+      "file:tests/test_sales_items_parquet_quick.py",
+      "file:tests/test_scheduled_refresh.py",
+      "file:tests/test_seed_demo_data.py",
+      "file:tests/test_seed_incremental_orders.py",
+      "file:tests/test_semantic.py",
+      "file:tests/test_tools.py"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Cấu hình Dự án và Phân tích",
+    "description": "Tập hợp mẫu biến môi trường và quy tắc Understand Anything điều khiển runtime, phạm vi phân tích và bản địa hóa đồ thị.",
+    "nodeIds": [
+      "config:.env.example",
+      "config:.ua/config.json",
+      "config:analytics_client_ui/backend/.env.example",
+      "file:.ua/.understandignore"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Tài liệu và Khai báo Phụ thuộc",
+    "description": "Mô tả kiến trúc, cách cài đặt và vận hành hệ thống, đồng thời khai báo phụ thuộc Python cho dự án và backend UI.",
+    "nodeIds": [
+      "document:analytics_client_ui/backend/requirements.txt",
+      "document:analytics_client_ui/README.md",
+      "document:README.md",
+      "document:requirements.txt"
+    ]
+  }
+]

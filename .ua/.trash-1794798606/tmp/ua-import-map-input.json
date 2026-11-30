@@ -1,0 +1,665 @@
+{
+    "projectRoot":  "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+    "files":  [
+                  {
+                      "path":  ".env.example",
+                      "language":  "config",
+                      "sizeLines":  23,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  ".ua/.understandignore",
+                      "language":  "unknown",
+                      "sizeLines":  76,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  ".ua/config.json",
+                      "language":  "json",
+                      "sizeLines":  3,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "README.md",
+                      "language":  "markdown",
+                      "sizeLines":  164,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "analytics_client_ui/README.md",
+                      "language":  "markdown",
+                      "sizeLines":  59,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "analytics_client_ui/__init__.py",
+                      "language":  "python",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/.env.example",
+                      "language":  "config",
+                      "sizeLines":  4,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/__init__.py",
+                      "language":  "python",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/app/__init__.py",
+                      "language":  "python",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/app/analytics_client.py",
+                      "language":  "python",
+                      "sizeLines":  67,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/app/config.py",
+                      "language":  "python",
+                      "sizeLines":  47,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/app/main.py",
+                      "language":  "python",
+                      "sizeLines":  89,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/app/schemas.py",
+                      "language":  "python",
+                      "sizeLines":  9,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/requirements.txt",
+                      "language":  "txt",
+                      "sizeLines":  5,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "analytics_client_ui/backend/tests/test_api.py",
+                      "language":  "python",
+                      "sizeLines":  39,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/assets/styles.css",
+                      "language":  "css",
+                      "sizeLines":  1162,
+                      "fileCategory":  "markup"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/index.html",
+                      "language":  "html",
+                      "sizeLines":  184,
+                      "fileCategory":  "markup"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/api.js",
+                      "language":  "javascript",
+                      "sizeLines":  45,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/app.js",
+                      "language":  "javascript",
+                      "sizeLines":  554,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/chart-builder.js",
+                      "language":  "javascript",
+                      "sizeLines":  156,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/chart-renderer.js",
+                      "language":  "javascript",
+                      "sizeLines":  530,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/config.js",
+                      "language":  "javascript",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "analytics_client_ui/frontend/js/formatters.js",
+                      "language":  "javascript",
+                      "sizeLines":  102,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "evaluation/golden_cases.yaml",
+                      "language":  "yaml",
+                      "sizeLines":  287,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_100353.json",
+                      "language":  "json",
+                      "sizeLines":  75,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_100623.json",
+                      "language":  "json",
+                      "sizeLines":  514,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_100954.json",
+                      "language":  "json",
+                      "sizeLines":  14,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_101014.json",
+                      "language":  "json",
+                      "sizeLines":  47,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_101351.json",
+                      "language":  "json",
+                      "sizeLines":  76,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_101508.json",
+                      "language":  "json",
+                      "sizeLines":  543,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_101819.json",
+                      "language":  "json",
+                      "sizeLines":  543,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_102758.json",
+                      "language":  "json",
+                      "sizeLines":  29,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_103118.json",
+                      "language":  "json",
+                      "sizeLines":  515,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_105623.json",
+                      "language":  "json",
+                      "sizeLines":  234,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_110023.json",
+                      "language":  "json",
+                      "sizeLines":  234,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_110246.json",
+                      "language":  "json",
+                      "sizeLines":  234,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_110511.json",
+                      "language":  "json",
+                      "sizeLines":  222,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_111217.json",
+                      "language":  "json",
+                      "sizeLines":  159,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_111511.json",
+                      "language":  "json",
+                      "sizeLines":  159,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_112105.json",
+                      "language":  "json",
+                      "sizeLines":  160,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_113245.json",
+                      "language":  "json",
+                      "sizeLines":  89,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "evaluation/results/golden_eval_20261111_113724.json",
+                      "language":  "json",
+                      "sizeLines":  89,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "init_db.py",
+                      "language":  "python",
+                      "sizeLines":  229,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/__init__.py",
+                      "language":  "python",
+                      "sizeLines":  0,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/export_orders.py",
+                      "language":  "python",
+                      "sizeLines":  497,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/export_products.py",
+                      "language":  "python",
+                      "sizeLines":  309,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/export_sales_items.py",
+                      "language":  "python",
+                      "sizeLines":  605,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/export_stores.py",
+                      "language":  "python",
+                      "sizeLines":  183,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/refresh_recent_partitions.py",
+                      "language":  "python",
+                      "sizeLines":  633,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/refresh_worker.py",
+                      "language":  "python",
+                      "sizeLines":  505,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/run_scheduled_refresh.py",
+                      "language":  "python",
+                      "sizeLines":  233,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/source_config.py",
+                      "language":  "python",
+                      "sizeLines":  40,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "pipelines/source_database.py",
+                      "language":  "python",
+                      "sizeLines":  40,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "prompts/result_answerer.txt",
+                      "language":  "txt",
+                      "sizeLines":  29,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "prompts/sql_planner.txt",
+                      "language":  "txt",
+                      "sizeLines":  175,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "requirements.txt",
+                      "language":  "txt",
+                      "sizeLines":  11,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "scripts/ask_direct.py",
+                      "language":  "python",
+                      "sizeLines":  34,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/check_database.py",
+                      "language":  "python",
+                      "sizeLines":  53,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/inspect_schema.py",
+                      "language":  "python",
+                      "sizeLines":  64,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/run_golden_eval.py",
+                      "language":  "python",
+                      "sizeLines":  257,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/run_planner.py",
+                      "language":  "python",
+                      "sizeLines":  34,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/seed_demo_data.py",
+                      "language":  "python",
+                      "sizeLines":  295,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/seed_incremental_orders.py",
+                      "language":  "python",
+                      "sizeLines":  342,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/show_catalog.py",
+                      "language":  "python",
+                      "sizeLines":  22,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_connection.py",
+                      "language":  "python",
+                      "sizeLines":  21,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_dataset_catalog.py",
+                      "language":  "python",
+                      "sizeLines":  142,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_duckdb.py",
+                      "language":  "python",
+                      "sizeLines":  33,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_duckdb_runtime.py",
+                      "language":  "python",
+                      "sizeLines":  265,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_executor.py",
+                      "language":  "python",
+                      "sizeLines":  56,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_mcp_client.py",
+                      "language":  "python",
+                      "sizeLines":  95,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_orders_parquet.py",
+                      "language":  "python",
+                      "sizeLines":  149,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_products_parquet.py",
+                      "language":  "python",
+                      "sizeLines":  202,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_sales_items_parquet.py",
+                      "language":  "python",
+                      "sizeLines":  757,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "scripts/test_stores_parquet.py",
+                      "language":  "python",
+                      "sizeLines":  71,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "semantics/dataset_catalog.yaml",
+                      "language":  "yaml",
+                      "sizeLines":  134,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "semantics/demo_catalog.yaml",
+                      "language":  "yaml",
+                      "sizeLines":  358,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "sql/00_create_database.sql",
+                      "language":  "sql",
+                      "sizeLines":  9,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "sql/01_create_demo_schema.sql",
+                      "language":  "sql",
+                      "sizeLines":  99,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "sql/02_create_readonly_role.sql",
+                      "language":  "sql",
+                      "sizeLines":  36,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "sql/03_verify_demo.sql",
+                      "language":  "sql",
+                      "sizeLines":  34,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "src/__init__.py",
+                      "language":  "python",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/agent.py",
+                      "language":  "python",
+                      "sizeLines":  242,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/answerer.py",
+                      "language":  "python",
+                      "sizeLines":  132,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/config.py",
+                      "language":  "python",
+                      "sizeLines":  62,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/dataset_catalog.py",
+                      "language":  "python",
+                      "sizeLines":  481,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/duckdb_executor.py",
+                      "language":  "python",
+                      "sizeLines":  251,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/duckdb_runtime.py",
+                      "language":  "python",
+                      "sizeLines":  171,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/duckdb_schema_tools.py",
+                      "language":  "python",
+                      "sizeLines":  178,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/duckdb_sql_guard.py",
+                      "language":  "python",
+                      "sizeLines":  465,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/mcp_server.py",
+                      "language":  "python",
+                      "sizeLines":  56,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/planner.py",
+                      "language":  "python",
+                      "sizeLines":  279,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/prompt_loader.py",
+                      "language":  "python",
+                      "sizeLines":  35,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/semantic.py",
+                      "language":  "python",
+                      "sizeLines":  178,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/tools.py",
+                      "language":  "python",
+                      "sizeLines":  168,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_agent.py",
+                      "language":  "python",
+                      "sizeLines":  215,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_answerer.py",
+                      "language":  "python",
+                      "sizeLines":  171,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_duckdb_executor.py",
+                      "language":  "python",
+                      "sizeLines":  287,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_duckdb_schema_tools.py",
+                      "language":  "python",
+                      "sizeLines":  87,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_duckdb_sql_guard.py",
+                      "language":  "python",
+                      "sizeLines":  430,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_mcp_server.py",
+                      "language":  "python",
+                      "sizeLines":  40,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_planner.py",
+                      "language":  "python",
+                      "sizeLines":  242,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_prompt_loader.py",
+                      "language":  "python",
+                      "sizeLines":  37,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_refresh_recent_partitions.py",
+                      "language":  "python",
+                      "sizeLines":  474,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_refresh_worker.py",
+                      "language":  "python",
+                      "sizeLines":  176,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_sales_items_parquet_quick.py",
+                      "language":  "python",
+                      "sizeLines":  57,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_scheduled_refresh.py",
+                      "language":  "python",
+                      "sizeLines":  90,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_seed_demo_data.py",
+                      "language":  "python",
+                      "sizeLines":  57,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_seed_incremental_orders.py",
+                      "language":  "python",
+                      "sizeLines":  79,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_semantic.py",
+                      "language":  "python",
+                      "sizeLines":  116,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "tests/test_tools.py",
+                      "language":  "python",
+                      "sizeLines":  114,
+                      "fileCategory":  "code"
+                  }
+              ]
+}

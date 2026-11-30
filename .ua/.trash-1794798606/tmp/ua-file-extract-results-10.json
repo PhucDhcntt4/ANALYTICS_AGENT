@@ -1,0 +1,467 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "tests/test_scheduled_refresh.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 90,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "test_pipeline_steps_use_requested_months",
+          "startLine": 14,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "test_run_step_logs_success",
+          "startLine": 29,
+          "endLine": 56,
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ]
+        },
+        {
+          "name": "test_run_step_raises_and_logs_failure",
+          "startLine": 59,
+          "endLine": 90,
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_pipeline_steps_use_requested_months",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "test_run_step_logs_success",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "test_run_step_raises_and_logs_failure",
+          "line": 59,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_pipeline_steps_use_requested_months",
+          "callee": "pipeline_steps",
+          "lineNumber": 15
+        },
+        {
+          "caller": "test_run_step_logs_success",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_run_step_logs_success",
+          "callee": "SimpleNamespace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "test_run_step_logs_success",
+          "callee": "run_step",
+          "lineNumber": 44
+        },
+        {
+          "caller": "test_run_step_logs_success",
+          "callee": "log_path.read_text",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_run_step_raises_and_logs_failure",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_run_step_raises_and_logs_failure",
+          "callee": "SimpleNamespace",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_run_step_raises_and_logs_failure",
+          "callee": "pytest.raises",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_run_step_raises_and_logs_failure",
+          "callee": "run_step",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_run_step_raises_and_logs_failure",
+          "callee": "log_path.read_text",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_seed_demo_data.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "sample_data",
+          "startLine": 12,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "test_generate_data_has_expected_counts_and_id_ranges",
+          "startLine": 23,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "test_generate_data_is_deterministic_and_financially_consistent",
+          "startLine": 36,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "test_generated_dates_use_half_open_interval",
+          "startLine": 51,
+          "endLine": 57,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "sample_data",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "test_generate_data_has_expected_counts_and_id_ranges",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "test_generate_data_is_deterministic_and_financially_consistent",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "test_generated_dates_use_half_open_interval",
+          "line": 51,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sample_data",
+          "callee": "generate_data",
+          "lineNumber": 13
+        },
+        {
+          "caller": "sample_data",
+          "callee": "date",
+          "lineNumber": 17
+        },
+        {
+          "caller": "sample_data",
+          "callee": "date",
+          "lineNumber": 18
+        },
+        {
+          "caller": "test_generate_data_has_expected_counts_and_id_ranges",
+          "callee": "sample_data",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_generate_data_has_expected_counts_and_id_ranges",
+          "callee": "len",
+          "lineNumber": 26
+        },
+        {
+          "caller": "test_generate_data_has_expected_counts_and_id_ranges",
+          "callee": "len",
+          "lineNumber": 27
+        },
+        {
+          "caller": "test_generate_data_has_expected_counts_and_id_ranges",
+          "callee": "len",
+          "lineNumber": 28
+        },
+        {
+          "caller": "test_generate_data_has_expected_counts_and_id_ranges",
+          "callee": "len",
+          "lineNumber": 29
+        },
+        {
+          "caller": "test_generate_data_is_deterministic_and_financially_consistent",
+          "callee": "sample_data",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_generate_data_is_deterministic_and_financially_consistent",
+          "callee": "sample_data",
+          "lineNumber": 38
+        },
+        {
+          "caller": "test_generate_data_is_deterministic_and_financially_consistent",
+          "callee": "totals_by_order.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "sample_data",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "ordered_at.date",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "date",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "ordered_at.date",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "date",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_generated_dates_use_half_open_interval",
+          "callee": "ordered_at.utcoffset",
+          "lineNumber": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_seed_incremental_orders.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "test_days_from_start_includes_current_day",
+          "startLine": 17,
+          "endLine": 22,
+          "params": []
+        },
+        {
+          "name": "test_days_from_start_rejects_future_date",
+          "startLine": 25,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "startLine": 30,
+          "endLine": 58,
+          "params": []
+        },
+        {
+          "name": "test_current_day_orders_do_not_exceed_now",
+          "startLine": 61,
+          "endLine": 79,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_days_from_start_includes_current_day",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "test_days_from_start_rejects_future_date",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "test_current_day_orders_do_not_exceed_now",
+          "line": 61,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_days_from_start_includes_current_day",
+          "callee": "days_from_start",
+          "lineNumber": 18
+        },
+        {
+          "caller": "test_days_from_start_includes_current_day",
+          "callee": "date",
+          "lineNumber": 18
+        },
+        {
+          "caller": "test_days_from_start_includes_current_day",
+          "callee": "date",
+          "lineNumber": 19
+        },
+        {
+          "caller": "test_days_from_start_includes_current_day",
+          "callee": "date",
+          "lineNumber": 20
+        },
+        {
+          "caller": "test_days_from_start_includes_current_day",
+          "callee": "date",
+          "lineNumber": 21
+        },
+        {
+          "caller": "test_days_from_start_rejects_future_date",
+          "callee": "pytest.raises",
+          "lineNumber": 26
+        },
+        {
+          "caller": "test_days_from_start_rejects_future_date",
+          "callee": "days_from_start",
+          "lineNumber": 27
+        },
+        {
+          "caller": "test_days_from_start_rejects_future_date",
+          "callee": "date",
+          "lineNumber": 27
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "generate_daily_batch",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "date",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "list",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "range",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "list",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "range",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "random.Random",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "len",
+          "lineNumber": 43
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "len",
+          "lineNumber": 44
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "len",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "totals.get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "Decimal",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "ordered_at.date",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "callee": "date",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_current_day_orders_do_not_exceed_now",
+          "callee": "generate_daily_batch",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_current_day_orders_do_not_exceed_now",
+          "callee": "date",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_current_day_orders_do_not_exceed_now",
+          "callee": "random.Random",
+          "lineNumber": 71
+        },
+        {
+          "caller": "test_current_day_orders_do_not_exceed_now",
+          "callee": "all",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1439 @@
+{
+  "nodes": [
+    {
+      "id": "file:pipelines/run_scheduled_refresh.py",
+      "type": "file",
+      "name": "run_scheduled_refresh.py",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Điều phối các bước refresh theo lịch dưới dạng subprocess, ghi log thời gian chạy và dừng pipeline bằng ngoại lệ có ngữ cảnh khi một bước thất bại.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "data-pipeline",
+        "logging"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pipelines/run_scheduled_refresh.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Khai báo và phân tích các đối số CLI dùng để cấu hình lần chạy.",
+      "tags": [
+        "cli",
+        "argument-parsing",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        30,
+        45
+      ]
+    },
+    {
+      "id": "function:pipelines/run_scheduled_refresh.py:write_log",
+      "type": "function",
+      "name": "write_log",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Ghi một dòng log có timestamp vào tệp log của scheduled refresh.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        48,
+        59
+      ]
+    },
+    {
+      "id": "function:pipelines/run_scheduled_refresh.py:run_step",
+      "type": "function",
+      "name": "run_step",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Chạy một module pipeline bằng subprocess, ghi stdout/stderr và ném PipelineStepFailed khi bước lỗi.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        62,
+        113
+      ]
+    },
+    {
+      "id": "function:pipelines/run_scheduled_refresh.py:pipeline_steps",
+      "type": "function",
+      "name": "pipeline_steps",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Xây dựng danh sách tuần tự các module và đối số cần chạy cho một chu kỳ refresh.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        116,
+        159
+      ]
+    },
+    {
+      "id": "function:pipelines/run_scheduled_refresh.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Chạy tuần tự các bước refresh, ghi tổng thời gian và trả mã lỗi khi pipeline thất bại.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "cli"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        162,
+        229
+      ]
+    },
+    {
+      "id": "class:pipelines/run_scheduled_refresh.py:PipelineStepFailed",
+      "type": "class",
+      "name": "PipelineStepFailed",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Ngoại lệ mang ngữ cảnh bước pipeline thất bại để runner dừng và ghi chẩn đoán nhất quán.",
+      "tags": [
+        "error-handling",
+        "data-pipeline",
+        "exception"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        27
+      ]
+    },
+    {
+      "id": "document:prompts/result_answerer.txt",
+      "type": "document",
+      "name": "result_answerer.txt",
+      "filePath": "prompts/result_answerer.txt",
+      "summary": "System prompt buộc bộ trả lời phân tích chỉ diễn giải rows DuckDB/Parquet, trình bày KPI đúng ngữ nghĩa và chống prompt injection từ dữ liệu.",
+      "tags": [
+        "documentation",
+        "prompt",
+        "analytics",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:prompts/sql_planner.txt",
+      "type": "document",
+      "name": "sql_planner.txt",
+      "filePath": "prompts/sql_planner.txt",
+      "summary": "System prompt chi tiết cho DuckDB SQL planner, giới hạn truy vấn vào analytics views, áp dụng bind parameters, công thức KPI và quy tắc SQL chỉ đọc an toàn.",
+      "tags": [
+        "documentation",
+        "prompt",
+        "sql-planning",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/seed_demo_data.py",
+      "type": "file",
+      "name": "seed_demo_data.py",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "CLI sinh dữ liệu demo xác định theo seed cho cửa hàng, sản phẩm, đơn hàng và chi tiết đơn, sau đó chèn theo batch và đối soát số lượng.",
+      "tags": [
+        "entry-point",
+        "seed-data",
+        "database",
+        "data-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Khai báo và phân tích các đối số CLI dùng để cấu hình lần chạy.",
+      "tags": [
+        "cli",
+        "argument-parsing",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        40,
+        54
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:validate_args",
+      "type": "function",
+      "name": "validate_args",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Kiểm tra tính hợp lệ và quan hệ ràng buộc giữa các đối số CLI trước khi xử lý dữ liệu.",
+      "tags": [
+        "validation",
+        "configuration",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        57,
+        67
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:batched",
+      "type": "function",
+      "name": "batched",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Chia một sequence thành các lát có kích thước cố định để chèn database theo batch.",
+      "tags": [
+        "data-generator",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        70,
+        73
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:generate_data",
+      "type": "function",
+      "name": "generate_data",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Sinh bộ dữ liệu demo xác định theo seed, bảo toàn khóa ngoại và tính nhất quán tài chính giữa đơn với dòng hàng.",
+      "tags": [
+        "data-generator",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        76,
+        155
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:insert_batches",
+      "type": "function",
+      "name": "insert_batches",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Chèn danh sách bản ghi theo từng batch bằng câu lệnh SQL và kích thước cấu hình.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        158,
+        166
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:seed_database",
+      "type": "function",
+      "name": "seed_database",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Kết nối PostgreSQL và nạp toàn bộ dữ liệu demo đã sinh vào các bảng nguồn.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        169,
+        228
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:read_counts",
+      "type": "function",
+      "name": "read_counts",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Đọc lại số bản ghi của các bảng demo để đối soát sau khi seed.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        231,
+        256
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:configure_console",
+      "type": "function",
+      "name": "configure_console",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Cấu hình logging ra console với định dạng phù hợp cho lệnh đang chạy.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        259,
+        263
+      ]
+    },
+    {
+      "id": "function:scripts/seed_demo_data.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Phân tích CLI, sinh và nạp dữ liệu demo rồi in số lượng đối soát.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "cli"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        266,
+        287
+      ]
+    },
+    {
+      "id": "class:scripts/seed_demo_data.py:GeneratedData",
+      "type": "class",
+      "name": "GeneratedData",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "Data model gom bốn tập bản ghi cửa hàng, sản phẩm, đơn hàng và chi tiết đơn được generator tạo ra.",
+      "tags": [
+        "data-model",
+        "seed-data",
+        "serialization"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        33,
+        37
+      ]
+    },
+    {
+      "id": "file:scripts/seed_incremental_orders.py",
+      "type": "file",
+      "name": "seed_incremental_orders.py",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "CLI sinh và nạp các lô đơn hàng tăng dần theo ngày với ID ổn định, tỷ lệ paid cấu hình được và giới hạn thời gian không vượt hiện tại.",
+      "tags": [
+        "entry-point",
+        "seed-data",
+        "incremental-load",
+        "data-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Khai báo và phân tích các đối số CLI dùng để cấu hình lần chạy.",
+      "tags": [
+        "cli",
+        "argument-parsing",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        86
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:validate_args",
+      "type": "function",
+      "name": "validate_args",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Kiểm tra tính hợp lệ và quan hệ ràng buộc giữa các đối số CLI trước khi xử lý dữ liệu.",
+      "tags": [
+        "validation",
+        "configuration",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        89,
+        97
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:days_from_start",
+      "type": "function",
+      "name": "days_from_start",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Sinh dãy ngày từ ngày bắt đầu đến ngày hiện tại và từ chối mốc bắt đầu ở tương lai.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        100,
+        109
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:interval_for_day",
+      "type": "function",
+      "name": "interval_for_day",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Tính khoảng thời gian hợp lệ của một ngày, cắt điểm cuối tại thời điểm hiện tại cho ngày đang chạy.",
+      "tags": [
+        "data-generator",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        112,
+        121
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:generate_daily_batch",
+      "type": "function",
+      "name": "generate_daily_batch",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Sinh một lô đơn và dòng hàng cho một ngày với ID tuần tự, tỷ lệ paid và tổng tiền nhất quán.",
+      "tags": [
+        "data-generator",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        124,
+        195
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:insert_batch",
+      "type": "function",
+      "name": "insert_batch",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Chèn một DailyBatch vào các bảng orders và order_items theo kích thước batch.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        198,
+        228
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:configure_console",
+      "type": "function",
+      "name": "configure_console",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Cấu hình logging ra console với định dạng phù hợp cho lệnh đang chạy.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        231,
+        235
+      ]
+    },
+    {
+      "id": "function:scripts/seed_incremental_orders.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Điều phối việc sinh các lô đơn theo ngày, chèn database và báo kết quả incremental load.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "cli"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        238,
+        334
+      ]
+    },
+    {
+      "id": "class:scripts/seed_incremental_orders.py:DailyBatch",
+      "type": "class",
+      "name": "DailyBatch",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "Data model biểu diễn một lô đơn hàng và dòng hàng phát sinh trong một ngày incremental load.",
+      "tags": [
+        "data-model",
+        "incremental-load",
+        "serialization"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        49
+      ]
+    },
+    {
+      "id": "file:scripts/test_duckdb.py",
+      "type": "file",
+      "name": "test_duckdb.py",
+      "filePath": "scripts/test_duckdb.py",
+      "summary": "Smoke test mở DuckDB, tạo bảng tạm, chèn dữ liệu và kiểm tra truy vấn tổng hợp cơ bản.",
+      "tags": [
+        "test",
+        "duckdb",
+        "smoke-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_duckdb.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_duckdb.py",
+      "summary": "Thực hiện smoke test DuckDB độc lập và xác minh kết quả tổng hợp mong đợi.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        30
+      ]
+    },
+    {
+      "id": "file:scripts/test_mcp_client.py",
+      "type": "file",
+      "name": "test_mcp_client.py",
+      "filePath": "scripts/test_mcp_client.py",
+      "summary": "Client kiểm thử thủ công gọi công cụ analytics qua MCP Streamable HTTP và in phản hồi cho một câu hỏi đầu vào.",
+      "tags": [
+        "test",
+        "mcp",
+        "integration-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_mcp_client.py:call_analytics",
+      "type": "function",
+      "name": "call_analytics",
+      "filePath": "scripts/test_mcp_client.py",
+      "summary": "Mở MCP Streamable HTTP, gọi công cụ analytics cho câu hỏi và trả nội dung phản hồi.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        16,
+        76
+      ]
+    },
+    {
+      "id": "function:scripts/test_mcp_client.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_mcp_client.py",
+      "summary": "Nhận câu hỏi CLI, gọi Analytics MCP và in phản hồi hoặc lỗi kết nối.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        79,
+        92
+      ]
+    },
+    {
+      "id": "file:scripts/test_stores_parquet.py",
+      "type": "file",
+      "name": "test_stores_parquet.py",
+      "filePath": "scripts/test_stores_parquet.py",
+      "summary": "Smoke test đọc stores.parquet bằng DuckDB, đăng ký view analytics.stores và kiểm tra truy vấn danh sách cửa hàng.",
+      "tags": [
+        "test",
+        "duckdb",
+        "parquet",
+        "smoke-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_stores_parquet.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_stores_parquet.py",
+      "summary": "Thiết lập DuckDB view từ Parquet và kiểm tra dữ liệu cửa hàng có thể truy vấn.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        68
+      ]
+    },
+    {
+      "id": "config:semantics/dataset_catalog.yaml",
+      "type": "config",
+      "name": "dataset_catalog.yaml",
+      "filePath": "semantics/dataset_catalog.yaml",
+      "summary": "Catalog ngữ nghĩa cho data lake Parquet, khai báo datasets, schema analytics, vị trí dữ liệu và quan hệ join được phép.",
+      "tags": [
+        "configuration",
+        "semantic-layer",
+        "parquet",
+        "data-catalog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:semantics/demo_catalog.yaml",
+      "type": "config",
+      "name": "demo_catalog.yaml",
+      "filePath": "semantics/demo_catalog.yaml",
+      "summary": "Catalog nghiệp vụ cho mô hình demo, mô tả bảng, cột, quan hệ, dimension values và các công thức KPI dùng để lập kế hoạch SQL.",
+      "tags": [
+        "configuration",
+        "semantic-layer",
+        "business-metrics",
+        "data-catalog"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/__init__.py",
+      "summary": "Khai báo package src chứa phần triển khai chính của Analytics Agent.",
+      "tags": [
+        "entry-point",
+        "package",
+        "analytics-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_refresh_worker.py",
+      "type": "file",
+      "name": "test_refresh_worker.py",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Bộ kiểm thử Pytest cho parsing lịch chạy, tính lần chạy kế tiếp, retry, CLI override và việc worker gọi đúng scheduled runner.",
+      "tags": [
+        "test",
+        "pytest",
+        "scheduler",
+        "data-pipeline"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:settings",
+      "type": "function",
+      "name": "settings",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Tạo WorkerSettings mặc định cho kiểm thử và cho phép ghi đè từng trường.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        29
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_parse_schedule_time_accepts_minutes_and_seconds",
+      "type": "function",
+      "name": "test_parse_schedule_time_accepts_minutes_and_seconds",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh parser chấp nhận cả lịch HH:MM và HH:MM:SS.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        34
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_parse_schedule_time_rejects_invalid_value",
+      "type": "function",
+      "name": "test_parse_schedule_time_rejects_invalid_value",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh parser lịch chạy từ chối chuỗi thời gian không hợp lệ.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        37,
+        39
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_today_before_schedule",
+      "type": "function",
+      "name": "test_next_scheduled_run_is_today_before_schedule",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh lịch hằng ngày chọn chính ngày hiện tại khi chưa qua giờ chạy.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        50
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_tomorrow_after_schedule",
+      "type": "function",
+      "name": "test_next_scheduled_run_is_tomorrow_after_schedule",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh lịch hằng ngày chuyển sang ngày kế tiếp khi giờ chạy đã qua.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        61
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_next_scheduled_run_uses_interval_minutes",
+      "type": "function",
+      "name": "test_next_scheduled_run_uses_interval_minutes",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh chế độ interval tính lần chạy tiếp theo theo số phút cấu hình.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        64,
+        75
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_run_with_retries_stops_after_success",
+      "type": "function",
+      "name": "test_run_with_retries_stops_after_success",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh retry dừng ngay sau lần pipeline thành công và chỉ ngủ giữa các lần lỗi.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        78,
+        101
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_run_with_retries_returns_false_after_limit",
+      "type": "function",
+      "name": "test_run_with_retries_returns_false_after_limit",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh retry trả false sau khi dùng hết số lần thử cho phép.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        104,
+        121
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_cli_overrides_environment_settings",
+      "type": "function",
+      "name": "test_cli_overrides_environment_settings",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh giá trị CLI ghi đè đúng các thiết lập worker lấy từ môi trường.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        124,
+        139
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_cli_interval_overrides_daily_schedule",
+      "type": "function",
+      "name": "test_cli_interval_overrides_daily_schedule",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh interval từ CLI vô hiệu hóa lịch chạy hằng ngày khi được cung cấp.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        142,
+        154
+      ]
+    },
+    {
+      "id": "function:tests/test_refresh_worker.py:test_run_pipeline_uses_existing_scheduled_runner",
+      "type": "function",
+      "name": "test_run_pipeline_uses_existing_scheduled_runner",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Xác minh worker gọi đúng module scheduled refresh hiện có với tham số months-back.",
+      "tags": [
+        "test",
+        "pytest",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        157,
+        176
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:write_log",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:write_log",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:run_step",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:run_step",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:pipeline_steps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:pipeline_steps",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "function:pipelines/run_scheduled_refresh.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "class:pipelines/run_scheduled_refresh.py:PipelineStepFailed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "class:pipelines/run_scheduled_refresh.py:PipelineStepFailed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:validate_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:validate_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:batched",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:batched",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:generate_data",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:generate_data",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:insert_batches",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:insert_batches",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:seed_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:seed_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:read_counts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:read_counts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:configure_console",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:configure_console",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "function:scripts/seed_demo_data.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "class:scripts/seed_demo_data.py:GeneratedData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "class:scripts/seed_demo_data.py:GeneratedData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:validate_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:validate_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:days_from_start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:days_from_start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:interval_for_day",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:interval_for_day",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:generate_daily_batch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:generate_daily_batch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:insert_batch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:insert_batch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:configure_console",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:configure_console",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "function:scripts/seed_incremental_orders.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "class:scripts/seed_incremental_orders.py:DailyBatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "class:scripts/seed_incremental_orders.py:DailyBatch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_duckdb.py",
+      "target": "function:scripts/test_duckdb.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_duckdb.py",
+      "target": "function:scripts/test_duckdb.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_mcp_client.py",
+      "target": "function:scripts/test_mcp_client.py:call_analytics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_mcp_client.py",
+      "target": "function:scripts/test_mcp_client.py:call_analytics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_mcp_client.py",
+      "target": "function:scripts/test_mcp_client.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_mcp_client.py",
+      "target": "function:scripts/test_mcp_client.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_stores_parquet.py",
+      "target": "function:scripts/test_stores_parquet.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_stores_parquet.py",
+      "target": "function:scripts/test_stores_parquet.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_parse_schedule_time_accepts_minutes_and_seconds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_parse_schedule_time_accepts_minutes_and_seconds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_parse_schedule_time_rejects_invalid_value",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_parse_schedule_time_rejects_invalid_value",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_today_before_schedule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_today_before_schedule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_tomorrow_after_schedule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_is_tomorrow_after_schedule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_uses_interval_minutes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_next_scheduled_run_uses_interval_minutes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_with_retries_stops_after_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_with_retries_stops_after_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_with_retries_returns_false_after_limit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_with_retries_returns_false_after_limit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_cli_overrides_environment_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_cli_overrides_environment_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_cli_interval_overrides_daily_schedule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_cli_interval_overrides_daily_schedule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_pipeline_uses_existing_scheduled_runner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "function:tests/test_refresh_worker.py:test_run_pipeline_uses_existing_scheduled_runner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "file:pipelines/refresh_worker.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "file:tests/test_scheduled_refresh.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "file:tests/test_seed_demo_data.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "file:tests/test_seed_incremental_orders.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "order": 1,
+    "title": "Tổng quan dự án",
+    "description": "Bắt đầu từ README để nắm mục tiêu của AI Analytics Agent và bức tranh tổng thể PostgreSQL/replica → Parquet → DuckDB → Gemini → MCP/UI. Tài liệu này cũng đặt các luồng xuất dữ liệu, làm mới, kiểm thử và vận hành vào cùng một bản đồ trước khi đi vào từng thành phần.",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Điểm vào ứng dụng",
+    "description": "Từ bức tranh tổng quan, backend Starlette là code entry point nổi bật nhất theo phân tích topology: nó phục vụ giao diện tĩnh, health check và API chat. Ba dependency trực tiếp cho thấy điểm vào này nạp cấu hình, xác thực schema request/response rồi chuyển lời gọi sang MCP client bất đồng bộ.",
+    "nodeIds": [
+      "file:analytics_client_ui/backend/app/main.py",
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/schemas.py"
+    ],
+    "languageLesson": "Trong Python ASGI, ứng dụng được ghép từ route và handler bất đồng bộ; tách config, schema và client giúp ranh giới I/O rõ ràng và dễ kiểm thử."
+  },
+  {
+    "order": 3,
+    "title": "Nguồn dữ liệu chỉ xuất",
+    "description": "Đi ngược từ điểm vào đến nền dữ liệu, PostgreSQL/replica chỉ đóng vai trò nguồn cho pipeline xuất chứ không phải runtime phân tích của Agent. Kết nối nguồn dùng chung cùng các view analytics chỉ đọc xác lập ranh giới dữ liệu và KPI mà những bước Parquet phía sau sẽ sao chép.",
+    "nodeIds": [
+      "file:pipelines/source_database.py",
+      "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "config:.env.example"
+    ],
+    "languageLesson": "View SQL tạo một hợp đồng chỉ đọc ổn định trên bảng nguồn; quyền tối thiểu và biến môi trường giúp tách thông tin kết nối khỏi mã nguồn."
+  },
+  {
+    "order": 4,
+    "title": "Xuất dữ liệu Parquet",
+    "description": "Trên hợp đồng nguồn ở bước trước, các pipeline xuất dimension và fact sang data lake Parquet, trong đó orders và sales_items được phân vùng theo tháng. Mỗi pipeline kiểm tra dữ liệu, ghi file an toàn và cập nhật manifest, nhờ đó runtime DuckDB không cần truy cập PostgreSQL trực tiếp.",
+    "nodeIds": [
+      "file:pipelines/export_stores.py",
+      "file:pipelines/export_products.py",
+      "file:pipelines/export_orders.py",
+      "file:pipelines/export_sales_items.py"
+    ],
+    "languageLesson": "Parquet là định dạng cột phù hợp cho truy vấn phân tích; phân vùng theo thời gian giảm lượng file phải quét, còn ghi nguyên tử tránh để runtime đọc phải dữ liệu dang dở."
+  },
+  {
+    "order": 5,
+    "title": "Làm mới theo lịch",
+    "description": "Sau khi hiểu từng exporter, luồng refresh kết hợp chúng thành quy trình vận hành có thứ tự: dimension được cập nhật trước fact để giữ toàn vẹn tham chiếu. Worker là entry point chạy dài hạn, bổ sung khóa tiến trình, retry và lịch ngủ, còn bộ điều phối subprocess dừng toàn bộ chuỗi khi một bước thất bại.",
+    "nodeIds": [
+      "file:pipelines/refresh_recent_partitions.py",
+      "file:pipelines/run_scheduled_refresh.py",
+      "file:pipelines/refresh_worker.py"
+    ],
+    "languageLesson": "Process lock ngăn hai lượt refresh ghi đè lẫn nhau; retry nên bao quanh lỗi tạm thời, trong khi lỗi dữ liệu phải dừng pipeline để không phát tán snapshot sai."
+  },
+  {
+    "order": 6,
+    "title": "Catalog ngữ nghĩa",
+    "description": "Khi Parquet đã sẵn sàng, hai catalog biến file vật lý thành mô hình dữ liệu mà Agent có thể hiểu và kiểm soát. `dataset_catalog.py` bảo vệ đường dẫn, manifest, schema và quan hệ dataset; `semantic.py` bổ sung bảng, dimension, join và công thức KPI nghiệp vụ cho planner cùng tools.",
+    "nodeIds": [
+      "file:src/dataset_catalog.py",
+      "file:src/semantic.py",
+      "config:semantics/dataset_catalog.yaml",
+      "config:semantics/demo_catalog.yaml"
+    ],
+    "languageLesson": "YAML phù hợp cho catalog khai báo: cấu hình mô tả dữ liệu và quan hệ, còn Python chịu trách nhiệm validate chặt trước khi biến cấu hình thành đối tượng runtime."
+  },
+  {
+    "order": 7,
+    "title": "Runtime DuckDB an toàn",
+    "description": "Dựa trên catalog đã xác thực, runtime dựng các view DuckDB chỉ đọc trực tiếp trên Parquet và cố định schema phân tích. Lớp schema tools kết hợp metadata runtime với ngữ nghĩa nghiệp vụ, còn lớp tools cung cấp API mức cao để planner khám phá schema, metric và giá trị chiều mà không chạm vào chi tiết kết nối.",
+    "nodeIds": [
+      "file:src/duckdb_runtime.py",
+      "file:src/duckdb_schema_tools.py",
+      "file:src/tools.py"
+    ],
+    "languageLesson": "Python context manager đóng gói vòng đời kết nối DuckDB, bảo đảm tài nguyên được giải phóng kể cả khi truy vấn phát sinh ngoại lệ."
+  },
+  {
+    "order": 8,
+    "title": "Bảo vệ và thực thi SQL",
+    "description": "Trên runtime chỉ đọc, SQL guard phân tích AST để giới hạn truy vấn vào dataset, cột, CTE và hàm được phép, đồng thời chặn mẫu nguy hiểm hoặc sai quy tắc KPI. Chỉ SQL vượt qua lớp này mới được executor chạy với bind parameters, giới hạn số dòng và chuyển đổi kết quả sang JSON an toàn.",
+    "nodeIds": [
+      "file:src/duckdb_sql_guard.py",
+      "file:src/duckdb_executor.py"
+    ],
+    "languageLesson": "Kiểm tra AST hiểu cấu trúc câu lệnh tốt hơn lọc chuỗi; bind parameters tách dữ liệu khỏi cú pháp SQL và giảm rủi ro injection."
+  },
+  {
+    "order": 9,
+    "title": "Gemini lập kế hoạch",
+    "description": "Sau khi các ranh giới dữ liệu và thực thi đã rõ, planner dùng Gemini để biến câu hỏi nghiệp vụ thành `SQLPlan` có kiểu. System prompt đưa catalog, KPI, bind parameters và quy tắc chỉ đọc vào ngữ cảnh, còn mã Python kiểm tra lại tính nhất quán về tham số, thời gian và trường hợp cần hỏi rõ.",
+    "nodeIds": [
+      "file:src/planner.py",
+      "document:prompts/sql_planner.txt"
+    ],
+    "languageLesson": "Structured output biến phản hồi LLM thành hợp đồng có schema; vẫn cần validation phía ứng dụng vì kiểu dữ liệu đúng chưa bảo đảm kế hoạch đúng ngữ nghĩa hoặc an toàn."
+  },
+  {
+    "order": 10,
+    "title": "Điều phối Analytics Agent",
+    "description": "Agent là trục điều phối có fan-out cao: nó kiểm tra câu hỏi, gọi planner, chuẩn hóa tham số, đưa SQL qua guard và executor rồi chuyển kết quả sang bộ diễn giải. Việc gom trạng thái lỗi và kết quả vào một luồng thống nhất tạo hợp đồng ổn định cho MCP, UI và các công cụ đánh giá ở những bước sau.",
+    "nodeIds": [
+      "file:src/agent.py"
+    ],
+    "languageLesson": "Một orchestrator mỏng nên phối hợp các thành phần chuyên trách thay vì chứa toàn bộ logic; cách phân tách này giúp thay planner, executor hoặc answerer mà không phá vỡ giao diện ngoài."
+  },
+  {
+    "order": 11,
+    "title": "Diễn giải kết quả",
+    "description": "Sau khi Agent nhận rows từ DuckDB, answerer dùng Gemini để tạo câu trả lời phân tích có cấu trúc nhưng không được suy diễn vượt quá dữ liệu. Prompt riêng khóa bộ diễn giải vào kết quả Parquet/DuckDB, giữ đúng ngữ nghĩa KPI và xem nội dung trong dữ liệu là không đáng tin cậy để chống prompt injection.",
+    "nodeIds": [
+      "file:src/answerer.py",
+      "document:prompts/result_answerer.txt"
+    ],
+    "languageLesson": "Tách prompt lập kế hoạch khỏi prompt diễn giải làm rõ hai miền tin cậy: một bên sinh SQL có kiểm soát, bên kia chỉ tóm tắt tập kết quả đã thực thi."
+  },
+  {
+    "order": 12,
+    "title": "MCP và giao diện",
+    "description": "Luồng hoàn chỉnh được công bố thành MCP tool qua FastMCP, rồi MCP client của backend chuyển kết quả về giao diện web. Ở trình duyệt, `app.js` quản lý phiên chat và bảng dữ liệu, trong khi chart builder cùng renderer biến kết quả thành đặc tả và biểu đồ ECharts responsive.",
+    "nodeIds": [
+      "file:src/mcp_server.py",
+      "file:analytics_client_ui/frontend/js/app.js",
+      "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "file:analytics_client_ui/frontend/js/chart-renderer.js"
+    ],
+    "languageLesson": "Tách bước suy luận đặc tả biểu đồ khỏi bước render ECharts giúp logic chọn chart có thể kiểm thử độc lập và quản lý vòng đời chart instance rõ ràng."
+  },
+  {
+    "order": 13,
+    "title": "Đánh giá hồi quy",
+    "description": "Khép lại tour, bộ golden cases mô tả các câu hỏi đại diện về KPI, thời gian, trạng thái đơn và ràng buộc an toàn. Runner gọi toàn bộ Analytics Agent cho từng case rồi so kết quả với truy vấn tham chiếu theo tolerance số học, tạo vòng phản hồi để phát hiện hồi quy xuyên suốt planner, SQL guard, executor và answerer.",
+    "nodeIds": [
+      "config:evaluation/golden_cases.yaml",
+      "file:scripts/run_golden_eval.py"
+    ],
+    "languageLesson": "Golden tests lưu kỳ vọng ở dạng dữ liệu khai báo; tolerance số học giúp so sánh KPI thực tế hơn so với đối chiếu chuỗi tuyệt đối."
+  }
+]

@@ -1,0 +1,254 @@
+{
+  "nodes": [
+    {
+      "id": "table:sql/00_create_database.sql:00_create_database",
+      "type": "table",
+      "name": "00_create_database.sql",
+      "filePath": "sql/00_create_database.sql",
+      "summary": "Tạo cơ sở dữ liệu PostgreSQL analytics_demo với UTF-8 từ template0, dành cho bước khởi tạo do quản trị viên thực hiện.",
+      "tags": [
+        "database",
+        "migration",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "table",
+      "name": "01_create_demo_schema.sql",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Khởi tạo schema nguồn demo_raw, dữ liệu mẫu cửa hàng/đơn hàng/sản phẩm và các view chỉ đọc tương ứng trong schema analytics. Dữ liệu cố ý có đơn nhiều dòng để kiểm thử lỗi nhân đôi doanh thu khi JOIN.",
+      "tags": [
+        "database",
+        "schema-definition",
+        "seed-data",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "type": "table",
+      "name": "02_create_readonly_role.sql",
+      "filePath": "sql/02_create_readonly_role.sql",
+      "summary": "Tạo và siết quyền role ai_analyst: chỉ được đọc schema analytics, không truy cập demo_raw, mặc định transaction chỉ đọc và có timeout ngắn.",
+      "tags": [
+        "database",
+        "security",
+        "access-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "type": "table",
+      "name": "03_verify_demo.sql",
+      "filePath": "sql/03_verify_demo.sql",
+      "summary": "Chứa các truy vấn đối soát doanh thu mẫu theo cửa hàng và xác minh role AI không nhận quyền trên schema demo_raw.",
+      "tags": [
+        "database",
+        "validation",
+        "smoke-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "type": "table",
+      "name": "demo_raw.stores",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn danh mục cửa hàng, định danh bằng id và ràng buộc tên cửa hàng duy nhất.",
+      "tags": [
+        "database",
+        "data-model",
+        "store"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "type": "table",
+      "name": "demo_raw.orders",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn đơn hàng liên kết cửa hàng, lưu thời điểm, tổng giá trị và trạng thái paid/cancelled.",
+      "tags": [
+        "database",
+        "data-model",
+        "orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "type": "table",
+      "name": "demo_raw.products",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn danh mục sản phẩm với tên sản phẩm và nhóm danh mục.",
+      "tags": [
+        "database",
+        "data-model",
+        "products"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "type": "table",
+      "name": "demo_raw.order_items",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn chi tiết sản phẩm theo đơn hàng, gồm số lượng và đơn giá với các khóa ngoại cần thiết.",
+      "tags": [
+        "database",
+        "data-model",
+        "order-items"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "type": "table",
+      "name": "analytics.stores",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố danh mục cửa hàng từ demo_raw.stores.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "store"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "type": "table",
+      "name": "analytics.orders",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố đơn hàng và các cột KPI cốt lõi từ demo_raw.orders.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.products",
+      "type": "table",
+      "name": "analytics.products",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố danh mục sản phẩm từ demo_raw.products.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "products"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "type": "table",
+      "name": "analytics.order_items",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố các dòng sản phẩm của đơn hàng từ demo_raw.order_items.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "order-items"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.products",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/00_create_database.sql:00_create_database",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "target": "table:sql/00_create_database.sql:00_create_database",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "target": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "target": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "target": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

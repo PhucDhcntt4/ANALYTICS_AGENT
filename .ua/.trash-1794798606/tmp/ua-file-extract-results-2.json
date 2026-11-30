@@ -1,0 +1,5535 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "pipelines/export_orders.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 497,
+      "nonEmptyLines": 408,
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "startLine": 53,
+          "endLine": 59,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "month_start",
+          "startLine": 62,
+          "endLine": 71,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "next_month",
+          "startLine": 74,
+          "endLine": 83,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "read_source_bounds",
+          "startLine": 86,
+          "endLine": 113,
+          "params": []
+        },
+        {
+          "name": "read_orders",
+          "startLine": 116,
+          "endLine": 163,
+          "params": [
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "validate_rows",
+          "startLine": 166,
+          "endLine": 195,
+          "params": [
+            "rows",
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "create_arrow_table",
+          "startLine": 198,
+          "endLine": 222,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "partition_output_path",
+          "startLine": 225,
+          "endLine": 233,
+          "params": [
+            "start_date"
+          ]
+        },
+        {
+          "name": "partition_temp_path",
+          "startLine": 236,
+          "endLine": 245,
+          "params": [
+            "start_date"
+          ]
+        },
+        {
+          "name": "validate_parquet",
+          "startLine": 248,
+          "endLine": 267,
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "calculate_partition_statistics",
+          "startLine": 270,
+          "endLine": 297,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "write_partition",
+          "startLine": 300,
+          "endLine": 365,
+          "params": [
+            "rows",
+            "start_date"
+          ]
+        },
+        {
+          "name": "write_manifest",
+          "startLine": 368,
+          "endLine": 392,
+          "params": [
+            "manifest"
+          ]
+        },
+        {
+          "name": "export_orders",
+          "startLine": 395,
+          "endLine": 477,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 480,
+          "endLine": 493,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalize_datetime",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "month_start",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "next_month",
+          "line": 74,
+          "isDefault": false
+        },
+        {
+          "name": "read_source_bounds",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "read_orders",
+          "line": 116,
+          "isDefault": false
+        },
+        {
+          "name": "validate_rows",
+          "line": 166,
+          "isDefault": false
+        },
+        {
+          "name": "create_arrow_table",
+          "line": 198,
+          "isDefault": false
+        },
+        {
+          "name": "partition_output_path",
+          "line": 225,
+          "isDefault": false
+        },
+        {
+          "name": "partition_temp_path",
+          "line": 236,
+          "isDefault": false
+        },
+        {
+          "name": "validate_parquet",
+          "line": 248,
+          "isDefault": false
+        },
+        {
+          "name": "calculate_partition_statistics",
+          "line": 270,
+          "isDefault": false
+        },
+        {
+          "name": "write_partition",
+          "line": 300,
+          "isDefault": false
+        },
+        {
+          "name": "write_manifest",
+          "line": 368,
+          "isDefault": false
+        },
+        {
+          "name": "export_orders",
+          "line": 395,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 480,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalize_datetime",
+          "callee": "RuntimeError",
+          "lineNumber": 55
+        },
+        {
+          "caller": "normalize_datetime",
+          "callee": "value.astimezone",
+          "lineNumber": 59
+        },
+        {
+          "caller": "month_start",
+          "callee": "normalize_datetime",
+          "lineNumber": 63
+        },
+        {
+          "caller": "month_start",
+          "callee": "localized.replace",
+          "lineNumber": 65
+        },
+        {
+          "caller": "next_month",
+          "callee": "value.replace",
+          "lineNumber": 76
+        },
+        {
+          "caller": "next_month",
+          "callee": "value.replace",
+          "lineNumber": 81
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "text",
+          "lineNumber": 87
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 97
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "get_source_engine",
+          "lineNumber": 97
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute(sql).mappings().one",
+          "lineNumber": 98
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute(sql).mappings",
+          "lineNumber": 98
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute",
+          "lineNumber": 98
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "RuntimeError",
+          "lineNumber": 101
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "normalize_datetime",
+          "lineNumber": 106
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "normalize_datetime",
+          "lineNumber": 109
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "int",
+          "lineNumber": 112
+        },
+        {
+          "caller": "read_orders",
+          "callee": "text",
+          "lineNumber": 120
+        },
+        {
+          "caller": "read_orders",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 135
+        },
+        {
+          "caller": "read_orders",
+          "callee": "get_source_engine",
+          "lineNumber": 135
+        },
+        {
+          "caller": "read_orders",
+          "callee": "connection.execute(\r\n            sql,\r\n            {\r\n                \"start_date\": start_date,\r\n                \"end_date\": end_date,\r\n            },\r\n        ).mappings().all",
+          "lineNumber": 136
+        },
+        {
+          "caller": "read_orders",
+          "callee": "connection.execute(\r\n            sql,\r\n            {\r\n                \"start_date\": start_date,\r\n                \"end_date\": end_date,\r\n            },\r\n        ).mappings",
+          "lineNumber": 136
+        },
+        {
+          "caller": "read_orders",
+          "callee": "connection.execute",
+          "lineNumber": 136
+        },
+        {
+          "caller": "read_orders",
+          "callee": "rows.append",
+          "lineNumber": 147
+        },
+        {
+          "caller": "read_orders",
+          "callee": "int",
+          "lineNumber": 149
+        },
+        {
+          "caller": "read_orders",
+          "callee": "int",
+          "lineNumber": 150
+        },
+        {
+          "caller": "read_orders",
+          "callee": "normalize_datetime",
+          "lineNumber": 153
+        },
+        {
+          "caller": "read_orders",
+          "callee": "Decimal",
+          "lineNumber": 156
+        },
+        {
+          "caller": "read_orders",
+          "callee": "str",
+          "lineNumber": 159
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 173
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 173
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "set",
+          "lineNumber": 173
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 174
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 182
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 188
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "row[\"state\"].strip",
+          "lineNumber": 192
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 193
+        },
+        {
+          "caller": "create_arrow_table",
+          "callee": "pa.Table.from_pydict",
+          "lineNumber": 201
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "pq.ParquetFile",
+          "lineNumber": 252
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "parquet_file.read",
+          "lineNumber": 253
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 256
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 263
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "Decimal",
+          "lineNumber": 275
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "len",
+          "lineNumber": 291
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "str",
+          "lineNumber": 294
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "min(dates).isoformat",
+          "lineNumber": 295
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "min",
+          "lineNumber": 295
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "max(dates).isoformat",
+          "lineNumber": 296
+        },
+        {
+          "caller": "calculate_partition_statistics",
+          "callee": "max",
+          "lineNumber": 296
+        },
+        {
+          "caller": "write_partition",
+          "callee": "validate_rows",
+          "lineNumber": 304
+        },
+        {
+          "caller": "write_partition",
+          "callee": "next_month",
+          "lineNumber": 307
+        },
+        {
+          "caller": "write_partition",
+          "callee": "partition_output_path",
+          "lineNumber": 310
+        },
+        {
+          "caller": "write_partition",
+          "callee": "partition_temp_path",
+          "lineNumber": 313
+        },
+        {
+          "caller": "write_partition",
+          "callee": "output_path.parent.mkdir",
+          "lineNumber": 317
+        },
+        {
+          "caller": "write_partition",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 321
+        },
+        {
+          "caller": "write_partition",
+          "callee": "create_arrow_table",
+          "lineNumber": 326
+        },
+        {
+          "caller": "write_partition",
+          "callee": "pq.write_table",
+          "lineNumber": 329
+        },
+        {
+          "caller": "write_partition",
+          "callee": "validate_parquet",
+          "lineNumber": 338
+        },
+        {
+          "caller": "write_partition",
+          "callee": "len",
+          "lineNumber": 340
+        },
+        {
+          "caller": "write_partition",
+          "callee": "os.replace",
+          "lineNumber": 343
+        },
+        {
+          "caller": "write_partition",
+          "callee": "temp_path.exists",
+          "lineNumber": 348
+        },
+        {
+          "caller": "write_partition",
+          "callee": "temp_path.unlink",
+          "lineNumber": 349
+        },
+        {
+          "caller": "write_partition",
+          "callee": "calculate_partition_statistics",
+          "lineNumber": 351
+        },
+        {
+          "caller": "write_partition",
+          "callee": "str(\r\n        output_path.relative_to(\r\n            DATA_LAKE_ROOT\r\n        )\r\n    ).replace",
+          "lineNumber": 355
+        },
+        {
+          "caller": "write_partition",
+          "callee": "str",
+          "lineNumber": 355
+        },
+        {
+          "caller": "write_partition",
+          "callee": "output_path.relative_to",
+          "lineNumber": 356
+        },
+        {
+          "caller": "write_partition",
+          "callee": "output_path.stat",
+          "lineNumber": 362
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "MANIFEST_DIRECTORY.mkdir",
+          "lineNumber": 371
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 375
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "TEMP_MANIFEST_PATH.write_text",
+          "lineNumber": 380
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "json.dumps",
+          "lineNumber": 381
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "os.replace",
+          "lineNumber": 389
+        },
+        {
+          "caller": "export_orders",
+          "callee": "read_source_bounds",
+          "lineNumber": 396
+        },
+        {
+          "caller": "export_orders",
+          "callee": "month_start",
+          "lineNumber": 398
+        },
+        {
+          "caller": "export_orders",
+          "callee": "month_start",
+          "lineNumber": 401
+        },
+        {
+          "caller": "export_orders",
+          "callee": "next_month",
+          "lineNumber": 409
+        },
+        {
+          "caller": "export_orders",
+          "callee": "read_orders",
+          "lineNumber": 413
+        },
+        {
+          "caller": "export_orders",
+          "callee": "write_partition",
+          "lineNumber": 425
+        },
+        {
+          "caller": "export_orders",
+          "callee": "len",
+          "lineNumber": 434
+        },
+        {
+          "caller": "export_orders",
+          "callee": "print",
+          "lineNumber": 436
+        },
+        {
+          "caller": "export_orders",
+          "callee": "len",
+          "lineNumber": 438
+        },
+        {
+          "caller": "export_orders",
+          "callee": "RuntimeError",
+          "lineNumber": 445
+        },
+        {
+          "caller": "export_orders",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 455
+        },
+        {
+          "caller": "export_orders",
+          "callee": "datetime.now",
+          "lineNumber": 455
+        },
+        {
+          "caller": "export_orders",
+          "callee": "bounds[\"min_date\"].isoformat",
+          "lineNumber": 462
+        },
+        {
+          "caller": "export_orders",
+          "callee": "bounds[\"max_date\"].isoformat",
+          "lineNumber": 465
+        },
+        {
+          "caller": "export_orders",
+          "callee": "len",
+          "lineNumber": 471
+        },
+        {
+          "caller": "export_orders",
+          "callee": "write_manifest",
+          "lineNumber": 475
+        },
+        {
+          "caller": "main",
+          "callee": "export_orders",
+          "lineNumber": 481
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 483
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 484
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 485
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 489
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 493
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 15,
+        "functionCount": 15,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "pipelines/export_products.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 309,
+      "nonEmptyLines": 256,
+      "functions": [
+        {
+          "name": "read_products",
+          "startLine": 60,
+          "endLine": 88,
+          "params": []
+        },
+        {
+          "name": "validate_rows",
+          "startLine": 91,
+          "endLine": 124,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "create_arrow_table",
+          "startLine": 127,
+          "endLine": 146,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "validate_parquet",
+          "startLine": 149,
+          "endLine": 176,
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "write_manifest",
+          "startLine": 179,
+          "endLine": 217,
+          "params": [
+            "row_count",
+            "category_count"
+          ]
+        },
+        {
+          "name": "export_products",
+          "startLine": 220,
+          "endLine": 287,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 290,
+          "endLine": 305,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "read_products",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "validate_rows",
+          "line": 91,
+          "isDefault": false
+        },
+        {
+          "name": "create_arrow_table",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "validate_parquet",
+          "line": 149,
+          "isDefault": false
+        },
+        {
+          "name": "write_manifest",
+          "line": 179,
+          "isDefault": false
+        },
+        {
+          "name": "export_products",
+          "line": 220,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 290,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "read_products",
+          "callee": "text",
+          "lineNumber": 61
+        },
+        {
+          "caller": "read_products",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 72
+        },
+        {
+          "caller": "read_products",
+          "callee": "get_source_engine",
+          "lineNumber": 72
+        },
+        {
+          "caller": "read_products",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings().all",
+          "lineNumber": 73
+        },
+        {
+          "caller": "read_products",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings",
+          "lineNumber": 73
+        },
+        {
+          "caller": "read_products",
+          "callee": "connection.execute",
+          "lineNumber": 73
+        },
+        {
+          "caller": "read_products",
+          "callee": "int",
+          "lineNumber": 79
+        },
+        {
+          "caller": "read_products",
+          "callee": "str",
+          "lineNumber": 80
+        },
+        {
+          "caller": "read_products",
+          "callee": "str",
+          "lineNumber": 83
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 95
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 104
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 104
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "set",
+          "lineNumber": 104
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 105
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "product_name.strip",
+          "lineNumber": 114
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 115
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "category_name.strip",
+          "lineNumber": 120
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 121
+        },
+        {
+          "caller": "create_arrow_table",
+          "callee": "pa.Table.from_pydict",
+          "lineNumber": 130
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "pq.ParquetFile",
+          "lineNumber": 153
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "parquet_file.read",
+          "lineNumber": 157
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 160
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 167
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 174
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 187
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "datetime.now",
+          "lineNumber": 187
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "str(\r\n            OUTPUT_PATH.relative_to(\r\n                DATA_LAKE_ROOT\r\n            )\r\n        ).replace",
+          "lineNumber": 190
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "str",
+          "lineNumber": 190
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "OUTPUT_PATH.relative_to",
+          "lineNumber": 191
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "OUTPUT_PATH.stat",
+          "lineNumber": 197
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "TEMP_MANIFEST_PATH.write_text",
+          "lineNumber": 205
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "json.dumps",
+          "lineNumber": 206
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "os.replace",
+          "lineNumber": 214
+        },
+        {
+          "caller": "export_products",
+          "callee": "OUTPUT_DIRECTORY.mkdir",
+          "lineNumber": 221
+        },
+        {
+          "caller": "export_products",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 226
+        },
+        {
+          "caller": "export_products",
+          "callee": "MANIFEST_DIRECTORY.mkdir",
+          "lineNumber": 231
+        },
+        {
+          "caller": "export_products",
+          "callee": "read_products",
+          "lineNumber": 236
+        },
+        {
+          "caller": "export_products",
+          "callee": "validate_rows",
+          "lineNumber": 237
+        },
+        {
+          "caller": "export_products",
+          "callee": "create_arrow_table",
+          "lineNumber": 239
+        },
+        {
+          "caller": "export_products",
+          "callee": "pq.write_table",
+          "lineNumber": 242
+        },
+        {
+          "caller": "export_products",
+          "callee": "validate_parquet",
+          "lineNumber": 253
+        },
+        {
+          "caller": "export_products",
+          "callee": "len",
+          "lineNumber": 255
+        },
+        {
+          "caller": "export_products",
+          "callee": "os.replace",
+          "lineNumber": 258
+        },
+        {
+          "caller": "export_products",
+          "callee": "TEMP_PATH.exists",
+          "lineNumber": 264
+        },
+        {
+          "caller": "export_products",
+          "callee": "TEMP_PATH.unlink",
+          "lineNumber": 265
+        },
+        {
+          "caller": "export_products",
+          "callee": "len",
+          "lineNumber": 267
+        },
+        {
+          "caller": "export_products",
+          "callee": "write_manifest",
+          "lineNumber": 274
+        },
+        {
+          "caller": "export_products",
+          "callee": "len",
+          "lineNumber": 275
+        },
+        {
+          "caller": "export_products",
+          "callee": "str",
+          "lineNumber": 282
+        },
+        {
+          "caller": "export_products",
+          "callee": "str",
+          "lineNumber": 283
+        },
+        {
+          "caller": "export_products",
+          "callee": "len",
+          "lineNumber": 284
+        },
+        {
+          "caller": "export_products",
+          "callee": "OUTPUT_PATH.stat",
+          "lineNumber": 286
+        },
+        {
+          "caller": "main",
+          "callee": "export_products",
+          "lineNumber": 291
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 293
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 294
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 295
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 296
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 297
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 298
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 302
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "pipelines/export_sales_items.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 605,
+      "nonEmptyLines": 499,
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "startLine": 100,
+          "endLine": 110,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "month_start",
+          "startLine": 113,
+          "endLine": 124,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "next_month",
+          "startLine": 127,
+          "endLine": 138,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "read_source_bounds",
+          "startLine": 141,
+          "endLine": 174,
+          "params": []
+        },
+        {
+          "name": "read_sales_items",
+          "startLine": 177,
+          "endLine": 244,
+          "params": [
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "validate_rows",
+          "startLine": 247,
+          "endLine": 295,
+          "params": [
+            "rows",
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "create_arrow_table",
+          "startLine": 298,
+          "endLine": 310,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "output_path",
+          "startLine": 313,
+          "endLine": 321,
+          "params": [
+            "start_date"
+          ]
+        },
+        {
+          "name": "temporary_path",
+          "startLine": 324,
+          "endLine": 333,
+          "params": [
+            "start_date"
+          ]
+        },
+        {
+          "name": "validate_parquet",
+          "startLine": 336,
+          "endLine": 358,
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "calculate_statistics",
+          "startLine": 361,
+          "endLine": 399,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "write_partition",
+          "startLine": 402,
+          "endLine": 467,
+          "params": [
+            "rows",
+            "start_date"
+          ]
+        },
+        {
+          "name": "write_manifest",
+          "startLine": 470,
+          "endLine": 495,
+          "params": [
+            "manifest"
+          ]
+        },
+        {
+          "name": "export_sales_items",
+          "startLine": 498,
+          "endLine": 585,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 588,
+          "endLine": 601,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalize_datetime",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "month_start",
+          "line": 113,
+          "isDefault": false
+        },
+        {
+          "name": "next_month",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "read_source_bounds",
+          "line": 141,
+          "isDefault": false
+        },
+        {
+          "name": "read_sales_items",
+          "line": 177,
+          "isDefault": false
+        },
+        {
+          "name": "validate_rows",
+          "line": 247,
+          "isDefault": false
+        },
+        {
+          "name": "create_arrow_table",
+          "line": 298,
+          "isDefault": false
+        },
+        {
+          "name": "output_path",
+          "line": 313,
+          "isDefault": false
+        },
+        {
+          "name": "temporary_path",
+          "line": 324,
+          "isDefault": false
+        },
+        {
+          "name": "validate_parquet",
+          "line": 336,
+          "isDefault": false
+        },
+        {
+          "name": "calculate_statistics",
+          "line": 361,
+          "isDefault": false
+        },
+        {
+          "name": "write_partition",
+          "line": 402,
+          "isDefault": false
+        },
+        {
+          "name": "write_manifest",
+          "line": 470,
+          "isDefault": false
+        },
+        {
+          "name": "export_sales_items",
+          "line": 498,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 588,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalize_datetime",
+          "callee": "RuntimeError",
+          "lineNumber": 104
+        },
+        {
+          "caller": "normalize_datetime",
+          "callee": "value.astimezone",
+          "lineNumber": 108
+        },
+        {
+          "caller": "month_start",
+          "callee": "normalize_datetime",
+          "lineNumber": 116
+        },
+        {
+          "caller": "month_start",
+          "callee": "localized.replace",
+          "lineNumber": 118
+        },
+        {
+          "caller": "next_month",
+          "callee": "value.replace",
+          "lineNumber": 131
+        },
+        {
+          "caller": "next_month",
+          "callee": "value.replace",
+          "lineNumber": 136
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "text",
+          "lineNumber": 142
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 154
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "get_source_engine",
+          "lineNumber": 154
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings().one",
+          "lineNumber": 155
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings",
+          "lineNumber": 155
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "connection.execute",
+          "lineNumber": 155
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "int",
+          "lineNumber": 159
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "RuntimeError",
+          "lineNumber": 162
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "normalize_datetime",
+          "lineNumber": 167
+        },
+        {
+          "caller": "read_source_bounds",
+          "callee": "normalize_datetime",
+          "lineNumber": 170
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "text",
+          "lineNumber": 181
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 201
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "get_source_engine",
+          "lineNumber": 201
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "connection.execute(\r\n            sql,\r\n            {\r\n                \"start_date\": start_date,\r\n                \"end_date\": end_date,\r\n            },\r\n        ).mappings().all",
+          "lineNumber": 202
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "connection.execute(\r\n            sql,\r\n            {\r\n                \"start_date\": start_date,\r\n                \"end_date\": end_date,\r\n            },\r\n        ).mappings",
+          "lineNumber": 202
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "connection.execute",
+          "lineNumber": 202
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "Decimal",
+          "lineNumber": 213
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "Decimal",
+          "lineNumber": 214
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "rows.append",
+          "lineNumber": 218
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "int",
+          "lineNumber": 220
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "int",
+          "lineNumber": 221
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "int",
+          "lineNumber": 224
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "int",
+          "lineNumber": 232
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "normalize_datetime",
+          "lineNumber": 235
+        },
+        {
+          "caller": "read_sales_items",
+          "callee": "str",
+          "lineNumber": 238
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 257
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 257
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "set",
+          "lineNumber": 257
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 258
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 266
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 271
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 281
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 288
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "row[\"order_state\"].strip",
+          "lineNumber": 292
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 293
+        },
+        {
+          "caller": "create_arrow_table",
+          "callee": "pa.Table.from_pydict",
+          "lineNumber": 301
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "pq.ParquetFile",
+          "lineNumber": 340
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "parquet_file.read",
+          "lineNumber": 344
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 347
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 354
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "Decimal",
+          "lineNumber": 364
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "Decimal",
+          "lineNumber": 365
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "Decimal",
+          "lineNumber": 366
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "state_counts.get",
+          "lineNumber": 376
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "len",
+          "lineNumber": 388
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "str",
+          "lineNumber": 389
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "str",
+          "lineNumber": 390
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "str",
+          "lineNumber": 393
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "min(dates).isoformat",
+          "lineNumber": 397
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "min",
+          "lineNumber": 397
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "max(dates).isoformat",
+          "lineNumber": 398
+        },
+        {
+          "caller": "calculate_statistics",
+          "callee": "max",
+          "lineNumber": 398
+        },
+        {
+          "caller": "write_partition",
+          "callee": "next_month",
+          "lineNumber": 406
+        },
+        {
+          "caller": "write_partition",
+          "callee": "validate_rows",
+          "lineNumber": 408
+        },
+        {
+          "caller": "write_partition",
+          "callee": "output_path",
+          "lineNumber": 414
+        },
+        {
+          "caller": "write_partition",
+          "callee": "temporary_path",
+          "lineNumber": 415
+        },
+        {
+          "caller": "write_partition",
+          "callee": "final_path.parent.mkdir",
+          "lineNumber": 417
+        },
+        {
+          "caller": "write_partition",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 422
+        },
+        {
+          "caller": "write_partition",
+          "callee": "create_arrow_table",
+          "lineNumber": 427
+        },
+        {
+          "caller": "write_partition",
+          "callee": "pq.write_table",
+          "lineNumber": 430
+        },
+        {
+          "caller": "write_partition",
+          "callee": "validate_parquet",
+          "lineNumber": 441
+        },
+        {
+          "caller": "write_partition",
+          "callee": "len",
+          "lineNumber": 443
+        },
+        {
+          "caller": "write_partition",
+          "callee": "os.replace",
+          "lineNumber": 446
+        },
+        {
+          "caller": "write_partition",
+          "callee": "temp_path.exists",
+          "lineNumber": 452
+        },
+        {
+          "caller": "write_partition",
+          "callee": "temp_path.unlink",
+          "lineNumber": 453
+        },
+        {
+          "caller": "write_partition",
+          "callee": "calculate_statistics",
+          "lineNumber": 455
+        },
+        {
+          "caller": "write_partition",
+          "callee": "str(\r\n        final_path.relative_to(\r\n            DATA_LAKE_ROOT\r\n        )\r\n    ).replace",
+          "lineNumber": 457
+        },
+        {
+          "caller": "write_partition",
+          "callee": "str",
+          "lineNumber": 457
+        },
+        {
+          "caller": "write_partition",
+          "callee": "final_path.relative_to",
+          "lineNumber": 458
+        },
+        {
+          "caller": "write_partition",
+          "callee": "final_path.stat",
+          "lineNumber": 464
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "MANIFEST_DIRECTORY.mkdir",
+          "lineNumber": 473
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 478
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "TEMP_MANIFEST_PATH.write_text",
+          "lineNumber": 483
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "json.dumps",
+          "lineNumber": 484
+        },
+        {
+          "caller": "write_manifest",
+          "callee": "os.replace",
+          "lineNumber": 492
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "read_source_bounds",
+          "lineNumber": 499
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "month_start",
+          "lineNumber": 501
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "month_start",
+          "lineNumber": 505
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "next_month",
+          "lineNumber": 513
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "read_sales_items",
+          "lineNumber": 517
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "write_partition",
+          "lineNumber": 529
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "len",
+          "lineNumber": 536
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "print",
+          "lineNumber": 538
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "len",
+          "lineNumber": 540
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "RuntimeError",
+          "lineNumber": 547
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 563
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "datetime.now",
+          "lineNumber": 563
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "bounds[\"min_date\"].isoformat",
+          "lineNumber": 570
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "bounds[\"max_date\"].isoformat",
+          "lineNumber": 573
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "len",
+          "lineNumber": 579
+        },
+        {
+          "caller": "export_sales_items",
+          "callee": "write_manifest",
+          "lineNumber": 583
+        },
+        {
+          "caller": "main",
+          "callee": "export_sales_items",
+          "lineNumber": 589
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 591
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 592
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 593
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 597
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 601
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 15,
+        "functionCount": 15,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "pipelines/export_stores.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 183,
+      "nonEmptyLines": 137,
+      "functions": [
+        {
+          "name": "read_stores",
+          "startLine": 41,
+          "endLine": 57,
+          "params": []
+        },
+        {
+          "name": "validate_rows",
+          "startLine": 60,
+          "endLine": 80,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "create_arrow_table",
+          "startLine": 83,
+          "endLine": 97,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "validate_parquet",
+          "startLine": 100,
+          "endLine": 123,
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "export_stores",
+          "startLine": 126,
+          "endLine": 169,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 172,
+          "endLine": 179,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "read_stores",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "validate_rows",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "create_arrow_table",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "validate_parquet",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "export_stores",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 172,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "read_stores",
+          "callee": "text",
+          "lineNumber": 44
+        },
+        {
+          "caller": "read_stores",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 54
+        },
+        {
+          "caller": "read_stores",
+          "callee": "get_source_engine",
+          "lineNumber": 54
+        },
+        {
+          "caller": "read_stores",
+          "callee": "connection.execute(sql).mappings().all",
+          "lineNumber": 55
+        },
+        {
+          "caller": "read_stores",
+          "callee": "connection.execute(sql).mappings",
+          "lineNumber": 55
+        },
+        {
+          "caller": "read_stores",
+          "callee": "connection.execute",
+          "lineNumber": 55
+        },
+        {
+          "caller": "read_stores",
+          "callee": "dict",
+          "lineNumber": 57
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 64
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 68
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "len",
+          "lineNumber": 68
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "set",
+          "lineNumber": 68
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 69
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "isinstance",
+          "lineNumber": 77
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "store_name.strip",
+          "lineNumber": 77
+        },
+        {
+          "caller": "validate_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 78
+        },
+        {
+          "caller": "create_arrow_table",
+          "callee": "pa.Table.from_pydict",
+          "lineNumber": 88
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "pq.ParquetFile",
+          "lineNumber": 106
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "parquet_file.read",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 110
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 116
+        },
+        {
+          "caller": "validate_parquet",
+          "callee": "RuntimeError",
+          "lineNumber": 123
+        },
+        {
+          "caller": "export_stores",
+          "callee": "OUTPUT_DIRECTORY.mkdir",
+          "lineNumber": 129
+        },
+        {
+          "caller": "export_stores",
+          "callee": "TEMP_DIRECTORY.mkdir",
+          "lineNumber": 133
+        },
+        {
+          "caller": "export_stores",
+          "callee": "read_stores",
+          "lineNumber": 138
+        },
+        {
+          "caller": "export_stores",
+          "callee": "validate_rows",
+          "lineNumber": 139
+        },
+        {
+          "caller": "export_stores",
+          "callee": "create_arrow_table",
+          "lineNumber": 141
+        },
+        {
+          "caller": "export_stores",
+          "callee": "pq.write_table",
+          "lineNumber": 144
+        },
+        {
+          "caller": "export_stores",
+          "callee": "validate_parquet",
+          "lineNumber": 152
+        },
+        {
+          "caller": "export_stores",
+          "callee": "len",
+          "lineNumber": 154
+        },
+        {
+          "caller": "export_stores",
+          "callee": "os.replace",
+          "lineNumber": 158
+        },
+        {
+          "caller": "export_stores",
+          "callee": "TEMP_PATH.exists",
+          "lineNumber": 160
+        },
+        {
+          "caller": "export_stores",
+          "callee": "TEMP_PATH.unlink",
+          "lineNumber": 161
+        },
+        {
+          "caller": "export_stores",
+          "callee": "str",
+          "lineNumber": 166
+        },
+        {
+          "caller": "export_stores",
+          "callee": "len",
+          "lineNumber": 167
+        },
+        {
+          "caller": "export_stores",
+          "callee": "OUTPUT_PATH.stat",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "export_stores",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 177
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 178
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "pipelines/refresh_recent_partitions.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 633,
+      "nonEmptyLines": 525,
+      "functions": [
+        {
+          "name": "refresh_lock",
+          "startLine": 39,
+          "endLine": 112,
+          "params": []
+        },
+        {
+          "name": "month_start",
+          "startLine": 115,
+          "endLine": 124,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "shift_month",
+          "startLine": 127,
+          "endLine": 153,
+          "params": [
+            "value",
+            "number_of_months"
+          ]
+        },
+        {
+          "name": "months_to_refresh",
+          "startLine": 156,
+          "endLine": 188,
+          "params": [
+            "source_max_date",
+            "months_back"
+          ]
+        },
+        {
+          "name": "parse_args",
+          "startLine": 191,
+          "endLine": 217,
+          "params": []
+        },
+        {
+          "name": "load_orders_manifest",
+          "startLine": 220,
+          "endLine": 246,
+          "params": []
+        },
+        {
+          "name": "load_sales_items_manifest",
+          "startLine": 249,
+          "endLine": 275,
+          "params": []
+        },
+        {
+          "name": "refresh_orders",
+          "startLine": 278,
+          "endLine": 387,
+          "params": [
+            "months",
+            "bounds"
+          ]
+        },
+        {
+          "name": "refresh_sales_items",
+          "startLine": 390,
+          "endLine": 499,
+          "params": [
+            "months",
+            "bounds"
+          ]
+        },
+        {
+          "name": "apply_refresh",
+          "startLine": 502,
+          "endLine": 565,
+          "params": [
+            "months",
+            "orders_bounds",
+            "sales_items_bounds"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 568,
+          "endLine": 629,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "refresh_lock",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "month_start",
+          "line": 115,
+          "isDefault": false
+        },
+        {
+          "name": "shift_month",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "months_to_refresh",
+          "line": 156,
+          "isDefault": false
+        },
+        {
+          "name": "parse_args",
+          "line": 191,
+          "isDefault": false
+        },
+        {
+          "name": "load_orders_manifest",
+          "line": 220,
+          "isDefault": false
+        },
+        {
+          "name": "load_sales_items_manifest",
+          "line": 249,
+          "isDefault": false
+        },
+        {
+          "name": "refresh_orders",
+          "line": 278,
+          "isDefault": false
+        },
+        {
+          "name": "refresh_sales_items",
+          "line": 390,
+          "isDefault": false
+        },
+        {
+          "name": "apply_refresh",
+          "line": 502,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 568,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "refresh_lock",
+          "callee": "DATA_LAKE_ROOT.mkdir",
+          "lineNumber": 41
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "uuid4",
+          "lineNumber": 46
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "os.getpid",
+          "lineNumber": 49
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "socket.gethostname",
+          "lineNumber": 50
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 51
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "datetime.now",
+          "lineNumber": 51
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "os.open",
+          "lineNumber": 57
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "REFRESH_LOCK_PATH.read_text",
+          "lineNumber": 66
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "RuntimeError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "os.fdopen",
+          "lineNumber": 80
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "json.dump",
+          "lineNumber": 85
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "REFRESH_LOCK_PATH.exists",
+          "lineNumber": 95
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "json.loads",
+          "lineNumber": 97
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "REFRESH_LOCK_PATH.read_text",
+          "lineNumber": 98
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "current_payload.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "refresh_lock",
+          "callee": "REFRESH_LOCK_PATH.unlink",
+          "lineNumber": 112
+        },
+        {
+          "caller": "month_start",
+          "callee": "value.replace",
+          "lineNumber": 118
+        },
+        {
+          "caller": "shift_month",
+          "callee": "divmod",
+          "lineNumber": 140
+        },
+        {
+          "caller": "shift_month",
+          "callee": "value.replace",
+          "lineNumber": 145
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "isinstance",
+          "lineNumber": 163
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "isinstance",
+          "lineNumber": 164
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "ValueError",
+          "lineNumber": 167
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "month_start",
+          "lineNumber": 171
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "shift_month",
+          "lineNumber": 173
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "months.append",
+          "lineNumber": 182
+        },
+        {
+          "caller": "months_to_refresh",
+          "callee": "shift_month",
+          "lineNumber": 183
+        },
+        {
+          "caller": "parse_args",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 192
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.add_argument",
+          "lineNumber": 198
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.add_argument",
+          "lineNumber": 208
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.parse_args",
+          "lineNumber": 217
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "ORDERS_MANIFEST_PATH.exists",
+          "lineNumber": 221
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 222
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "json.loads",
+          "lineNumber": 227
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "ORDERS_MANIFEST_PATH.read_text",
+          "lineNumber": 228
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "document.get",
+          "lineNumber": 233
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 234
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "isinstance",
+          "lineNumber": 238
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "document.get",
+          "lineNumber": 239
+        },
+        {
+          "caller": "load_orders_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 242
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "SALES_ITEMS_MANIFEST_PATH.exists",
+          "lineNumber": 250
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 251
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "json.loads",
+          "lineNumber": 256
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "SALES_ITEMS_MANIFEST_PATH.read_text",
+          "lineNumber": 257
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "document.get",
+          "lineNumber": 262
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 263
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "isinstance",
+          "lineNumber": 267
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "document.get",
+          "lineNumber": 268
+        },
+        {
+          "caller": "load_sales_items_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 271
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "load_orders_manifest",
+          "lineNumber": 282
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "dict",
+          "lineNumber": 284
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "shift_month",
+          "lineNumber": 291
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "read_orders",
+          "lineNumber": 296
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "RuntimeError",
+          "lineNumber": 302
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "write_orders_partition",
+          "lineNumber": 308
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "refreshed_partitions.append",
+          "lineNumber": 320
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "print",
+          "lineNumber": 322
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "len",
+          "lineNumber": 324
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "sum",
+          "lineNumber": 327
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "int",
+          "lineNumber": 328
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "partitions.values",
+          "lineNumber": 329
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "int",
+          "lineNumber": 332
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "RuntimeError",
+          "lineNumber": 337
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "isinstance",
+          "lineNumber": 349
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "isinstance",
+          "lineNumber": 352
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "RuntimeError",
+          "lineNumber": 356
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 362
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "datetime.now",
+          "lineNumber": 362
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "source_min_date.isoformat",
+          "lineNumber": 366
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "source_max_date.isoformat",
+          "lineNumber": 369
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "len",
+          "lineNumber": 375
+        },
+        {
+          "caller": "refresh_orders",
+          "callee": "write_orders_manifest",
+          "lineNumber": 383
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "load_sales_items_manifest",
+          "lineNumber": 394
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "dict",
+          "lineNumber": 396
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "shift_month",
+          "lineNumber": 403
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "read_sales_items",
+          "lineNumber": 408
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "RuntimeError",
+          "lineNumber": 414
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "write_sales_items_partition",
+          "lineNumber": 420
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "refreshed_partitions.append",
+          "lineNumber": 432
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "print",
+          "lineNumber": 434
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "len",
+          "lineNumber": 436
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "sum",
+          "lineNumber": 439
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "int",
+          "lineNumber": 440
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "partitions.values",
+          "lineNumber": 441
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "int",
+          "lineNumber": 444
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "RuntimeError",
+          "lineNumber": 449
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "isinstance",
+          "lineNumber": 461
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "isinstance",
+          "lineNumber": 464
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "RuntimeError",
+          "lineNumber": 468
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "datetime.now(\r\n            timezone.utc\r\n        ).isoformat",
+          "lineNumber": 474
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "datetime.now",
+          "lineNumber": 474
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "source_min_date.isoformat",
+          "lineNumber": 478
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "source_max_date.isoformat",
+          "lineNumber": 481
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "len",
+          "lineNumber": 487
+        },
+        {
+          "caller": "refresh_sales_items",
+          "callee": "write_sales_items_manifest",
+          "lineNumber": 495
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "refresh_lock",
+          "lineNumber": 508
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 509
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 510
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "export_stores",
+          "lineNumber": 512
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "export_products",
+          "lineNumber": 513
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 515
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 519
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 524
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 525
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "refresh_orders",
+          "lineNumber": 527
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 532
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 533
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "refresh_sales_items",
+          "lineNumber": 535
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 540
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 541
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 542
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "\", \".join",
+          "lineNumber": 544
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 550
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 554
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 558
+        },
+        {
+          "caller": "apply_refresh",
+          "callee": "print",
+          "lineNumber": 562
+        },
+        {
+          "caller": "main",
+          "callee": "parse_args",
+          "lineNumber": 569
+        },
+        {
+          "caller": "main",
+          "callee": "read_orders_source_bounds",
+          "lineNumber": 571
+        },
+        {
+          "caller": "main",
+          "callee": "read_sales_items_source_bounds",
+          "lineNumber": 573
+        },
+        {
+          "caller": "main",
+          "callee": "isinstance",
+          "lineNumber": 581
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 582
+        },
+        {
+          "caller": "main",
+          "callee": "isinstance",
+          "lineNumber": 586
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 590
+        },
+        {
+          "caller": "main",
+          "callee": "month_start",
+          "lineNumber": 594
+        },
+        {
+          "caller": "main",
+          "callee": "month_start",
+          "lineNumber": 594
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 597
+        },
+        {
+          "caller": "main",
+          "callee": "months_to_refresh",
+          "lineNumber": 602
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 607
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 608
+        },
+        {
+          "caller": "main",
+          "callee": "source_max_date.isoformat",
+          "lineNumber": 608
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 609
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 610
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 613
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 618
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 619
+        },
+        {
+          "caller": "main",
+          "callee": "apply_refresh",
+          "lineNumber": 625
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 11,
+        "functionCount": 11,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "pipelines/source_config.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "load_source_settings",
+          "startLine": 21,
+          "endLine": 40,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "SourceSettings",
+          "startLine": 17,
+          "endLine": 18,
+          "methods": [],
+          "properties": [
+            "database_url"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SourceSettings",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "load_source_settings",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "load_source_settings",
+          "callee": "os.getenv",
+          "lineNumber": 23
+        },
+        {
+          "caller": "load_source_settings",
+          "callee": "os.getenv",
+          "lineNumber": 25
+        },
+        {
+          "caller": "load_source_settings",
+          "callee": "ValueError",
+          "lineNumber": 29
+        },
+        {
+          "caller": "load_source_settings",
+          "callee": "database_url.startswith",
+          "lineNumber": 33
+        },
+        {
+          "caller": "load_source_settings",
+          "callee": "ValueError",
+          "lineNumber": 36
+        },
+        {
+          "caller": "load_source_settings",
+          "callee": "SourceSettings",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "pipelines/source_database.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 29,
+      "functions": [
+        {
+          "name": "get_source_engine",
+          "startLine": 15,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "check_source_connection",
+          "startLine": 26,
+          "endLine": 40,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "get_source_engine",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "check_source_connection",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_source_engine",
+          "callee": "load_source_settings",
+          "lineNumber": 16
+        },
+        {
+          "caller": "get_source_engine",
+          "callee": "create_engine",
+          "lineNumber": 18
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "text",
+          "lineNumber": 27
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "get_source_engine",
+          "lineNumber": 37
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "connection.execute(sql).mappings().one",
+          "lineNumber": 38
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "connection.execute(sql).mappings",
+          "lineNumber": 38
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "connection.execute",
+          "lineNumber": 38
+        },
+        {
+          "caller": "check_source_connection",
+          "callee": "dict",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/check_database.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 10,
+          "endLine": 48,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "get_source_engine",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "engine.connect",
+          "lineNumber": 13
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\n            text(\n                \"\"\"\n                SELECT\n                    current_database() AS database_name,\n                    current_user AS database_user,\n                    current_setting('transaction_read_only') AS read_only\n                \"\"\"\n            )\n        ).mappings().one",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\n            text(\n                \"\"\"\n                SELECT\n                    current_database() AS database_name,\n                    current_user AS database_user,\n                    current_setting('transaction_read_only') AS read_only\n                \"\"\"\n            )\n        ).mappings",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\n            text(\n                \"\"\"\n                SELECT table_name\n                FROM information_schema.views\n                WHERE table_schema = 'analytics'\n                ORDER BY table_name\n                \"\"\"\n            )\n        ).scalars().all",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\n            text(\n                \"\"\"\n                SELECT table_name\n                FROM information_schema.views\n                WHERE table_schema = 'analytics'\n                ORDER BY table_name\n                \"\"\"\n            )\n        ).scalars",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 39
+        },
+        {
+          "caller": "main",
+          "callee": "', '.join",
+          "lineNumber": 39
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 42
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_connection.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 13,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 6,
+          "endLine": 17,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "check_source_connection",
+          "lineNumber": 7
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 9
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 10
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 12
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_orders_parquet.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 149,
+      "nonEmptyLines": 121,
+      "functions": [
+        {
+          "name": "decimal_value",
+          "startLine": 27,
+          "endLine": 28,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "read_postgres_metrics",
+          "startLine": 31,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "read_parquet_metrics",
+          "startLine": 73,
+          "endLine": 115,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 118,
+          "endLine": 145,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "decimal_value",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "read_postgres_metrics",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "read_parquet_metrics",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 118,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "decimal_value",
+          "callee": "Decimal",
+          "lineNumber": 28
+        },
+        {
+          "caller": "decimal_value",
+          "callee": "str",
+          "lineNumber": 28
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "text",
+          "lineNumber": 32
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 52
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "get_source_engine",
+          "lineNumber": 52
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings().one",
+          "lineNumber": 53
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings",
+          "lineNumber": 53
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "connection.execute",
+          "lineNumber": 53
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "int",
+          "lineNumber": 58
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "int",
+          "lineNumber": 61
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "int",
+          "lineNumber": 64
+        },
+        {
+          "caller": "read_postgres_metrics",
+          "callee": "decimal_value",
+          "lineNumber": 67
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "str(ORDERS_GLOB)\r\n        .replace(\"\\\\\", \"/\")\r\n        .replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "str(ORDERS_GLOB)\r\n        .replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "str",
+          "lineNumber": 75
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "duckdb.connect",
+          "lineNumber": 101
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "connection.execute(\r\n            sql\r\n        ).fetchone",
+          "lineNumber": 104
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "connection.execute",
+          "lineNumber": 104
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "connection.close",
+          "lineNumber": 108
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "int",
+          "lineNumber": 111
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "int",
+          "lineNumber": 112
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "int",
+          "lineNumber": 113
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "decimal_value",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "read_postgres_metrics",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "read_parquet_metrics",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 125
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 129
+        },
+        {
+          "caller": "main",
+          "callee": "Decimal",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "Decimal",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "Decimal",
+          "lineNumber": 137
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 145
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_products_parquet.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 202,
+      "nonEmptyLines": 163,
+      "functions": [
+        {
+          "name": "read_postgresql",
+          "startLine": 32,
+          "endLine": 56,
+          "params": []
+        },
+        {
+          "name": "read_parquet",
+          "startLine": 59,
+          "endLine": 81,
+          "params": []
+        },
+        {
+          "name": "validate_manifest",
+          "startLine": 84,
+          "endLine": 110,
+          "params": [
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 113,
+          "endLine": 198,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "read_postgresql",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "read_parquet",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "validate_manifest",
+          "line": 84,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 113,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "read_postgresql",
+          "callee": "text",
+          "lineNumber": 33
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 44
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "get_source_engine",
+          "lineNumber": 44
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings().all",
+          "lineNumber": 45
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings",
+          "lineNumber": 45
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "connection.execute",
+          "lineNumber": 45
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "int",
+          "lineNumber": 51
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "str",
+          "lineNumber": 52
+        },
+        {
+          "caller": "read_postgresql",
+          "callee": "str",
+          "lineNumber": 53
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "duckdb.connect",
+          "lineNumber": 60
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT\r\n                id,\r\n                product_name,\r\n                category_name\r\n            FROM read_parquet($parquet_path)\r\n            ORDER BY id\r\n            \"\"\",\r\n            {\r\n                \"parquet_path\": str(\r\n                    PARQUET_PATH.resolve()\r\n                ),\r\n            },\r\n        ).fetchall",
+          "lineNumber": 63
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "connection.execute",
+          "lineNumber": 63
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "str",
+          "lineNumber": 73
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "PARQUET_PATH.resolve",
+          "lineNumber": 74
+        },
+        {
+          "caller": "read_parquet",
+          "callee": "connection.close",
+          "lineNumber": 79
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "MANIFEST_PATH.exists",
+          "lineNumber": 87
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "json.loads",
+          "lineNumber": 92
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "MANIFEST_PATH.read_text",
+          "lineNumber": 93
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 99
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 104
+        },
+        {
+          "caller": "main",
+          "callee": "PARQUET_PATH.exists",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 115
+        },
+        {
+          "caller": "main",
+          "callee": "read_postgresql",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "read_parquet",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "sorted",
+          "lineNumber": 134
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "sorted",
+          "lineNumber": 139
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "sorted",
+          "lineNumber": 144
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "set",
+          "lineNumber": 148
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 156
+        },
+        {
+          "caller": "main",
+          "callee": "validate_manifest",
+          "lineNumber": 163
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 164
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 172
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 177
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 179
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 181
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 181
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 182
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 187
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 188
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 197
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 198
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_sales_items_parquet.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 757,
+      "nonEmptyLines": 650,
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "startLine": 61,
+          "endLine": 71,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "read_postgresql_rows",
+          "startLine": 74,
+          "endLine": 145,
+          "params": [
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "create_duckdb_connection",
+          "startLine": 148,
+          "endLine": 155,
+          "params": []
+        },
+        {
+          "name": "read_parquet_rows",
+          "startLine": 158,
+          "endLine": 222,
+          "params": [
+            "connection",
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "read_postgresql_metrics",
+          "startLine": 225,
+          "endLine": 263,
+          "params": []
+        },
+        {
+          "name": "read_parquet_metrics",
+          "startLine": 266,
+          "endLine": 299,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "read_state_counts",
+          "startLine": 302,
+          "endLine": 327,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_integrity",
+          "startLine": 330,
+          "endLine": 396,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_product_references",
+          "startLine": 399,
+          "endLine": 431,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_order_references",
+          "startLine": 434,
+          "endLine": 467,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_manifest",
+          "startLine": 470,
+          "endLine": 540,
+          "params": [
+            "expected_rows"
+          ]
+        },
+        {
+          "name": "compare_rows",
+          "startLine": 543,
+          "endLine": 587,
+          "params": [
+            "postgresql_rows",
+            "parquet_rows"
+          ]
+        },
+        {
+          "name": "recent_date_range",
+          "startLine": 590,
+          "endLine": 615,
+          "params": [
+            "source_max_date",
+            "months_back"
+          ]
+        },
+        {
+          "name": "parse_args",
+          "startLine": 618,
+          "endLine": 647,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 650,
+          "endLine": 753,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalize_datetime",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "read_postgresql_rows",
+          "line": 74,
+          "isDefault": false
+        },
+        {
+          "name": "create_duckdb_connection",
+          "line": 148,
+          "isDefault": false
+        },
+        {
+          "name": "read_parquet_rows",
+          "line": 158,
+          "isDefault": false
+        },
+        {
+          "name": "read_postgresql_metrics",
+          "line": 225,
+          "isDefault": false
+        },
+        {
+          "name": "read_parquet_metrics",
+          "line": 266,
+          "isDefault": false
+        },
+        {
+          "name": "read_state_counts",
+          "line": 302,
+          "isDefault": false
+        },
+        {
+          "name": "validate_integrity",
+          "line": 330,
+          "isDefault": false
+        },
+        {
+          "name": "validate_product_references",
+          "line": 399,
+          "isDefault": false
+        },
+        {
+          "name": "validate_order_references",
+          "line": 434,
+          "isDefault": false
+        },
+        {
+          "name": "validate_manifest",
+          "line": 470,
+          "isDefault": false
+        },
+        {
+          "name": "compare_rows",
+          "line": 543,
+          "isDefault": false
+        },
+        {
+          "name": "recent_date_range",
+          "line": 590,
+          "isDefault": false
+        },
+        {
+          "name": "parse_args",
+          "line": 618,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 650,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalize_datetime",
+          "callee": "RuntimeError",
+          "lineNumber": 65
+        },
+        {
+          "caller": "normalize_datetime",
+          "callee": "value.astimezone",
+          "lineNumber": 69
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "ValueError",
+          "lineNumber": 79
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "text",
+          "lineNumber": 96
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 115
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "get_source_engine",
+          "lineNumber": 115
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "connection.execute(\r\n            sql,\r\n            parameters,\r\n        ).mappings().all",
+          "lineNumber": 116
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "connection.execute(\r\n            sql,\r\n            parameters,\r\n        ).mappings",
+          "lineNumber": 116
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "connection.execute",
+          "lineNumber": 116
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "Decimal",
+          "lineNumber": 124
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "Decimal",
+          "lineNumber": 125
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "rows.append",
+          "lineNumber": 129
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "int",
+          "lineNumber": 131
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "int",
+          "lineNumber": 132
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "int",
+          "lineNumber": 133
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "int",
+          "lineNumber": 137
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "normalize_datetime",
+          "lineNumber": 138
+        },
+        {
+          "caller": "read_postgresql_rows",
+          "callee": "str",
+          "lineNumber": 141
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "duckdb.connect",
+          "lineNumber": 149
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 151
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "ValueError",
+          "lineNumber": 164
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "str",
+          "lineNumber": 170
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 171
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "parameters.update",
+          "lineNumber": 180
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "connection.execute(\r\n        f\"\"\"\r\n        SELECT\r\n            id,\r\n            order_id,\r\n            product_id,\r\n            qty,\r\n            price_unit,\r\n            line_amount,\r\n            location_id,\r\n            date_order,\r\n            order_state\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        )\r\n        {date_filter}\r\n        ORDER BY id\r\n        \"\"\",\r\n        parameters,\r\n    ).fetchall",
+          "lineNumber": 187
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "connection.execute",
+          "lineNumber": 187
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "int",
+          "lineNumber": 211
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "int",
+          "lineNumber": 212
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "int",
+          "lineNumber": 213
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "Decimal",
+          "lineNumber": 214
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "Decimal",
+          "lineNumber": 215
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "Decimal",
+          "lineNumber": 216
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "int",
+          "lineNumber": 217
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "normalize_datetime",
+          "lineNumber": 218
+        },
+        {
+          "caller": "read_parquet_rows",
+          "callee": "str",
+          "lineNumber": 219
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "text",
+          "lineNumber": 226
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "get_source_engine().connect",
+          "lineNumber": 247
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "get_source_engine",
+          "lineNumber": 247
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings().one",
+          "lineNumber": 248
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "connection.execute(\r\n            sql\r\n        ).mappings",
+          "lineNumber": 248
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "connection.execute",
+          "lineNumber": 248
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "int",
+          "lineNumber": 253
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "Decimal",
+          "lineNumber": 254
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "Decimal",
+          "lineNumber": 257
+        },
+        {
+          "caller": "read_postgresql_metrics",
+          "callee": "Decimal",
+          "lineNumber": 260
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT\r\n            COUNT(id) AS total_rows,\r\n            SUM(qty) AS total_qty,\r\n            SUM(line_amount) AS total_line_amount,\r\n            SUM(\r\n                CASE\r\n                    WHEN order_state = 'paid'\r\n                    THEN line_amount\r\n                    ELSE 0\r\n                END\r\n            ) AS paid_line_amount\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        )\r\n        \"\"\",\r\n        {\r\n            \"sales_items_path\": str(\r\n                SALES_ITEMS_GLOB.resolve()\r\n            ),\r\n        },\r\n    ).fetchone",
+          "lineNumber": 269
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "connection.execute",
+          "lineNumber": 269
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "str",
+          "lineNumber": 288
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 289
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "int",
+          "lineNumber": 295
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "Decimal",
+          "lineNumber": 296
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "Decimal",
+          "lineNumber": 297
+        },
+        {
+          "caller": "read_parquet_metrics",
+          "callee": "Decimal",
+          "lineNumber": 298
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT\r\n            order_state,\r\n            COUNT(id) AS row_count\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        )\r\n        GROUP BY order_state\r\n        ORDER BY order_state\r\n        \"\"\",\r\n        {\r\n            \"sales_items_path\": str(\r\n                SALES_ITEMS_GLOB.resolve()\r\n            ),\r\n        },\r\n    ).fetchall",
+          "lineNumber": 305
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "connection.execute",
+          "lineNumber": 305
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "str",
+          "lineNumber": 318
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 319
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "str",
+          "lineNumber": 325
+        },
+        {
+          "caller": "read_state_counts",
+          "callee": "int",
+          "lineNumber": 325
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT\r\n            COUNT(id) AS total_rows,\r\n            COUNT(DISTINCT id) AS unique_ids,\r\n            SUM(\r\n                CASE\r\n                    WHEN line_amount\r\n                         <> qty * price_unit\r\n                    THEN 1\r\n                    ELSE 0\r\n                END\r\n            ) AS invalid_line_amounts,\r\n            SUM(\r\n                CASE\r\n                    WHEN qty <= 0\r\n                    THEN 1\r\n                    ELSE 0\r\n                END\r\n            ) AS invalid_quantities,\r\n            SUM(\r\n                CASE\r\n                    WHEN price_unit < 0\r\n                    THEN 1\r\n                    ELSE 0\r\n                END\r\n            ) AS invalid_prices\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        )\r\n        \"\"\",\r\n        {\r\n            \"sales_items_path\": str(\r\n                SALES_ITEMS_GLOB.resolve()\r\n            ),\r\n        },\r\n    ).fetchone",
+          "lineNumber": 333
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "connection.execute",
+          "lineNumber": 333
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "str",
+          "lineNumber": 366
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 367
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "int",
+          "lineNumber": 372
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "int",
+          "lineNumber": 373
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "int",
+          "lineNumber": 374
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "int",
+          "lineNumber": 375
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "int",
+          "lineNumber": 376
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "RuntimeError",
+          "lineNumber": 379
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "RuntimeError",
+          "lineNumber": 384
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "RuntimeError",
+          "lineNumber": 389
+        },
+        {
+          "caller": "validate_integrity",
+          "callee": "RuntimeError",
+          "lineNumber": 394
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT COUNT(si.id)\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        ) AS si\r\n        LEFT JOIN read_parquet(\r\n            $products_path\r\n        ) AS p\r\n            ON p.id = si.product_id\r\n        WHERE p.id IS NULL\r\n        \"\"\",\r\n        {\r\n            \"sales_items_path\": str(\r\n                SALES_ITEMS_GLOB.resolve()\r\n            ),\r\n            \"products_path\": str(\r\n                PRODUCTS_PATH.resolve()\r\n            ),\r\n        },\r\n    ).fetchone",
+          "lineNumber": 402
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "connection.execute",
+          "lineNumber": 402
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "str",
+          "lineNumber": 416
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 417
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "str",
+          "lineNumber": 419
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "PRODUCTS_PATH.resolve",
+          "lineNumber": 420
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "int",
+          "lineNumber": 425
+        },
+        {
+          "caller": "validate_product_references",
+          "callee": "RuntimeError",
+          "lineNumber": 428
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT COUNT(si.id)\r\n        FROM read_parquet(\r\n            $sales_items_path,\r\n            hive_partitioning = true\r\n        ) AS si\r\n        LEFT JOIN read_parquet(\r\n            $orders_path,\r\n            hive_partitioning = true\r\n        ) AS o\r\n            ON o.id = si.order_id\r\n        WHERE o.id IS NULL\r\n        \"\"\",\r\n        {\r\n            \"sales_items_path\": str(\r\n                SALES_ITEMS_GLOB.resolve()\r\n            ),\r\n            \"orders_path\": str(\r\n                ORDERS_GLOB.resolve()\r\n            ),\r\n        },\r\n    ).fetchone",
+          "lineNumber": 437
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "connection.execute",
+          "lineNumber": 437
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "str",
+          "lineNumber": 452
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "SALES_ITEMS_GLOB.resolve",
+          "lineNumber": 453
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "str",
+          "lineNumber": 455
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "ORDERS_GLOB.resolve",
+          "lineNumber": 456
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "int",
+          "lineNumber": 461
+        },
+        {
+          "caller": "validate_order_references",
+          "callee": "RuntimeError",
+          "lineNumber": 464
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "MANIFEST_PATH.exists",
+          "lineNumber": 473
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 474
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "json.loads",
+          "lineNumber": 478
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "MANIFEST_PATH.read_text",
+          "lineNumber": 479
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 485
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 493
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "sum",
+          "lineNumber": 499
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "int",
+          "lineNumber": 500
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "partitions.values",
+          "lineNumber": 501
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 505
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "len",
+          "lineNumber": 512
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 514
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "partitions.values",
+          "lineNumber": 518
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "(\r\n            DATA_LAKE_ROOT\r\n            / relative_file\r\n        ).resolve",
+          "lineNumber": 521
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "parquet_file.relative_to",
+          "lineNumber": 527
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "DATA_LAKE_ROOT.resolve",
+          "lineNumber": 528
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 531
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "parquet_file.exists",
+          "lineNumber": 535
+        },
+        {
+          "caller": "validate_manifest",
+          "callee": "RuntimeError",
+          "lineNumber": 536
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "sorted",
+          "lineNumber": 560
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 561
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 562
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "sorted",
+          "lineNumber": 565
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 566
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 567
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "sorted",
+          "lineNumber": 570
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 573
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "set",
+          "lineNumber": 574
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "RuntimeError",
+          "lineNumber": 582
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "isinstance",
+          "lineNumber": 595
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "isinstance",
+          "lineNumber": 596
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "ValueError",
+          "lineNumber": 599
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "month_start",
+          "lineNumber": 603
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "normalize_datetime",
+          "lineNumber": 604
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "shift_month",
+          "lineNumber": 606
+        },
+        {
+          "caller": "recent_date_range",
+          "callee": "shift_month",
+          "lineNumber": 610
+        },
+        {
+          "caller": "parse_args",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 619
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.add_mutually_exclusive_group",
+          "lineNumber": 624
+        },
+        {
+          "caller": "parse_args",
+          "callee": "mode.add_argument",
+          "lineNumber": 625
+        },
+        {
+          "caller": "parse_args",
+          "callee": "mode.add_argument",
+          "lineNumber": 633
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.add_argument",
+          "lineNumber": 638
+        },
+        {
+          "caller": "parse_args",
+          "callee": "parser.parse_args",
+          "lineNumber": 647
+        },
+        {
+          "caller": "main",
+          "callee": "parse_args",
+          "lineNumber": 651
+        },
+        {
+          "caller": "main",
+          "callee": "json.loads",
+          "lineNumber": 652
+        },
+        {
+          "caller": "main",
+          "callee": "MANIFEST_PATH.read_text",
+          "lineNumber": 653
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 662
+        },
+        {
+          "caller": "main",
+          "callee": "recent_date_range",
+          "lineNumber": 665
+        },
+        {
+          "caller": "main",
+          "callee": "read_postgresql_rows",
+          "lineNumber": 670
+        },
+        {
+          "caller": "main",
+          "callee": "read_postgresql_metrics",
+          "lineNumber": 675
+        },
+        {
+          "caller": "main",
+          "callee": "create_duckdb_connection",
+          "lineNumber": 678
+        },
+        {
+          "caller": "main",
+          "callee": "read_parquet_rows",
+          "lineNumber": 681
+        },
+        {
+          "caller": "main",
+          "callee": "read_parquet_metrics",
+          "lineNumber": 687
+        },
+        {
+          "caller": "main",
+          "callee": "read_state_counts",
+          "lineNumber": 691
+        },
+        {
+          "caller": "main",
+          "callee": "validate_integrity",
+          "lineNumber": 695
+        },
+        {
+          "caller": "main",
+          "callee": "validate_product_references",
+          "lineNumber": 696
+        },
+        {
+          "caller": "main",
+          "callee": "validate_order_references",
+          "lineNumber": 697
+        },
+        {
+          "caller": "main",
+          "callee": "connection.close",
+          "lineNumber": 700
+        },
+        {
+          "caller": "main",
+          "callee": "compare_rows",
+          "lineNumber": 702
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 708
+        },
+        {
+          "caller": "main",
+          "callee": "validate_manifest",
+          "lineNumber": 714
+        },
+        {
+          "caller": "main",
+          "callee": "int",
+          "lineNumber": 715
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 720
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 721
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 723
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 724
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 725
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 727
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 728
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 733
+        },
+        {
+          "caller": "main",
+          "callee": "start_date.isoformat",
+          "lineNumber": 735
+        },
+        {
+          "caller": "main",
+          "callee": "end_date.isoformat",
+          "lineNumber": 736
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 738
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 739
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 743
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 745
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 747
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 748
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 749
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 750
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 752
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 753
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 15,
+        "functionCount": 15,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_refresh_recent_partitions.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 474,
+      "nonEmptyLines": 425,
+      "functions": [
+        {
+          "name": "test_month_start_preserves_timezone",
+          "startLine": 22,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "test_shift_month_crosses_year_boundary",
+          "startLine": 43,
+          "endLine": 58,
+          "params": []
+        },
+        {
+          "name": "test_selects_two_recent_months",
+          "startLine": 61,
+          "endLine": 89,
+          "params": []
+        },
+        {
+          "name": "test_selects_months_across_year_boundary",
+          "startLine": 92,
+          "endLine": 124,
+          "params": []
+        },
+        {
+          "name": "test_rejects_invalid_months_back",
+          "startLine": 131,
+          "endLine": 145,
+          "params": [
+            "months_back"
+          ]
+        },
+        {
+          "name": "test_refresh_orders_merges_partition_statistics",
+          "startLine": 148,
+          "endLine": 235,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_refresh_sales_items_merges_partition_statistics",
+          "startLine": 238,
+          "endLine": 325,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_main_apply_refreshes_dimensions_before_facts",
+          "startLine": 328,
+          "endLine": 430,
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ]
+        },
+        {
+          "name": "test_refresh_lock_prevents_concurrent_writer",
+          "startLine": 433,
+          "endLine": 455,
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ]
+        },
+        {
+          "name": "test_refresh_lock_is_removed_after_failure",
+          "startLine": 458,
+          "endLine": 474,
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_month_start_preserves_timezone",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "test_shift_month_crosses_year_boundary",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "test_selects_two_recent_months",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "test_selects_months_across_year_boundary",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_invalid_months_back",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "test_refresh_orders_merges_partition_statistics",
+          "line": 148,
+          "isDefault": false
+        },
+        {
+          "name": "test_refresh_sales_items_merges_partition_statistics",
+          "line": 238,
+          "isDefault": false
+        },
+        {
+          "name": "test_main_apply_refreshes_dimensions_before_facts",
+          "line": 328,
+          "isDefault": false
+        },
+        {
+          "name": "test_refresh_lock_prevents_concurrent_writer",
+          "line": 433,
+          "isDefault": false
+        },
+        {
+          "name": "test_refresh_lock_is_removed_after_failure",
+          "line": 458,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_month_start_preserves_timezone",
+          "callee": "datetime",
+          "lineNumber": 23
+        },
+        {
+          "caller": "test_month_start_preserves_timezone",
+          "callee": "month_start",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_month_start_preserves_timezone",
+          "callee": "datetime",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_shift_month_crosses_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 44
+        },
+        {
+          "caller": "test_shift_month_crosses_year_boundary",
+          "callee": "shift_month",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_shift_month_crosses_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_selects_two_recent_months",
+          "callee": "datetime",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_selects_two_recent_months",
+          "callee": "months_to_refresh",
+          "lineNumber": 71
+        },
+        {
+          "caller": "test_selects_two_recent_months",
+          "callee": "datetime",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_selects_two_recent_months",
+          "callee": "datetime",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_selects_months_across_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_selects_months_across_year_boundary",
+          "callee": "months_to_refresh",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_selects_months_across_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 106
+        },
+        {
+          "caller": "test_selects_months_across_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_selects_months_across_year_boundary",
+          "callee": "datetime",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_rejects_invalid_months_back",
+          "callee": "datetime",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_rejects_invalid_months_back",
+          "callee": "pytest.raises",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_rejects_invalid_months_back",
+          "callee": "months_to_refresh",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 151
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "range",
+          "lineNumber": 174
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "range",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 179
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 184
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 189
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "Path",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "len",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 197
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "captured.setdefault",
+          "lineNumber": 200
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "refresh_orders",
+          "lineNumber": 206
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 209
+        },
+        {
+          "caller": "test_refresh_orders_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 215
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 241
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 247
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "range",
+          "lineNumber": 264
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "range",
+          "lineNumber": 265
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 269
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 274
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 279
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "Path",
+          "lineNumber": 283
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "len",
+          "lineNumber": 284
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 287
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "captured.setdefault",
+          "lineNumber": 290
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "refresh_sales_items",
+          "lineNumber": 296
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 299
+        },
+        {
+          "caller": "test_refresh_sales_items_merges_partition_statistics",
+          "callee": "datetime",
+          "lineNumber": 305
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "datetime",
+          "lineNumber": 334
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "datetime",
+          "lineNumber": 340
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 349
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "SimpleNamespace",
+          "lineNumber": 352
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 357
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 362
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 367
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 375
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "events.append",
+          "lineNumber": 379
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 383
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "events.append",
+          "lineNumber": 387
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 391
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "events.append",
+          "lineNumber": 395
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 405
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "events.append",
+          "lineNumber": 409
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "refresh_module.main",
+          "lineNumber": 420
+        },
+        {
+          "caller": "test_main_apply_refreshes_dimensions_before_facts",
+          "callee": "(\r\n        tmp_path / \".refresh.lock\"\r\n    ).exists",
+          "lineNumber": 428
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 438
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "refresh_lock",
+          "lineNumber": 444
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "lock_path.exists",
+          "lineNumber": 445
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "pytest.raises",
+          "lineNumber": 448
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "refresh_lock",
+          "lineNumber": 452
+        },
+        {
+          "caller": "test_refresh_lock_prevents_concurrent_writer",
+          "callee": "lock_path.exists",
+          "lineNumber": 455
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 463
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "pytest.raises",
+          "lineNumber": 469
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "refresh_lock",
+          "lineNumber": 470
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "lock_path.exists",
+          "lineNumber": 471
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "ValueError",
+          "lineNumber": 472
+        },
+        {
+          "caller": "test_refresh_lock_is_removed_after_failure",
+          "callee": "lock_path.exists",
+          "lineNumber": 474
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_sales_items_parquet_quick.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "test_recent_date_range_selects_two_months",
+          "startLine": 14,
+          "endLine": 38,
+          "params": []
+        },
+        {
+          "name": "test_recent_date_range_rejects_invalid_months_back",
+          "startLine": 45,
+          "endLine": 57,
+          "params": [
+            "months_back"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_recent_date_range_selects_two_months",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "test_recent_date_range_rejects_invalid_months_back",
+          "line": 41,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_recent_date_range_selects_two_months",
+          "callee": "recent_date_range",
+          "lineNumber": 15
+        },
+        {
+          "caller": "test_recent_date_range_selects_two_months",
+          "callee": "datetime",
+          "lineNumber": 16
+        },
+        {
+          "caller": "test_recent_date_range_selects_two_months",
+          "callee": "datetime",
+          "lineNumber": 27
+        },
+        {
+          "caller": "test_recent_date_range_selects_two_months",
+          "callee": "datetime",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_recent_date_range_rejects_invalid_months_back",
+          "callee": "pytest.raises",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_recent_date_range_rejects_invalid_months_back",
+          "callee": "recent_date_range",
+          "lineNumber": 49
+        },
+        {
+          "caller": "test_recent_date_range_rejects_invalid_months_back",
+          "callee": "datetime",
+          "lineNumber": 50
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

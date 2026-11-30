@@ -1,0 +1,137 @@
+{
+    "projectRoot":  "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+    "batchFiles":  [
+                       {
+                           "path":  "pipelines/export_orders.py",
+                           "language":  "python",
+                           "sizeLines":  497,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/export_products.py",
+                           "language":  "python",
+                           "sizeLines":  309,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/export_sales_items.py",
+                           "language":  "python",
+                           "sizeLines":  605,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/export_stores.py",
+                           "language":  "python",
+                           "sizeLines":  183,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/refresh_recent_partitions.py",
+                           "language":  "python",
+                           "sizeLines":  633,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/source_config.py",
+                           "language":  "python",
+                           "sizeLines":  40,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "pipelines/source_database.py",
+                           "language":  "python",
+                           "sizeLines":  40,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/check_database.py",
+                           "language":  "python",
+                           "sizeLines":  53,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_connection.py",
+                           "language":  "python",
+                           "sizeLines":  21,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_orders_parquet.py",
+                           "language":  "python",
+                           "sizeLines":  149,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_products_parquet.py",
+                           "language":  "python",
+                           "sizeLines":  202,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_sales_items_parquet.py",
+                           "language":  "python",
+                           "sizeLines":  757,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_refresh_recent_partitions.py",
+                           "language":  "python",
+                           "sizeLines":  474,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_sales_items_parquet_quick.py",
+                           "language":  "python",
+                           "sizeLines":  57,
+                           "fileCategory":  "code"
+                       }
+                   ],
+    "batchImportData":  {
+                            "pipelines/export_orders.py":  [
+                                                               "pipelines/source_database.py"
+                                                           ],
+                            "pipelines/export_products.py":  [
+                                                                 "pipelines/source_database.py"
+                                                             ],
+                            "pipelines/export_sales_items.py":  [
+                                                                    "pipelines/source_database.py"
+                                                                ],
+                            "pipelines/export_stores.py":  [
+                                                               "pipelines/source_database.py"
+                                                           ],
+                            "pipelines/refresh_recent_partitions.py":  [
+                                                                           "pipelines/export_orders.py",
+                                                                           "pipelines/export_products.py",
+                                                                           "pipelines/export_sales_items.py",
+                                                                           "pipelines/export_stores.py"
+                                                                       ],
+                            "pipelines/source_config.py":  [
+
+                                                           ],
+                            "pipelines/source_database.py":  [
+                                                                 "pipelines/source_config.py"
+                                                             ],
+                            "scripts/check_database.py":  [
+                                                              "pipelines/source_database.py"
+                                                          ],
+                            "scripts/test_connection.py":  [
+                                                               "pipelines/source_database.py"
+                                                           ],
+                            "scripts/test_orders_parquet.py":  [
+                                                                   "pipelines/source_database.py"
+                                                               ],
+                            "scripts/test_products_parquet.py":  [
+                                                                     "pipelines/source_database.py"
+                                                                 ],
+                            "scripts/test_sales_items_parquet.py":  [
+                                                                        "pipelines/refresh_recent_partitions.py",
+                                                                        "pipelines/source_database.py"
+                                                                    ],
+                            "tests/test_refresh_recent_partitions.py":  [
+                                                                            "pipelines/refresh_recent_partitions.py"
+                                                                        ],
+                            "tests/test_sales_items_parquet_quick.py":  [
+                                                                            "scripts/test_sales_items_parquet.py"
+                                                                        ]
+                        }
+}

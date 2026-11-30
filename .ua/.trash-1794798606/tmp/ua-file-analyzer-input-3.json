@@ -1,0 +1,132 @@
+{
+    "projectRoot":  "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+    "batchFiles":  [
+                       {
+                           "path":  "scripts/inspect_schema.py",
+                           "language":  "python",
+                           "sizeLines":  64,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/run_golden_eval.py",
+                           "language":  "python",
+                           "sizeLines":  257,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_dataset_catalog.py",
+                           "language":  "python",
+                           "sizeLines":  142,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_duckdb_runtime.py",
+                           "language":  "python",
+                           "sizeLines":  265,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/test_executor.py",
+                           "language":  "python",
+                           "sizeLines":  56,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/dataset_catalog.py",
+                           "language":  "python",
+                           "sizeLines":  481,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/duckdb_executor.py",
+                           "language":  "python",
+                           "sizeLines":  251,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/duckdb_runtime.py",
+                           "language":  "python",
+                           "sizeLines":  171,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/duckdb_schema_tools.py",
+                           "language":  "python",
+                           "sizeLines":  178,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/duckdb_sql_guard.py",
+                           "language":  "python",
+                           "sizeLines":  465,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_duckdb_executor.py",
+                           "language":  "python",
+                           "sizeLines":  287,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_duckdb_schema_tools.py",
+                           "language":  "python",
+                           "sizeLines":  87,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_duckdb_sql_guard.py",
+                           "language":  "python",
+                           "sizeLines":  430,
+                           "fileCategory":  "code"
+                       }
+                   ],
+    "batchImportData":  {
+                            "scripts/inspect_schema.py":  [
+                                                              "src/duckdb_schema_tools.py"
+                                                          ],
+                            "scripts/run_golden_eval.py":  [
+                                                               "src/agent.py",
+                                                               "src/duckdb_executor.py"
+                                                           ],
+                            "scripts/test_dataset_catalog.py":  [
+                                                                    "src/dataset_catalog.py"
+                                                                ],
+                            "scripts/test_duckdb_runtime.py":  [
+                                                                   "src/dataset_catalog.py",
+                                                                   "src/duckdb_runtime.py"
+                                                               ],
+                            "scripts/test_executor.py":  [
+                                                             "src/duckdb_executor.py"
+                                                         ],
+                            "src/dataset_catalog.py":  [
+
+                                                       ],
+                            "src/duckdb_executor.py":  [
+                                                           "src/config.py",
+                                                           "src/duckdb_runtime.py",
+                                                           "src/duckdb_sql_guard.py"
+                                                       ],
+                            "src/duckdb_runtime.py":  [
+                                                          "src/dataset_catalog.py"
+                                                      ],
+                            "src/duckdb_schema_tools.py":  [
+                                                               "src/dataset_catalog.py",
+                                                               "src/duckdb_runtime.py",
+                                                               "src/semantic.py"
+                                                           ],
+                            "src/duckdb_sql_guard.py":  [
+                                                            "src/dataset_catalog.py"
+                                                        ],
+                            "tests/test_duckdb_executor.py":  [
+                                                                  "src/dataset_catalog.py",
+                                                                  "src/duckdb_executor.py",
+                                                                  "src/duckdb_sql_guard.py"
+                                                              ],
+                            "tests/test_duckdb_schema_tools.py":  [
+                                                                      "src/duckdb_schema_tools.py"
+                                                                  ],
+                            "tests/test_duckdb_sql_guard.py":  [
+                                                                   "src/duckdb_sql_guard.py"
+                                                               ]
+                        }
+}

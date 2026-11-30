@@ -1,0 +1,189 @@
+{
+    "projectRoot":  "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+    "batchFiles":  [
+                       {
+                           "path":  "scripts/ask_direct.py",
+                           "language":  "python",
+                           "sizeLines":  34,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/run_planner.py",
+                           "language":  "python",
+                           "sizeLines":  34,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "scripts/show_catalog.py",
+                           "language":  "python",
+                           "sizeLines":  22,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/agent.py",
+                           "language":  "python",
+                           "sizeLines":  242,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/answerer.py",
+                           "language":  "python",
+                           "sizeLines":  132,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/config.py",
+                           "language":  "python",
+                           "sizeLines":  62,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/mcp_server.py",
+                           "language":  "python",
+                           "sizeLines":  56,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/planner.py",
+                           "language":  "python",
+                           "sizeLines":  279,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/prompt_loader.py",
+                           "language":  "python",
+                           "sizeLines":  35,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/semantic.py",
+                           "language":  "python",
+                           "sizeLines":  178,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "src/tools.py",
+                           "language":  "python",
+                           "sizeLines":  168,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_agent.py",
+                           "language":  "python",
+                           "sizeLines":  215,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_answerer.py",
+                           "language":  "python",
+                           "sizeLines":  171,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_mcp_server.py",
+                           "language":  "python",
+                           "sizeLines":  40,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_planner.py",
+                           "language":  "python",
+                           "sizeLines":  242,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_prompt_loader.py",
+                           "language":  "python",
+                           "sizeLines":  37,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_semantic.py",
+                           "language":  "python",
+                           "sizeLines":  116,
+                           "fileCategory":  "code"
+                       },
+                       {
+                           "path":  "tests/test_tools.py",
+                           "language":  "python",
+                           "sizeLines":  114,
+                           "fileCategory":  "code"
+                       }
+                   ],
+    "batchImportData":  {
+                            "scripts/ask_direct.py":  [
+                                                          "src/agent.py"
+                                                      ],
+                            "scripts/run_planner.py":  [
+                                                           "src/planner.py",
+                                                           "src/tools.py"
+                                                       ],
+                            "scripts/show_catalog.py":  [
+                                                            "src/semantic.py"
+                                                        ],
+                            "src/agent.py":  [
+                                                 "src/answerer.py",
+                                                 "src/duckdb_sql_guard.py",
+                                                 "src/planner.py",
+                                                 "src/semantic.py",
+                                                 "src/tools.py"
+                                             ],
+                            "src/answerer.py":  [
+                                                    "src/config.py",
+                                                    "src/planner.py",
+                                                    "src/prompt_loader.py",
+                                                    "src/semantic.py"
+                                                ],
+                            "src/config.py":  [
+
+                                              ],
+                            "src/mcp_server.py":  [
+                                                      "src/agent.py",
+                                                      "src/config.py"
+                                                  ],
+                            "src/planner.py":  [
+                                                   "src/config.py",
+                                                   "src/prompt_loader.py",
+                                                   "src/semantic.py",
+                                                   "src/tools.py"
+                                               ],
+                            "src/prompt_loader.py":  [
+
+                                                     ],
+                            "src/semantic.py":  [
+                                                    "src/config.py"
+                                                ],
+                            "src/tools.py":  [
+                                                 "src/duckdb_executor.py",
+                                                 "src/duckdb_schema_tools.py",
+                                                 "src/duckdb_sql_guard.py",
+                                                 "src/semantic.py"
+                                             ],
+                            "tests/test_agent.py":  [
+                                                        "src/agent.py",
+                                                        "src/answerer.py",
+                                                        "src/duckdb_sql_guard.py",
+                                                        "src/planner.py"
+                                                    ],
+                            "tests/test_answerer.py":  [
+                                                           "src/answerer.py",
+                                                           "src/planner.py"
+                                                       ],
+                            "tests/test_mcp_server.py":  [
+                                                             "src/mcp_server.py"
+                                                         ],
+                            "tests/test_planner.py":  [
+                                                          "src/planner.py"
+                                                      ],
+                            "tests/test_prompt_loader.py":  [
+                                                                "src/prompt_loader.py"
+                                                            ],
+                            "tests/test_semantic.py":  [
+                                                           "src/semantic.py"
+                                                       ],
+                            "tests/test_tools.py":  [
+                                                        "src/semantic.py",
+                                                        "src/tools.py"
+                                                    ]
+                        }
+}

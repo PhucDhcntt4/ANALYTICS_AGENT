@@ -1,0 +1,1993 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/duckdb_runtime.py",
+      "type": "file",
+      "name": "duckdb_runtime.py",
+      "filePath": "src/duckdb_runtime.py",
+      "summary": "Tạo kết nối DuckDB chỉ đọc theo catalog và dựng các view trên Parquet với cấu hình an toàn, schema phân tích cố định và context manager quản lý vòng đời.",
+      "tags": [
+        "duckdb",
+        "runtime",
+        "parquet",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/duckdb_runtime.py:_quote_identifier",
+      "type": "function",
+      "name": "_quote_identifier",
+      "filePath": "src/duckdb_runtime.py",
+      "lineRange": [
+        19,
+        26
+      ],
+      "summary": "Chuẩn hóa quote identifier thành biểu diễn an toàn để các bước phía sau sử dụng.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_runtime.py:_quote_sql_string",
+      "type": "function",
+      "name": "_quote_sql_string",
+      "filePath": "src/duckdb_runtime.py",
+      "lineRange": [
+        29,
+        36
+      ],
+      "summary": "Chuẩn hóa quote sql string thành biểu diễn an toàn để các bước phía sau sử dụng.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_runtime.py:_create_view_sql",
+      "type": "function",
+      "name": "_create_view_sql",
+      "filePath": "src/duckdb_runtime.py",
+      "lineRange": [
+        39,
+        77
+      ],
+      "summary": "Đóng gói logic create view sql phục vụ tạo kết nối duckdb chỉ đọc theo catalog và dựng các view trên parquet với cấu hình an toàn, schema phân tích cố định và context manager quản lý vòng đời.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_runtime.py:create_duckdb_connection",
+      "type": "function",
+      "name": "create_duckdb_connection",
+      "filePath": "src/duckdb_runtime.py",
+      "lineRange": [
+        80,
+        157
+      ],
+      "summary": "Tạo duckdb connection theo cấu hình và metadata đã được xác thực.",
+      "tags": [
+        "factory",
+        "construction",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/duckdb_runtime.py:duckdb_connection",
+      "type": "function",
+      "name": "duckdb_connection",
+      "filePath": "src/duckdb_runtime.py",
+      "lineRange": [
+        161,
+        171
+      ],
+      "summary": "Đóng gói logic duckdb connection phục vụ tạo kết nối duckdb chỉ đọc theo catalog và dựng các view trên parquet với cấu hình an toàn, schema phân tích cố định và context manager quản lý vòng đời.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/duckdb_schema_tools.py",
+      "type": "file",
+      "name": "duckdb_schema_tools.py",
+      "filePath": "src/duckdb_schema_tools.py",
+      "summary": "Cung cấp API liệt kê và mô tả DuckDB view, kết hợp schema runtime với semantic catalog để trả metadata cột và metric.",
+      "tags": [
+        "duckdb",
+        "schema-inspection",
+        "semantic-catalog",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/duckdb_schema_tools.py:_quote_identifier",
+      "type": "function",
+      "name": "_quote_identifier",
+      "filePath": "src/duckdb_schema_tools.py",
+      "lineRange": [
+        16,
+        21
+      ],
+      "summary": "Chuẩn hóa quote identifier thành biểu diễn an toàn để các bước phía sau sử dụng.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_schema_tools.py:list_duckdb_views",
+      "type": "function",
+      "name": "list_duckdb_views",
+      "filePath": "src/duckdb_schema_tools.py",
+      "lineRange": [
+        24,
+        58
+      ],
+      "summary": "Đọc hoặc tổng hợp duckdb views phục vụ cung cấp api liệt kê và mô tả duckdb view, kết hợp schema runtime với semantic catalog để trả metadata cột và metric.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_schema_tools.py:describe_duckdb_view",
+      "type": "function",
+      "name": "describe_duckdb_view",
+      "filePath": "src/duckdb_schema_tools.py",
+      "lineRange": [
+        61,
+        179
+      ],
+      "summary": "Đọc hoặc tổng hợp duckdb view phục vụ cung cấp api liệt kê và mô tả duckdb view, kết hợp schema runtime với semantic catalog để trả metadata cột và metric.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/duckdb_sql_guard.py",
+      "type": "file",
+      "name": "duckdb_sql_guard.py",
+      "filePath": "src/duckdb_sql_guard.py",
+      "summary": "Phân tích AST SQL để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, CTE, hàm nguy hiểm, SELECT * và quy tắc metric doanh thu.",
+      "tags": [
+        "security",
+        "sql-validation",
+        "duckdb",
+        "ast"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:_contains_select_star",
+      "type": "function",
+      "name": "_contains_select_star",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        136,
+        157
+      ],
+      "summary": "Đóng gói logic contains select star phục vụ phân tích ast sql để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, cte, hàm nguy hiểm, select * và quy tắc metric doanh thu.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:_projection_aliases",
+      "type": "function",
+      "name": "_projection_aliases",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        160,
+        172
+      ],
+      "summary": "Đóng gói logic projection aliases phục vụ phân tích ast sql để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, cte, hàm nguy hiểm, select * và quy tắc metric doanh thu.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:_validate_grouped_revenue_contribution",
+      "type": "function",
+      "name": "_validate_grouped_revenue_contribution",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        175,
+        194
+      ],
+      "summary": "Xác thực grouped revenue contribution và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:_scope_output_columns",
+      "type": "function",
+      "name": "_scope_output_columns",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        197,
+        212
+      ],
+      "summary": "Đóng gói logic scope output columns phục vụ phân tích ast sql để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, cte, hàm nguy hiểm, select * và quy tắc metric doanh thu.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:_validate_scopes",
+      "type": "function",
+      "name": "_validate_scopes",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        215,
+        321
+      ],
+      "summary": "Xác thực scopes và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/duckdb_sql_guard.py:check_duckdb_sql",
+      "type": "function",
+      "name": "check_duckdb_sql",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        324,
+        465
+      ],
+      "summary": "Xác thực duckdb sql và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/duckdb_sql_guard.py:CheckedDuckDBSQL",
+      "type": "class",
+      "name": "CheckedDuckDBSQL",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        123,
+        126
+      ],
+      "summary": "Mô hình kết quả SQL đã vượt qua guard, mang truy vấn chuẩn hóa và fingerprint phục vụ thực thi an toàn.",
+      "tags": [
+        "data-model",
+        "validation",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/duckdb_sql_guard.py:DuckDBSQLRejected",
+      "type": "class",
+      "name": "DuckDBSQLRejected",
+      "filePath": "src/duckdb_sql_guard.py",
+      "lineRange": [
+        129,
+        130
+      ],
+      "summary": "Ngoại lệ miền biểu diễn lỗi được phát hiện bởi duckdb_sql_guard.py.",
+      "tags": [
+        "error-handling",
+        "validation",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_duckdb_executor.py",
+      "type": "file",
+      "name": "test_duckdb_executor.py",
+      "filePath": "tests/test_duckdb_executor.py",
+      "summary": "Kiểm thử parameter binding, chuẩn hóa kiểu dữ liệu, thực thi truy vấn an toàn, giới hạn dòng và các metric DuckDB quan trọng.",
+      "tags": [
+        "test",
+        "duckdb",
+        "query-execution",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_extracts_parameter_names",
+      "type": "function",
+      "name": "test_extracts_parameter_names",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        18,
+        32
+      ],
+      "summary": "Kiểm thử trường hợp extracts parameter names trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_accepts_exact_parameters",
+      "type": "function",
+      "name": "test_accepts_exact_parameters",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        35,
+        47
+      ],
+      "summary": "Kiểm thử trường hợp accepts exact parameters trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_rejects_missing_parameter",
+      "type": "function",
+      "name": "test_rejects_missing_parameter",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        50,
+        62
+      ],
+      "summary": "Kiểm thử trường hợp rejects missing parameter trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_rejects_extra_parameter",
+      "type": "function",
+      "name": "test_rejects_extra_parameter",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        65,
+        78
+      ],
+      "summary": "Kiểm thử trường hợp rejects extra parameter trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_rejects_reserved_parameter",
+      "type": "function",
+      "name": "test_rejects_reserved_parameter",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        81,
+        95
+      ],
+      "summary": "Kiểm thử trường hợp rejects reserved parameter trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_jsonable_preserves_decimal",
+      "type": "function",
+      "name": "test_jsonable_preserves_decimal",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        98,
+        115
+      ],
+      "summary": "Kiểm thử trường hợp jsonable preserves decimal trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_rejects_unsafe_sql",
+      "type": "function",
+      "name": "test_rejects_unsafe_sql",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        118,
+        124
+      ],
+      "summary": "Kiểm thử trường hợp rejects unsafe sql trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_executes_revenue_query",
+      "type": "function",
+      "name": "test_executes_revenue_query",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        127,
+        163
+      ],
+      "summary": "Kiểm thử trường hợp executes revenue query trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_executes_sales_items_query",
+      "type": "function",
+      "name": "test_executes_sales_items_query",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        166,
+        182
+      ],
+      "summary": "Kiểm thử trường hợp executes sales items query trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_executes_safe_cte_query",
+      "type": "function",
+      "name": "test_executes_safe_cte_query",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        185,
+        201
+      ],
+      "summary": "Kiểm thử trường hợp executes safe cte query trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_store_revenue_contributions_sum_to_one_hundred_percent",
+      "type": "function",
+      "name": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        204,
+        244
+      ],
+      "summary": "Kiểm thử trường hợp store revenue contributions sum to one hundred percent trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_enforces_row_limit",
+      "type": "function",
+      "name": "test_enforces_row_limit",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        247,
+        263
+      ],
+      "summary": "Kiểm thử trường hợp enforces row limit trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_executor.py:test_normalizes_colon_parameters",
+      "type": "function",
+      "name": "test_normalizes_colon_parameters",
+      "filePath": "tests/test_duckdb_executor.py",
+      "lineRange": [
+        266,
+        287
+      ],
+      "summary": "Kiểm thử trường hợp normalizes colon parameters trong phạm vi của test_duckdb_executor.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_duckdb_schema_tools.py",
+      "type": "file",
+      "name": "test_duckdb_schema_tools.py",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "summary": "Kiểm thử việc liệt kê và mô tả DuckDB view cùng nhánh từ chối view không tồn tại.",
+      "tags": [
+        "test",
+        "duckdb",
+        "schema-inspection",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_duckdb_schema_tools.py:test_lists_all_duckdb_views",
+      "type": "function",
+      "name": "test_lists_all_duckdb_views",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "lineRange": [
+        9,
+        20
+      ],
+      "summary": "Kiểm thử trường hợp lists all duckdb views trong phạm vi của test_duckdb_schema_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_schema_tools.py:test_describes_orders",
+      "type": "function",
+      "name": "test_describes_orders",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "lineRange": [
+        23,
+        53
+      ],
+      "summary": "Kiểm thử trường hợp describes orders trong phạm vi của test_duckdb_schema_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_schema_tools.py:test_describes_sales_items",
+      "type": "function",
+      "name": "test_describes_sales_items",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "lineRange": [
+        56,
+        78
+      ],
+      "summary": "Kiểm thử trường hợp describes sales items trong phạm vi của test_duckdb_schema_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_schema_tools.py:test_rejects_unknown_view",
+      "type": "function",
+      "name": "test_rejects_unknown_view",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "lineRange": [
+        81,
+        88
+      ],
+      "summary": "Kiểm thử trường hợp rejects unknown view trong phạm vi của test_duckdb_schema_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_duckdb_sql_guard.py",
+      "type": "file",
+      "name": "test_duckdb_sql_guard.py",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "summary": "Bộ kiểm thử chính sách SQL guard, bao quát truy vấn hợp lệ, CTE, hàm phân tích và hàng loạt mẫu SQL nguy hiểm hoặc không được duyệt.",
+      "tags": [
+        "test",
+        "sql-validation",
+        "security",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_revenue_query",
+      "type": "function",
+      "name": "test_accepts_revenue_query",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        9,
+        35
+      ],
+      "summary": "Kiểm thử trường hợp accepts revenue query trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_sales_items_query",
+      "type": "function",
+      "name": "test_accepts_sales_items_query",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        38,
+        57
+      ],
+      "summary": "Kiểm thử trường hợp accepts sales items query trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_allows_count_star",
+      "type": "function",
+      "name": "test_allows_count_star",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        60,
+        70
+      ],
+      "summary": "Kiểm thử trường hợp allows count star trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_conditional_aggregation",
+      "type": "function",
+      "name": "test_accepts_conditional_aggregation",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        73,
+        89
+      ],
+      "summary": "Kiểm thử trường hợp accepts conditional aggregation trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_month_over_month_lag_query",
+      "type": "function",
+      "name": "test_accepts_month_over_month_lag_query",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        92,
+        122
+      ],
+      "summary": "Kiểm thử trường hợp accepts month over month lag query trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_extract_year_for_business_timezone",
+      "type": "function",
+      "name": "test_accepts_extract_year_for_business_timezone",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        125,
+        137
+      ],
+      "summary": "Kiểm thử trường hợp accepts extract year for business timezone trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_strftime_on_business_timestamp",
+      "type": "function",
+      "name": "test_rejects_strftime_on_business_timestamp",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        140,
+        153
+      ],
+      "summary": "Kiểm thử trường hợp rejects strftime on business timestamp trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_descriptive_statistics_functions",
+      "type": "function",
+      "name": "test_accepts_descriptive_statistics_functions",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        156,
+        172
+      ],
+      "summary": "Kiểm thử trường hợp accepts descriptive statistics functions trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_math_and_date_functions",
+      "type": "function",
+      "name": "test_accepts_math_and_date_functions",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        175,
+        189
+      ],
+      "summary": "Kiểm thử trường hợp accepts math and date functions trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_ranking_window_functions",
+      "type": "function",
+      "name": "test_accepts_ranking_window_functions",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        192,
+        209
+      ],
+      "summary": "Kiểm thử trường hợp accepts ranking window functions trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_grouped_revenue_contribution_with_global_total",
+      "type": "function",
+      "name": "test_accepts_grouped_revenue_contribution_with_global_total",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        212,
+        235
+      ],
+      "summary": "Kiểm thử trường hợp accepts grouped revenue contribution with global total trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_grouped_revenue_contribution_without_global_total",
+      "type": "function",
+      "name": "test_rejects_grouped_revenue_contribution_without_global_total",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        238,
+        256
+      ],
+      "summary": "Kiểm thử trường hợp rejects grouped revenue contribution without global total trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_delete",
+      "type": "function",
+      "name": "test_rejects_delete",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        259,
+        266
+      ],
+      "summary": "Kiểm thử trường hợp rejects delete trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_multiple_statements",
+      "type": "function",
+      "name": "test_rejects_multiple_statements",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        269,
+        279
+      ],
+      "summary": "Kiểm thử trường hợp rejects multiple statements trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_select_star",
+      "type": "function",
+      "name": "test_rejects_select_star",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        282,
+        289
+      ],
+      "summary": "Kiểm thử trường hợp rejects select star trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_non_analytics_schema",
+      "type": "function",
+      "name": "test_rejects_non_analytics_schema",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        292,
+        299
+      ],
+      "summary": "Kiểm thử trường hợp rejects non analytics schema trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_view",
+      "type": "function",
+      "name": "test_rejects_unknown_view",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        302,
+        309
+      ],
+      "summary": "Kiểm thử trường hợp rejects unknown view trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_column",
+      "type": "function",
+      "name": "test_rejects_unknown_column",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        312,
+        322
+      ],
+      "summary": "Kiểm thử trường hợp rejects unknown column trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_read_parquet",
+      "type": "function",
+      "name": "test_rejects_read_parquet",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        325,
+        336
+      ],
+      "summary": "Kiểm thử trường hợp rejects read parquet trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_dangerous_function",
+      "type": "function",
+      "name": "test_rejects_dangerous_function",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        339,
+        349
+      ],
+      "summary": "Kiểm thử trường hợp rejects dangerous function trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_accepts_safe_non_recursive_cte",
+      "type": "function",
+      "name": "test_accepts_safe_non_recursive_cte",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        352,
+        372
+      ],
+      "summary": "Kiểm thử trường hợp accepts safe non recursive cte trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_recursive_cte",
+      "type": "function",
+      "name": "test_rejects_recursive_cte",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        375,
+        384
+      ],
+      "summary": "Kiểm thử trường hợp rejects recursive cte trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_unapproved_source_inside_cte",
+      "type": "function",
+      "name": "test_rejects_unapproved_source_inside_cte",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        387,
+        396
+      ],
+      "summary": "Kiểm thử trường hợp rejects unapproved source inside cte trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_cte_output_column",
+      "type": "function",
+      "name": "test_rejects_unknown_cte_output_column",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        399,
+        412
+      ],
+      "summary": "Kiểm thử trường hợp rejects unknown cte output column trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_duckdb_sql_guard.py:test_fingerprint_is_stable",
+      "type": "function",
+      "name": "test_fingerprint_is_stable",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "lineRange": [
+        415,
+        430
+      ],
+      "summary": "Kiểm thử trường hợp fingerprint is stable trong phạm vi của test_duckdb_sql_guard.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_quote_identifier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_quote_identifier",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_quote_sql_string",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_quote_sql_string",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_create_view_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:_create_view_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:create_duckdb_connection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:create_duckdb_connection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:duckdb_connection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "function:src/duckdb_runtime.py:duckdb_connection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:_quote_identifier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:_quote_identifier",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:list_duckdb_views",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:list_duckdb_views",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:describe_duckdb_view",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "function:src/duckdb_schema_tools.py:describe_duckdb_view",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_contains_select_star",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_contains_select_star",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_projection_aliases",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_projection_aliases",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_validate_grouped_revenue_contribution",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_validate_grouped_revenue_contribution",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_scope_output_columns",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_scope_output_columns",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_validate_scopes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:_validate_scopes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:check_duckdb_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "function:src/duckdb_sql_guard.py:check_duckdb_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "class:src/duckdb_sql_guard.py:CheckedDuckDBSQL",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "class:src/duckdb_sql_guard.py:CheckedDuckDBSQL",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "class:src/duckdb_sql_guard.py:DuckDBSQLRejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "class:src/duckdb_sql_guard.py:DuckDBSQLRejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_extracts_parameter_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_extracts_parameter_names",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_accepts_exact_parameters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_accepts_exact_parameters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_missing_parameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_missing_parameter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_extra_parameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_extra_parameter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_reserved_parameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_reserved_parameter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_jsonable_preserves_decimal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_jsonable_preserves_decimal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_unsafe_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_rejects_unsafe_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_revenue_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_revenue_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_sales_items_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_sales_items_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_safe_cte_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_executes_safe_cte_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_store_revenue_contributions_sum_to_one_hundred_percent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_store_revenue_contributions_sum_to_one_hundred_percent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_enforces_row_limit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_enforces_row_limit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_normalizes_colon_parameters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "function:tests/test_duckdb_executor.py:test_normalizes_colon_parameters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_lists_all_duckdb_views",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_lists_all_duckdb_views",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_describes_orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_describes_orders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_describes_sales_items",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_describes_sales_items",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_rejects_unknown_view",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "function:tests/test_duckdb_schema_tools.py:test_rejects_unknown_view",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_revenue_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_revenue_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_sales_items_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_sales_items_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_allows_count_star",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_allows_count_star",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_conditional_aggregation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_conditional_aggregation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_month_over_month_lag_query",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_month_over_month_lag_query",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_extract_year_for_business_timezone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_extract_year_for_business_timezone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_strftime_on_business_timestamp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_strftime_on_business_timestamp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_descriptive_statistics_functions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_descriptive_statistics_functions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_math_and_date_functions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_math_and_date_functions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_ranking_window_functions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_ranking_window_functions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_grouped_revenue_contribution_with_global_total",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_grouped_revenue_contribution_with_global_total",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_grouped_revenue_contribution_without_global_total",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_grouped_revenue_contribution_without_global_total",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_multiple_statements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_multiple_statements",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_select_star",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_select_star",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_non_analytics_schema",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_non_analytics_schema",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_view",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_view",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_column",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_column",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_read_parquet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_read_parquet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_dangerous_function",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_dangerous_function",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_safe_non_recursive_cte",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_accepts_safe_non_recursive_cte",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_recursive_cte",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_recursive_cte",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unapproved_source_inside_cte",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unapproved_source_inside_cte",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_cte_output_column",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_rejects_unknown_cte_output_column",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_fingerprint_is_stable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "function:tests/test_duckdb_sql_guard.py:test_fingerprint_is_stable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

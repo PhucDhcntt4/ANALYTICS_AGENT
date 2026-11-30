@@ -1,0 +1,151 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "sql/00_create_database.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "sql/01_create_demo_schema.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 99,
+      "nonEmptyLines": 83,
+      "definitions": [
+        {
+          "name": "demo_raw",
+          "kind": "table",
+          "fields": [
+            "id",
+            "store_name"
+          ],
+          "startLine": 7,
+          "endLine": 10
+        },
+        {
+          "name": "demo_raw",
+          "kind": "table",
+          "fields": [
+            "id",
+            "location_id",
+            "date_order",
+            "amount_total",
+            "state"
+          ],
+          "startLine": 12,
+          "endLine": 18
+        },
+        {
+          "name": "demo_raw",
+          "kind": "table",
+          "fields": [
+            "id",
+            "product_name",
+            "category_name"
+          ],
+          "startLine": 20,
+          "endLine": 24
+        },
+        {
+          "name": "demo_raw",
+          "kind": "table",
+          "fields": [
+            "id",
+            "order_id",
+            "product_id",
+            "qty",
+            "price_unit"
+          ],
+          "startLine": 26,
+          "endLine": 32
+        },
+        {
+          "name": "analytics",
+          "kind": "view",
+          "fields": [],
+          "startLine": 75,
+          "endLine": 75
+        },
+        {
+          "name": "analytics",
+          "kind": "view",
+          "fields": [],
+          "startLine": 79,
+          "endLine": 79
+        },
+        {
+          "name": "analytics",
+          "kind": "view",
+          "fields": [],
+          "startLine": 83,
+          "endLine": 83
+        },
+        {
+          "name": "analytics",
+          "kind": "view",
+          "fields": [],
+          "startLine": 87,
+          "endLine": 87
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 8
+      }
+    },
+    {
+      "path": "sql/02_create_readonly_role.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 36,
+      "nonEmptyLines": 29,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "sql/03_verify_demo.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 34,
+      "nonEmptyLines": 30,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    }
+  ]
+}

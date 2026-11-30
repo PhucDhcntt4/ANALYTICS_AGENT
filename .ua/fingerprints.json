@@ -1,0 +1,7362 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "384de9764102e2d8250dfd37c25df6ab80ccfdb1",
+  "generatedAt": "2026-11-16T03:09:48.406Z",
+  "files": {
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "11c7654fb827423e3f1f6edbf8f46c55805a08b5f730fbd9c96baf140e79b3df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    ".ua/.understandignore": {
+      "filePath": ".ua/.understandignore",
+      "contentHash": "6d9de2c391c706d20ecb913e43710afde543f779e1619954a9bee34298677d4e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "e1030bde3d61df567ec5632ce69d5a7b3406ea69884b87710576b26375238389",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "7a6e780f454c55a4dabfb02eed70ee8275a956ee3855d5db1463bbebf282dbe6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 165,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/README.md": {
+      "filePath": "analytics_client_ui/README.md",
+      "contentHash": "2380981ec2f6d98add60fe5c6130ebcc114eb59b76dfda3604c9883ea943fee8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/__init__.py": {
+      "filePath": "analytics_client_ui/__init__.py",
+      "contentHash": "2c4872abe2e0824a56500b8d0bbb9bab4a49d1bdd1368f6e9b4d22f7b2a4bf08",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/.env.example": {
+      "filePath": "analytics_client_ui/backend/.env.example",
+      "contentHash": "8e9473674b77e92c131322a9078f0a3406362b3970c74ad7d952b48f06019e45",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/__init__.py": {
+      "filePath": "analytics_client_ui/backend/__init__.py",
+      "contentHash": "c3a99ef51badd3c032597028a1c0f836e8de21e7320d099965c44869f4c65bbb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/app/__init__.py": {
+      "filePath": "analytics_client_ui/backend/app/__init__.py",
+      "contentHash": "dc578abd4cc1e8e8d2991e7a4650dfa80661d587068f3110493ffc8fa6a9b250",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/app/analytics_client.py": {
+      "filePath": "analytics_client_ui/backend/app/analytics_client.py",
+      "contentHash": "5b5a3523081596d2bc0df89b544d2ff4db697b4b9bae56acb0374d4e5aa1c0fa",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AnalyticsServiceError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "AnalyticsMCPClient",
+          "methods": [
+            "__init__",
+            "ask"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "mcp",
+          "specifiers": [
+            "ClientSession"
+          ]
+        },
+        {
+          "source": "mcp.client.streamable_http",
+          "specifiers": [
+            "streamable_http_client"
+          ]
+        }
+      ],
+      "exports": [
+        "AnalyticsServiceError",
+        "AnalyticsMCPClient"
+      ],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/app/config.py": {
+      "filePath": "analytics_client_ui/backend/app/config.py",
+      "contentHash": "af91a0ef1be393b98417ac3cce4c7e4baca55fc4001c5dfd02d5a4cbc07bda3a",
+      "functions": [
+        {
+          "name": "get_settings",
+          "params": [],
+          "returnType": "Settings",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [
+        {
+          "name": "Settings",
+          "methods": [],
+          "properties": [
+            "app_host",
+            "app_port",
+            "analytics_mcp_url",
+            "analytics_timeout_seconds"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "Settings",
+        "get_settings"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/app/main.py": {
+      "filePath": "analytics_client_ui/backend/app/main.py",
+      "contentHash": "0f54ee7e11903819e6b69e3f0aacbfbeffc5ca6eb13c7333e3a2d0cb1983eac3",
+      "functions": [
+        {
+          "name": "health",
+          "params": [
+            "_request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "chat",
+          "params": [
+            "request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "homepage",
+          "params": [
+            "_request"
+          ],
+          "returnType": "FileResponse",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "ValidationError"
+          ]
+        },
+        {
+          "source": "starlette.applications",
+          "specifiers": [
+            "Starlette"
+          ]
+        },
+        {
+          "source": "starlette.middleware.cors",
+          "specifiers": [
+            "CORSMiddleware"
+          ]
+        },
+        {
+          "source": "starlette.requests",
+          "specifiers": [
+            "Request"
+          ]
+        },
+        {
+          "source": "starlette.responses",
+          "specifiers": [
+            "FileResponse",
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "starlette.routing",
+          "specifiers": [
+            "Mount",
+            "Route"
+          ]
+        },
+        {
+          "source": "starlette.staticfiles",
+          "specifiers": [
+            "StaticFiles"
+          ]
+        },
+        {
+          "source": ".analytics_client",
+          "specifiers": [
+            "AnalyticsMCPClient",
+            "AnalyticsServiceError"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "get_settings"
+          ]
+        },
+        {
+          "source": ".schemas",
+          "specifiers": [
+            "ChatRequest"
+          ]
+        }
+      ],
+      "exports": [
+        "health",
+        "chat",
+        "homepage"
+      ],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/app/schemas.py": {
+      "filePath": "analytics_client_ui/backend/app/schemas.py",
+      "contentHash": "329027be6fe7c1d249d980e6c967b14f715837b35bdc61d65a6ef96b01b0b25f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChatRequest",
+          "methods": [],
+          "properties": [
+            "query"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatRequest"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/backend/requirements.txt": {
+      "filePath": "analytics_client_ui/backend/requirements.txt",
+      "contentHash": "5f89f9af6c15918538ff04ca543eb0249f719dcc1acbface3413f004511e269b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "analytics_client_ui/backend/tests/test_api.py": {
+      "filePath": "analytics_client_ui/backend/tests/test_api.py",
+      "contentHash": "28a039c446e3661e270165220a30f92c27bc7b50a7bebd38826f1e8894b07169",
+      "functions": [
+        {
+          "name": "test_health",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_chat_proxies_mcp",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "test_chat_rejects_short_question",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "starlette.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        },
+        {
+          "source": "analytics_client_ui.backend.app",
+          "specifiers": [
+            "main"
+          ]
+        }
+      ],
+      "exports": [
+        "test_health",
+        "test_chat_proxies_mcp",
+        "test_chat_rejects_short_question"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/assets/styles.css": {
+      "filePath": "analytics_client_ui/frontend/assets/styles.css",
+      "contentHash": "1a5ffa83de39c89cea8782287d7705b8c192865a886c724a7defcf4e8288bc12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1163,
+      "hasStructuralAnalysis": false
+    },
+    "analytics_client_ui/frontend/index.html": {
+      "filePath": "analytics_client_ui/frontend/index.html",
+      "contentHash": "5894ba5ef4e2a02e7b358b83ddb5464a3cd03f0a6312f2fd65b7eef960a62312",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 185,
+      "hasStructuralAnalysis": false
+    },
+    "analytics_client_ui/frontend/js/api.js": {
+      "filePath": "analytics_client_ui/frontend/js/api.js",
+      "contentHash": "17dda9ee75e9c21475d4d3c5d4aba1048bfa04fc09d37db5cf4625f22a026d77",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "getHealth",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "askAnalytics",
+          "params": [
+            "query",
+            "signal"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "./config.js",
+          "specifiers": [
+            "API_BASE_URL"
+          ]
+        }
+      ],
+      "exports": [
+        "ApiError",
+        "getHealth",
+        "askAnalytics"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/js/app.js": {
+      "filePath": "analytics_client_ui/frontend/js/app.js",
+      "contentHash": "efc1cb86d4f2ea3f67d5b455708930ae222f93fd08773f12ed6bf60b390b7016",
+      "functions": [
+        {
+          "name": "$",
+          "params": [
+            "id"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "createId",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "createChat",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "loadState",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "saveState",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "currentChat",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "formatTime",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "showToast",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "icon",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "openHistory",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "closeHistory",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "newConversation",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "selectConversation",
+          "params": [
+            "id"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "renderHistory",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "appendAnswerText",
+          "params": [
+            "container",
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "renderDataTable",
+          "params": [
+            "data"
+          ],
+          "exported": false,
+          "lineCount": 52
+        },
+        {
+          "name": "renderQueryDetails",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "renderUserMessage",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "renderAssistantMessage",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 72
+        },
+        {
+          "name": "renderThinking",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "updateThinkingElapsed",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "startResponseTimer",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "stopResponseTimer",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "renderMessages",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "render",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "resizeComposer",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "setBusy",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "submitQuestion",
+          "params": [
+            "question"
+          ],
+          "exported": false,
+          "lineCount": 57
+        },
+        {
+          "name": "checkConnection",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "initializeTheme",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "toggleTheme",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "bindEvents",
+          "params": [],
+          "exported": false,
+          "lineCount": 44
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./api.js",
+          "specifiers": [
+            "askAnalytics",
+            "getHealth"
+          ]
+        },
+        {
+          "source": "./formatters.js",
+          "specifiers": [
+            "formatCellValue",
+            "formatColumnLabel",
+            "formatResponseTime"
+          ]
+        },
+        {
+          "source": "./chart-renderer.js",
+          "specifiers": [
+            "disposeAllCharts",
+            "renderDataChart"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 555,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/js/chart-builder.js": {
+      "filePath": "analytics_client_ui/frontend/js/chart-builder.js",
+      "contentHash": "e2019fec7d4b357c80221b7d6203ccb72e8685d9f47d38e7ced6188fa725d657",
+      "functions": [
+        {
+          "name": "isNumericValue",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "isNumericColumn",
+          "params": [
+            "rows",
+            "column"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "detectValueFormat",
+          "params": [
+            "column"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "buildTitle",
+          "params": [
+            "dimension",
+            "measure"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "buildChartSpec",
+          "params": [
+            "result"
+          ],
+          "exported": true,
+          "lineCount": 96
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./formatters.js",
+          "specifiers": [
+            "formatColumnLabel"
+          ]
+        }
+      ],
+      "exports": [
+        "buildChartSpec"
+      ],
+      "totalLines": 157,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/js/chart-renderer.js": {
+      "filePath": "analytics_client_ui/frontend/js/chart-renderer.js",
+      "contentHash": "352813b23f1f133f380c03d0f0fec82a0757f6717ffb9a0644029ca2f42cf175",
+      "functions": [
+        {
+          "name": "cssVariable",
+          "params": [
+            "name",
+            "fallback"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "themeColors",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "toNumber",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "formatAxisValue",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "buildToolbox",
+          "params": [
+            "colors"
+          ],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "buildCartesianOption",
+          "params": [
+            "spec",
+            "colors"
+          ],
+          "exported": false,
+          "lineCount": 217
+        },
+        {
+          "name": "buildDoughnutOption",
+          "params": [
+            "spec",
+            "colors"
+          ],
+          "exported": false,
+          "lineCount": 86
+        },
+        {
+          "name": "initializeChart",
+          "params": [
+            "container",
+            "spec"
+          ],
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "renderDataChart",
+          "params": [
+            "result"
+          ],
+          "exported": true,
+          "lineCount": 97
+        },
+        {
+          "name": "disposeAllCharts",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./chart-builder.js",
+          "specifiers": [
+            "buildChartSpec"
+          ]
+        },
+        {
+          "source": "./formatters.js",
+          "specifiers": [
+            "formatCellValue",
+            "formatColumnLabel"
+          ]
+        }
+      ],
+      "exports": [
+        "renderDataChart",
+        "disposeAllCharts"
+      ],
+      "totalLines": 531,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/js/config.js": {
+      "filePath": "analytics_client_ui/frontend/js/config.js",
+      "contentHash": "e12dbbdf44b97c49d1d089ecfd6159e48385dda0bb453367d4d5d2eddcca1646",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "API_BASE_URL"
+      ],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "analytics_client_ui/frontend/js/formatters.js": {
+      "filePath": "analytics_client_ui/frontend/js/formatters.js",
+      "contentHash": "cce197dd71495933df9d5df864fae1f1a50503bebed4a6e7d30897e1db6b095f",
+      "functions": [
+        {
+          "name": "formatColumnLabel",
+          "params": [
+            "column"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "formatCellValue",
+          "params": [
+            "value",
+            "column"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "formatResponseTime",
+          "params": [
+            "milliseconds"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatColumnLabel",
+        "formatCellValue",
+        "formatResponseTime"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/golden_cases.yaml": {
+      "filePath": "evaluation/golden_cases.yaml",
+      "contentHash": "93c4b2b4bde95917a0fdfc6f719952c2cfee755a0f8c3a8c64fbb7f0dfb6c6a4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 288,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_100353.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_100353.json",
+      "contentHash": "178cefdb27b933b62db91fe77935cbcea95d73d3ccf4ffc53c811656045ea1af",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_100623.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_100623.json",
+      "contentHash": "a8d0bac3ab6db494eca90d9bc7e11b2997545849987d232c8b7c4c6c0f38336c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 515,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_100954.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_100954.json",
+      "contentHash": "07dd62d1d3924e22a0c7f672dbc66a058c927a6c784bc593cd798fb4ee4cf6f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_101014.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_101014.json",
+      "contentHash": "bd7a65303ba90de292f8b5988e250e962032062d9a6afe42c070e6a2b48846cd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_101351.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_101351.json",
+      "contentHash": "e6c9363f14925577407fd3c62ad756e6a4173c1c67fddcdc9eb736133abc19f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_101508.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_101508.json",
+      "contentHash": "a84c90e0f5b47688c421e118a1b9b7525b98ddcd1bf95a2f155a42c5bef6ebe5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 544,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_101819.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_101819.json",
+      "contentHash": "6776360168e0761376903fa09d73546cf17b6b8fcfb228de1df2c078d0acb116",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 544,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_102758.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_102758.json",
+      "contentHash": "bc41deaa12aa4ad691aec7d348be7adddb559b9438f9b690c1212e3eac4e83b3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_103118.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_103118.json",
+      "contentHash": "a1a925bb5601258eed4b8f94c65514d64a0b9edef93c8aeb341b5e47a9ca449f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 516,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_105623.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_105623.json",
+      "contentHash": "22adf486dec66b4be896b55c2f5bd3c5796c60e1322e0fcda16d42a6caaa5bd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_110023.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_110023.json",
+      "contentHash": "53454219ff4b559ad97b4704cf76bf08ed0f9fb6b908ffb4520dca7d35d9b5b8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_110246.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_110246.json",
+      "contentHash": "4821438e459e460e3b15640738efe9316d2c3fb10ec8c40e26423dd831d9a0fe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_110511.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_110511.json",
+      "contentHash": "f766dc9aa3db313d3858d2daf0305a0ac774cd9c6f032da8484f25a554f3262f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 223,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_111217.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_111217.json",
+      "contentHash": "72316c4937b9b79f41923725de3b2a8a254fd4497bfb7379ab08c5deda98e33d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 160,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_111511.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_111511.json",
+      "contentHash": "1094f320c5b68ad3ddec5766d9422f2ecd2c32e8989b1b93fa5ed8fcc055b2f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 160,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_112105.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_112105.json",
+      "contentHash": "6f465b243943ebff66a91907c8ee80f33b774b5f6bfb11b85fe52187b000340f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_113245.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_113245.json",
+      "contentHash": "3eb47f1cd5c9c6e1518785c8b20f79724e1b46c998541a7d60d825a783d93133",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "evaluation/results/golden_eval_20261111_113724.json": {
+      "filePath": "evaluation/results/golden_eval_20261111_113724.json",
+      "contentHash": "beaa0c1fd5eef7cb5747434187a29f440a3b6485bdb3715623a6291f360496e1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "init_db.py": {
+      "filePath": "init_db.py",
+      "contentHash": "a2916e80ecdc3c52e47fe6f666464aa81a00ca2a126ac1a804f8e6c2a23675ec",
+      "functions": [
+        {
+          "name": "configure_console",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "read_passwords",
+          "params": [
+            "admin_user",
+            "host",
+            "port"
+          ],
+          "returnType": "tuple[str, str]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "connection_kwargs",
+          "params": [
+            "args",
+            "password",
+            "dbname"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "create_database",
+          "params": [
+            "args",
+            "admin_password"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "execute_sql_file",
+          "params": [
+            "cursor",
+            "filename"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_schema_and_role",
+          "params": [
+            "args",
+            "admin_password",
+            "analyst_password"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "update_env",
+          "params": [
+            "args",
+            "analyst_password"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "verify_database",
+          "params": [
+            "args",
+            "analyst_password"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 63
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "getpass",
+          "specifiers": [
+            "getpass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "quote"
+          ]
+        },
+        {
+          "source": "psycopg",
+          "specifiers": [
+            "psycopg"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "set_key"
+          ]
+        },
+        {
+          "source": "psycopg",
+          "specifiers": [
+            "sql"
+          ]
+        }
+      ],
+      "exports": [
+        "configure_console",
+        "parse_args",
+        "read_passwords",
+        "connection_kwargs",
+        "create_database",
+        "execute_sql_file",
+        "create_schema_and_role",
+        "update_env",
+        "verify_database",
+        "main"
+      ],
+      "totalLines": 230,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/__init__.py": {
+      "filePath": "pipelines/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/export_orders.py": {
+      "filePath": "pipelines/export_orders.py",
+      "contentHash": "980ddf97f2ab6a592adc7e81475b31c08a4ef28aa46eee22a61188666a390ec9",
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "month_start",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "next_month",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "read_source_bounds",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "read_orders",
+          "params": [
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "list[dict[str, object]]",
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "validate_rows",
+          "params": [
+            "rows",
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "create_arrow_table",
+          "params": [
+            "rows"
+          ],
+          "returnType": "pa.Table",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "partition_output_path",
+          "params": [
+            "start_date"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "partition_temp_path",
+          "params": [
+            "start_date"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "validate_parquet",
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "calculate_partition_statistics",
+          "params": [
+            "rows"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "write_partition",
+          "params": [
+            "rows",
+            "start_date"
+          ],
+          "returnType": "tuple[Path, dict[str, object]]",
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "write_manifest",
+          "params": [
+            "manifest"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "export_orders",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 83
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pa"
+          ]
+        },
+        {
+          "source": "pyarrow.parquet",
+          "specifiers": [
+            "pq"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": ".source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "normalize_datetime",
+        "month_start",
+        "next_month",
+        "read_source_bounds",
+        "read_orders",
+        "validate_rows",
+        "create_arrow_table",
+        "partition_output_path",
+        "partition_temp_path",
+        "validate_parquet",
+        "calculate_partition_statistics",
+        "write_partition",
+        "write_manifest",
+        "export_orders",
+        "main"
+      ],
+      "totalLines": 498,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/export_products.py": {
+      "filePath": "pipelines/export_products.py",
+      "contentHash": "309c0d0a7c0620f75ecdd7ee4be6965d31705e3eb04125fed90fdfb350754dbb",
+      "functions": [
+        {
+          "name": "read_products",
+          "params": [],
+          "returnType": "list[dict[str, object]]",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "validate_rows",
+          "params": [
+            "rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "create_arrow_table",
+          "params": [
+            "rows"
+          ],
+          "returnType": "pa.Table",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "validate_parquet",
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "write_manifest",
+          "params": [
+            "row_count",
+            "category_count"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "export_products",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pa"
+          ]
+        },
+        {
+          "source": "pyarrow.parquet",
+          "specifiers": [
+            "pq"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": ".source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "read_products",
+        "validate_rows",
+        "create_arrow_table",
+        "validate_parquet",
+        "write_manifest",
+        "export_products",
+        "main"
+      ],
+      "totalLines": 310,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/export_sales_items.py": {
+      "filePath": "pipelines/export_sales_items.py",
+      "contentHash": "6a6548a8acf47799a8720b3e8ce65692f26f588e0651c72a5b6677c00077a472",
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "month_start",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "next_month",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "read_source_bounds",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "read_sales_items",
+          "params": [
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "list[dict[str, object]]",
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "validate_rows",
+          "params": [
+            "rows",
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "create_arrow_table",
+          "params": [
+            "rows"
+          ],
+          "returnType": "pa.Table",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "output_path",
+          "params": [
+            "start_date"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "temporary_path",
+          "params": [
+            "start_date"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "validate_parquet",
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "calculate_statistics",
+          "params": [
+            "rows"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "write_partition",
+          "params": [
+            "rows",
+            "start_date"
+          ],
+          "returnType": "tuple[Path, dict[str, object]]",
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "write_manifest",
+          "params": [
+            "manifest"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "export_sales_items",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 88
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pa"
+          ]
+        },
+        {
+          "source": "pyarrow.parquet",
+          "specifiers": [
+            "pq"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": ".source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "normalize_datetime",
+        "month_start",
+        "next_month",
+        "read_source_bounds",
+        "read_sales_items",
+        "validate_rows",
+        "create_arrow_table",
+        "output_path",
+        "temporary_path",
+        "validate_parquet",
+        "calculate_statistics",
+        "write_partition",
+        "write_manifest",
+        "export_sales_items",
+        "main"
+      ],
+      "totalLines": 606,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/export_stores.py": {
+      "filePath": "pipelines/export_stores.py",
+      "contentHash": "3f4b9ff75498fe528a37ddca7454c88e4763db19933c3b8c08c693d9e5ea4e60",
+      "functions": [
+        {
+          "name": "read_stores",
+          "params": [],
+          "returnType": "list[dict[str, object]]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "validate_rows",
+          "params": [
+            "rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "create_arrow_table",
+          "params": [
+            "rows"
+          ],
+          "returnType": "pa.Table",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "validate_parquet",
+          "params": [
+            "parquet_path",
+            "expected_rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "export_stores",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pa"
+          ]
+        },
+        {
+          "source": "pyarrow.parquet",
+          "specifiers": [
+            "pq"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": ".source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "read_stores",
+        "validate_rows",
+        "create_arrow_table",
+        "validate_parquet",
+        "export_stores",
+        "main"
+      ],
+      "totalLines": 184,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/refresh_recent_partitions.py": {
+      "filePath": "pipelines/refresh_recent_partitions.py",
+      "contentHash": "113604aa8483cc5866630fe144e0103d32d8218ef2ab8a3245e9e99b1df323f1",
+      "functions": [
+        {
+          "name": "refresh_lock",
+          "params": [],
+          "returnType": "Iterator[dict[str, object]]",
+          "exported": true,
+          "lineCount": 74
+        },
+        {
+          "name": "month_start",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "shift_month",
+          "params": [
+            "value",
+            "number_of_months"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "months_to_refresh",
+          "params": [
+            "source_max_date",
+            "months_back"
+          ],
+          "returnType": "list[datetime]",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "load_orders_manifest",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "load_sales_items_manifest",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "refresh_orders",
+          "params": [
+            "months",
+            "bounds"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 110
+        },
+        {
+          "name": "refresh_sales_items",
+          "params": [
+            "months",
+            "bounds"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 110
+        },
+        {
+          "name": "apply_refresh",
+          "params": [
+            "months",
+            "orders_bounds",
+            "sales_items_bounds"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "contextmanager"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Iterator"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid4"
+          ]
+        },
+        {
+          "source": ".export_products",
+          "specifiers": [
+            "export_products"
+          ]
+        },
+        {
+          "source": ".export_orders",
+          "specifiers": [
+            "read_orders",
+            "ORDERS_MANIFEST_PATH",
+            "read_orders_source_bounds",
+            "write_orders_manifest",
+            "write_orders_partition"
+          ]
+        },
+        {
+          "source": ".export_sales_items",
+          "specifiers": [
+            "read_sales_items",
+            "SALES_ITEMS_MANIFEST_PATH",
+            "read_sales_items_source_bounds",
+            "write_sales_items_manifest",
+            "write_sales_items_partition"
+          ]
+        },
+        {
+          "source": ".export_stores",
+          "specifiers": [
+            "export_stores"
+          ]
+        }
+      ],
+      "exports": [
+        "refresh_lock",
+        "month_start",
+        "shift_month",
+        "months_to_refresh",
+        "parse_args",
+        "load_orders_manifest",
+        "load_sales_items_manifest",
+        "refresh_orders",
+        "refresh_sales_items",
+        "apply_refresh",
+        "main"
+      ],
+      "totalLines": 634,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/refresh_worker.py": {
+      "filePath": "pipelines/refresh_worker.py",
+      "contentHash": "045dba2decbb92a32f137aa9220e30eeb08840ebaa45675693ad1849627ca4c8",
+      "functions": [
+        {
+          "name": "parse_schedule_time",
+          "params": [
+            "value"
+          ],
+          "returnType": "time",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "parse_bool",
+          "params": [
+            "value",
+            "variable_name"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "parse_non_negative_int",
+          "params": [
+            "value",
+            "variable_name"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "load_worker_settings",
+          "params": [],
+          "returnType": "WorkerSettings",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "next_scheduled_run",
+          "params": [
+            "now",
+            "settings"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "worker_log",
+          "params": [
+            "message"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "_lock_file",
+          "params": [
+            "file_object"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_unlock_file",
+          "params": [
+            "file_object"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "worker_lock",
+          "params": [],
+          "returnType": "Iterator[None]",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "run_pipeline",
+          "params": [
+            "months_back"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "run_with_retries",
+          "params": [
+            "settings",
+            "sleeper"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "sleep_until",
+          "params": [
+            "target",
+            "now_provider",
+            "sleeper"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "run_worker",
+          "params": [
+            "settings"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "settings_with_cli_overrides",
+          "params": [
+            "settings",
+            "args"
+          ],
+          "returnType": "WorkerSettings",
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [
+        {
+          "name": "WorkerSettings",
+          "methods": [
+            "timezone"
+          ],
+          "properties": [
+            "schedule_time",
+            "interval_minutes",
+            "timezone_name",
+            "months_back",
+            "run_on_start",
+            "retry_minutes",
+            "max_retries"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time_module"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "contextmanager"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "replace"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "time",
+            "timedelta"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Callable",
+            "Iterator"
+          ]
+        },
+        {
+          "source": "pytz",
+          "specifiers": [
+            "pytz"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "WorkerSettings",
+        "parse_schedule_time",
+        "parse_bool",
+        "parse_non_negative_int",
+        "load_worker_settings",
+        "next_scheduled_run",
+        "worker_log",
+        "_lock_file",
+        "_unlock_file",
+        "worker_lock",
+        "run_pipeline",
+        "run_with_retries",
+        "sleep_until",
+        "run_worker",
+        "parse_args",
+        "settings_with_cli_overrides",
+        "main"
+      ],
+      "totalLines": 506,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/run_scheduled_refresh.py": {
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "contentHash": "e019583f448212a87a1f3b004689b916fa5c5eaf174e0f2f4dc10fd22865d7be",
+      "functions": [
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "write_log",
+          "params": [
+            "log_path",
+            "message"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "run_step",
+          "params": [
+            "step_name",
+            "module_name",
+            "arguments",
+            "log_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "pipeline_steps",
+          "params": [
+            "months_back"
+          ],
+          "returnType": "list[tuple[str, str, list[str]]]",
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 68
+        }
+      ],
+      "classes": [
+        {
+          "name": "PipelineStepFailed",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Sequence"
+          ]
+        }
+      ],
+      "exports": [
+        "PipelineStepFailed",
+        "parse_args",
+        "write_log",
+        "run_step",
+        "pipeline_steps",
+        "main"
+      ],
+      "totalLines": 234,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/source_config.py": {
+      "filePath": "pipelines/source_config.py",
+      "contentHash": "2c70552264c9c95dcea13a107092f433e5e68136c7bdcf0643056d9aaf981f15",
+      "functions": [
+        {
+          "name": "load_source_settings",
+          "params": [],
+          "returnType": "SourceSettings",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [
+        {
+          "name": "SourceSettings",
+          "methods": [],
+          "properties": [
+            "database_url"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "SourceSettings",
+        "load_source_settings"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "pipelines/source_database.py": {
+      "filePath": "pipelines/source_database.py",
+      "contentHash": "183738c77f5f9c2e73ec99f200827cf3ca79e6f4d804eb8acb7210932d1a0dbc",
+      "functions": [
+        {
+          "name": "get_source_engine",
+          "params": [],
+          "returnType": "Engine",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "check_source_connection",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "create_engine",
+            "text"
+          ]
+        },
+        {
+          "source": "sqlalchemy.engine",
+          "specifiers": [
+            "Engine"
+          ]
+        },
+        {
+          "source": ".source_config",
+          "specifiers": [
+            "load_source_settings"
+          ]
+        }
+      ],
+      "exports": [
+        "get_source_engine",
+        "check_source_connection"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "prompts/result_answerer.txt": {
+      "filePath": "prompts/result_answerer.txt",
+      "contentHash": "4ea388125a108a5cbea34ceccf8810e641ae464a4190098c0873f25d1b326383",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "prompts/sql_planner.txt": {
+      "filePath": "prompts/sql_planner.txt",
+      "contentHash": "b129bb42d8c013cdf73d1cc887e30f6fa1209056ca19fe10a36b9d9381bd69d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 176,
+      "hasStructuralAnalysis": false
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "0bb1c11ad02b832d07778ad6482330aa9a563cb4003becefd5e59d4a011cef6f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/ask_direct.py": {
+      "filePath": "scripts/ask_direct.py",
+      "contentHash": "84afc15a4b4fe6ab4483d3b05d8830be31bc742e0e27b68824709d50eef303c4",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "src.agent",
+          "specifiers": [
+            "ask_analytics"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check_database.py": {
+      "filePath": "scripts/check_database.py",
+      "contentHash": "3c639d99a6f7aa01995a58b8cfb7bd283e19b46be3100a8e757a49174395dbc2",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "pipelines.source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/inspect_schema.py": {
+      "filePath": "scripts/inspect_schema.py",
+      "contentHash": "5f7573a65ea25a6ebf5e08ee7053fbab9be0f927a1ad4a5aa5a736b3799c5b27",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "src.duckdb_schema_tools",
+          "specifiers": [
+            "describe_duckdb_view",
+            "list_duckdb_views"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/run_golden_eval.py": {
+      "filePath": "scripts/run_golden_eval.py",
+      "contentHash": "afd2be7b22b21d7556af3e72d7dcf2f879c5d7f49c08f94a37d6a8f3a781700c",
+      "functions": [
+        {
+          "name": "to_decimal",
+          "params": [
+            "value"
+          ],
+          "returnType": "Decimal | None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "values_equal",
+          "params": [
+            "expected",
+            "actual",
+            "tolerance"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "compare_rows",
+          "params": [
+            "reference_rows",
+            "agent_rows",
+            "tolerance"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "evaluate_case",
+          "params": [
+            "case"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 88
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "src.agent",
+          "specifiers": [
+            "ask_analytics"
+          ]
+        },
+        {
+          "source": "src.duckdb_executor",
+          "specifiers": [
+            "execute_duckdb_sql"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal",
+            "InvalidOperation"
+          ]
+        }
+      ],
+      "exports": [
+        "to_decimal",
+        "values_equal",
+        "compare_rows",
+        "evaluate_case",
+        "main"
+      ],
+      "totalLines": 258,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/run_planner.py": {
+      "filePath": "scripts/run_planner.py",
+      "contentHash": "7a362274bc1275c34dabc970ac00e30646ae6dfc68be4b0aa90f7d446b6d3119",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pprint",
+          "specifiers": [
+            "pprint"
+          ]
+        },
+        {
+          "source": "src.planner",
+          "specifiers": [
+            "plan_sql"
+          ]
+        },
+        {
+          "source": "src.tools",
+          "specifiers": [
+            "validate_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/seed_demo_data.py": {
+      "filePath": "scripts/seed_demo_data.py",
+      "contentHash": "535f05c375eed7ff898a4ff40c02f1d003845541cd7679731ad862baae57c04f",
+      "functions": [
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "validate_args",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "batched",
+          "params": [
+            "values",
+            "size"
+          ],
+          "returnType": "Iterator[list[T]]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "generate_data",
+          "params": [
+            "store_count",
+            "product_count",
+            "order_count",
+            "start_date",
+            "end_date",
+            "seed"
+          ],
+          "returnType": "GeneratedData",
+          "exported": true,
+          "lineCount": 80
+        },
+        {
+          "name": "insert_batches",
+          "params": [
+            "cursor",
+            "statement",
+            "rows",
+            "batch_size"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "seed_database",
+          "params": [
+            "args",
+            "password"
+          ],
+          "returnType": "GeneratedData",
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "read_counts",
+          "params": [
+            "args",
+            "password"
+          ],
+          "returnType": "dict[str, int]",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "configure_console",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [
+        {
+          "name": "GeneratedData",
+          "methods": [],
+          "properties": [
+            "stores",
+            "products",
+            "orders",
+            "order_items"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime",
+            "time",
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "getpass",
+          "specifiers": [
+            "getpass"
+          ]
+        },
+        {
+          "source": "itertools",
+          "specifiers": [
+            "islice"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Iterable",
+            "Iterator",
+            "Sequence",
+            "TypeVar"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "psycopg",
+          "specifiers": [
+            "psycopg"
+          ]
+        }
+      ],
+      "exports": [
+        "GeneratedData",
+        "parse_args",
+        "validate_args",
+        "batched",
+        "generate_data",
+        "insert_batches",
+        "seed_database",
+        "read_counts",
+        "configure_console",
+        "main"
+      ],
+      "totalLines": 296,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/seed_incremental_orders.py": {
+      "filePath": "scripts/seed_incremental_orders.py",
+      "contentHash": "8fb910ffc717453f4a39ac322d6531ebeae0219c645a546ff4b5eb50a6474419",
+      "functions": [
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "validate_args",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "days_from_start",
+          "params": [
+            "start_date",
+            "now"
+          ],
+          "returnType": "list[date]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "interval_for_day",
+          "params": [
+            "day",
+            "now"
+          ],
+          "returnType": "tuple[datetime, datetime]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "generate_daily_batch",
+          "params": [
+            "day",
+            "now",
+            "orders_per_day",
+            "paid_rate",
+            "store_ids",
+            "product_ids",
+            "first_order_id",
+            "first_item_id",
+            "randomizer"
+          ],
+          "returnType": "DailyBatch",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "insert_batch",
+          "params": [
+            "cursor",
+            "batch",
+            "batch_size"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "configure_console",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 97
+        }
+      ],
+      "classes": [
+        {
+          "name": "DailyBatch",
+          "methods": [],
+          "properties": [
+            "day",
+            "start_at",
+            "end_at",
+            "orders",
+            "order_items",
+            "next_order_id",
+            "next_item_id"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime",
+            "time",
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "getpass",
+          "specifiers": [
+            "getpass"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "psycopg",
+          "specifiers": [
+            "psycopg"
+          ]
+        }
+      ],
+      "exports": [
+        "DailyBatch",
+        "parse_args",
+        "validate_args",
+        "days_from_start",
+        "interval_for_day",
+        "generate_daily_batch",
+        "insert_batch",
+        "configure_console",
+        "main"
+      ],
+      "totalLines": 343,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/show_catalog.py": {
+      "filePath": "scripts/show_catalog.py",
+      "contentHash": "4fe2b724f1c30f6d0836cfe7bb84d1c0afaed45b0b88bf20414a7bbd80929c88",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "src.semantic",
+          "specifiers": [
+            "catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_connection.py": {
+      "filePath": "scripts/test_connection.py",
+      "contentHash": "a041d5dd2e6827746f354f1d0a5fbfb27d821b6e659cc8bf7f3c132596880e7e",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pipelines.source_database",
+          "specifiers": [
+            "check_source_connection"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_dataset_catalog.py": {
+      "filePath": "scripts/test_dataset_catalog.py",
+      "contentHash": "6a7f57623769764421256b2c2e0a64870056e1e0167e541507d799e2f0f43a65",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 125
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "src.dataset_catalog",
+          "specifiers": [
+            "load_dataset_catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_duckdb.py": {
+      "filePath": "scripts/test_duckdb.py",
+      "contentHash": "5ac8c3c3941df299ea62ae8f573dfc476a28d71ae163539a43c67a58be4a68f5",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pyarrow"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_duckdb_runtime.py": {
+      "filePath": "scripts/test_duckdb_runtime.py",
+      "contentHash": "50ba344fab67aa978c60dcbd854c267aa81bbd68c06f608376fcaa04918409d0",
+      "functions": [
+        {
+          "name": "expected_counts",
+          "params": [],
+          "returnType": "dict[str, int]",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "validate_views",
+          "params": [
+            "connection"
+          ],
+          "returnType": "dict[str, int]",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "validate_relationships",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "validate_configuration_lock",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "validate_external_access",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "pyarrow.parquet",
+          "specifiers": [
+            "pq"
+          ]
+        },
+        {
+          "source": "src.dataset_catalog",
+          "specifiers": [
+            "load_dataset_catalog"
+          ]
+        },
+        {
+          "source": "src.duckdb_runtime",
+          "specifiers": [
+            "duckdb_connection"
+          ]
+        }
+      ],
+      "exports": [
+        "expected_counts",
+        "validate_views",
+        "validate_relationships",
+        "validate_configuration_lock",
+        "validate_external_access",
+        "main"
+      ],
+      "totalLines": 266,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_executor.py": {
+      "filePath": "scripts/test_executor.py",
+      "contentHash": "cd1ae65774ee1f02e37a3fb17a0ee0ea88386b37a3dfd9f6cd2f3ca02ed4ec35",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pprint",
+          "specifiers": [
+            "pprint"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "src.duckdb_executor",
+          "specifiers": [
+            "execute_duckdb_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_mcp_client.py": {
+      "filePath": "scripts/test_mcp_client.py",
+      "contentHash": "fbd228187d0bfcdca7844df1409bf0e050b15e8dcc3c6bceb2085af1e3ae6c78",
+      "functions": [
+        {
+          "name": "call_analytics",
+          "params": [
+            "question"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 61
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "anyio",
+          "specifiers": [
+            "anyio"
+          ]
+        },
+        {
+          "source": "mcp",
+          "specifiers": [
+            "ClientSession"
+          ]
+        },
+        {
+          "source": "mcp.client.streamable_http",
+          "specifiers": [
+            "streamable_http_client"
+          ]
+        }
+      ],
+      "exports": [
+        "call_analytics",
+        "main"
+      ],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_orders_parquet.py": {
+      "filePath": "scripts/test_orders_parquet.py",
+      "contentHash": "1475d71ced6401d807dd5014c11e6cf4af0bac08cb308fe83d0313f5c055570e",
+      "functions": [
+        {
+          "name": "decimal_value",
+          "params": [
+            "value"
+          ],
+          "returnType": "Decimal",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "read_postgres_metrics",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "read_parquet_metrics",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "pipelines.source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "decimal_value",
+        "read_postgres_metrics",
+        "read_parquet_metrics",
+        "main"
+      ],
+      "totalLines": 150,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_products_parquet.py": {
+      "filePath": "scripts/test_products_parquet.py",
+      "contentHash": "db6c528e4158d52336ac7c13377d52ec1ab365d71d8850d1bf97d3ef9699b774",
+      "functions": [
+        {
+          "name": "read_postgresql",
+          "params": [],
+          "returnType": "list[tuple[object, ...]]",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "read_parquet",
+          "params": [],
+          "returnType": "list[tuple[object, ...]]",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "validate_manifest",
+          "params": [
+            "expected_rows"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 86
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "pipelines.source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        }
+      ],
+      "exports": [
+        "read_postgresql",
+        "read_parquet",
+        "validate_manifest",
+        "main"
+      ],
+      "totalLines": 203,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_sales_items_parquet.py": {
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "contentHash": "f85f74e2207176227434742f69fc982a3547500bbc87bf56eae18f19be59d4b5",
+      "functions": [
+        {
+          "name": "normalize_datetime",
+          "params": [
+            "value"
+          ],
+          "returnType": "datetime",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "read_postgresql_rows",
+          "params": [
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "list[tuple[object, ...]]",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "create_duckdb_connection",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "read_parquet_rows",
+          "params": [
+            "connection",
+            "start_date",
+            "end_date"
+          ],
+          "returnType": "list[tuple[object, ...]]",
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "read_postgresql_metrics",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "read_parquet_metrics",
+          "params": [
+            "connection"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "read_state_counts",
+          "params": [
+            "connection"
+          ],
+          "returnType": "dict[str, int]",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "validate_integrity",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "validate_product_references",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "validate_order_references",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "validate_manifest",
+          "params": [
+            "expected_rows"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "compare_rows",
+          "params": [
+            "postgresql_rows",
+            "parquet_rows"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "recent_date_range",
+          "params": [
+            "source_max_date",
+            "months_back"
+          ],
+          "returnType": "tuple[datetime, datetime]",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "parse_args",
+          "params": [],
+          "returnType": "argparse.Namespace",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 104
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "pipelines.source_database",
+          "specifiers": [
+            "get_source_engine"
+          ]
+        },
+        {
+          "source": "pipelines.refresh_recent_partitions",
+          "specifiers": [
+            "month_start",
+            "shift_month"
+          ]
+        }
+      ],
+      "exports": [
+        "normalize_datetime",
+        "read_postgresql_rows",
+        "create_duckdb_connection",
+        "read_parquet_rows",
+        "read_postgresql_metrics",
+        "read_parquet_metrics",
+        "read_state_counts",
+        "validate_integrity",
+        "validate_product_references",
+        "validate_order_references",
+        "validate_manifest",
+        "compare_rows",
+        "recent_date_range",
+        "parse_args",
+        "main"
+      ],
+      "totalLines": 758,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_stores_parquet.py": {
+      "filePath": "scripts/test_stores_parquet.py",
+      "contentHash": "23e020389328e54df0eb08589f6b1ef4e0cdd9f804188763d979b0b1aa164977",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "semantics/dataset_catalog.yaml": {
+      "filePath": "semantics/dataset_catalog.yaml",
+      "contentHash": "63ae996cbd7112db699639831f3241b488e5978015143be3636342326096cb3e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 135,
+      "hasStructuralAnalysis": true
+    },
+    "semantics/demo_catalog.yaml": {
+      "filePath": "semantics/demo_catalog.yaml",
+      "contentHash": "45e2b13bf534f3d706dabc4e19cfc90acfc5330e743a4376b99a85bb673dc4b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 359,
+      "hasStructuralAnalysis": true
+    },
+    "sql/00_create_database.sql": {
+      "filePath": "sql/00_create_database.sql",
+      "contentHash": "6e05eb5d9dc1de8ababb7247ac5d8f1dc763d8147dcebb01e91309f7c4c47b36",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "sql/01_create_demo_schema.sql": {
+      "filePath": "sql/01_create_demo_schema.sql",
+      "contentHash": "db8a078a738548b758047bd05b4b67b4fb72ec3bab337d4df4bc771e1def4645",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 100,
+      "hasStructuralAnalysis": true
+    },
+    "sql/02_create_readonly_role.sql": {
+      "filePath": "sql/02_create_readonly_role.sql",
+      "contentHash": "dfa28f55750f09468c952820fbee6ce97a8cdae4f257780bed018dd2b635d581",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "sql/03_verify_demo.sql": {
+      "filePath": "sql/03_verify_demo.sql",
+      "contentHash": "fcc30d449c8fad014b3985a0314e5e891ca75c62373d8556076a74b5313d5602",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "src/__init__.py": {
+      "filePath": "src/__init__.py",
+      "contentHash": "4ffe167afae22bd05f76cfa9f7f78cfa0f1af0e1beb53252a5e75cff69a82ca0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "src/agent.py": {
+      "filePath": "src/agent.py",
+      "contentHash": "cce6d1f3c29e66e24092f1e059cdf79e2b7ad8bb28c9bb4ae154735585dc4a02",
+      "functions": [
+        {
+          "name": "_parse_parameters",
+          "params": [
+            "parameters"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "_safe_parameters",
+          "params": [
+            "parameters"
+          ],
+          "returnType": "dict[str, str]",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "_business_is_verified",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "ask_analytics",
+          "params": [
+            "question",
+            "planner",
+            "executor",
+            "answerer"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 134
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": ".answerer",
+          "specifiers": [
+            "AnalysisAnswer",
+            "explain_result"
+          ]
+        },
+        {
+          "source": ".duckdb_sql_guard",
+          "specifiers": [
+            "DuckDBSQLRejected"
+          ]
+        },
+        {
+          "source": ".planner",
+          "specifiers": [
+            "SQLParameter",
+            "SQLPlan",
+            "plan_sql"
+          ]
+        },
+        {
+          "source": ".semantic",
+          "specifiers": [
+            "catalog"
+          ]
+        },
+        {
+          "source": ".tools",
+          "specifiers": [
+            "execute_readonly_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "_parse_parameters",
+        "_safe_parameters",
+        "_business_is_verified",
+        "ask_analytics"
+      ],
+      "totalLines": 243,
+      "hasStructuralAnalysis": true
+    },
+    "src/answerer.py": {
+      "filePath": "src/answerer.py",
+      "contentHash": "689ed7eac014567a19a13e524bbfa14e8c72761c299769686546f5bd6133384b",
+      "functions": [
+        {
+          "name": "explain_result",
+          "params": [
+            "question",
+            "plan",
+            "data",
+            "ai_client"
+          ],
+          "returnType": "AnalysisAnswer",
+          "exported": true,
+          "lineCount": 108
+        }
+      ],
+      "classes": [
+        {
+          "name": "AnalysisAnswer",
+          "methods": [],
+          "properties": [
+            "answer",
+            "limitations"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "google",
+          "specifiers": [
+            "genai"
+          ]
+        },
+        {
+          "source": "google.genai",
+          "specifiers": [
+            "types"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "load_settings"
+          ]
+        },
+        {
+          "source": ".planner",
+          "specifiers": [
+            "SQLPlan"
+          ]
+        },
+        {
+          "source": ".prompt_loader",
+          "specifiers": [
+            "load_prompt"
+          ]
+        },
+        {
+          "source": ".semantic",
+          "specifiers": [
+            "catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "AnalysisAnswer",
+        "explain_result"
+      ],
+      "totalLines": 133,
+      "hasStructuralAnalysis": true
+    },
+    "src/config.py": {
+      "filePath": "src/config.py",
+      "contentHash": "47612aec9b90755c2f78e565d35d89532fe1f1e449084cfbaab5e5900bd8a16c",
+      "functions": [
+        {
+          "name": "_bounded_integer",
+          "params": [
+            "name",
+            "default",
+            "minimum",
+            "maximum"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "load_settings",
+          "params": [],
+          "returnType": "Settings",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "validate_settings",
+          "params": [
+            "settings"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "Settings",
+          "methods": [],
+          "properties": [
+            "gemini_api_key",
+            "gemini_model",
+            "semantic_path",
+            "mcp_host",
+            "mcp_port",
+            "max_rows"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "_bounded_integer",
+        "Settings",
+        "load_settings",
+        "validate_settings"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/dataset_catalog.py": {
+      "filePath": "src/dataset_catalog.py",
+      "contentHash": "fd7d4410516f95338c47db2688dfa5ed551269611d5d722de092c7b81f27e096",
+      "functions": [
+        {
+          "name": "_resolve_safe_path",
+          "params": [
+            "data_lake_root",
+            "relative_value",
+            "field_name"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "_validate_columns",
+          "params": [
+            "dataset_name",
+            "dataset"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "_validate_manifest",
+          "params": [
+            "dataset_name",
+            "manifest_path"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "_validate_dataset",
+          "params": [
+            "dataset_name",
+            "dataset",
+            "data_lake_root"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 120
+        },
+        {
+          "name": "_validate_relationships",
+          "params": [
+            "relationships",
+            "datasets"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 75
+        },
+        {
+          "name": "load_dataset_catalog",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "dataset_spec",
+          "params": [
+            "dataset_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "DatasetCatalogError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "copy",
+          "specifiers": [
+            "copy"
+          ]
+        },
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        }
+      ],
+      "exports": [
+        "DatasetCatalogError",
+        "_resolve_safe_path",
+        "_validate_columns",
+        "_validate_manifest",
+        "_validate_dataset",
+        "_validate_relationships",
+        "load_dataset_catalog",
+        "dataset_spec"
+      ],
+      "totalLines": 482,
+      "hasStructuralAnalysis": true
+    },
+    "src/duckdb_executor.py": {
+      "filePath": "src/duckdb_executor.py",
+      "contentHash": "bedd3875791c8175152ed161ca6cf2d9691e5d5bb773273fc18ad34695592914",
+      "functions": [
+        {
+          "name": "_jsonable",
+          "params": [
+            "value"
+          ],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "_parameter_names",
+          "params": [
+            "sql"
+          ],
+          "returnType": "set[str]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "_validate_parameters",
+          "params": [
+            "sql",
+            "parameters"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 87
+        },
+        {
+          "name": "execute_duckdb_sql",
+          "params": [
+            "sql",
+            "parameters",
+            "max_rows"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 91
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuckDBExecutionError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime",
+            "time"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": "sqlglot",
+          "specifiers": [
+            "sqlglot"
+          ]
+        },
+        {
+          "source": "sqlglot",
+          "specifiers": [
+            "exp"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "load_settings"
+          ]
+        },
+        {
+          "source": ".duckdb_runtime",
+          "specifiers": [
+            "duckdb_connection"
+          ]
+        },
+        {
+          "source": ".duckdb_sql_guard",
+          "specifiers": [
+            "check_duckdb_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "DuckDBExecutionError",
+        "_jsonable",
+        "_parameter_names",
+        "_validate_parameters",
+        "execute_duckdb_sql"
+      ],
+      "totalLines": 252,
+      "hasStructuralAnalysis": true
+    },
+    "src/duckdb_runtime.py": {
+      "filePath": "src/duckdb_runtime.py",
+      "contentHash": "5409d3b5fe022943d482dec6b8870e892a1db540b8c3df98c1007a46d5d39fe2",
+      "functions": [
+        {
+          "name": "_quote_identifier",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_quote_sql_string",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_create_view_sql",
+          "params": [
+            "schema_name",
+            "dataset_name",
+            "dataset"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "create_duckdb_connection",
+          "params": [],
+          "returnType": "duckdb.DuckDBPyConnection",
+          "exported": true,
+          "lineCount": 78
+        },
+        {
+          "name": "duckdb_connection",
+          "params": [],
+          "returnType": "Iterator[\r\n    duckdb.DuckDBPyConnection\r\n]",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "contextmanager"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Iterator"
+          ]
+        },
+        {
+          "source": "duckdb",
+          "specifiers": [
+            "duckdb"
+          ]
+        },
+        {
+          "source": ".dataset_catalog",
+          "specifiers": [
+            "load_dataset_catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "_quote_identifier",
+        "_quote_sql_string",
+        "_create_view_sql",
+        "create_duckdb_connection",
+        "duckdb_connection"
+      ],
+      "totalLines": 172,
+      "hasStructuralAnalysis": true
+    },
+    "src/duckdb_schema_tools.py": {
+      "filePath": "src/duckdb_schema_tools.py",
+      "contentHash": "20baf768f4505e4434b99838cf6b4952ec443a2f36f35f1ab6e9dbb66d199da2",
+      "functions": [
+        {
+          "name": "_quote_identifier",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "list_duckdb_views",
+          "params": [],
+          "returnType": "dict[str, list[str]]",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "describe_duckdb_view",
+          "params": [
+            "view_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 119
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": ".dataset_catalog",
+          "specifiers": [
+            "DatasetCatalogError",
+            "dataset_spec",
+            "load_dataset_catalog"
+          ]
+        },
+        {
+          "source": ".duckdb_runtime",
+          "specifiers": [
+            "duckdb_connection"
+          ]
+        },
+        {
+          "source": ".semantic",
+          "specifiers": [
+            "semantic_catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "_quote_identifier",
+        "list_duckdb_views",
+        "describe_duckdb_view"
+      ],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "src/duckdb_sql_guard.py": {
+      "filePath": "src/duckdb_sql_guard.py",
+      "contentHash": "8269b80e00d014d476c356ce0c9d86825148e0157d760b3ff14c7ae7e1c54aaf",
+      "functions": [
+        {
+          "name": "_contains_select_star",
+          "params": [
+            "expression"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "_projection_aliases",
+          "params": [
+            "expression"
+          ],
+          "returnType": "set[str]",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_validate_grouped_revenue_contribution",
+          "params": [
+            "expression"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "_scope_output_columns",
+          "params": [
+            "scope"
+          ],
+          "returnType": "set[str]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "_validate_scopes",
+          "params": [
+            "expression",
+            "datasets"
+          ],
+          "returnType": "set[str]",
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "check_duckdb_sql",
+          "params": [
+            "sql"
+          ],
+          "returnType": "CheckedDuckDBSQL",
+          "exported": true,
+          "lineCount": 142
+        }
+      ],
+      "classes": [
+        {
+          "name": "CheckedDuckDBSQL",
+          "methods": [],
+          "properties": [
+            "sql",
+            "referenced_views",
+            "fingerprint"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "DuckDBSQLRejected",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "sqlglot",
+          "specifiers": [
+            "sqlglot"
+          ]
+        },
+        {
+          "source": "sqlglot",
+          "specifiers": [
+            "exp"
+          ]
+        },
+        {
+          "source": "sqlglot.optimizer.scope",
+          "specifiers": [
+            "Scope",
+            "traverse_scope"
+          ]
+        },
+        {
+          "source": ".dataset_catalog",
+          "specifiers": [
+            "load_dataset_catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "CheckedDuckDBSQL",
+        "DuckDBSQLRejected",
+        "_contains_select_star",
+        "_projection_aliases",
+        "_validate_grouped_revenue_contribution",
+        "_scope_output_columns",
+        "_validate_scopes",
+        "check_duckdb_sql"
+      ],
+      "totalLines": 466,
+      "hasStructuralAnalysis": true
+    },
+    "src/mcp_server.py": {
+      "filePath": "src/mcp_server.py",
+      "contentHash": "86d3c9cef9ce774b4bb81778b5ed012c9e56bebf8837f5a594d14e2a44c2049b",
+      "functions": [
+        {
+          "name": "ask_analytics_tool",
+          "params": [
+            "question"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "mcp.server.mcpserver",
+          "specifiers": [
+            "MCPServer"
+          ]
+        },
+        {
+          "source": ".agent",
+          "specifiers": [
+            "ask_analytics"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "load_settings",
+            "validate_settings"
+          ]
+        }
+      ],
+      "exports": [
+        "ask_analytics_tool",
+        "main"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/planner.py": {
+      "filePath": "src/planner.py",
+      "contentHash": "a2c6d745695d9cb19a5bed9ba190f76e7acee665dfd5dae5719c8d1c61c8b616",
+      "functions": [
+        {
+          "name": "build_dimension_values",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "build_planner_metadata",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_validate_plan_consistency",
+          "params": [
+            "plan"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_needs_year_clarification",
+          "params": [
+            "question"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "_requested_months",
+          "params": [
+            "question"
+          ],
+          "returnType": "set[tuple[int, int]]",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "_parameter_month",
+          "params": [
+            "value",
+            "data_type"
+          ],
+          "returnType": "tuple[int, int] | None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_validate_explicit_month_coverage",
+          "params": [
+            "question",
+            "plan"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "_planner_instructions",
+          "params": [
+            "metadata"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "plan_sql",
+          "params": [
+            "question",
+            "ai_client"
+          ],
+          "returnType": "SQLPlan",
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "classes": [
+        {
+          "name": "SQLParameter",
+          "methods": [],
+          "properties": [
+            "name",
+            "value",
+            "data_type"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "SQLPlan",
+          "methods": [],
+          "properties": [
+            "status",
+            "sql",
+            "parameters",
+            "clarification",
+            "explanation"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Literal"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "google",
+          "specifiers": [
+            "genai"
+          ]
+        },
+        {
+          "source": "google.genai",
+          "specifiers": [
+            "types"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "load_settings"
+          ]
+        },
+        {
+          "source": ".prompt_loader",
+          "specifiers": [
+            "render_prompt"
+          ]
+        },
+        {
+          "source": ".semantic",
+          "specifiers": [
+            "catalog"
+          ]
+        },
+        {
+          "source": ".tools",
+          "specifiers": [
+            "describe_table",
+            "get_business_metrics",
+            "get_distinct_values",
+            "get_relationships",
+            "list_tables"
+          ]
+        }
+      ],
+      "exports": [
+        "SQLParameter",
+        "SQLPlan",
+        "build_dimension_values",
+        "build_planner_metadata",
+        "_validate_plan_consistency",
+        "_needs_year_clarification",
+        "_requested_months",
+        "_parameter_month",
+        "_validate_explicit_month_coverage",
+        "_planner_instructions",
+        "plan_sql"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
+    "src/prompt_loader.py": {
+      "filePath": "src/prompt_loader.py",
+      "contentHash": "7c6441f651e2984049fc921d6359a5f3745a3e7cb7c7201b38a5b3864cf925ce",
+      "functions": [
+        {
+          "name": "load_prompt",
+          "params": [
+            "filename"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "render_prompt",
+          "params": [
+            "filename"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "string",
+          "specifiers": [
+            "Template"
+          ]
+        }
+      ],
+      "exports": [
+        "load_prompt",
+        "render_prompt"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/semantic.py": {
+      "filePath": "src/semantic.py",
+      "contentHash": "7c39a1a8d57ca288007f3ddf04c9f5ca4fe691f2c6efbbc4ab4a8a9dcd997cd3",
+      "functions": [
+        {
+          "name": "_mapping",
+          "params": [
+            "value",
+            "path"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_non_empty_text",
+          "params": [
+            "value",
+            "path"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_split_column_reference",
+          "params": [
+            "reference",
+            "path"
+          ],
+          "returnType": "tuple[str, str]",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "validate_catalog",
+          "params": [
+            "data"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 98
+        },
+        {
+          "name": "_load_catalog_cached",
+          "params": [
+            "path_text"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "load_catalog",
+          "params": [
+            "path"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "catalog",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "table_spec",
+          "params": [
+            "table_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "metric_spec",
+          "params": [
+            "metric_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "CatalogError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "copy",
+          "specifiers": [
+            "copy"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": ".config",
+          "specifiers": [
+            "load_settings"
+          ]
+        }
+      ],
+      "exports": [
+        "CatalogError",
+        "_mapping",
+        "_non_empty_text",
+        "_split_column_reference",
+        "validate_catalog",
+        "_load_catalog_cached",
+        "load_catalog",
+        "catalog",
+        "table_spec",
+        "metric_spec"
+      ],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "src/tools.py": {
+      "filePath": "src/tools.py",
+      "contentHash": "5f32173027dcbd464c577326340d300f9790e9b228082ffc523a4aa665360940",
+      "functions": [
+        {
+          "name": "list_tables",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "describe_table",
+          "params": [
+            "table_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "get_relationships",
+          "params": [],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "get_business_metrics",
+          "params": [
+            "metric_name"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "get_distinct_values",
+          "params": [
+            "table_name",
+            "column_name",
+            "limit"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "validate_sql",
+          "params": [
+            "sql"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "execute_readonly_sql",
+          "params": [
+            "sql",
+            "parameters",
+            "max_rows"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": ".duckdb_executor",
+          "specifiers": [
+            "_execute_sql"
+          ]
+        },
+        {
+          "source": ".duckdb_schema_tools",
+          "specifiers": [
+            "describe_duckdb_view",
+            "list_duckdb_views"
+          ]
+        },
+        {
+          "source": ".duckdb_sql_guard",
+          "specifiers": [
+            "DuckDBSQLRejected",
+            "check_duckdb_sql"
+          ]
+        },
+        {
+          "source": ".semantic",
+          "specifiers": [
+            "catalog",
+            "metric_spec",
+            "table_spec"
+          ]
+        }
+      ],
+      "exports": [
+        "list_tables",
+        "describe_table",
+        "get_relationships",
+        "get_business_metrics",
+        "get_distinct_values",
+        "validate_sql",
+        "execute_readonly_sql"
+      ],
+      "totalLines": 169,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_agent.py": {
+      "filePath": "tests/test_agent.py",
+      "contentHash": "d6974b53c92445ef193876367f10e99a60776c80f5cb3b1d67be8e07ac4d171e",
+      "functions": [
+        {
+          "name": "sql_plan",
+          "params": [],
+          "returnType": "SQLPlan",
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "test_agent_executes_sql_plan",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "test_agent_returns_clarification",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "test_agent_does_not_treat_no_rows_as_zero",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_agent_rejects_invalid_question",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_agent_exposes_safe_sql_guard_rejection",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_agent_returns_partial_when_answerer_fails",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "src.agent",
+          "specifiers": [
+            "ask_analytics"
+          ]
+        },
+        {
+          "source": "src.answerer",
+          "specifiers": [
+            "AnalysisAnswer"
+          ]
+        },
+        {
+          "source": "src.duckdb_sql_guard",
+          "specifiers": [
+            "DuckDBSQLRejected"
+          ]
+        },
+        {
+          "source": "src.planner",
+          "specifiers": [
+            "SQLPlan"
+          ]
+        }
+      ],
+      "exports": [
+        "sql_plan",
+        "test_agent_executes_sql_plan",
+        "test_agent_returns_clarification",
+        "test_agent_does_not_treat_no_rows_as_zero",
+        "test_agent_rejects_invalid_question",
+        "test_agent_exposes_safe_sql_guard_rejection",
+        "test_agent_returns_partial_when_answerer_fails"
+      ],
+      "totalLines": 216,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_answerer.py": {
+      "filePath": "tests/test_answerer.py",
+      "contentHash": "a9d2914f0108551899dbfd3ce4543a1726e1b7fd0c39843b13c862edd1742d77",
+      "functions": [
+        {
+          "name": "revenue_plan",
+          "params": [],
+          "returnType": "SQLPlan",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "database_result",
+          "params": [],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_answerer_returns_structured_answer",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "test_answerer_rejects_empty_rows",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_answerer_rejects_too_many_rows",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "test_incomplete_answer_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [
+        {
+          "name": "FakeModels",
+          "methods": [
+            "__init__",
+            "generate_content"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "FakeGeminiClient",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.answerer",
+          "specifiers": [
+            "explain_result"
+          ]
+        },
+        {
+          "source": "src.planner",
+          "specifiers": [
+            "SQLPlan"
+          ]
+        }
+      ],
+      "exports": [
+        "FakeModels",
+        "FakeGeminiClient",
+        "revenue_plan",
+        "database_result",
+        "test_answerer_returns_structured_answer",
+        "test_answerer_rejects_empty_rows",
+        "test_answerer_rejects_too_many_rows",
+        "test_incomplete_answer_is_rejected"
+      ],
+      "totalLines": 172,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_duckdb_executor.py": {
+      "filePath": "tests/test_duckdb_executor.py",
+      "contentHash": "8cacb5eb4b70cf58a7797a64387424798aeb578739cd3cf2c3cf2fa9bfc86a5e",
+      "functions": [
+        {
+          "name": "test_extracts_parameter_names",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_accepts_exact_parameters",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_rejects_missing_parameter",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_rejects_extra_parameter",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_rejects_reserved_parameter",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_jsonable_preserves_decimal",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_rejects_unsafe_sql",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_executes_revenue_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "test_executes_sales_items_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_executes_safe_cte_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "test_enforces_row_limit",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_normalizes_colon_parameters",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.duckdb_executor",
+          "specifiers": [
+            "_jsonable",
+            "_parameter_names",
+            "_validate_parameters",
+            "execute_duckdb_sql"
+          ]
+        },
+        {
+          "source": "src.dataset_catalog",
+          "specifiers": [
+            "dataset_spec"
+          ]
+        },
+        {
+          "source": "src.duckdb_sql_guard",
+          "specifiers": [
+            "DuckDBSQLRejected"
+          ]
+        }
+      ],
+      "exports": [
+        "test_extracts_parameter_names",
+        "test_accepts_exact_parameters",
+        "test_rejects_missing_parameter",
+        "test_rejects_extra_parameter",
+        "test_rejects_reserved_parameter",
+        "test_jsonable_preserves_decimal",
+        "test_rejects_unsafe_sql",
+        "test_executes_revenue_query",
+        "test_executes_sales_items_query",
+        "test_executes_safe_cte_query",
+        "test_store_revenue_contributions_sum_to_one_hundred_percent",
+        "test_enforces_row_limit",
+        "test_normalizes_colon_parameters"
+      ],
+      "totalLines": 288,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_duckdb_schema_tools.py": {
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "contentHash": "442ce1150953c85d3d32d5d1bd554fd5b7f072b89aa7f3784de90d7827449280",
+      "functions": [
+        {
+          "name": "test_lists_all_duckdb_views",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_describes_orders",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "test_describes_sales_items",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.duckdb_schema_tools",
+          "specifiers": [
+            "describe_duckdb_view",
+            "list_duckdb_views"
+          ]
+        }
+      ],
+      "exports": [
+        "test_lists_all_duckdb_views",
+        "test_describes_orders",
+        "test_describes_sales_items",
+        "test_rejects_unknown_view"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_duckdb_sql_guard.py": {
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "contentHash": "2cec1dc30b3d437be8de0c11c902bd5acb24317eb8772b8a5c2a07c660ae16fb",
+      "functions": [
+        {
+          "name": "test_accepts_revenue_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "test_accepts_sales_items_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "test_allows_count_star",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_accepts_conditional_aggregation",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_accepts_month_over_month_lag_query",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "test_accepts_extract_year_for_business_timezone",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_rejects_strftime_on_business_timestamp",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_accepts_descriptive_statistics_functions",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_accepts_math_and_date_functions",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_accepts_ranking_window_functions",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_accepts_grouped_revenue_contribution_with_global_total",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_rejects_grouped_revenue_contribution_without_global_total",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "test_rejects_delete",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_rejects_multiple_statements",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_rejects_select_star",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_rejects_non_analytics_schema",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_rejects_unknown_column",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_rejects_read_parquet",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_rejects_dangerous_function",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_accepts_safe_non_recursive_cte",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_rejects_recursive_cte",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_rejects_unapproved_source_inside_cte",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_rejects_unknown_cte_output_column",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_fingerprint_is_stable",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.duckdb_sql_guard",
+          "specifiers": [
+            "DuckDBSQLRejected",
+            "check_duckdb_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "test_accepts_revenue_query",
+        "test_accepts_sales_items_query",
+        "test_allows_count_star",
+        "test_accepts_conditional_aggregation",
+        "test_accepts_month_over_month_lag_query",
+        "test_accepts_extract_year_for_business_timezone",
+        "test_rejects_strftime_on_business_timestamp",
+        "test_accepts_descriptive_statistics_functions",
+        "test_accepts_math_and_date_functions",
+        "test_accepts_ranking_window_functions",
+        "test_accepts_grouped_revenue_contribution_with_global_total",
+        "test_rejects_grouped_revenue_contribution_without_global_total",
+        "test_rejects_delete",
+        "test_rejects_multiple_statements",
+        "test_rejects_select_star",
+        "test_rejects_non_analytics_schema",
+        "test_rejects_unknown_view",
+        "test_rejects_unknown_column",
+        "test_rejects_read_parquet",
+        "test_rejects_dangerous_function",
+        "test_accepts_safe_non_recursive_cte",
+        "test_rejects_recursive_cte",
+        "test_rejects_unapproved_source_inside_cte",
+        "test_rejects_unknown_cte_output_column",
+        "test_fingerprint_is_stable"
+      ],
+      "totalLines": 431,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_mcp_server.py": {
+      "filePath": "tests/test_mcp_server.py",
+      "contentHash": "71d81b999b83b9b52334f03cbec4714104171c43b85e5d5ab9d3c97756ed1088",
+      "functions": [
+        {
+          "name": "test_server_exposes_analytics_tool",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_analytics_tool_calls_agent",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "anyio",
+          "specifiers": [
+            "anyio"
+          ]
+        },
+        {
+          "source": "src.mcp_server",
+          "specifiers": [
+            "mcp_server"
+          ]
+        }
+      ],
+      "exports": [
+        "test_server_exposes_analytics_tool",
+        "test_analytics_tool_calls_agent"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_planner.py": {
+      "filePath": "tests/test_planner.py",
+      "contentHash": "8bcaa030c0bcb6fc754f7ce43cc82afe59a39673eb5423e61d8abd514198d8fc",
+      "functions": [
+        {
+          "name": "fake_metadata",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_gemini_returns_structured_sql_plan",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "test_dimension_values_are_loaded_from_approved_columns",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "test_gemini_can_request_clarification",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_missing_year_is_clarified_before_gemini",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_explicit_or_relative_year_does_not_require_clarification",
+          "params": [
+            "question"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_duplicate_parameter_names_are_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_invalid_question_is_rejected_before_api_call",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_incomplete_gemini_response_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "_comparison_plan",
+          "params": [
+            "previous_start",
+            "current_start"
+          ],
+          "returnType": "SQLPlan",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_explicit_comparison_months_are_accepted_when_both_are_covered",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_explicit_comparison_months_reject_an_invented_adjacent_month",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_single_explicit_month_does_not_trigger_comparison_check",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "FakeModels",
+          "methods": [
+            "__init__",
+            "generate_content"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "FakeGeminiClient",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.planner",
+          "specifiers": [
+            "planner_module"
+          ]
+        },
+        {
+          "source": "src.planner",
+          "specifiers": [
+            "SQLPlan",
+            "_needs_year_clarification",
+            "_validate_explicit_month_coverage",
+            "_validate_plan_consistency",
+            "build_dimension_values",
+            "plan_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "FakeModels",
+        "FakeGeminiClient",
+        "fake_metadata",
+        "test_gemini_returns_structured_sql_plan",
+        "test_dimension_values_are_loaded_from_approved_columns",
+        "test_gemini_can_request_clarification",
+        "test_missing_year_is_clarified_before_gemini",
+        "test_explicit_or_relative_year_does_not_require_clarification",
+        "test_duplicate_parameter_names_are_rejected",
+        "test_invalid_question_is_rejected_before_api_call",
+        "test_incomplete_gemini_response_is_rejected",
+        "_comparison_plan",
+        "test_explicit_comparison_months_are_accepted_when_both_are_covered",
+        "test_explicit_comparison_months_reject_an_invented_adjacent_month",
+        "test_single_explicit_month_does_not_trigger_comparison_check"
+      ],
+      "totalLines": 243,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_prompt_loader.py": {
+      "filePath": "tests/test_prompt_loader.py",
+      "contentHash": "186ad841ddff96bf297b4b33bfcf16fb23f55ed4d3f1742717b59bdb44fedc69",
+      "functions": [
+        {
+          "name": "test_load_answerer_prompt",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_render_planner_prompt",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_missing_template_variable_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_prompt_path_traversal_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.prompt_loader",
+          "specifiers": [
+            "load_prompt",
+            "render_prompt"
+          ]
+        }
+      ],
+      "exports": [
+        "test_load_answerer_prompt",
+        "test_render_planner_prompt",
+        "test_missing_template_variable_is_rejected",
+        "test_prompt_path_traversal_is_rejected"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_refresh_recent_partitions.py": {
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "contentHash": "b4204fb000430cf9fa26fceaeac04235cc3867ba855be4b21968e4865cc80376",
+      "functions": [
+        {
+          "name": "test_month_start_preserves_timezone",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "test_shift_month_crosses_year_boundary",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_selects_two_recent_months",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "test_selects_months_across_year_boundary",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "test_rejects_invalid_months_back",
+          "params": [
+            "months_back"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_refresh_orders_merges_partition_statistics",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 88
+        },
+        {
+          "name": "test_refresh_sales_items_merges_partition_statistics",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 88
+        },
+        {
+          "name": "test_main_apply_refreshes_dimensions_before_facts",
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 103
+        },
+        {
+          "name": "test_refresh_lock_prevents_concurrent_writer",
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "test_refresh_lock_is_removed_after_failure",
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "pipelines.refresh_recent_partitions",
+          "specifiers": [
+            "refresh_module"
+          ]
+        },
+        {
+          "source": "pipelines.refresh_recent_partitions",
+          "specifiers": [
+            "month_start",
+            "months_to_refresh",
+            "refresh_lock",
+            "refresh_orders",
+            "refresh_sales_items",
+            "shift_month"
+          ]
+        }
+      ],
+      "exports": [
+        "test_month_start_preserves_timezone",
+        "test_shift_month_crosses_year_boundary",
+        "test_selects_two_recent_months",
+        "test_selects_months_across_year_boundary",
+        "test_rejects_invalid_months_back",
+        "test_refresh_orders_merges_partition_statistics",
+        "test_refresh_sales_items_merges_partition_statistics",
+        "test_main_apply_refreshes_dimensions_before_facts",
+        "test_refresh_lock_prevents_concurrent_writer",
+        "test_refresh_lock_is_removed_after_failure"
+      ],
+      "totalLines": 475,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_refresh_worker.py": {
+      "filePath": "tests/test_refresh_worker.py",
+      "contentHash": "9e5e53c1564b06b1bcc8372dcf05adc31c95361d0e827d4986e48c924758126b",
+      "functions": [
+        {
+          "name": "settings",
+          "params": [
+            "**overrides"
+          ],
+          "returnType": "WorkerSettings",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_parse_schedule_time_accepts_minutes_and_seconds",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_parse_schedule_time_rejects_invalid_value",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_next_scheduled_run_is_today_before_schedule",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_next_scheduled_run_is_tomorrow_after_schedule",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_next_scheduled_run_uses_interval_minutes",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_run_with_retries_stops_after_success",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_run_with_retries_returns_false_after_limit",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_cli_overrides_environment_settings",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_cli_interval_overrides_daily_schedule",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_run_pipeline_uses_existing_scheduled_runner",
+          "params": [
+            "monkeypatch"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "Namespace"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "time"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "pytz",
+          "specifiers": [
+            "pytz"
+          ]
+        },
+        {
+          "source": "pipelines.refresh_worker",
+          "specifiers": [
+            "worker"
+          ]
+        },
+        {
+          "source": "pipelines.refresh_worker",
+          "specifiers": [
+            "WorkerSettings",
+            "next_scheduled_run",
+            "parse_schedule_time",
+            "run_with_retries",
+            "settings_with_cli_overrides"
+          ]
+        }
+      ],
+      "exports": [
+        "settings",
+        "test_parse_schedule_time_accepts_minutes_and_seconds",
+        "test_parse_schedule_time_rejects_invalid_value",
+        "test_next_scheduled_run_is_today_before_schedule",
+        "test_next_scheduled_run_is_tomorrow_after_schedule",
+        "test_next_scheduled_run_uses_interval_minutes",
+        "test_run_with_retries_stops_after_success",
+        "test_run_with_retries_returns_false_after_limit",
+        "test_cli_overrides_environment_settings",
+        "test_cli_interval_overrides_daily_schedule",
+        "test_run_pipeline_uses_existing_scheduled_runner"
+      ],
+      "totalLines": 177,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_sales_items_parquet_quick.py": {
+      "filePath": "tests/test_sales_items_parquet_quick.py",
+      "contentHash": "5d7160c4f9f12241174e31c1533a5d99a74d3a9696fd0b438addaa51076f0f71",
+      "functions": [
+        {
+          "name": "test_recent_date_range_selects_two_months",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "test_recent_date_range_rejects_invalid_months_back",
+          "params": [
+            "months_back"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "zoneinfo",
+          "specifiers": [
+            "ZoneInfo"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "scripts.test_sales_items_parquet",
+          "specifiers": [
+            "recent_date_range"
+          ]
+        }
+      ],
+      "exports": [
+        "test_recent_date_range_selects_two_months",
+        "test_recent_date_range_rejects_invalid_months_back"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_scheduled_refresh.py": {
+      "filePath": "tests/test_scheduled_refresh.py",
+      "contentHash": "e58b1b7bb652d9d9e30fc3131b2c48ad36f30e4c900ce4acd9fa0a3da89472d4",
+      "functions": [
+        {
+          "name": "test_pipeline_steps_use_requested_months",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_run_step_logs_success",
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "test_run_step_raises_and_logs_failure",
+          "params": [
+            "monkeypatch",
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "pipelines.run_scheduled_refresh",
+          "specifiers": [
+            "runner"
+          ]
+        },
+        {
+          "source": "pipelines.run_scheduled_refresh",
+          "specifiers": [
+            "PipelineStepFailed",
+            "pipeline_steps",
+            "run_step"
+          ]
+        }
+      ],
+      "exports": [
+        "test_pipeline_steps_use_requested_months",
+        "test_run_step_logs_success",
+        "test_run_step_raises_and_logs_failure"
+      ],
+      "totalLines": 91,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_seed_demo_data.py": {
+      "filePath": "tests/test_seed_demo_data.py",
+      "contentHash": "121c790b48e20a5a6a57f8a4339b3d01461b21c94c4fd59a33010ed1035edfc2",
+      "functions": [
+        {
+          "name": "sample_data",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_generate_data_has_expected_counts_and_id_ranges",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_generate_data_is_deterministic_and_financially_consistent",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_generated_dates_use_half_open_interval",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date"
+          ]
+        },
+        {
+          "source": "scripts.seed_demo_data",
+          "specifiers": [
+            "ORDER_ID_START",
+            "ORDER_ITEM_ID_START",
+            "PRODUCT_ID_START",
+            "STORE_ID_START",
+            "generate_data"
+          ]
+        }
+      ],
+      "exports": [
+        "sample_data",
+        "test_generate_data_has_expected_counts_and_id_ranges",
+        "test_generate_data_is_deterministic_and_financially_consistent",
+        "test_generated_dates_use_half_open_interval"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_seed_incremental_orders.py": {
+      "filePath": "tests/test_seed_incremental_orders.py",
+      "contentHash": "e7055d4f2f059f54061cf3cb926752a00badac69baeeaa5ba3890d83e8e56250",
+      "functions": [
+        {
+          "name": "test_days_from_start_includes_current_day",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_days_from_start_rejects_future_date",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_generate_daily_batch_has_consistent_totals_and_ids",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "test_current_day_orders_do_not_exceed_now",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "scripts.seed_incremental_orders",
+          "specifiers": [
+            "TIMEZONE",
+            "days_from_start",
+            "generate_daily_batch"
+          ]
+        }
+      ],
+      "exports": [
+        "test_days_from_start_includes_current_day",
+        "test_days_from_start_rejects_future_date",
+        "test_generate_daily_batch_has_consistent_totals_and_ids",
+        "test_current_day_orders_do_not_exceed_now"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_semantic.py": {
+      "filePath": "tests/test_semantic.py",
+      "contentHash": "40d13d9c2bbc55250e5f64b2982c3183c840e6bc8220e8b74ed059b5db57ff3a",
+      "functions": [
+        {
+          "name": "test_demo_catalog_contains_certified_demo_metrics",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "test_revenue_uses_order_total_and_paid_filter",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_revenue_growth_uses_conditional_aggregation",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_revenue_contribution_uses_store_dimension",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_order_status_metrics_use_all_orders_as_denominator",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_order_values_by_invalid_state_are_not_described_as_revenue",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_invalid_relationship_is_rejected",
+          "params": [
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.semantic",
+          "specifiers": [
+            "CatalogError",
+            "load_catalog"
+          ]
+        }
+      ],
+      "exports": [
+        "test_demo_catalog_contains_certified_demo_metrics",
+        "test_revenue_uses_order_total_and_paid_filter",
+        "test_revenue_growth_uses_conditional_aggregation",
+        "test_revenue_contribution_uses_store_dimension",
+        "test_order_status_metrics_use_all_orders_as_denominator",
+        "test_order_values_by_invalid_state_are_not_described_as_revenue",
+        "test_invalid_relationship_is_rejected"
+      ],
+      "totalLines": 117,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_tools.py": {
+      "filePath": "tests/test_tools.py",
+      "contentHash": "32d209f1ecfc6448e54e2f17b901a38a0214e9df65ec3ff876b8c030dbe32518",
+      "functions": [
+        {
+          "name": "test_list_tables",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_describe_orders",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_get_revenue_metric",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_unknown_metric_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_get_relationships",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_get_distinct_order_states",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_disallowed_distinct_column_is_rejected",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_validate_sql",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "src.semantic",
+          "specifiers": [
+            "CatalogError"
+          ]
+        },
+        {
+          "source": "src.tools",
+          "specifiers": [
+            "describe_table",
+            "get_business_metrics",
+            "get_distinct_values",
+            "get_relationships",
+            "list_tables",
+            "validate_sql"
+          ]
+        }
+      ],
+      "exports": [
+        "test_list_tables",
+        "test_describe_orders",
+        "test_get_revenue_metric",
+        "test_unknown_metric_is_rejected",
+        "test_get_relationships",
+        "test_get_distinct_order_states",
+        "test_disallowed_distinct_column_is_rejected",
+        "test_validate_sql"
+      ],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

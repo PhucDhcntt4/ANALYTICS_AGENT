@@ -1,0 +1,1813 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 110,
+  "totalBatches": 10,
+  "exportsByPath": {
+    ".ua/.understandignore": [],
+    "analytics_client_ui/__init__.py": [],
+    "analytics_client_ui/backend/__init__.py": [],
+    "analytics_client_ui/backend/app/__init__.py": [],
+    "analytics_client_ui/backend/app/analytics_client.py": [
+      "AnalyticsServiceError",
+      "AnalyticsMCPClient"
+    ],
+    "analytics_client_ui/backend/app/config.py": [
+      "Settings",
+      "get_settings"
+    ],
+    "analytics_client_ui/backend/app/main.py": [
+      "health",
+      "chat",
+      "homepage"
+    ],
+    "analytics_client_ui/backend/app/schemas.py": [
+      "ChatRequest"
+    ],
+    "analytics_client_ui/backend/tests/test_api.py": [
+      "test_health",
+      "test_chat_proxies_mcp",
+      "test_chat_rejects_short_question"
+    ],
+    "analytics_client_ui/frontend/js/api.js": [
+      "ApiError",
+      "getHealth",
+      "askAnalytics"
+    ],
+    "analytics_client_ui/frontend/js/app.js": [],
+    "analytics_client_ui/frontend/js/chart-builder.js": [
+      "buildChartSpec"
+    ],
+    "analytics_client_ui/frontend/js/chart-renderer.js": [
+      "renderDataChart",
+      "disposeAllCharts"
+    ],
+    "analytics_client_ui/frontend/js/config.js": [
+      "API_BASE_URL"
+    ],
+    "analytics_client_ui/frontend/js/formatters.js": [
+      "formatColumnLabel",
+      "formatCellValue",
+      "formatResponseTime"
+    ],
+    "init_db.py": [
+      "configure_console",
+      "parse_args",
+      "read_passwords",
+      "connection_kwargs",
+      "create_database",
+      "execute_sql_file",
+      "create_schema_and_role",
+      "update_env",
+      "verify_database",
+      "main"
+    ],
+    "pipelines/__init__.py": [],
+    "pipelines/export_orders.py": [
+      "normalize_datetime",
+      "month_start",
+      "next_month",
+      "read_source_bounds",
+      "read_orders",
+      "validate_rows",
+      "create_arrow_table",
+      "partition_output_path",
+      "partition_temp_path",
+      "validate_parquet",
+      "calculate_partition_statistics",
+      "write_partition",
+      "write_manifest",
+      "export_orders",
+      "main"
+    ],
+    "pipelines/export_products.py": [
+      "read_products",
+      "validate_rows",
+      "create_arrow_table",
+      "validate_parquet",
+      "write_manifest",
+      "export_products",
+      "main"
+    ],
+    "pipelines/export_sales_items.py": [
+      "normalize_datetime",
+      "month_start",
+      "next_month",
+      "read_source_bounds",
+      "read_sales_items",
+      "validate_rows",
+      "create_arrow_table",
+      "output_path",
+      "temporary_path",
+      "validate_parquet",
+      "calculate_statistics",
+      "write_partition",
+      "write_manifest",
+      "export_sales_items",
+      "main"
+    ],
+    "pipelines/export_stores.py": [
+      "read_stores",
+      "validate_rows",
+      "create_arrow_table",
+      "validate_parquet",
+      "export_stores",
+      "main"
+    ],
+    "pipelines/refresh_recent_partitions.py": [
+      "refresh_lock",
+      "month_start",
+      "shift_month",
+      "months_to_refresh",
+      "parse_args",
+      "load_orders_manifest",
+      "load_sales_items_manifest",
+      "refresh_orders",
+      "refresh_sales_items",
+      "apply_refresh",
+      "main"
+    ],
+    "pipelines/refresh_worker.py": [
+      "WorkerSettings",
+      "parse_schedule_time",
+      "parse_bool",
+      "parse_non_negative_int",
+      "load_worker_settings",
+      "next_scheduled_run",
+      "worker_log",
+      "_lock_file",
+      "_unlock_file",
+      "worker_lock",
+      "run_pipeline",
+      "run_with_retries",
+      "sleep_until",
+      "run_worker",
+      "parse_args",
+      "settings_with_cli_overrides",
+      "main"
+    ],
+    "pipelines/run_scheduled_refresh.py": [
+      "PipelineStepFailed",
+      "parse_args",
+      "write_log",
+      "run_step",
+      "pipeline_steps",
+      "main"
+    ],
+    "pipelines/source_config.py": [
+      "SourceSettings",
+      "load_source_settings"
+    ],
+    "pipelines/source_database.py": [
+      "get_source_engine",
+      "check_source_connection"
+    ],
+    "scripts/ask_direct.py": [
+      "main"
+    ],
+    "scripts/check_database.py": [
+      "main"
+    ],
+    "scripts/inspect_schema.py": [
+      "main"
+    ],
+    "scripts/run_golden_eval.py": [
+      "to_decimal",
+      "values_equal",
+      "compare_rows",
+      "evaluate_case",
+      "main"
+    ],
+    "scripts/run_planner.py": [
+      "main"
+    ],
+    "scripts/seed_demo_data.py": [
+      "GeneratedData",
+      "parse_args",
+      "validate_args",
+      "batched",
+      "generate_data",
+      "insert_batches",
+      "seed_database",
+      "read_counts",
+      "configure_console",
+      "main"
+    ],
+    "scripts/seed_incremental_orders.py": [
+      "DailyBatch",
+      "parse_args",
+      "validate_args",
+      "days_from_start",
+      "interval_for_day",
+      "generate_daily_batch",
+      "insert_batch",
+      "configure_console",
+      "main"
+    ],
+    "scripts/show_catalog.py": [
+      "main"
+    ],
+    "scripts/test_connection.py": [
+      "main"
+    ],
+    "scripts/test_dataset_catalog.py": [
+      "main"
+    ],
+    "scripts/test_duckdb.py": [
+      "main"
+    ],
+    "scripts/test_duckdb_runtime.py": [
+      "expected_counts",
+      "validate_views",
+      "validate_relationships",
+      "validate_configuration_lock",
+      "validate_external_access",
+      "main"
+    ],
+    "scripts/test_executor.py": [
+      "main"
+    ],
+    "scripts/test_mcp_client.py": [
+      "call_analytics",
+      "main"
+    ],
+    "scripts/test_orders_parquet.py": [
+      "decimal_value",
+      "read_postgres_metrics",
+      "read_parquet_metrics",
+      "main"
+    ],
+    "scripts/test_products_parquet.py": [
+      "read_postgresql",
+      "read_parquet",
+      "validate_manifest",
+      "main"
+    ],
+    "scripts/test_sales_items_parquet.py": [
+      "normalize_datetime",
+      "read_postgresql_rows",
+      "create_duckdb_connection",
+      "read_parquet_rows",
+      "read_postgresql_metrics",
+      "read_parquet_metrics",
+      "read_state_counts",
+      "validate_integrity",
+      "validate_product_references",
+      "validate_order_references",
+      "validate_manifest",
+      "compare_rows",
+      "recent_date_range",
+      "parse_args",
+      "main"
+    ],
+    "scripts/test_stores_parquet.py": [
+      "main"
+    ],
+    "src/__init__.py": [],
+    "src/agent.py": [
+      "_parse_parameters",
+      "_safe_parameters",
+      "_business_is_verified",
+      "ask_analytics"
+    ],
+    "src/answerer.py": [
+      "AnalysisAnswer",
+      "explain_result"
+    ],
+    "src/config.py": [
+      "_bounded_integer",
+      "Settings",
+      "load_settings",
+      "validate_settings"
+    ],
+    "src/dataset_catalog.py": [
+      "DatasetCatalogError",
+      "_resolve_safe_path",
+      "_validate_columns",
+      "_validate_manifest",
+      "_validate_dataset",
+      "_validate_relationships",
+      "load_dataset_catalog",
+      "dataset_spec"
+    ],
+    "src/duckdb_executor.py": [
+      "DuckDBExecutionError",
+      "_jsonable",
+      "_parameter_names",
+      "_validate_parameters",
+      "execute_duckdb_sql"
+    ],
+    "src/duckdb_runtime.py": [
+      "_quote_identifier",
+      "_quote_sql_string",
+      "_create_view_sql",
+      "create_duckdb_connection",
+      "duckdb_connection"
+    ],
+    "src/duckdb_schema_tools.py": [
+      "_quote_identifier",
+      "list_duckdb_views",
+      "describe_duckdb_view"
+    ],
+    "src/duckdb_sql_guard.py": [
+      "CheckedDuckDBSQL",
+      "DuckDBSQLRejected",
+      "_contains_select_star",
+      "_projection_aliases",
+      "_validate_grouped_revenue_contribution",
+      "_scope_output_columns",
+      "_validate_scopes",
+      "check_duckdb_sql"
+    ],
+    "src/mcp_server.py": [
+      "ask_analytics_tool",
+      "main"
+    ],
+    "src/planner.py": [
+      "SQLParameter",
+      "SQLPlan",
+      "build_dimension_values",
+      "build_planner_metadata",
+      "_validate_plan_consistency",
+      "_needs_year_clarification",
+      "_requested_months",
+      "_parameter_month",
+      "_validate_explicit_month_coverage",
+      "_planner_instructions",
+      "plan_sql"
+    ],
+    "src/prompt_loader.py": [
+      "load_prompt",
+      "render_prompt"
+    ],
+    "src/semantic.py": [
+      "CatalogError",
+      "_mapping",
+      "_non_empty_text",
+      "_split_column_reference",
+      "validate_catalog",
+      "_load_catalog_cached",
+      "load_catalog",
+      "catalog",
+      "table_spec",
+      "metric_spec"
+    ],
+    "src/tools.py": [
+      "list_tables",
+      "describe_table",
+      "get_relationships",
+      "get_business_metrics",
+      "get_distinct_values",
+      "validate_sql",
+      "execute_readonly_sql"
+    ],
+    "tests/test_agent.py": [
+      "sql_plan",
+      "test_agent_executes_sql_plan",
+      "test_agent_returns_clarification",
+      "test_agent_does_not_treat_no_rows_as_zero",
+      "test_agent_rejects_invalid_question",
+      "test_agent_exposes_safe_sql_guard_rejection",
+      "test_agent_returns_partial_when_answerer_fails"
+    ],
+    "tests/test_answerer.py": [
+      "FakeModels",
+      "FakeGeminiClient",
+      "revenue_plan",
+      "database_result",
+      "test_answerer_returns_structured_answer",
+      "test_answerer_rejects_empty_rows",
+      "test_answerer_rejects_too_many_rows",
+      "test_incomplete_answer_is_rejected"
+    ],
+    "tests/test_duckdb_executor.py": [
+      "test_extracts_parameter_names",
+      "test_accepts_exact_parameters",
+      "test_rejects_missing_parameter",
+      "test_rejects_extra_parameter",
+      "test_rejects_reserved_parameter",
+      "test_jsonable_preserves_decimal",
+      "test_rejects_unsafe_sql",
+      "test_executes_revenue_query",
+      "test_executes_sales_items_query",
+      "test_executes_safe_cte_query",
+      "test_store_revenue_contributions_sum_to_one_hundred_percent",
+      "test_enforces_row_limit",
+      "test_normalizes_colon_parameters"
+    ],
+    "tests/test_duckdb_schema_tools.py": [
+      "test_lists_all_duckdb_views",
+      "test_describes_orders",
+      "test_describes_sales_items",
+      "test_rejects_unknown_view"
+    ],
+    "tests/test_duckdb_sql_guard.py": [
+      "test_accepts_revenue_query",
+      "test_accepts_sales_items_query",
+      "test_allows_count_star",
+      "test_accepts_conditional_aggregation",
+      "test_accepts_month_over_month_lag_query",
+      "test_accepts_extract_year_for_business_timezone",
+      "test_rejects_strftime_on_business_timestamp",
+      "test_accepts_descriptive_statistics_functions",
+      "test_accepts_math_and_date_functions",
+      "test_accepts_ranking_window_functions",
+      "test_accepts_grouped_revenue_contribution_with_global_total",
+      "test_rejects_grouped_revenue_contribution_without_global_total",
+      "test_rejects_delete",
+      "test_rejects_multiple_statements",
+      "test_rejects_select_star",
+      "test_rejects_non_analytics_schema",
+      "test_rejects_unknown_view",
+      "test_rejects_unknown_column",
+      "test_rejects_read_parquet",
+      "test_rejects_dangerous_function",
+      "test_accepts_safe_non_recursive_cte",
+      "test_rejects_recursive_cte",
+      "test_rejects_unapproved_source_inside_cte",
+      "test_rejects_unknown_cte_output_column",
+      "test_fingerprint_is_stable"
+    ],
+    "tests/test_mcp_server.py": [
+      "test_server_exposes_analytics_tool",
+      "test_analytics_tool_calls_agent"
+    ],
+    "tests/test_planner.py": [
+      "FakeModels",
+      "FakeGeminiClient",
+      "fake_metadata",
+      "test_gemini_returns_structured_sql_plan",
+      "test_dimension_values_are_loaded_from_approved_columns",
+      "test_gemini_can_request_clarification",
+      "test_missing_year_is_clarified_before_gemini",
+      "test_explicit_or_relative_year_does_not_require_clarification",
+      "test_duplicate_parameter_names_are_rejected",
+      "test_invalid_question_is_rejected_before_api_call",
+      "test_incomplete_gemini_response_is_rejected",
+      "_comparison_plan",
+      "test_explicit_comparison_months_are_accepted_when_both_are_covered",
+      "test_explicit_comparison_months_reject_an_invented_adjacent_month",
+      "test_single_explicit_month_does_not_trigger_comparison_check"
+    ],
+    "tests/test_prompt_loader.py": [
+      "test_load_answerer_prompt",
+      "test_render_planner_prompt",
+      "test_missing_template_variable_is_rejected",
+      "test_prompt_path_traversal_is_rejected"
+    ],
+    "tests/test_refresh_recent_partitions.py": [
+      "test_month_start_preserves_timezone",
+      "test_shift_month_crosses_year_boundary",
+      "test_selects_two_recent_months",
+      "test_selects_months_across_year_boundary",
+      "test_rejects_invalid_months_back",
+      "test_refresh_orders_merges_partition_statistics",
+      "test_refresh_sales_items_merges_partition_statistics",
+      "test_main_apply_refreshes_dimensions_before_facts",
+      "test_refresh_lock_prevents_concurrent_writer",
+      "test_refresh_lock_is_removed_after_failure"
+    ],
+    "tests/test_refresh_worker.py": [
+      "settings",
+      "test_parse_schedule_time_accepts_minutes_and_seconds",
+      "test_parse_schedule_time_rejects_invalid_value",
+      "test_next_scheduled_run_is_today_before_schedule",
+      "test_next_scheduled_run_is_tomorrow_after_schedule",
+      "test_next_scheduled_run_uses_interval_minutes",
+      "test_run_with_retries_stops_after_success",
+      "test_run_with_retries_returns_false_after_limit",
+      "test_cli_overrides_environment_settings",
+      "test_cli_interval_overrides_daily_schedule",
+      "test_run_pipeline_uses_existing_scheduled_runner"
+    ],
+    "tests/test_sales_items_parquet_quick.py": [
+      "test_recent_date_range_selects_two_months",
+      "test_recent_date_range_rejects_invalid_months_back"
+    ],
+    "tests/test_scheduled_refresh.py": [
+      "test_pipeline_steps_use_requested_months",
+      "test_run_step_logs_success",
+      "test_run_step_raises_and_logs_failure"
+    ],
+    "tests/test_seed_demo_data.py": [
+      "sample_data",
+      "test_generate_data_has_expected_counts_and_id_ranges",
+      "test_generate_data_is_deterministic_and_financially_consistent",
+      "test_generated_dates_use_half_open_interval"
+    ],
+    "tests/test_seed_incremental_orders.py": [
+      "test_days_from_start_includes_current_day",
+      "test_days_from_start_rejects_future_date",
+      "test_generate_daily_batch_has_consistent_totals_and_ids",
+      "test_current_day_orders_do_not_exceed_now"
+    ],
+    "tests/test_semantic.py": [
+      "test_demo_catalog_contains_certified_demo_metrics",
+      "test_revenue_uses_order_total_and_paid_filter",
+      "test_revenue_growth_uses_conditional_aggregation",
+      "test_revenue_contribution_uses_store_dimension",
+      "test_order_status_metrics_use_all_orders_as_denominator",
+      "test_order_values_by_invalid_state_are_not_described_as_revenue",
+      "test_invalid_relationship_is_rejected"
+    ],
+    "tests/test_tools.py": [
+      "test_list_tables",
+      "test_describe_orders",
+      "test_get_revenue_metric",
+      "test_unknown_metric_is_rejected",
+      "test_get_relationships",
+      "test_get_distinct_order_states",
+      "test_disallowed_distinct_column_is_rejected",
+      "test_validate_sql"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "scripts/ask_direct.py",
+          "language": "python",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/run_planner.py",
+          "language": "python",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/show_catalog.py",
+          "language": "python",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/agent.py",
+          "language": "python",
+          "sizeLines": 242,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/answerer.py",
+          "language": "python",
+          "sizeLines": 132,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/config.py",
+          "language": "python",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/mcp_server.py",
+          "language": "python",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/planner.py",
+          "language": "python",
+          "sizeLines": 279,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/prompt_loader.py",
+          "language": "python",
+          "sizeLines": 35,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/semantic.py",
+          "language": "python",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/tools.py",
+          "language": "python",
+          "sizeLines": 168,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_agent.py",
+          "language": "python",
+          "sizeLines": 215,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_answerer.py",
+          "language": "python",
+          "sizeLines": 171,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_mcp_server.py",
+          "language": "python",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_planner.py",
+          "language": "python",
+          "sizeLines": 242,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_prompt_loader.py",
+          "language": "python",
+          "sizeLines": 37,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_semantic.py",
+          "language": "python",
+          "sizeLines": 116,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_tools.py",
+          "language": "python",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "scripts/ask_direct.py": [
+          "src/agent.py"
+        ],
+        "scripts/run_planner.py": [
+          "src/planner.py",
+          "src/tools.py"
+        ],
+        "scripts/show_catalog.py": [
+          "src/semantic.py"
+        ],
+        "src/agent.py": [
+          "src/answerer.py",
+          "src/duckdb_sql_guard.py",
+          "src/planner.py",
+          "src/semantic.py",
+          "src/tools.py"
+        ],
+        "src/answerer.py": [
+          "src/config.py",
+          "src/planner.py",
+          "src/prompt_loader.py",
+          "src/semantic.py"
+        ],
+        "src/config.py": [],
+        "src/mcp_server.py": [
+          "src/agent.py",
+          "src/config.py"
+        ],
+        "src/planner.py": [
+          "src/config.py",
+          "src/prompt_loader.py",
+          "src/semantic.py",
+          "src/tools.py"
+        ],
+        "src/prompt_loader.py": [],
+        "src/semantic.py": [
+          "src/config.py"
+        ],
+        "src/tools.py": [
+          "src/duckdb_executor.py",
+          "src/duckdb_schema_tools.py",
+          "src/duckdb_sql_guard.py",
+          "src/semantic.py"
+        ],
+        "tests/test_agent.py": [
+          "src/agent.py",
+          "src/answerer.py",
+          "src/duckdb_sql_guard.py",
+          "src/planner.py"
+        ],
+        "tests/test_answerer.py": [
+          "src/answerer.py",
+          "src/planner.py"
+        ],
+        "tests/test_mcp_server.py": [
+          "src/mcp_server.py"
+        ],
+        "tests/test_planner.py": [
+          "src/planner.py"
+        ],
+        "tests/test_prompt_loader.py": [
+          "src/prompt_loader.py"
+        ],
+        "tests/test_semantic.py": [
+          "src/semantic.py"
+        ],
+        "tests/test_tools.py": [
+          "src/semantic.py",
+          "src/tools.py"
+        ]
+      },
+      "neighborMap": {
+        "src/agent.py": [
+          {
+            "path": "src/duckdb_sql_guard.py",
+            "batchIndex": 3,
+            "symbols": [
+              "CheckedDuckDBSQL",
+              "DuckDBSQLRejected",
+              "_contains_select_star",
+              "_projection_aliases",
+              "_validate_grouped_revenue_contribution",
+              "_scope_output_columns",
+              "_validate_scopes",
+              "check_duckdb_sql"
+            ]
+          },
+          {
+            "path": "scripts/run_golden_eval.py",
+            "batchIndex": 3,
+            "symbols": [
+              "to_decimal",
+              "values_equal",
+              "compare_rows",
+              "evaluate_case",
+              "main"
+            ]
+          }
+        ],
+        "src/config.py": [
+          {
+            "path": "src/duckdb_executor.py",
+            "batchIndex": 3,
+            "symbols": [
+              "DuckDBExecutionError",
+              "_jsonable",
+              "_parameter_names",
+              "_validate_parameters",
+              "execute_duckdb_sql"
+            ]
+          }
+        ],
+        "src/semantic.py": [
+          {
+            "path": "src/duckdb_schema_tools.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_quote_identifier",
+              "list_duckdb_views",
+              "describe_duckdb_view"
+            ]
+          }
+        ],
+        "src/tools.py": [
+          {
+            "path": "src/duckdb_executor.py",
+            "batchIndex": 3,
+            "symbols": [
+              "DuckDBExecutionError",
+              "_jsonable",
+              "_parameter_names",
+              "_validate_parameters",
+              "execute_duckdb_sql"
+            ]
+          },
+          {
+            "path": "src/duckdb_schema_tools.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_quote_identifier",
+              "list_duckdb_views",
+              "describe_duckdb_view"
+            ]
+          },
+          {
+            "path": "src/duckdb_sql_guard.py",
+            "batchIndex": 3,
+            "symbols": [
+              "CheckedDuckDBSQL",
+              "DuckDBSQLRejected",
+              "_contains_select_star",
+              "_projection_aliases",
+              "_validate_grouped_revenue_contribution",
+              "_scope_output_columns",
+              "_validate_scopes",
+              "check_duckdb_sql"
+            ]
+          }
+        ],
+        "tests/test_agent.py": [
+          {
+            "path": "src/duckdb_sql_guard.py",
+            "batchIndex": 3,
+            "symbols": [
+              "CheckedDuckDBSQL",
+              "DuckDBSQLRejected",
+              "_contains_select_star",
+              "_projection_aliases",
+              "_validate_grouped_revenue_contribution",
+              "_scope_output_columns",
+              "_validate_scopes",
+              "check_duckdb_sql"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "pipelines/export_orders.py",
+          "language": "python",
+          "sizeLines": 497,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/export_products.py",
+          "language": "python",
+          "sizeLines": 309,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/export_sales_items.py",
+          "language": "python",
+          "sizeLines": 605,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/export_stores.py",
+          "language": "python",
+          "sizeLines": 183,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/refresh_recent_partitions.py",
+          "language": "python",
+          "sizeLines": 633,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/source_config.py",
+          "language": "python",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/source_database.py",
+          "language": "python",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/check_database.py",
+          "language": "python",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_connection.py",
+          "language": "python",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_orders_parquet.py",
+          "language": "python",
+          "sizeLines": 149,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_products_parquet.py",
+          "language": "python",
+          "sizeLines": 202,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_sales_items_parquet.py",
+          "language": "python",
+          "sizeLines": 757,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_refresh_recent_partitions.py",
+          "language": "python",
+          "sizeLines": 474,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_sales_items_parquet_quick.py",
+          "language": "python",
+          "sizeLines": 57,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "pipelines/export_orders.py": [
+          "pipelines/source_database.py"
+        ],
+        "pipelines/export_products.py": [
+          "pipelines/source_database.py"
+        ],
+        "pipelines/export_sales_items.py": [
+          "pipelines/source_database.py"
+        ],
+        "pipelines/export_stores.py": [
+          "pipelines/source_database.py"
+        ],
+        "pipelines/refresh_recent_partitions.py": [
+          "pipelines/export_orders.py",
+          "pipelines/export_products.py",
+          "pipelines/export_sales_items.py",
+          "pipelines/export_stores.py"
+        ],
+        "pipelines/source_config.py": [],
+        "pipelines/source_database.py": [
+          "pipelines/source_config.py"
+        ],
+        "scripts/check_database.py": [
+          "pipelines/source_database.py"
+        ],
+        "scripts/test_connection.py": [
+          "pipelines/source_database.py"
+        ],
+        "scripts/test_orders_parquet.py": [
+          "pipelines/source_database.py"
+        ],
+        "scripts/test_products_parquet.py": [
+          "pipelines/source_database.py"
+        ],
+        "scripts/test_sales_items_parquet.py": [
+          "pipelines/refresh_recent_partitions.py",
+          "pipelines/source_database.py"
+        ],
+        "tests/test_refresh_recent_partitions.py": [
+          "pipelines/refresh_recent_partitions.py"
+        ],
+        "tests/test_sales_items_parquet_quick.py": [
+          "scripts/test_sales_items_parquet.py"
+        ]
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "scripts/inspect_schema.py",
+          "language": "python",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/run_golden_eval.py",
+          "language": "python",
+          "sizeLines": 257,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_dataset_catalog.py",
+          "language": "python",
+          "sizeLines": 142,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_duckdb_runtime.py",
+          "language": "python",
+          "sizeLines": 265,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_executor.py",
+          "language": "python",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/dataset_catalog.py",
+          "language": "python",
+          "sizeLines": 481,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/duckdb_executor.py",
+          "language": "python",
+          "sizeLines": 251,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/duckdb_runtime.py",
+          "language": "python",
+          "sizeLines": 171,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/duckdb_schema_tools.py",
+          "language": "python",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/duckdb_sql_guard.py",
+          "language": "python",
+          "sizeLines": 465,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_duckdb_executor.py",
+          "language": "python",
+          "sizeLines": 287,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_duckdb_schema_tools.py",
+          "language": "python",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_duckdb_sql_guard.py",
+          "language": "python",
+          "sizeLines": 430,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "scripts/inspect_schema.py": [
+          "src/duckdb_schema_tools.py"
+        ],
+        "scripts/run_golden_eval.py": [
+          "src/agent.py",
+          "src/duckdb_executor.py"
+        ],
+        "scripts/test_dataset_catalog.py": [
+          "src/dataset_catalog.py"
+        ],
+        "scripts/test_duckdb_runtime.py": [
+          "src/dataset_catalog.py",
+          "src/duckdb_runtime.py"
+        ],
+        "scripts/test_executor.py": [
+          "src/duckdb_executor.py"
+        ],
+        "src/dataset_catalog.py": [],
+        "src/duckdb_executor.py": [
+          "src/config.py",
+          "src/duckdb_runtime.py",
+          "src/duckdb_sql_guard.py"
+        ],
+        "src/duckdb_runtime.py": [
+          "src/dataset_catalog.py"
+        ],
+        "src/duckdb_schema_tools.py": [
+          "src/dataset_catalog.py",
+          "src/duckdb_runtime.py",
+          "src/semantic.py"
+        ],
+        "src/duckdb_sql_guard.py": [
+          "src/dataset_catalog.py"
+        ],
+        "tests/test_duckdb_executor.py": [
+          "src/dataset_catalog.py",
+          "src/duckdb_executor.py",
+          "src/duckdb_sql_guard.py"
+        ],
+        "tests/test_duckdb_schema_tools.py": [
+          "src/duckdb_schema_tools.py"
+        ],
+        "tests/test_duckdb_sql_guard.py": [
+          "src/duckdb_sql_guard.py"
+        ]
+      },
+      "neighborMap": {
+        "scripts/run_golden_eval.py": [
+          {
+            "path": "src/agent.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_parse_parameters",
+              "_safe_parameters",
+              "_business_is_verified",
+              "ask_analytics"
+            ]
+          }
+        ],
+        "src/duckdb_executor.py": [
+          {
+            "path": "src/config.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_bounded_integer",
+              "Settings",
+              "load_settings",
+              "validate_settings"
+            ]
+          },
+          {
+            "path": "src/tools.py",
+            "batchIndex": 1,
+            "symbols": [
+              "list_tables",
+              "describe_table",
+              "get_relationships",
+              "get_business_metrics",
+              "get_distinct_values",
+              "validate_sql",
+              "execute_readonly_sql"
+            ]
+          }
+        ],
+        "src/duckdb_schema_tools.py": [
+          {
+            "path": "src/semantic.py",
+            "batchIndex": 1,
+            "symbols": [
+              "CatalogError",
+              "_mapping",
+              "_non_empty_text",
+              "_split_column_reference",
+              "validate_catalog",
+              "_load_catalog_cached",
+              "load_catalog",
+              "catalog",
+              "table_spec",
+              "metric_spec"
+            ]
+          },
+          {
+            "path": "src/tools.py",
+            "batchIndex": 1,
+            "symbols": [
+              "list_tables",
+              "describe_table",
+              "get_relationships",
+              "get_business_metrics",
+              "get_distinct_values",
+              "validate_sql",
+              "execute_readonly_sql"
+            ]
+          }
+        ],
+        "src/duckdb_sql_guard.py": [
+          {
+            "path": "src/agent.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_parse_parameters",
+              "_safe_parameters",
+              "_business_is_verified",
+              "ask_analytics"
+            ]
+          },
+          {
+            "path": "src/tools.py",
+            "batchIndex": 1,
+            "symbols": [
+              "list_tables",
+              "describe_table",
+              "get_relationships",
+              "get_business_metrics",
+              "get_distinct_values",
+              "validate_sql",
+              "execute_readonly_sql"
+            ]
+          },
+          {
+            "path": "tests/test_agent.py",
+            "batchIndex": 1,
+            "symbols": [
+              "sql_plan",
+              "test_agent_executes_sql_plan",
+              "test_agent_returns_clarification",
+              "test_agent_does_not_treat_no_rows_as_zero",
+              "test_agent_rejects_invalid_question",
+              "test_agent_exposes_safe_sql_guard_rejection",
+              "test_agent_returns_partial_when_answerer_fails"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "analytics_client_ui/backend/app/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/app/analytics_client.py",
+          "language": "python",
+          "sizeLines": 67,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/app/config.py",
+          "language": "python",
+          "sizeLines": 47,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/app/main.py",
+          "language": "python",
+          "sizeLines": 89,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/app/schemas.py",
+          "language": "python",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/tests/test_api.py",
+          "language": "python",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "analytics_client_ui/backend/app/__init__.py": [],
+        "analytics_client_ui/backend/app/analytics_client.py": [],
+        "analytics_client_ui/backend/app/config.py": [],
+        "analytics_client_ui/backend/app/main.py": [
+          "analytics_client_ui/backend/app/analytics_client.py",
+          "analytics_client_ui/backend/app/config.py",
+          "analytics_client_ui/backend/app/schemas.py"
+        ],
+        "analytics_client_ui/backend/app/schemas.py": [],
+        "analytics_client_ui/backend/tests/test_api.py": [
+          "analytics_client_ui/backend/app/__init__.py",
+          "analytics_client_ui/backend/app/main.py"
+        ]
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "analytics_client_ui/frontend/js/api.js",
+          "language": "javascript",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/frontend/js/app.js",
+          "language": "javascript",
+          "sizeLines": 554,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/frontend/js/chart-builder.js",
+          "language": "javascript",
+          "sizeLines": 156,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/frontend/js/chart-renderer.js",
+          "language": "javascript",
+          "sizeLines": 530,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/frontend/js/config.js",
+          "language": "javascript",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/frontend/js/formatters.js",
+          "language": "javascript",
+          "sizeLines": 102,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "analytics_client_ui/frontend/js/api.js": [
+          "analytics_client_ui/frontend/js/config.js"
+        ],
+        "analytics_client_ui/frontend/js/app.js": [
+          "analytics_client_ui/frontend/js/api.js",
+          "analytics_client_ui/frontend/js/chart-renderer.js",
+          "analytics_client_ui/frontend/js/formatters.js"
+        ],
+        "analytics_client_ui/frontend/js/chart-builder.js": [
+          "analytics_client_ui/frontend/js/formatters.js"
+        ],
+        "analytics_client_ui/frontend/js/chart-renderer.js": [
+          "analytics_client_ui/frontend/js/chart-builder.js",
+          "analytics_client_ui/frontend/js/formatters.js"
+        ],
+        "analytics_client_ui/frontend/js/config.js": [],
+        "analytics_client_ui/frontend/js/formatters.js": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": ".env.example",
+          "language": "config",
+          "sizeLines": 23,
+          "fileCategory": "config"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 164,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "requirements.txt",
+          "language": "txt",
+          "sizeLines": 11,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        ".env.example": [],
+        "README.md": [],
+        "requirements.txt": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": "evaluation/results/golden_eval_20261111_100353.json",
+          "language": "json",
+          "sizeLines": 75,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_100623.json",
+          "language": "json",
+          "sizeLines": 514,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_100954.json",
+          "language": "json",
+          "sizeLines": 14,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_101014.json",
+          "language": "json",
+          "sizeLines": 47,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_101351.json",
+          "language": "json",
+          "sizeLines": 76,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_101508.json",
+          "language": "json",
+          "sizeLines": 543,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_101819.json",
+          "language": "json",
+          "sizeLines": 543,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_102758.json",
+          "language": "json",
+          "sizeLines": 29,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_103118.json",
+          "language": "json",
+          "sizeLines": 515,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_105623.json",
+          "language": "json",
+          "sizeLines": 234,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_110023.json",
+          "language": "json",
+          "sizeLines": 234,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_110246.json",
+          "language": "json",
+          "sizeLines": 234,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_110511.json",
+          "language": "json",
+          "sizeLines": 222,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_111217.json",
+          "language": "json",
+          "sizeLines": 159,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_111511.json",
+          "language": "json",
+          "sizeLines": 159,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_112105.json",
+          "language": "json",
+          "sizeLines": 160,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_113245.json",
+          "language": "json",
+          "sizeLines": 89,
+          "fileCategory": "config"
+        },
+        {
+          "path": "evaluation/results/golden_eval_20261111_113724.json",
+          "language": "json",
+          "sizeLines": 89,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "evaluation/results/golden_eval_20261111_100353.json": [],
+        "evaluation/results/golden_eval_20261111_100623.json": [],
+        "evaluation/results/golden_eval_20261111_100954.json": [],
+        "evaluation/results/golden_eval_20261111_101014.json": [],
+        "evaluation/results/golden_eval_20261111_101351.json": [],
+        "evaluation/results/golden_eval_20261111_101508.json": [],
+        "evaluation/results/golden_eval_20261111_101819.json": [],
+        "evaluation/results/golden_eval_20261111_102758.json": [],
+        "evaluation/results/golden_eval_20261111_103118.json": [],
+        "evaluation/results/golden_eval_20261111_105623.json": [],
+        "evaluation/results/golden_eval_20261111_110023.json": [],
+        "evaluation/results/golden_eval_20261111_110246.json": [],
+        "evaluation/results/golden_eval_20261111_110511.json": [],
+        "evaluation/results/golden_eval_20261111_111217.json": [],
+        "evaluation/results/golden_eval_20261111_111511.json": [],
+        "evaluation/results/golden_eval_20261111_112105.json": [],
+        "evaluation/results/golden_eval_20261111_113245.json": [],
+        "evaluation/results/golden_eval_20261111_113724.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "sql/00_create_database.sql",
+          "language": "sql",
+          "sizeLines": 9,
+          "fileCategory": "data"
+        },
+        {
+          "path": "sql/01_create_demo_schema.sql",
+          "language": "sql",
+          "sizeLines": 99,
+          "fileCategory": "data"
+        },
+        {
+          "path": "sql/02_create_readonly_role.sql",
+          "language": "sql",
+          "sizeLines": 36,
+          "fileCategory": "data"
+        },
+        {
+          "path": "sql/03_verify_demo.sql",
+          "language": "sql",
+          "sizeLines": 34,
+          "fileCategory": "data"
+        }
+      ],
+      "batchImportData": {
+        "sql/00_create_database.sql": [],
+        "sql/01_create_demo_schema.sql": [],
+        "sql/02_create_readonly_role.sql": [],
+        "sql/03_verify_demo.sql": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": ".ua/.understandignore",
+          "language": "unknown",
+          "sizeLines": 76,
+          "fileCategory": "code"
+        },
+        {
+          "path": ".ua/config.json",
+          "language": "json",
+          "sizeLines": 3,
+          "fileCategory": "config"
+        },
+        {
+          "path": "analytics_client_ui/README.md",
+          "language": "markdown",
+          "sizeLines": 59,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "analytics_client_ui/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/.env.example",
+          "language": "config",
+          "sizeLines": 4,
+          "fileCategory": "config"
+        },
+        {
+          "path": "analytics_client_ui/backend/__init__.py",
+          "language": "python",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "analytics_client_ui/backend/requirements.txt",
+          "language": "txt",
+          "sizeLines": 5,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "analytics_client_ui/frontend/assets/styles.css",
+          "language": "css",
+          "sizeLines": 1162,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "analytics_client_ui/frontend/index.html",
+          "language": "html",
+          "sizeLines": 184,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "evaluation/golden_cases.yaml",
+          "language": "yaml",
+          "sizeLines": 287,
+          "fileCategory": "config"
+        },
+        {
+          "path": "init_db.py",
+          "language": "python",
+          "sizeLines": 229,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/refresh_worker.py",
+          "language": "python",
+          "sizeLines": 505,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pipelines/run_scheduled_refresh.py",
+          "language": "python",
+          "sizeLines": 233,
+          "fileCategory": "code"
+        },
+        {
+          "path": "prompts/result_answerer.txt",
+          "language": "txt",
+          "sizeLines": 29,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "prompts/sql_planner.txt",
+          "language": "txt",
+          "sizeLines": 175,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "scripts/seed_demo_data.py",
+          "language": "python",
+          "sizeLines": 295,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/seed_incremental_orders.py",
+          "language": "python",
+          "sizeLines": 342,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_duckdb.py",
+          "language": "python",
+          "sizeLines": 33,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_mcp_client.py",
+          "language": "python",
+          "sizeLines": 95,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/test_stores_parquet.py",
+          "language": "python",
+          "sizeLines": 71,
+          "fileCategory": "code"
+        },
+        {
+          "path": "semantics/dataset_catalog.yaml",
+          "language": "yaml",
+          "sizeLines": 134,
+          "fileCategory": "config"
+        },
+        {
+          "path": "semantics/demo_catalog.yaml",
+          "language": "yaml",
+          "sizeLines": 358,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/__init__.py",
+          "language": "python",
+          "sizeLines": 2,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_refresh_worker.py",
+          "language": "python",
+          "sizeLines": 176,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".ua/.understandignore": [],
+        ".ua/config.json": [],
+        "analytics_client_ui/README.md": [],
+        "analytics_client_ui/__init__.py": [],
+        "analytics_client_ui/backend/.env.example": [],
+        "analytics_client_ui/backend/__init__.py": [],
+        "analytics_client_ui/backend/requirements.txt": [],
+        "analytics_client_ui/frontend/assets/styles.css": [],
+        "analytics_client_ui/frontend/index.html": [],
+        "evaluation/golden_cases.yaml": [],
+        "init_db.py": [],
+        "pipelines/__init__.py": [],
+        "pipelines/refresh_worker.py": [],
+        "pipelines/run_scheduled_refresh.py": [],
+        "prompts/result_answerer.txt": [],
+        "prompts/sql_planner.txt": [],
+        "scripts/seed_demo_data.py": [],
+        "scripts/seed_incremental_orders.py": [],
+        "scripts/test_duckdb.py": [],
+        "scripts/test_mcp_client.py": [],
+        "scripts/test_stores_parquet.py": [],
+        "semantics/dataset_catalog.yaml": [],
+        "semantics/demo_catalog.yaml": [],
+        "src/__init__.py": [],
+        "tests/test_refresh_worker.py": [
+          "pipelines/refresh_worker.py"
+        ]
+      },
+      "neighborMap": {
+        "pipelines/run_scheduled_refresh.py": [
+          {
+            "path": "tests/test_scheduled_refresh.py",
+            "batchIndex": 10,
+            "symbols": [
+              "test_pipeline_steps_use_requested_months",
+              "test_run_step_logs_success",
+              "test_run_step_raises_and_logs_failure"
+            ]
+          }
+        ],
+        "scripts/seed_demo_data.py": [
+          {
+            "path": "tests/test_seed_demo_data.py",
+            "batchIndex": 10,
+            "symbols": [
+              "sample_data",
+              "test_generate_data_has_expected_counts_and_id_ranges",
+              "test_generate_data_is_deterministic_and_financially_consistent",
+              "test_generated_dates_use_half_open_interval"
+            ]
+          }
+        ],
+        "scripts/seed_incremental_orders.py": [
+          {
+            "path": "tests/test_seed_incremental_orders.py",
+            "batchIndex": 10,
+            "symbols": [
+              "test_days_from_start_includes_current_day",
+              "test_days_from_start_rejects_future_date",
+              "test_generate_daily_batch_has_consistent_totals_and_ids",
+              "test_current_day_orders_do_not_exceed_now"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": "tests/test_scheduled_refresh.py",
+          "language": "python",
+          "sizeLines": 90,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_seed_demo_data.py",
+          "language": "python",
+          "sizeLines": 57,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_seed_incremental_orders.py",
+          "language": "python",
+          "sizeLines": 79,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "tests/test_scheduled_refresh.py": [
+          "pipelines/run_scheduled_refresh.py"
+        ],
+        "tests/test_seed_demo_data.py": [
+          "scripts/seed_demo_data.py"
+        ],
+        "tests/test_seed_incremental_orders.py": [
+          "scripts/seed_incremental_orders.py"
+        ]
+      },
+      "neighborMap": {
+        "tests/test_scheduled_refresh.py": [
+          {
+            "path": "pipelines/run_scheduled_refresh.py",
+            "batchIndex": 9,
+            "symbols": [
+              "PipelineStepFailed",
+              "parse_args",
+              "write_log",
+              "run_step",
+              "pipeline_steps",
+              "main"
+            ]
+          }
+        ],
+        "tests/test_seed_demo_data.py": [
+          {
+            "path": "scripts/seed_demo_data.py",
+            "batchIndex": 9,
+            "symbols": [
+              "GeneratedData",
+              "parse_args",
+              "validate_args",
+              "batched",
+              "generate_data",
+              "insert_batches",
+              "seed_database",
+              "read_counts",
+              "configure_console",
+              "main"
+            ]
+          }
+        ],
+        "tests/test_seed_incremental_orders.py": [
+          {
+            "path": "scripts/seed_incremental_orders.py",
+            "batchIndex": 9,
+            "symbols": [
+              "DailyBatch",
+              "parse_args",
+              "validate_args",
+              "days_from_start",
+              "interval_for_day",
+              "generate_daily_batch",
+              "insert_batch",
+              "configure_console",
+              "main"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

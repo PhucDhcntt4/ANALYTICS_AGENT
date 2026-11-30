@@ -1,0 +1,1144 @@
+{
+  "scriptCompleted": true,
+  "commonPathPrefix": "",
+  "directoryGroups": {
+    "scripts": [
+      "file:scripts/ask_direct.py",
+      "file:scripts/run_planner.py",
+      "file:scripts/show_catalog.py",
+      "file:scripts/check_database.py",
+      "file:scripts/test_connection.py",
+      "file:scripts/test_orders_parquet.py",
+      "file:scripts/test_products_parquet.py",
+      "file:scripts/test_sales_items_parquet.py",
+      "file:scripts/inspect_schema.py",
+      "file:scripts/run_golden_eval.py",
+      "file:scripts/test_dataset_catalog.py",
+      "file:scripts/test_duckdb_runtime.py",
+      "file:scripts/test_executor.py",
+      "file:scripts/seed_demo_data.py",
+      "file:scripts/seed_incremental_orders.py",
+      "file:scripts/test_duckdb.py",
+      "file:scripts/test_mcp_client.py",
+      "file:scripts/test_stores_parquet.py"
+    ],
+    "src": [
+      "file:src/agent.py",
+      "file:src/answerer.py",
+      "file:src/config.py",
+      "file:src/mcp_server.py",
+      "file:src/planner.py",
+      "file:src/prompt_loader.py",
+      "file:src/semantic.py",
+      "file:src/tools.py",
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_executor.py",
+      "file:src/duckdb_runtime.py",
+      "file:src/duckdb_schema_tools.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:src/__init__.py"
+    ],
+    "tests": [
+      "file:tests/test_agent.py",
+      "file:tests/test_answerer.py",
+      "file:tests/test_mcp_server.py",
+      "file:tests/test_planner.py",
+      "file:tests/test_prompt_loader.py",
+      "file:tests/test_semantic.py",
+      "file:tests/test_tools.py",
+      "file:tests/test_refresh_recent_partitions.py",
+      "file:tests/test_sales_items_parquet_quick.py",
+      "file:tests/test_duckdb_executor.py",
+      "file:tests/test_duckdb_schema_tools.py",
+      "file:tests/test_duckdb_sql_guard.py",
+      "file:tests/test_refresh_worker.py",
+      "file:tests/test_scheduled_refresh.py",
+      "file:tests/test_seed_demo_data.py",
+      "file:tests/test_seed_incremental_orders.py"
+    ],
+    "pipelines": [
+      "file:pipelines/export_orders.py",
+      "file:pipelines/export_products.py",
+      "file:pipelines/export_sales_items.py",
+      "file:pipelines/export_stores.py",
+      "file:pipelines/refresh_recent_partitions.py",
+      "file:pipelines/source_config.py",
+      "file:pipelines/source_database.py",
+      "file:pipelines/__init__.py",
+      "file:pipelines/refresh_worker.py",
+      "file:pipelines/run_scheduled_refresh.py"
+    ],
+    "analytics_client_ui": [
+      "file:analytics_client_ui/backend/app/__init__.py",
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/main.py",
+      "file:analytics_client_ui/backend/app/schemas.py",
+      "file:analytics_client_ui/backend/tests/test_api.py",
+      "file:analytics_client_ui/frontend/js/api.js",
+      "file:analytics_client_ui/frontend/js/app.js",
+      "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "file:analytics_client_ui/frontend/js/config.js",
+      "file:analytics_client_ui/frontend/js/formatters.js",
+      "document:analytics_client_ui/README.md",
+      "file:analytics_client_ui/__init__.py",
+      "config:analytics_client_ui/backend/.env.example",
+      "file:analytics_client_ui/backend/__init__.py",
+      "document:analytics_client_ui/backend/requirements.txt",
+      "file:analytics_client_ui/frontend/assets/styles.css",
+      "file:analytics_client_ui/frontend/index.html"
+    ],
+    "root": [
+      "config:.env.example",
+      "document:README.md",
+      "document:requirements.txt",
+      "file:init_db.py"
+    ],
+    "evaluation": [
+      "config:evaluation/results/golden_eval_20261111_100353.json",
+      "config:evaluation/results/golden_eval_20261111_100623.json",
+      "config:evaluation/results/golden_eval_20261111_100954.json",
+      "config:evaluation/results/golden_eval_20261111_101014.json",
+      "config:evaluation/results/golden_eval_20261111_101351.json",
+      "config:evaluation/results/golden_eval_20261111_101508.json",
+      "config:evaluation/results/golden_eval_20261111_101819.json",
+      "config:evaluation/results/golden_eval_20261111_102758.json",
+      "config:evaluation/results/golden_eval_20261111_103118.json",
+      "config:evaluation/results/golden_eval_20261111_105623.json",
+      "config:evaluation/results/golden_eval_20261111_110023.json",
+      "config:evaluation/results/golden_eval_20261111_110246.json",
+      "config:evaluation/results/golden_eval_20261111_110511.json",
+      "config:evaluation/results/golden_eval_20261111_111217.json",
+      "config:evaluation/results/golden_eval_20261111_111511.json",
+      "config:evaluation/results/golden_eval_20261111_112105.json",
+      "config:evaluation/results/golden_eval_20261111_113245.json",
+      "config:evaluation/results/golden_eval_20261111_113724.json",
+      "config:evaluation/golden_cases.yaml"
+    ],
+    "sql": [
+      "table:sql/00_create_database.sql:00_create_database",
+      "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "table:sql/03_verify_demo.sql:03_verify_demo",
+      "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "table:sql/01_create_demo_schema.sql:analytics.products",
+      "table:sql/01_create_demo_schema.sql:analytics.order_items"
+    ],
+    ".ua": [
+      "file:.ua/.understandignore",
+      "config:.ua/config.json"
+    ],
+    "prompts": [
+      "document:prompts/result_answerer.txt",
+      "document:prompts/sql_planner.txt"
+    ],
+    "semantics": [
+      "config:semantics/dataset_catalog.yaml",
+      "config:semantics/demo_catalog.yaml"
+    ]
+  },
+  "nodeTypeGroups": {
+    "file": [
+      "file:scripts/ask_direct.py",
+      "file:scripts/run_planner.py",
+      "file:scripts/show_catalog.py",
+      "file:src/agent.py",
+      "file:src/answerer.py",
+      "file:src/config.py",
+      "file:src/mcp_server.py",
+      "file:src/planner.py",
+      "file:src/prompt_loader.py",
+      "file:src/semantic.py",
+      "file:src/tools.py",
+      "file:tests/test_agent.py",
+      "file:tests/test_answerer.py",
+      "file:tests/test_mcp_server.py",
+      "file:tests/test_planner.py",
+      "file:tests/test_prompt_loader.py",
+      "file:tests/test_semantic.py",
+      "file:tests/test_tools.py",
+      "file:pipelines/export_orders.py",
+      "file:pipelines/export_products.py",
+      "file:pipelines/export_sales_items.py",
+      "file:pipelines/export_stores.py",
+      "file:pipelines/refresh_recent_partitions.py",
+      "file:pipelines/source_config.py",
+      "file:pipelines/source_database.py",
+      "file:scripts/check_database.py",
+      "file:scripts/test_connection.py",
+      "file:scripts/test_orders_parquet.py",
+      "file:scripts/test_products_parquet.py",
+      "file:scripts/test_sales_items_parquet.py",
+      "file:tests/test_refresh_recent_partitions.py",
+      "file:tests/test_sales_items_parquet_quick.py",
+      "file:scripts/inspect_schema.py",
+      "file:scripts/run_golden_eval.py",
+      "file:scripts/test_dataset_catalog.py",
+      "file:scripts/test_duckdb_runtime.py",
+      "file:scripts/test_executor.py",
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_executor.py",
+      "file:src/duckdb_runtime.py",
+      "file:src/duckdb_schema_tools.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:tests/test_duckdb_executor.py",
+      "file:tests/test_duckdb_schema_tools.py",
+      "file:tests/test_duckdb_sql_guard.py",
+      "file:analytics_client_ui/backend/app/__init__.py",
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/main.py",
+      "file:analytics_client_ui/backend/app/schemas.py",
+      "file:analytics_client_ui/backend/tests/test_api.py",
+      "file:analytics_client_ui/frontend/js/api.js",
+      "file:analytics_client_ui/frontend/js/app.js",
+      "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "file:analytics_client_ui/frontend/js/config.js",
+      "file:analytics_client_ui/frontend/js/formatters.js",
+      "file:.ua/.understandignore",
+      "file:analytics_client_ui/__init__.py",
+      "file:analytics_client_ui/backend/__init__.py",
+      "file:analytics_client_ui/frontend/assets/styles.css",
+      "file:analytics_client_ui/frontend/index.html",
+      "file:init_db.py",
+      "file:pipelines/__init__.py",
+      "file:pipelines/refresh_worker.py",
+      "file:pipelines/run_scheduled_refresh.py",
+      "file:scripts/seed_demo_data.py",
+      "file:scripts/seed_incremental_orders.py",
+      "file:scripts/test_duckdb.py",
+      "file:scripts/test_mcp_client.py",
+      "file:scripts/test_stores_parquet.py",
+      "file:src/__init__.py",
+      "file:tests/test_refresh_worker.py",
+      "file:tests/test_scheduled_refresh.py",
+      "file:tests/test_seed_demo_data.py",
+      "file:tests/test_seed_incremental_orders.py"
+    ],
+    "config": [
+      "config:.env.example",
+      "config:evaluation/results/golden_eval_20261111_100353.json",
+      "config:evaluation/results/golden_eval_20261111_100623.json",
+      "config:evaluation/results/golden_eval_20261111_100954.json",
+      "config:evaluation/results/golden_eval_20261111_101014.json",
+      "config:evaluation/results/golden_eval_20261111_101351.json",
+      "config:evaluation/results/golden_eval_20261111_101508.json",
+      "config:evaluation/results/golden_eval_20261111_101819.json",
+      "config:evaluation/results/golden_eval_20261111_102758.json",
+      "config:evaluation/results/golden_eval_20261111_103118.json",
+      "config:evaluation/results/golden_eval_20261111_105623.json",
+      "config:evaluation/results/golden_eval_20261111_110023.json",
+      "config:evaluation/results/golden_eval_20261111_110246.json",
+      "config:evaluation/results/golden_eval_20261111_110511.json",
+      "config:evaluation/results/golden_eval_20261111_111217.json",
+      "config:evaluation/results/golden_eval_20261111_111511.json",
+      "config:evaluation/results/golden_eval_20261111_112105.json",
+      "config:evaluation/results/golden_eval_20261111_113245.json",
+      "config:evaluation/results/golden_eval_20261111_113724.json",
+      "config:.ua/config.json",
+      "config:analytics_client_ui/backend/.env.example",
+      "config:evaluation/golden_cases.yaml",
+      "config:semantics/dataset_catalog.yaml",
+      "config:semantics/demo_catalog.yaml"
+    ],
+    "document": [
+      "document:README.md",
+      "document:requirements.txt",
+      "document:analytics_client_ui/README.md",
+      "document:analytics_client_ui/backend/requirements.txt",
+      "document:prompts/result_answerer.txt",
+      "document:prompts/sql_planner.txt"
+    ],
+    "table": [
+      "table:sql/00_create_database.sql:00_create_database",
+      "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "table:sql/03_verify_demo.sql:03_verify_demo",
+      "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "table:sql/01_create_demo_schema.sql:analytics.products",
+      "table:sql/01_create_demo_schema.sql:analytics.order_items"
+    ]
+  },
+  "importAdjacency": {
+    "file:scripts/ask_direct.py": [
+      "file:src/agent.py"
+    ],
+    "file:scripts/run_planner.py": [
+      "file:src/planner.py",
+      "file:src/tools.py"
+    ],
+    "file:scripts/show_catalog.py": [
+      "file:src/semantic.py"
+    ],
+    "file:src/agent.py": [
+      "file:src/answerer.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:src/planner.py",
+      "file:src/semantic.py",
+      "file:src/tools.py"
+    ],
+    "file:src/answerer.py": [
+      "file:src/config.py",
+      "file:src/planner.py",
+      "file:src/prompt_loader.py",
+      "file:src/semantic.py"
+    ],
+    "file:src/config.py": [],
+    "file:src/mcp_server.py": [
+      "file:src/agent.py",
+      "file:src/config.py"
+    ],
+    "file:src/planner.py": [
+      "file:src/config.py",
+      "file:src/prompt_loader.py",
+      "file:src/semantic.py",
+      "file:src/tools.py"
+    ],
+    "file:src/prompt_loader.py": [],
+    "file:src/semantic.py": [
+      "file:src/config.py"
+    ],
+    "file:src/tools.py": [
+      "file:src/duckdb_executor.py",
+      "file:src/duckdb_schema_tools.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:src/semantic.py"
+    ],
+    "file:tests/test_agent.py": [
+      "file:src/agent.py",
+      "file:src/answerer.py",
+      "file:src/duckdb_sql_guard.py",
+      "file:src/planner.py"
+    ],
+    "file:tests/test_answerer.py": [
+      "file:src/answerer.py",
+      "file:src/planner.py"
+    ],
+    "file:tests/test_mcp_server.py": [
+      "file:src/mcp_server.py"
+    ],
+    "file:tests/test_planner.py": [
+      "file:src/planner.py"
+    ],
+    "file:tests/test_prompt_loader.py": [
+      "file:src/prompt_loader.py"
+    ],
+    "file:tests/test_semantic.py": [
+      "file:src/semantic.py"
+    ],
+    "file:tests/test_tools.py": [
+      "file:src/semantic.py",
+      "file:src/tools.py"
+    ],
+    "file:pipelines/export_orders.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:pipelines/export_products.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:pipelines/export_sales_items.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:pipelines/export_stores.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:pipelines/refresh_recent_partitions.py": [
+      "file:pipelines/export_orders.py",
+      "file:pipelines/export_products.py",
+      "file:pipelines/export_sales_items.py",
+      "file:pipelines/export_stores.py"
+    ],
+    "file:pipelines/source_config.py": [],
+    "file:pipelines/source_database.py": [
+      "file:pipelines/source_config.py"
+    ],
+    "file:scripts/check_database.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:scripts/test_connection.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:scripts/test_orders_parquet.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:scripts/test_products_parquet.py": [
+      "file:pipelines/source_database.py"
+    ],
+    "file:scripts/test_sales_items_parquet.py": [
+      "file:pipelines/refresh_recent_partitions.py",
+      "file:pipelines/source_database.py"
+    ],
+    "file:tests/test_refresh_recent_partitions.py": [
+      "file:pipelines/refresh_recent_partitions.py"
+    ],
+    "file:tests/test_sales_items_parquet_quick.py": [
+      "file:scripts/test_sales_items_parquet.py"
+    ],
+    "file:scripts/inspect_schema.py": [
+      "file:src/duckdb_schema_tools.py"
+    ],
+    "file:scripts/run_golden_eval.py": [
+      "file:src/agent.py",
+      "file:src/duckdb_executor.py"
+    ],
+    "file:scripts/test_dataset_catalog.py": [
+      "file:src/dataset_catalog.py"
+    ],
+    "file:scripts/test_duckdb_runtime.py": [
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_runtime.py"
+    ],
+    "file:scripts/test_executor.py": [
+      "file:src/duckdb_executor.py"
+    ],
+    "file:src/dataset_catalog.py": [],
+    "file:src/duckdb_executor.py": [
+      "file:src/config.py",
+      "file:src/duckdb_runtime.py",
+      "file:src/duckdb_sql_guard.py"
+    ],
+    "file:src/duckdb_runtime.py": [
+      "file:src/dataset_catalog.py"
+    ],
+    "file:src/duckdb_schema_tools.py": [
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_runtime.py",
+      "file:src/semantic.py"
+    ],
+    "file:src/duckdb_sql_guard.py": [
+      "file:src/dataset_catalog.py"
+    ],
+    "file:tests/test_duckdb_executor.py": [
+      "file:src/dataset_catalog.py",
+      "file:src/duckdb_executor.py",
+      "file:src/duckdb_sql_guard.py"
+    ],
+    "file:tests/test_duckdb_schema_tools.py": [
+      "file:src/duckdb_schema_tools.py"
+    ],
+    "file:tests/test_duckdb_sql_guard.py": [
+      "file:src/duckdb_sql_guard.py"
+    ],
+    "file:analytics_client_ui/backend/app/__init__.py": [],
+    "file:analytics_client_ui/backend/app/analytics_client.py": [],
+    "file:analytics_client_ui/backend/app/config.py": [],
+    "file:analytics_client_ui/backend/app/main.py": [
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/schemas.py"
+    ],
+    "file:analytics_client_ui/backend/app/schemas.py": [],
+    "file:analytics_client_ui/backend/tests/test_api.py": [
+      "file:analytics_client_ui/backend/app/__init__.py",
+      "file:analytics_client_ui/backend/app/main.py"
+    ],
+    "file:analytics_client_ui/frontend/js/api.js": [
+      "file:analytics_client_ui/frontend/js/config.js"
+    ],
+    "file:analytics_client_ui/frontend/js/app.js": [
+      "file:analytics_client_ui/frontend/js/api.js",
+      "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "file:analytics_client_ui/frontend/js/formatters.js"
+    ],
+    "file:analytics_client_ui/frontend/js/chart-builder.js": [
+      "file:analytics_client_ui/frontend/js/formatters.js"
+    ],
+    "file:analytics_client_ui/frontend/js/chart-renderer.js": [
+      "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "file:analytics_client_ui/frontend/js/formatters.js"
+    ],
+    "file:analytics_client_ui/frontend/js/config.js": [],
+    "file:analytics_client_ui/frontend/js/formatters.js": [],
+    "config:.env.example": [],
+    "document:README.md": [],
+    "document:requirements.txt": [],
+    "config:evaluation/results/golden_eval_20261111_100353.json": [],
+    "config:evaluation/results/golden_eval_20261111_100623.json": [],
+    "config:evaluation/results/golden_eval_20261111_100954.json": [],
+    "config:evaluation/results/golden_eval_20261111_101014.json": [],
+    "config:evaluation/results/golden_eval_20261111_101351.json": [],
+    "config:evaluation/results/golden_eval_20261111_101508.json": [],
+    "config:evaluation/results/golden_eval_20261111_101819.json": [],
+    "config:evaluation/results/golden_eval_20261111_102758.json": [],
+    "config:evaluation/results/golden_eval_20261111_103118.json": [],
+    "config:evaluation/results/golden_eval_20261111_105623.json": [],
+    "config:evaluation/results/golden_eval_20261111_110023.json": [],
+    "config:evaluation/results/golden_eval_20261111_110246.json": [],
+    "config:evaluation/results/golden_eval_20261111_110511.json": [],
+    "config:evaluation/results/golden_eval_20261111_111217.json": [],
+    "config:evaluation/results/golden_eval_20261111_111511.json": [],
+    "config:evaluation/results/golden_eval_20261111_112105.json": [],
+    "config:evaluation/results/golden_eval_20261111_113245.json": [],
+    "config:evaluation/results/golden_eval_20261111_113724.json": [],
+    "table:sql/00_create_database.sql:00_create_database": [],
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": [],
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": [],
+    "table:sql/03_verify_demo.sql:03_verify_demo": [],
+    "table:sql/01_create_demo_schema.sql:demo_raw.stores": [],
+    "table:sql/01_create_demo_schema.sql:demo_raw.orders": [],
+    "table:sql/01_create_demo_schema.sql:demo_raw.products": [],
+    "table:sql/01_create_demo_schema.sql:demo_raw.order_items": [],
+    "table:sql/01_create_demo_schema.sql:analytics.stores": [],
+    "table:sql/01_create_demo_schema.sql:analytics.orders": [],
+    "table:sql/01_create_demo_schema.sql:analytics.products": [],
+    "table:sql/01_create_demo_schema.sql:analytics.order_items": [],
+    "file:.ua/.understandignore": [],
+    "config:.ua/config.json": [],
+    "document:analytics_client_ui/README.md": [],
+    "file:analytics_client_ui/__init__.py": [],
+    "config:analytics_client_ui/backend/.env.example": [],
+    "file:analytics_client_ui/backend/__init__.py": [],
+    "document:analytics_client_ui/backend/requirements.txt": [],
+    "file:analytics_client_ui/frontend/assets/styles.css": [],
+    "file:analytics_client_ui/frontend/index.html": [],
+    "config:evaluation/golden_cases.yaml": [],
+    "file:init_db.py": [],
+    "file:pipelines/__init__.py": [],
+    "file:pipelines/refresh_worker.py": [],
+    "file:pipelines/run_scheduled_refresh.py": [],
+    "document:prompts/result_answerer.txt": [],
+    "document:prompts/sql_planner.txt": [],
+    "file:scripts/seed_demo_data.py": [],
+    "file:scripts/seed_incremental_orders.py": [],
+    "file:scripts/test_duckdb.py": [],
+    "file:scripts/test_mcp_client.py": [],
+    "file:scripts/test_stores_parquet.py": [],
+    "config:semantics/dataset_catalog.yaml": [],
+    "config:semantics/demo_catalog.yaml": [],
+    "file:src/__init__.py": [],
+    "file:tests/test_refresh_worker.py": [
+      "file:pipelines/refresh_worker.py"
+    ],
+    "file:tests/test_scheduled_refresh.py": [
+      "file:pipelines/run_scheduled_refresh.py"
+    ],
+    "file:tests/test_seed_demo_data.py": [
+      "file:scripts/seed_demo_data.py"
+    ],
+    "file:tests/test_seed_incremental_orders.py": [
+      "file:scripts/seed_incremental_orders.py"
+    ]
+  },
+  "groupImportsFrom": {
+    "scripts": [
+      "src",
+      "pipelines"
+    ],
+    "tests": [
+      "src",
+      "pipelines",
+      "scripts"
+    ]
+  },
+  "groupImportedBy": {
+    "src": [
+      "scripts",
+      "tests"
+    ],
+    "pipelines": [
+      "scripts",
+      "tests"
+    ],
+    "scripts": [
+      "tests"
+    ]
+  },
+  "crossCategoryEdges": [
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "imports",
+      "count": 89
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "tested_by",
+      "count": 23
+    },
+    {
+      "fromType": "table",
+      "toType": "table",
+      "edgeType": "migrates",
+      "count": 8
+    },
+    {
+      "fromType": "table",
+      "toType": "table",
+      "edgeType": "depends_on",
+      "count": 5
+    },
+    {
+      "fromType": "config",
+      "toType": "file",
+      "edgeType": "configures",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "config",
+      "edgeType": "documents",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "document",
+      "edgeType": "documents",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "documents",
+      "count": 1
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "depends_on",
+      "count": 1
+    }
+  ],
+  "nonCodeConnections": {
+    "document:README.md": [
+      "config:.env.example",
+      "document:requirements.txt"
+    ],
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": [
+      "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "table:sql/01_create_demo_schema.sql:analytics.products",
+      "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "table:sql/00_create_database.sql:00_create_database"
+    ],
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": [
+      "table:sql/00_create_database.sql:00_create_database",
+      "table:sql/01_create_demo_schema.sql:01_create_demo_schema"
+    ],
+    "table:sql/03_verify_demo.sql:03_verify_demo": [
+      "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "table:sql/02_create_readonly_role.sql:02_create_readonly_role"
+    ],
+    "document:analytics_client_ui/README.md": [
+      "file:analytics_client_ui/frontend/index.html"
+    ],
+    "config:analytics_client_ui/backend/.env.example": [
+      "file:analytics_client_ui/backend/__init__.py"
+    ]
+  },
+  "interGroupImports": [
+    {
+      "from": "tests",
+      "to": "src",
+      "count": 17
+    },
+    {
+      "from": "scripts",
+      "to": "src",
+      "count": 11
+    },
+    {
+      "from": "scripts",
+      "to": "pipelines",
+      "count": 6
+    },
+    {
+      "from": "tests",
+      "to": "pipelines",
+      "count": 3
+    },
+    {
+      "from": "tests",
+      "to": "scripts",
+      "count": 3
+    }
+  ],
+  "intraGroupDensity": {
+    "scripts": {
+      "internalEdges": 0,
+      "totalEdges": 20,
+      "density": 0
+    },
+    "src": {
+      "internalEdges": 28,
+      "totalEdges": 56,
+      "density": 0.5
+    },
+    "tests": {
+      "internalEdges": 0,
+      "totalEdges": 23,
+      "density": 0
+    },
+    "pipelines": {
+      "internalEdges": 9,
+      "totalEdges": 18,
+      "density": 0.5
+    },
+    "analytics_client_ui": {
+      "internalEdges": 12,
+      "totalEdges": 12,
+      "density": 1
+    },
+    "root": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "evaluation": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "sql": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".ua": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "prompts": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "semantics": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    "scripts": null,
+    "src": null,
+    "tests": "test",
+    "pipelines": null,
+    "analytics_client_ui": null,
+    "root": null,
+    "evaluation": null,
+    "sql": "data",
+    ".ua": null,
+    "prompts": null,
+    "semantics": null
+  },
+  "filePatternMatches": {
+    "file:tests/test_agent.py": "test",
+    "file:tests/test_answerer.py": "test",
+    "file:tests/test_mcp_server.py": "test",
+    "file:tests/test_planner.py": "test",
+    "file:tests/test_prompt_loader.py": "test",
+    "file:tests/test_semantic.py": "test",
+    "file:tests/test_tools.py": "test",
+    "file:scripts/test_connection.py": "test",
+    "file:scripts/test_orders_parquet.py": "test",
+    "file:scripts/test_products_parquet.py": "test",
+    "file:scripts/test_sales_items_parquet.py": "test",
+    "file:tests/test_refresh_recent_partitions.py": "test",
+    "file:tests/test_sales_items_parquet_quick.py": "test",
+    "file:scripts/test_dataset_catalog.py": "test",
+    "file:scripts/test_duckdb_runtime.py": "test",
+    "file:scripts/test_executor.py": "test",
+    "file:tests/test_duckdb_executor.py": "test",
+    "file:tests/test_duckdb_schema_tools.py": "test",
+    "file:tests/test_duckdb_sql_guard.py": "test",
+    "file:analytics_client_ui/backend/app/__init__.py": "entry",
+    "file:analytics_client_ui/backend/tests/test_api.py": "test",
+    "document:README.md": "documentation",
+    "table:sql/00_create_database.sql:00_create_database": "data",
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": "data",
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": "data",
+    "table:sql/03_verify_demo.sql:03_verify_demo": "data",
+    "table:sql/01_create_demo_schema.sql:demo_raw.stores": "data",
+    "table:sql/01_create_demo_schema.sql:demo_raw.orders": "data",
+    "table:sql/01_create_demo_schema.sql:demo_raw.products": "data",
+    "table:sql/01_create_demo_schema.sql:demo_raw.order_items": "data",
+    "table:sql/01_create_demo_schema.sql:analytics.stores": "data",
+    "table:sql/01_create_demo_schema.sql:analytics.orders": "data",
+    "table:sql/01_create_demo_schema.sql:analytics.products": "data",
+    "table:sql/01_create_demo_schema.sql:analytics.order_items": "data",
+    "document:analytics_client_ui/README.md": "documentation",
+    "file:analytics_client_ui/__init__.py": "entry",
+    "file:analytics_client_ui/backend/__init__.py": "entry",
+    "file:pipelines/__init__.py": "entry",
+    "file:scripts/test_duckdb.py": "test",
+    "file:scripts/test_mcp_client.py": "test",
+    "file:scripts/test_stores_parquet.py": "test",
+    "file:src/__init__.py": "entry",
+    "file:tests/test_refresh_worker.py": "test",
+    "file:tests/test_scheduled_refresh.py": "test",
+    "file:tests/test_seed_demo_data.py": "test",
+    "file:tests/test_seed_incremental_orders.py": "test"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": false,
+    "hasCompose": false,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": false,
+    "infraFiles": []
+  },
+  "dataPipeline": {
+    "schemaFiles": [
+      "analytics_client_ui/backend/app/schemas.py",
+      "sql/00_create_database.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/02_create_readonly_role.sql",
+      "sql/03_verify_demo.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql"
+    ],
+    "migrationFiles": [],
+    "dataModelFiles": [
+      "analytics_client_ui/backend/app/schemas.py",
+      "analytics_client_ui/frontend/js/formatters.js",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql",
+      "sql/01_create_demo_schema.sql"
+    ],
+    "apiHandlerFiles": [
+      "src/mcp_server.py",
+      "analytics_client_ui/backend/app/main.py",
+      "analytics_client_ui/backend/app/schemas.py",
+      "analytics_client_ui/backend/tests/test_api.py",
+      "analytics_client_ui/frontend/js/api.js",
+      "analytics_client_ui/frontend/js/app.js",
+      "analytics_client_ui/frontend/js/config.js"
+    ]
+  },
+  "docCoverage": {
+    "groupsWithDocs": 3,
+    "totalGroups": 11,
+    "coverageRatio": 0.2727,
+    "undocumentedGroups": [
+      "scripts",
+      "src",
+      "tests",
+      "pipelines",
+      "evaluation",
+      "sql",
+      ".ua",
+      "semantics"
+    ]
+  },
+  "dependencyDirection": [
+    {
+      "dependent": "tests",
+      "dependsOn": "src",
+      "count": 17,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "scripts",
+      "dependsOn": "src",
+      "count": 11,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "scripts",
+      "dependsOn": "pipelines",
+      "count": 6,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "tests",
+      "dependsOn": "pipelines",
+      "count": 3,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "tests",
+      "dependsOn": "scripts",
+      "count": 3,
+      "reverseCount": 0
+    }
+  ],
+  "fileStats": {
+    "totalFileNodes": 118,
+    "filesPerGroup": {
+      "scripts": 18,
+      "src": 14,
+      "tests": 16,
+      "pipelines": 10,
+      "analytics_client_ui": 19,
+      "root": 4,
+      "evaluation": 19,
+      "sql": 12,
+      ".ua": 2,
+      "prompts": 2,
+      "semantics": 2
+    },
+    "nodeTypeCounts": {
+      "file": 76,
+      "config": 24,
+      "document": 6,
+      "table": 12
+    },
+    "importEdgeCount": 89,
+    "allFileLevelEdgeCount": 130
+  },
+  "fileFanIn": {
+    "file:scripts/ask_direct.py": 0,
+    "file:scripts/run_planner.py": 0,
+    "file:scripts/show_catalog.py": 0,
+    "file:src/agent.py": 4,
+    "file:src/answerer.py": 3,
+    "file:src/config.py": 5,
+    "file:src/mcp_server.py": 1,
+    "file:src/planner.py": 6,
+    "file:src/prompt_loader.py": 3,
+    "file:src/semantic.py": 8,
+    "file:src/tools.py": 4,
+    "file:tests/test_agent.py": 0,
+    "file:tests/test_answerer.py": 0,
+    "file:tests/test_mcp_server.py": 0,
+    "file:tests/test_planner.py": 0,
+    "file:tests/test_prompt_loader.py": 0,
+    "file:tests/test_semantic.py": 0,
+    "file:tests/test_tools.py": 0,
+    "file:pipelines/export_orders.py": 1,
+    "file:pipelines/export_products.py": 1,
+    "file:pipelines/export_sales_items.py": 1,
+    "file:pipelines/export_stores.py": 1,
+    "file:pipelines/refresh_recent_partitions.py": 2,
+    "file:pipelines/source_config.py": 1,
+    "file:pipelines/source_database.py": 9,
+    "file:scripts/check_database.py": 0,
+    "file:scripts/test_connection.py": 0,
+    "file:scripts/test_orders_parquet.py": 0,
+    "file:scripts/test_products_parquet.py": 0,
+    "file:scripts/test_sales_items_parquet.py": 1,
+    "file:tests/test_refresh_recent_partitions.py": 0,
+    "file:tests/test_sales_items_parquet_quick.py": 0,
+    "file:scripts/inspect_schema.py": 0,
+    "file:scripts/run_golden_eval.py": 0,
+    "file:scripts/test_dataset_catalog.py": 0,
+    "file:scripts/test_duckdb_runtime.py": 0,
+    "file:scripts/test_executor.py": 0,
+    "file:src/dataset_catalog.py": 6,
+    "file:src/duckdb_executor.py": 4,
+    "file:src/duckdb_runtime.py": 3,
+    "file:src/duckdb_schema_tools.py": 3,
+    "file:src/duckdb_sql_guard.py": 6,
+    "file:tests/test_duckdb_executor.py": 0,
+    "file:tests/test_duckdb_schema_tools.py": 0,
+    "file:tests/test_duckdb_sql_guard.py": 0,
+    "file:analytics_client_ui/backend/app/__init__.py": 1,
+    "file:analytics_client_ui/backend/app/analytics_client.py": 1,
+    "file:analytics_client_ui/backend/app/config.py": 1,
+    "file:analytics_client_ui/backend/app/main.py": 1,
+    "file:analytics_client_ui/backend/app/schemas.py": 1,
+    "file:analytics_client_ui/backend/tests/test_api.py": 0,
+    "file:analytics_client_ui/frontend/js/api.js": 1,
+    "file:analytics_client_ui/frontend/js/app.js": 0,
+    "file:analytics_client_ui/frontend/js/chart-builder.js": 1,
+    "file:analytics_client_ui/frontend/js/chart-renderer.js": 1,
+    "file:analytics_client_ui/frontend/js/config.js": 1,
+    "file:analytics_client_ui/frontend/js/formatters.js": 3,
+    "config:.env.example": 0,
+    "document:README.md": 0,
+    "document:requirements.txt": 0,
+    "config:evaluation/results/golden_eval_20261111_100353.json": 0,
+    "config:evaluation/results/golden_eval_20261111_100623.json": 0,
+    "config:evaluation/results/golden_eval_20261111_100954.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101014.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101351.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101508.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101819.json": 0,
+    "config:evaluation/results/golden_eval_20261111_102758.json": 0,
+    "config:evaluation/results/golden_eval_20261111_103118.json": 0,
+    "config:evaluation/results/golden_eval_20261111_105623.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110023.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110246.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110511.json": 0,
+    "config:evaluation/results/golden_eval_20261111_111217.json": 0,
+    "config:evaluation/results/golden_eval_20261111_111511.json": 0,
+    "config:evaluation/results/golden_eval_20261111_112105.json": 0,
+    "config:evaluation/results/golden_eval_20261111_113245.json": 0,
+    "config:evaluation/results/golden_eval_20261111_113724.json": 0,
+    "table:sql/00_create_database.sql:00_create_database": 0,
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": 0,
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": 0,
+    "table:sql/03_verify_demo.sql:03_verify_demo": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.stores": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.orders": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.products": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.order_items": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.stores": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.orders": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.products": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.order_items": 0,
+    "file:.ua/.understandignore": 0,
+    "config:.ua/config.json": 0,
+    "document:analytics_client_ui/README.md": 0,
+    "file:analytics_client_ui/__init__.py": 0,
+    "config:analytics_client_ui/backend/.env.example": 0,
+    "file:analytics_client_ui/backend/__init__.py": 0,
+    "document:analytics_client_ui/backend/requirements.txt": 0,
+    "file:analytics_client_ui/frontend/assets/styles.css": 0,
+    "file:analytics_client_ui/frontend/index.html": 0,
+    "config:evaluation/golden_cases.yaml": 0,
+    "file:init_db.py": 0,
+    "file:pipelines/__init__.py": 0,
+    "file:pipelines/refresh_worker.py": 1,
+    "file:pipelines/run_scheduled_refresh.py": 1,
+    "document:prompts/result_answerer.txt": 0,
+    "document:prompts/sql_planner.txt": 0,
+    "file:scripts/seed_demo_data.py": 1,
+    "file:scripts/seed_incremental_orders.py": 1,
+    "file:scripts/test_duckdb.py": 0,
+    "file:scripts/test_mcp_client.py": 0,
+    "file:scripts/test_stores_parquet.py": 0,
+    "config:semantics/dataset_catalog.yaml": 0,
+    "config:semantics/demo_catalog.yaml": 0,
+    "file:src/__init__.py": 0,
+    "file:tests/test_refresh_worker.py": 0,
+    "file:tests/test_scheduled_refresh.py": 0,
+    "file:tests/test_seed_demo_data.py": 0,
+    "file:tests/test_seed_incremental_orders.py": 0
+  },
+  "fileFanOut": {
+    "file:scripts/ask_direct.py": 1,
+    "file:scripts/run_planner.py": 2,
+    "file:scripts/show_catalog.py": 1,
+    "file:src/agent.py": 5,
+    "file:src/answerer.py": 4,
+    "file:src/config.py": 0,
+    "file:src/mcp_server.py": 2,
+    "file:src/planner.py": 4,
+    "file:src/prompt_loader.py": 0,
+    "file:src/semantic.py": 1,
+    "file:src/tools.py": 4,
+    "file:tests/test_agent.py": 4,
+    "file:tests/test_answerer.py": 2,
+    "file:tests/test_mcp_server.py": 1,
+    "file:tests/test_planner.py": 1,
+    "file:tests/test_prompt_loader.py": 1,
+    "file:tests/test_semantic.py": 1,
+    "file:tests/test_tools.py": 2,
+    "file:pipelines/export_orders.py": 1,
+    "file:pipelines/export_products.py": 1,
+    "file:pipelines/export_sales_items.py": 1,
+    "file:pipelines/export_stores.py": 1,
+    "file:pipelines/refresh_recent_partitions.py": 4,
+    "file:pipelines/source_config.py": 0,
+    "file:pipelines/source_database.py": 1,
+    "file:scripts/check_database.py": 1,
+    "file:scripts/test_connection.py": 1,
+    "file:scripts/test_orders_parquet.py": 1,
+    "file:scripts/test_products_parquet.py": 1,
+    "file:scripts/test_sales_items_parquet.py": 2,
+    "file:tests/test_refresh_recent_partitions.py": 1,
+    "file:tests/test_sales_items_parquet_quick.py": 1,
+    "file:scripts/inspect_schema.py": 1,
+    "file:scripts/run_golden_eval.py": 2,
+    "file:scripts/test_dataset_catalog.py": 1,
+    "file:scripts/test_duckdb_runtime.py": 2,
+    "file:scripts/test_executor.py": 1,
+    "file:src/dataset_catalog.py": 0,
+    "file:src/duckdb_executor.py": 3,
+    "file:src/duckdb_runtime.py": 1,
+    "file:src/duckdb_schema_tools.py": 3,
+    "file:src/duckdb_sql_guard.py": 1,
+    "file:tests/test_duckdb_executor.py": 3,
+    "file:tests/test_duckdb_schema_tools.py": 1,
+    "file:tests/test_duckdb_sql_guard.py": 1,
+    "file:analytics_client_ui/backend/app/__init__.py": 0,
+    "file:analytics_client_ui/backend/app/analytics_client.py": 0,
+    "file:analytics_client_ui/backend/app/config.py": 0,
+    "file:analytics_client_ui/backend/app/main.py": 3,
+    "file:analytics_client_ui/backend/app/schemas.py": 0,
+    "file:analytics_client_ui/backend/tests/test_api.py": 2,
+    "file:analytics_client_ui/frontend/js/api.js": 1,
+    "file:analytics_client_ui/frontend/js/app.js": 3,
+    "file:analytics_client_ui/frontend/js/chart-builder.js": 1,
+    "file:analytics_client_ui/frontend/js/chart-renderer.js": 2,
+    "file:analytics_client_ui/frontend/js/config.js": 0,
+    "file:analytics_client_ui/frontend/js/formatters.js": 0,
+    "config:.env.example": 0,
+    "document:README.md": 0,
+    "document:requirements.txt": 0,
+    "config:evaluation/results/golden_eval_20261111_100353.json": 0,
+    "config:evaluation/results/golden_eval_20261111_100623.json": 0,
+    "config:evaluation/results/golden_eval_20261111_100954.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101014.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101351.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101508.json": 0,
+    "config:evaluation/results/golden_eval_20261111_101819.json": 0,
+    "config:evaluation/results/golden_eval_20261111_102758.json": 0,
+    "config:evaluation/results/golden_eval_20261111_103118.json": 0,
+    "config:evaluation/results/golden_eval_20261111_105623.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110023.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110246.json": 0,
+    "config:evaluation/results/golden_eval_20261111_110511.json": 0,
+    "config:evaluation/results/golden_eval_20261111_111217.json": 0,
+    "config:evaluation/results/golden_eval_20261111_111511.json": 0,
+    "config:evaluation/results/golden_eval_20261111_112105.json": 0,
+    "config:evaluation/results/golden_eval_20261111_113245.json": 0,
+    "config:evaluation/results/golden_eval_20261111_113724.json": 0,
+    "table:sql/00_create_database.sql:00_create_database": 0,
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": 0,
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": 0,
+    "table:sql/03_verify_demo.sql:03_verify_demo": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.stores": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.orders": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.products": 0,
+    "table:sql/01_create_demo_schema.sql:demo_raw.order_items": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.stores": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.orders": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.products": 0,
+    "table:sql/01_create_demo_schema.sql:analytics.order_items": 0,
+    "file:.ua/.understandignore": 0,
+    "config:.ua/config.json": 0,
+    "document:analytics_client_ui/README.md": 0,
+    "file:analytics_client_ui/__init__.py": 0,
+    "config:analytics_client_ui/backend/.env.example": 0,
+    "file:analytics_client_ui/backend/__init__.py": 0,
+    "document:analytics_client_ui/backend/requirements.txt": 0,
+    "file:analytics_client_ui/frontend/assets/styles.css": 0,
+    "file:analytics_client_ui/frontend/index.html": 0,
+    "config:evaluation/golden_cases.yaml": 0,
+    "file:init_db.py": 0,
+    "file:pipelines/__init__.py": 0,
+    "file:pipelines/refresh_worker.py": 0,
+    "file:pipelines/run_scheduled_refresh.py": 0,
+    "document:prompts/result_answerer.txt": 0,
+    "document:prompts/sql_planner.txt": 0,
+    "file:scripts/seed_demo_data.py": 0,
+    "file:scripts/seed_incremental_orders.py": 0,
+    "file:scripts/test_duckdb.py": 0,
+    "file:scripts/test_mcp_client.py": 0,
+    "file:scripts/test_stores_parquet.py": 0,
+    "config:semantics/dataset_catalog.yaml": 0,
+    "config:semantics/demo_catalog.yaml": 0,
+    "file:src/__init__.py": 0,
+    "file:tests/test_refresh_worker.py": 1,
+    "file:tests/test_scheduled_refresh.py": 1,
+    "file:tests/test_seed_demo_data.py": 1,
+    "file:tests/test_seed_incremental_orders.py": 1
+  }
+}

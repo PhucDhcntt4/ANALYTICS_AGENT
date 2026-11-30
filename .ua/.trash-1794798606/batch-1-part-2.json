@@ -1,0 +1,1453 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/mcp_server.py",
+      "type": "file",
+      "name": "mcp_server.py",
+      "filePath": "src/mcp_server.py",
+      "summary": "Công bố Analytics Agent dưới dạng MCP tool và khởi chạy FastMCP server qua giao tiếp stdio.",
+      "tags": [
+        "entry-point",
+        "mcp-server",
+        "api-handler",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mcp_server.py:ask_analytics_tool",
+      "type": "function",
+      "name": "ask_analytics_tool",
+      "filePath": "src/mcp_server.py",
+      "lineRange": [
+        30,
+        33
+      ],
+      "summary": "Điều phối nghiệp vụ ask analytics tool và trả kết quả có cấu trúc cho thành phần gọi.",
+      "tags": [
+        "service",
+        "orchestration",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mcp_server.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src/mcp_server.py",
+      "lineRange": [
+        36,
+        52
+      ],
+      "summary": "Điều phối entry point dòng lệnh của mcp_server.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/planner.py",
+      "type": "file",
+      "name": "planner.py",
+      "filePath": "src/planner.py",
+      "summary": "Dùng Gemini sinh SQLPlan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ.",
+      "tags": [
+        "service",
+        "sql-planning",
+        "gemini",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/planner.py:build_dimension_values",
+      "type": "function",
+      "name": "build_dimension_values",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        52,
+        68
+      ],
+      "summary": "Tạo dimension values theo cấu hình và metadata đã được xác thực.",
+      "tags": [
+        "factory",
+        "construction",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:build_planner_metadata",
+      "type": "function",
+      "name": "build_planner_metadata",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        71,
+        83
+      ],
+      "summary": "Tạo planner metadata theo cấu hình và metadata đã được xác thực.",
+      "tags": [
+        "factory",
+        "construction",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_validate_plan_consistency",
+      "type": "function",
+      "name": "_validate_plan_consistency",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        86,
+        103
+      ],
+      "summary": "Xác thực plan consistency và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_needs_year_clarification",
+      "type": "function",
+      "name": "_needs_year_clarification",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        117,
+        128
+      ],
+      "summary": "Đóng gói logic needs year clarification phục vụ dùng gemini sinh sqlplan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_requested_months",
+      "type": "function",
+      "name": "_requested_months",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        131,
+        151
+      ],
+      "summary": "Tính toán requested months theo quy tắc thời gian của pipeline.",
+      "tags": [
+        "date-time",
+        "utility",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_parameter_month",
+      "type": "function",
+      "name": "_parameter_month",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        154,
+        163
+      ],
+      "summary": "Tính toán parameter month theo quy tắc thời gian của pipeline.",
+      "tags": [
+        "date-time",
+        "utility",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_validate_explicit_month_coverage",
+      "type": "function",
+      "name": "_validate_explicit_month_coverage",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        166,
+        191
+      ],
+      "summary": "Xác thực explicit month coverage và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:_planner_instructions",
+      "type": "function",
+      "name": "_planner_instructions",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        194,
+        200
+      ],
+      "summary": "Đóng gói logic planner instructions phục vụ dùng gemini sinh sqlplan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/planner.py:plan_sql",
+      "type": "function",
+      "name": "plan_sql",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        203,
+        278
+      ],
+      "summary": "Điều phối nghiệp vụ plan sql và trả kết quả có cấu trúc cho thành phần gọi.",
+      "tags": [
+        "service",
+        "orchestration",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/planner.py:SQLParameter",
+      "type": "class",
+      "name": "SQLParameter",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        27,
+        39
+      ],
+      "summary": "Mô hình dữ liệu có kiểu cho SQLParameter được trao đổi trong luồng lập kế hoạch SQL.",
+      "tags": [
+        "data-model",
+        "validation",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/planner.py:SQLPlan",
+      "type": "class",
+      "name": "SQLPlan",
+      "filePath": "src/planner.py",
+      "lineRange": [
+        42,
+        49
+      ],
+      "summary": "Mô hình dữ liệu có kiểu cho SQLPlan được trao đổi trong luồng lập kế hoạch SQL.",
+      "tags": [
+        "data-model",
+        "validation",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/prompt_loader.py",
+      "type": "file",
+      "name": "prompt_loader.py",
+      "filePath": "src/prompt_loader.py",
+      "summary": "Nạp template prompt từ thư mục được phép, chặn path traversal và render nội dung với biến bắt buộc.",
+      "tags": [
+        "utility",
+        "prompt-management",
+        "security",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/prompt_loader.py:load_prompt",
+      "type": "function",
+      "name": "load_prompt",
+      "filePath": "src/prompt_loader.py",
+      "lineRange": [
+        17,
+        29
+      ],
+      "summary": "Đọc hoặc tổng hợp prompt phục vụ nạp template prompt từ thư mục được phép, chặn path traversal và render nội dung với biến bắt buộc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/prompt_loader.py:render_prompt",
+      "type": "function",
+      "name": "render_prompt",
+      "filePath": "src/prompt_loader.py",
+      "lineRange": [
+        32,
+        34
+      ],
+      "summary": "Đóng gói logic render prompt phục vụ nạp template prompt từ thư mục được phép, chặn path traversal và render nội dung với biến bắt buộc.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/semantic.py",
+      "type": "file",
+      "name": "semantic.py",
+      "filePath": "src/semantic.py",
+      "summary": "Tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "semantic-catalog",
+        "validation",
+        "configuration",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/semantic.py:_mapping",
+      "type": "function",
+      "name": "_mapping",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        24,
+        27
+      ],
+      "summary": "Đóng gói logic mapping phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:_non_empty_text",
+      "type": "function",
+      "name": "_non_empty_text",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        30,
+        33
+      ],
+      "summary": "Đóng gói logic non empty text phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:_split_column_reference",
+      "type": "function",
+      "name": "_split_column_reference",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        36,
+        41
+      ],
+      "summary": "Đóng gói logic split column reference phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:validate_catalog",
+      "type": "function",
+      "name": "validate_catalog",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        44,
+        141
+      ],
+      "summary": "Xác thực catalog và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/semantic.py:_load_catalog_cached",
+      "type": "function",
+      "name": "_load_catalog_cached",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        145,
+        153
+      ],
+      "summary": "Đóng gói logic load catalog cached phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:load_catalog",
+      "type": "function",
+      "name": "load_catalog",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        156,
+        158
+      ],
+      "summary": "Đọc hoặc tổng hợp catalog phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:catalog",
+      "type": "function",
+      "name": "catalog",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        161,
+        163
+      ],
+      "summary": "Đóng gói logic catalog phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:table_spec",
+      "type": "function",
+      "name": "table_spec",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        166,
+        170
+      ],
+      "summary": "Đóng gói logic table spec phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/semantic.py:metric_spec",
+      "type": "function",
+      "name": "metric_spec",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        173,
+        177
+      ],
+      "summary": "Đóng gói logic metric spec phục vụ tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/semantic.py:CatalogError",
+      "type": "class",
+      "name": "CatalogError",
+      "filePath": "src/semantic.py",
+      "lineRange": [
+        20,
+        21
+      ],
+      "summary": "Ngoại lệ miền biểu diễn lỗi được phát hiện bởi semantic.py.",
+      "tags": [
+        "error-handling",
+        "validation",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/tools.py",
+      "type": "file",
+      "name": "tools.py",
+      "filePath": "src/tools.py",
+      "summary": "Cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra SQL và thực thi truy vấn DuckDB chỉ đọc.",
+      "tags": [
+        "service",
+        "analytics-tools",
+        "duckdb",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/tools.py:list_tables",
+      "type": "function",
+      "name": "list_tables",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        13,
+        35
+      ],
+      "summary": "Đọc hoặc tổng hợp tables phục vụ cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra sql và thực thi truy vấn duckdb chỉ đọc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:describe_table",
+      "type": "function",
+      "name": "describe_table",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        38,
+        41
+      ],
+      "summary": "Đọc hoặc tổng hợp table phục vụ cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra sql và thực thi truy vấn duckdb chỉ đọc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:get_relationships",
+      "type": "function",
+      "name": "get_relationships",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        44,
+        52
+      ],
+      "summary": "Đọc hoặc tổng hợp relationships phục vụ cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra sql và thực thi truy vấn duckdb chỉ đọc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:get_business_metrics",
+      "type": "function",
+      "name": "get_business_metrics",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        55,
+        87
+      ],
+      "summary": "Đọc hoặc tổng hợp business metrics phục vụ cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra sql và thực thi truy vấn duckdb chỉ đọc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:get_distinct_values",
+      "type": "function",
+      "name": "get_distinct_values",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        90,
+        135
+      ],
+      "summary": "Đọc hoặc tổng hợp distinct values phục vụ cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra sql và thực thi truy vấn duckdb chỉ đọc.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:validate_sql",
+      "type": "function",
+      "name": "validate_sql",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        138,
+        154
+      ],
+      "summary": "Xác thực sql và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/tools.py:execute_readonly_sql",
+      "type": "function",
+      "name": "execute_readonly_sql",
+      "filePath": "src/tools.py",
+      "lineRange": [
+        157,
+        168
+      ],
+      "summary": "Điều phối nghiệp vụ execute readonly sql và trả kết quả có cấu trúc cho thành phần gọi.",
+      "tags": [
+        "service",
+        "orchestration",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_agent.py",
+      "type": "file",
+      "name": "test_agent.py",
+      "filePath": "tests/test_agent.py",
+      "summary": "Kiểm thử luồng điều phối của agent ở các nhánh thành công, làm rõ, dữ liệu rỗng, câu hỏi không hợp lệ, SQL bị từ chối và lỗi answerer.",
+      "tags": [
+        "test",
+        "orchestration",
+        "error-handling",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_agent.py:sql_plan",
+      "type": "function",
+      "name": "sql_plan",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        9,
+        40
+      ],
+      "summary": "Đóng gói logic sql plan phục vụ kiểm thử luồng điều phối của agent ở các nhánh thành công, làm rõ, dữ liệu rỗng, câu hỏi không hợp lệ, sql bị từ chối và lỗi answerer.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_executes_sql_plan",
+      "type": "function",
+      "name": "test_agent_executes_sql_plan",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        43,
+        108
+      ],
+      "summary": "Kiểm thử trường hợp agent executes sql plan trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_returns_clarification",
+      "type": "function",
+      "name": "test_agent_returns_clarification",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        111,
+        135
+      ],
+      "summary": "Kiểm thử trường hợp agent returns clarification trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_does_not_treat_no_rows_as_zero",
+      "type": "function",
+      "name": "test_agent_does_not_treat_no_rows_as_zero",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        138,
+        161
+      ],
+      "summary": "Kiểm thử trường hợp agent does not treat no rows as zero trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_rejects_invalid_question",
+      "type": "function",
+      "name": "test_agent_rejects_invalid_question",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        164,
+        168
+      ],
+      "summary": "Kiểm thử trường hợp agent rejects invalid question trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_exposes_safe_sql_guard_rejection",
+      "type": "function",
+      "name": "test_agent_exposes_safe_sql_guard_rejection",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        171,
+        187
+      ],
+      "summary": "Kiểm thử trường hợp agent exposes safe sql guard rejection trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_agent.py:test_agent_returns_partial_when_answerer_fails",
+      "type": "function",
+      "name": "test_agent_returns_partial_when_answerer_fails",
+      "filePath": "tests/test_agent.py",
+      "lineRange": [
+        190,
+        214
+      ],
+      "summary": "Kiểm thử trường hợp agent returns partial when answerer fails trong phạm vi của test_agent.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "function:src/mcp_server.py:ask_analytics_tool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "function:src/mcp_server.py:ask_analytics_tool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "function:src/mcp_server.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "function:src/mcp_server.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:build_dimension_values",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:build_dimension_values",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:build_planner_metadata",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:build_planner_metadata",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_validate_plan_consistency",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_validate_plan_consistency",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_needs_year_clarification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_needs_year_clarification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_requested_months",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_requested_months",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_parameter_month",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_parameter_month",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_validate_explicit_month_coverage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_validate_explicit_month_coverage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_planner_instructions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:_planner_instructions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:plan_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "function:src/planner.py:plan_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "class:src/planner.py:SQLParameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "class:src/planner.py:SQLParameter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "class:src/planner.py:SQLPlan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "class:src/planner.py:SQLPlan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/prompt_loader.py",
+      "target": "function:src/prompt_loader.py:load_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/prompt_loader.py",
+      "target": "function:src/prompt_loader.py:load_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/prompt_loader.py",
+      "target": "function:src/prompt_loader.py:render_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/prompt_loader.py",
+      "target": "function:src/prompt_loader.py:render_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_mapping",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_mapping",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_non_empty_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_non_empty_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_split_column_reference",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_split_column_reference",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:validate_catalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:validate_catalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_load_catalog_cached",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:_load_catalog_cached",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:load_catalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:load_catalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:catalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:catalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:table_spec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:table_spec",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:metric_spec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "function:src/semantic.py:metric_spec",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "class:src/semantic.py:CatalogError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "class:src/semantic.py:CatalogError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:list_tables",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:list_tables",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:describe_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:describe_table",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_relationships",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_relationships",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_business_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_business_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_distinct_values",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:get_distinct_values",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:validate_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:validate_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:execute_readonly_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "function:src/tools.py:execute_readonly_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:sql_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:sql_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_executes_sql_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_executes_sql_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_returns_clarification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_returns_clarification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_does_not_treat_no_rows_as_zero",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_does_not_treat_no_rows_as_zero",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_rejects_invalid_question",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_rejects_invalid_question",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_exposes_safe_sql_guard_rejection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_exposes_safe_sql_guard_rejection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_returns_partial_when_answerer_fails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "function:tests/test_agent.py:test_agent_returns_partial_when_answerer_fails",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/agent.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/answerer.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/planner.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/tools.py:list_tables",
+      "target": "function:src/duckdb_schema_tools.py:list_duckdb_views",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/tools.py:describe_table",
+      "target": "function:src/duckdb_schema_tools.py:describe_duckdb_view",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/tools.py:validate_sql",
+      "target": "function:src/duckdb_sql_guard.py:check_duckdb_sql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

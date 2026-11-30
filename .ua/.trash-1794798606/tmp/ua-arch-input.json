@@ -1,0 +1,3207 @@
+{
+  "fileNodes": [
+    {
+      "id": "file:scripts/ask_direct.py",
+      "type": "file",
+      "name": "ask_direct.py",
+      "filePath": "scripts/ask_direct.py",
+      "summary": "CLI tối giản để gửi trực tiếp một câu hỏi phân tích vào Analytics Agent và in kết quả có cấu trúc.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "analytics-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/run_planner.py",
+      "type": "file",
+      "name": "run_planner.py",
+      "filePath": "scripts/run_planner.py",
+      "summary": "CLI thử nghiệm riêng bước lập kế hoạch SQL, hiển thị plan cùng metadata nghiệp vụ mà planner tạo ra.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "sql-planning"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/show_catalog.py",
+      "type": "file",
+      "name": "show_catalog.py",
+      "filePath": "scripts/show_catalog.py",
+      "summary": "Tiện ích dòng lệnh tải và hiển thị semantic catalog đã được xác thực để kiểm tra nhanh cấu hình nghiệp vụ.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "semantic-catalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/agent.py",
+      "type": "file",
+      "name": "agent.py",
+      "filePath": "src/agent.py",
+      "summary": "Điều phối toàn bộ luồng Analytics Agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ SQL, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về.",
+      "tags": [
+        "service",
+        "orchestration",
+        "analytics-agent",
+        "validation",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/answerer.py",
+      "type": "file",
+      "name": "answerer.py",
+      "filePath": "src/answerer.py",
+      "summary": "Chuyển kế hoạch và dữ liệu truy vấn thành câu trả lời phân tích có cấu trúc bằng Gemini, với các ràng buộc chống suy diễn khi dữ liệu rỗng hoặc quá lớn.",
+      "tags": [
+        "service",
+        "gemini",
+        "serialization",
+        "validation",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "src/config.py",
+      "summary": "Định nghĩa và nạp cấu hình runtime từ biến môi trường, gồm khóa Gemini, đường dẫn catalog, giới hạn dòng và timeout an toàn.",
+      "tags": [
+        "configuration",
+        "environment",
+        "validation",
+        "runtime"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/mcp_server.py",
+      "type": "file",
+      "name": "mcp_server.py",
+      "filePath": "src/mcp_server.py",
+      "summary": "Công bố Analytics Agent dưới dạng MCP tool và khởi chạy FastMCP server qua giao tiếp stdio.",
+      "tags": [
+        "entry-point",
+        "mcp-server",
+        "api-handler",
+        "service",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/planner.py",
+      "type": "file",
+      "name": "planner.py",
+      "filePath": "src/planner.py",
+      "summary": "Dùng Gemini sinh SQLPlan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ.",
+      "tags": [
+        "service",
+        "sql-planning",
+        "gemini",
+        "validation",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/prompt_loader.py",
+      "type": "file",
+      "name": "prompt_loader.py",
+      "filePath": "src/prompt_loader.py",
+      "summary": "Nạp template prompt từ thư mục được phép, chặn path traversal và render nội dung với biến bắt buộc.",
+      "tags": [
+        "utility",
+        "prompt-management",
+        "security",
+        "validation",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/semantic.py",
+      "type": "file",
+      "name": "semantic.py",
+      "filePath": "src/semantic.py",
+      "summary": "Tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools.",
+      "tags": [
+        "semantic-catalog",
+        "validation",
+        "configuration",
+        "cache",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/tools.py",
+      "type": "file",
+      "name": "tools.py",
+      "filePath": "src/tools.py",
+      "summary": "Cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra SQL và thực thi truy vấn DuckDB chỉ đọc.",
+      "tags": [
+        "service",
+        "analytics-tools",
+        "duckdb",
+        "validation",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_agent.py",
+      "type": "file",
+      "name": "test_agent.py",
+      "filePath": "tests/test_agent.py",
+      "summary": "Kiểm thử luồng điều phối của agent ở các nhánh thành công, làm rõ, dữ liệu rỗng, câu hỏi không hợp lệ, SQL bị từ chối và lỗi answerer.",
+      "tags": [
+        "test",
+        "orchestration",
+        "error-handling",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_answerer.py",
+      "type": "file",
+      "name": "test_answerer.py",
+      "filePath": "tests/test_answerer.py",
+      "summary": "Kiểm thử answerer với Gemini giả lập, bao quát kết quả có cấu trúc và các trường hợp dữ liệu rỗng, quá lớn hoặc phản hồi thiếu trường.",
+      "tags": [
+        "test",
+        "gemini",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_mcp_server.py",
+      "type": "file",
+      "name": "test_mcp_server.py",
+      "filePath": "tests/test_mcp_server.py",
+      "summary": "Xác minh MCP server công bố đúng analytics tool và chuyển tiếp lời gọi đến agent.",
+      "tags": [
+        "test",
+        "mcp-server",
+        "integration",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_planner.py",
+      "type": "file",
+      "name": "test_planner.py",
+      "filePath": "tests/test_planner.py",
+      "summary": "Kiểm thử planner sinh SQLPlan, tải dimension values, yêu cầu làm rõ thời gian và từ chối tham số hoặc phản hồi Gemini không nhất quán.",
+      "tags": [
+        "test",
+        "sql-planning",
+        "gemini",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_prompt_loader.py",
+      "type": "file",
+      "name": "test_prompt_loader.py",
+      "filePath": "tests/test_prompt_loader.py",
+      "summary": "Kiểm thử việc nạp và render prompt, bao gồm thiếu biến template và phòng vệ path traversal.",
+      "tags": [
+        "test",
+        "prompt-management",
+        "security",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_semantic.py",
+      "type": "file",
+      "name": "test_semantic.py",
+      "filePath": "tests/test_semantic.py",
+      "summary": "Xác minh semantic catalog demo mô tả chính xác metric doanh thu, tăng trưởng, đóng góp, trạng thái đơn và từ chối quan hệ sai.",
+      "tags": [
+        "test",
+        "semantic-catalog",
+        "business-metrics",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_tools.py",
+      "type": "file",
+      "name": "test_tools.py",
+      "filePath": "tests/test_tools.py",
+      "summary": "Kiểm thử các analytics tools truy xuất schema, metric, quan hệ, distinct values và kiểm tra SQL.",
+      "tags": [
+        "test",
+        "analytics-tools",
+        "duckdb",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:pipelines/export_orders.py",
+      "type": "file",
+      "name": "export_orders.py",
+      "filePath": "pipelines/export_orders.py",
+      "summary": "Pipeline xuất đơn hàng từ PostgreSQL sang Parquet phân vùng theo tháng, kèm kiểm tra dữ liệu, thống kê phân vùng, ghi nguyên tử và manifest.",
+      "tags": [
+        "data-pipeline",
+        "postgresql",
+        "parquet",
+        "export"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pipelines/export_products.py",
+      "type": "file",
+      "name": "export_products.py",
+      "filePath": "pipelines/export_products.py",
+      "summary": "Pipeline xuất dimension sản phẩm sang Parquet, xác thực bản ghi và file đầu ra rồi cập nhật manifest thống kê danh mục.",
+      "tags": [
+        "data-pipeline",
+        "postgresql",
+        "parquet",
+        "dimension"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pipelines/export_sales_items.py",
+      "type": "file",
+      "name": "export_sales_items.py",
+      "filePath": "pipelines/export_sales_items.py",
+      "summary": "Pipeline xuất chi tiết bán hàng từ PostgreSQL sang Parquet theo tháng, kiểm tra tính hợp lệ và ghi thống kê cùng manifest để phục vụ phân tích.",
+      "tags": [
+        "data-pipeline",
+        "postgresql",
+        "parquet",
+        "fact-table"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pipelines/export_stores.py",
+      "type": "file",
+      "name": "export_stores.py",
+      "filePath": "pipelines/export_stores.py",
+      "summary": "Pipeline xuất dimension cửa hàng sang Parquet với xác thực khóa, schema Arrow và kiểm tra lại file đã ghi.",
+      "tags": [
+        "data-pipeline",
+        "postgresql",
+        "parquet",
+        "dimension"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:pipelines/refresh_recent_partitions.py",
+      "type": "file",
+      "name": "refresh_recent_partitions.py",
+      "filePath": "pipelines/refresh_recent_partitions.py",
+      "summary": "Điều phối refresh các phân vùng gần đây cho orders và sales_items, dùng khóa chống chạy đồng thời và cập nhật dimension trước fact để giữ toàn vẹn tham chiếu.",
+      "tags": [
+        "data-pipeline",
+        "incremental-refresh",
+        "orchestration",
+        "locking",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pipelines/source_config.py",
+      "type": "file",
+      "name": "source_config.py",
+      "filePath": "pipelines/source_config.py",
+      "summary": "Định nghĩa cấu hình kết nối PostgreSQL nguồn và nạp DSN bắt buộc từ môi trường.",
+      "tags": [
+        "configuration",
+        "postgresql",
+        "environment",
+        "data-pipeline"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:pipelines/source_database.py",
+      "type": "file",
+      "name": "source_database.py",
+      "filePath": "pipelines/source_database.py",
+      "summary": "Khởi tạo SQLAlchemy engine cho cơ sở dữ liệu nguồn và cung cấp phép kiểm tra kết nối dùng chung cho các pipeline.",
+      "tags": [
+        "database",
+        "sqlalchemy",
+        "postgresql",
+        "connection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/check_database.py",
+      "type": "file",
+      "name": "check_database.py",
+      "filePath": "scripts/check_database.py",
+      "summary": "CLI chẩn đoán kết nối và khảo sát các bảng chính trong PostgreSQL nguồn trước khi chạy pipeline xuất dữ liệu.",
+      "tags": [
+        "entry-point",
+        "database",
+        "diagnostics",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_connection.py",
+      "type": "file",
+      "name": "test_connection.py",
+      "filePath": "scripts/test_connection.py",
+      "summary": "Kiểm tra nhanh khả năng kết nối PostgreSQL nguồn và trả mã lỗi phù hợp cho thao tác vận hành.",
+      "tags": [
+        "entry-point",
+        "database",
+        "health-check",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_orders_parquet.py",
+      "type": "file",
+      "name": "test_orders_parquet.py",
+      "filePath": "scripts/test_orders_parquet.py",
+      "summary": "Đối soát số liệu và metric orders giữa PostgreSQL và Parquet để phát hiện sai lệch sau export.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test_products_parquet.py",
+      "type": "file",
+      "name": "test_products_parquet.py",
+      "filePath": "scripts/test_products_parquet.py",
+      "summary": "Đối soát dimension products giữa PostgreSQL, Parquet và manifest, bao gồm số dòng và phân bố danh mục.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test_sales_items_parquet.py",
+      "type": "file",
+      "name": "test_sales_items_parquet.py",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "summary": "Bộ kiểm tra toàn diện cho sales_items Parquet: so sánh dòng và metric với PostgreSQL, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "referential-integrity"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_refresh_recent_partitions.py",
+      "type": "file",
+      "name": "test_refresh_recent_partitions.py",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "summary": "Kiểm thử phép tính tháng, hợp nhất thống kê phân vùng, thứ tự refresh và cơ chế khóa của pipeline incremental refresh.",
+      "tags": [
+        "test",
+        "incremental-refresh",
+        "locking",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_sales_items_parquet_quick.py",
+      "type": "file",
+      "name": "test_sales_items_parquet_quick.py",
+      "filePath": "tests/test_sales_items_parquet_quick.py",
+      "summary": "Kiểm thử nhanh lựa chọn khoảng tháng gần đây và validation tham số months_back cho công cụ đối soát sales_items.",
+      "tags": [
+        "test",
+        "date-time",
+        "data-quality",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/inspect_schema.py",
+      "type": "file",
+      "name": "inspect_schema.py",
+      "filePath": "scripts/inspect_schema.py",
+      "summary": "CLI liệt kê các DuckDB view phân tích và in mô tả cột, kiểu dữ liệu cùng metadata nghiệp vụ của từng view.",
+      "tags": [
+        "entry-point",
+        "duckdb",
+        "schema-inspection",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/run_golden_eval.py",
+      "type": "file",
+      "name": "run_golden_eval.py",
+      "filePath": "scripts/run_golden_eval.py",
+      "summary": "Chạy bộ golden evaluation, gọi Analytics Agent cho từng case rồi so sánh kết quả với truy vấn tham chiếu theo tolerance số học.",
+      "tags": [
+        "evaluation",
+        "analytics-agent",
+        "regression-test",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/test_dataset_catalog.py",
+      "type": "file",
+      "name": "test_dataset_catalog.py",
+      "filePath": "scripts/test_dataset_catalog.py",
+      "summary": "Kiểm tra tích hợp dataset catalog, manifest và đường dẫn Parquet trước khi khởi tạo DuckDB runtime.",
+      "tags": [
+        "data-quality",
+        "dataset-catalog",
+        "validation",
+        "integration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test_duckdb_runtime.py",
+      "type": "file",
+      "name": "test_duckdb_runtime.py",
+      "filePath": "scripts/test_duckdb_runtime.py",
+      "summary": "Kiểm tra DuckDB runtime tạo đúng view, quan hệ và số dòng, đồng thời xác minh khóa cấu hình cùng hạn chế truy cập ngoài.",
+      "tags": [
+        "duckdb",
+        "runtime",
+        "security",
+        "integration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/test_executor.py",
+      "type": "file",
+      "name": "test_executor.py",
+      "filePath": "scripts/test_executor.py",
+      "summary": "CLI smoke test cho DuckDB executor bằng một truy vấn có tham số và hiển thị kết quả chuẩn hóa.",
+      "tags": [
+        "entry-point",
+        "duckdb",
+        "smoke-test",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/dataset_catalog.py",
+      "type": "file",
+      "name": "dataset_catalog.py",
+      "filePath": "src/dataset_catalog.py",
+      "summary": "Nạp và xác thực catalog dataset Parquet, bảo vệ đường dẫn trong data lake, kiểm tra manifest, schema cột và quan hệ giữa dataset.",
+      "tags": [
+        "dataset-catalog",
+        "validation",
+        "parquet",
+        "security",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/duckdb_executor.py",
+      "type": "file",
+      "name": "duckdb_executor.py",
+      "filePath": "src/duckdb_executor.py",
+      "summary": "Thực thi SQL DuckDB đã được kiểm tra với tham số ràng buộc, giới hạn dòng và chuyển đổi kiểu kết quả sang biểu diễn JSON an toàn.",
+      "tags": [
+        "duckdb",
+        "query-execution",
+        "validation",
+        "serialization",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/duckdb_runtime.py",
+      "type": "file",
+      "name": "duckdb_runtime.py",
+      "filePath": "src/duckdb_runtime.py",
+      "summary": "Tạo kết nối DuckDB chỉ đọc theo catalog và dựng các view trên Parquet với cấu hình an toàn, schema phân tích cố định và context manager quản lý vòng đời.",
+      "tags": [
+        "duckdb",
+        "runtime",
+        "parquet",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/duckdb_schema_tools.py",
+      "type": "file",
+      "name": "duckdb_schema_tools.py",
+      "filePath": "src/duckdb_schema_tools.py",
+      "summary": "Cung cấp API liệt kê và mô tả DuckDB view, kết hợp schema runtime với semantic catalog để trả metadata cột và metric.",
+      "tags": [
+        "duckdb",
+        "schema-inspection",
+        "semantic-catalog",
+        "service",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/duckdb_sql_guard.py",
+      "type": "file",
+      "name": "duckdb_sql_guard.py",
+      "filePath": "src/duckdb_sql_guard.py",
+      "summary": "Phân tích AST SQL để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, CTE, hàm nguy hiểm, SELECT * và quy tắc metric doanh thu.",
+      "tags": [
+        "security",
+        "sql-validation",
+        "duckdb",
+        "ast",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_duckdb_executor.py",
+      "type": "file",
+      "name": "test_duckdb_executor.py",
+      "filePath": "tests/test_duckdb_executor.py",
+      "summary": "Kiểm thử parameter binding, chuẩn hóa kiểu dữ liệu, thực thi truy vấn an toàn, giới hạn dòng và các metric DuckDB quan trọng.",
+      "tags": [
+        "test",
+        "duckdb",
+        "query-execution",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_duckdb_schema_tools.py",
+      "type": "file",
+      "name": "test_duckdb_schema_tools.py",
+      "filePath": "tests/test_duckdb_schema_tools.py",
+      "summary": "Kiểm thử việc liệt kê và mô tả DuckDB view cùng nhánh từ chối view không tồn tại.",
+      "tags": [
+        "test",
+        "duckdb",
+        "schema-inspection",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_duckdb_sql_guard.py",
+      "type": "file",
+      "name": "test_duckdb_sql_guard.py",
+      "filePath": "tests/test_duckdb_sql_guard.py",
+      "summary": "Bộ kiểm thử chính sách SQL guard, bao quát truy vấn hợp lệ, CTE, hàm phân tích và hàng loạt mẫu SQL nguy hiểm hoặc không được duyệt.",
+      "tags": [
+        "test",
+        "sql-validation",
+        "security",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "analytics_client_ui/backend/app/__init__.py",
+      "summary": "Đánh dấu thư mục app là package Python của backend Analytics Client UI.",
+      "tags": [
+        "package-python",
+        "backend",
+        "điểm-vào"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/analytics_client.py",
+      "type": "file",
+      "name": "analytics_client.py",
+      "filePath": "analytics_client_ui/backend/app/analytics_client.py",
+      "summary": "Cung cấp MCP client bất đồng bộ để gọi công cụ ask_analytics qua Streamable HTTP, chuẩn hóa kết quả JSON và chuyển lỗi giao tiếp thành ngoại lệ miền riêng.",
+      "tags": [
+        "mcp-client",
+        "service",
+        "xử-lý-lỗi",
+        "async"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng async context manager lồng nhau để quản lý transport và ClientSession, đồng thời hỗ trợ cả structured_content lẫn nội dung JSON dạng text."
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "analytics_client_ui/backend/app/config.py",
+      "summary": "Nạp biến môi trường cho backend UI, kiểm tra host, port, URL MCP và timeout rồi cung cấp cấu hình bất biến được cache.",
+      "tags": [
+        "cấu-hình",
+        "validation",
+        "biến-môi-trường",
+        "cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "analytics_client_ui/backend/app/main.py",
+      "summary": "Khởi tạo ứng dụng Starlette phục vụ giao diện tĩnh, endpoint kiểm tra sức khỏe và API chat làm proxy đến Analytics MCP Server.",
+      "tags": [
+        "entry-point",
+        "api-handler",
+        "starlette",
+        "mcp-proxy",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/schemas.py",
+      "type": "file",
+      "name": "schemas.py",
+      "filePath": "analytics_client_ui/backend/app/schemas.py",
+      "summary": "Định nghĩa schema Pydantic cho yêu cầu chat, cấm trường dư và giới hạn độ dài câu hỏi.",
+      "tags": [
+        "data-model",
+        "validation",
+        "pydantic",
+        "api-schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/tests/test_api.py",
+      "type": "file",
+      "name": "test_api.py",
+      "filePath": "analytics_client_ui/backend/tests/test_api.py",
+      "summary": "Kiểm thử endpoint health và chat của Starlette backend, gồm luồng proxy MCP thành công và trường hợp câu hỏi quá ngắn.",
+      "tags": [
+        "test",
+        "api",
+        "starlette",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/api.js",
+      "type": "file",
+      "name": "api.js",
+      "filePath": "analytics_client_ui/frontend/js/api.js",
+      "summary": "Cung cấp lớp gọi HTTP dùng chung cho frontend, chuẩn hóa lỗi API và các hàm kiểm tra sức khỏe hoặc gửi câu hỏi phân tích.",
+      "tags": [
+        "api-client",
+        "service",
+        "fetch",
+        "xử-lý-lỗi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/app.js",
+      "type": "file",
+      "name": "app.js",
+      "filePath": "analytics_client_ui/frontend/js/app.js",
+      "summary": "Điều phối toàn bộ giao diện chat phân tích: quản lý lịch sử cục bộ, render tin nhắn/bảng/biểu đồ, gửi câu hỏi, theo dõi thời gian phản hồi và gắn sự kiện UI.",
+      "tags": [
+        "entry-point",
+        "component",
+        "state-management",
+        "event-handler",
+        "analytics-ui"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tổ chức frontend thuần ES module theo các hàm trạng thái và render DOM, không dùng framework giao diện."
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "type": "file",
+      "name": "chart-builder.js",
+      "filePath": "analytics_client_ui/frontend/js/chart-builder.js",
+      "summary": "Suy luận đặc tả biểu đồ từ kết quả truy vấn bằng cách nhận diện dimension, measure, định dạng giá trị và chọn line, bar hoặc doughnut.",
+      "tags": [
+        "data-visualization",
+        "factory",
+        "heuristics",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "type": "file",
+      "name": "chart-renderer.js",
+      "filePath": "analytics_client_ui/frontend/js/chart-renderer.js",
+      "summary": "Chuyển đặc tả biểu đồ thành cấu hình ECharts, dựng một hoặc nhiều panel responsive và quản lý vòng đời các chart instance.",
+      "tags": [
+        "data-visualization",
+        "echarts",
+        "component",
+        "lifecycle"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tạo option ECharts động theo CSS variables và dùng ResizeObserver để giữ biểu đồ đồng bộ với kích thước layout."
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/config.js",
+      "type": "file",
+      "name": "config.js",
+      "filePath": "analytics_client_ui/frontend/js/config.js",
+      "summary": "Xuất URL gốc dùng để ghép các endpoint backend cho API client của frontend.",
+      "tags": [
+        "configuration",
+        "api-client",
+        "constant"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "file",
+      "name": "formatters.js",
+      "filePath": "analytics_client_ui/frontend/js/formatters.js",
+      "summary": "Cung cấp các formatter dùng chung cho tên cột, giá trị bảng phân tích và thời gian phản hồi theo quy ước tiếng Việt.",
+      "tags": [
+        "utility",
+        "formatting",
+        "localization",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Mẫu biến môi trường cho nguồn PostgreSQL, Gemini, semantic catalog, MCP Server và lịch refresh pipeline tự động.",
+      "tags": [
+        "configuration",
+        "biến-môi-trường",
+        "mcp",
+        "data-pipeline"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tách rõ cấu hình runtime truy vấn khỏi nhóm tham số lập lịch, retry và phạm vi dữ liệu của pipeline worker."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan kiến trúc DuckDB Parquet AI Analytics Agent, hướng dẫn cài đặt, xuất dữ liệu, chạy Agent/MCP/UI, kiểm thử và vận hành worker refresh.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "kiến-trúc",
+        "hướng-dẫn-vận-hành"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Khai báo các phụ thuộc Python và dải phiên bản cho Gemini, MCP, DuckDB/Parquet, SQLAlchemy/PostgreSQL, YAML, SQL guard và Pytest trên Python 3.11 trở lên.",
+      "tags": [
+        "dependencies",
+        "python",
+        "build-system",
+        "data-stack"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Mỗi phụ thuộc đều có cận dưới và cận trên để giữ khả năng cập nhật trong cùng thế hệ API mà không khóa tuyệt đối phiên bản."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100353.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100353.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100353.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:03:53.971881+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100623.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100623.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100623.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:06:23.251890+07:00, gồm 7 ca: 5 đạt và 2 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_100954.json",
+      "type": "config",
+      "name": "golden_eval_20261111_100954.json",
+      "filePath": "evaluation/results/golden_eval_20261111_100954.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:09:54.476192+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101014.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101014.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101014.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:10:14.087219+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101351.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101351.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101351.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:13:51.776393+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101508.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101508.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101508.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:15:08.497729+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_101819.json",
+      "type": "config",
+      "name": "golden_eval_20261111_101819.json",
+      "filePath": "evaluation/results/golden_eval_20261111_101819.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:18:19.121994+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_102758.json",
+      "type": "config",
+      "name": "golden_eval_20261111_102758.json",
+      "filePath": "evaluation/results/golden_eval_20261111_102758.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:27:58.580495+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_103118.json",
+      "type": "config",
+      "name": "golden_eval_20261111_103118.json",
+      "filePath": "evaluation/results/golden_eval_20261111_103118.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:31:18.425018+07:00, gồm 7 ca: 7 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_105623.json",
+      "type": "config",
+      "name": "golden_eval_20261111_105623.json",
+      "filePath": "evaluation/results/golden_eval_20261111_105623.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:56:23.680205+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110023.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110023.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110023.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:00:23.207526+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110246.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110246.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110246.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:02:46.056789+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_110511.json",
+      "type": "config",
+      "name": "golden_eval_20261111_110511.json",
+      "filePath": "evaluation/results/golden_eval_20261111_110511.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:05:11.724147+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_111217.json",
+      "type": "config",
+      "name": "golden_eval_20261111_111217.json",
+      "filePath": "evaluation/results/golden_eval_20261111_111217.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:12:17.700584+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_111511.json",
+      "type": "config",
+      "name": "golden_eval_20261111_111511.json",
+      "filePath": "evaluation/results/golden_eval_20261111_111511.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:15:11.723313+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_112105.json",
+      "type": "config",
+      "name": "golden_eval_20261111_112105.json",
+      "filePath": "evaluation/results/golden_eval_20261111_112105.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:21:05.137404+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_113245.json",
+      "type": "config",
+      "name": "golden_eval_20261111_113245.json",
+      "filePath": "evaluation/results/golden_eval_20261111_113245.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:32:45.930480+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "config:evaluation/results/golden_eval_20261111_113724.json",
+      "type": "config",
+      "name": "golden_eval_20261111_113724.json",
+      "filePath": "evaluation/results/golden_eval_20261111_113724.json",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:37:24.518382+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca.",
+      "tags": [
+        "evaluation",
+        "golden-test",
+        "result-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON snapshot dùng cấu trúc generated_at, total, passed, failed và results để lưu một lần đánh giá."
+    },
+    {
+      "id": "table:sql/00_create_database.sql:00_create_database",
+      "type": "table",
+      "name": "00_create_database.sql",
+      "filePath": "sql/00_create_database.sql",
+      "summary": "Tạo cơ sở dữ liệu PostgreSQL analytics_demo với UTF-8 từ template0, dành cho bước khởi tạo do quản trị viên thực hiện.",
+      "tags": [
+        "database",
+        "migration",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "table",
+      "name": "01_create_demo_schema.sql",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Khởi tạo schema nguồn demo_raw, dữ liệu mẫu cửa hàng/đơn hàng/sản phẩm và các view chỉ đọc tương ứng trong schema analytics. Dữ liệu cố ý có đơn nhiều dòng để kiểm thử lỗi nhân đôi doanh thu khi JOIN.",
+      "tags": [
+        "database",
+        "schema-definition",
+        "seed-data",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "type": "table",
+      "name": "02_create_readonly_role.sql",
+      "filePath": "sql/02_create_readonly_role.sql",
+      "summary": "Tạo và siết quyền role ai_analyst: chỉ được đọc schema analytics, không truy cập demo_raw, mặc định transaction chỉ đọc và có timeout ngắn.",
+      "tags": [
+        "database",
+        "security",
+        "access-control"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "type": "table",
+      "name": "03_verify_demo.sql",
+      "filePath": "sql/03_verify_demo.sql",
+      "summary": "Chứa các truy vấn đối soát doanh thu mẫu theo cửa hàng và xác minh role AI không nhận quyền trên schema demo_raw.",
+      "tags": [
+        "database",
+        "validation",
+        "smoke-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "type": "table",
+      "name": "demo_raw.stores",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn danh mục cửa hàng, định danh bằng id và ràng buộc tên cửa hàng duy nhất.",
+      "tags": [
+        "database",
+        "data-model",
+        "store"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "type": "table",
+      "name": "demo_raw.orders",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn đơn hàng liên kết cửa hàng, lưu thời điểm, tổng giá trị và trạng thái paid/cancelled.",
+      "tags": [
+        "database",
+        "data-model",
+        "orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "type": "table",
+      "name": "demo_raw.products",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn danh mục sản phẩm với tên sản phẩm và nhóm danh mục.",
+      "tags": [
+        "database",
+        "data-model",
+        "products"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "type": "table",
+      "name": "demo_raw.order_items",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "Bảng nguồn chi tiết sản phẩm theo đơn hàng, gồm số lượng và đơn giá với các khóa ngoại cần thiết.",
+      "tags": [
+        "database",
+        "data-model",
+        "order-items"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "type": "table",
+      "name": "analytics.stores",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố danh mục cửa hàng từ demo_raw.stores.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "store"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "type": "table",
+      "name": "analytics.orders",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố đơn hàng và các cột KPI cốt lõi từ demo_raw.orders.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.products",
+      "type": "table",
+      "name": "analytics.products",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố danh mục sản phẩm từ demo_raw.products.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "products"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "type": "table",
+      "name": "analytics.order_items",
+      "filePath": "sql/01_create_demo_schema.sql",
+      "summary": "View phân tích chỉ đọc công bố các dòng sản phẩm của đơn hàng từ demo_raw.order_items.",
+      "tags": [
+        "database",
+        "analytics-view",
+        "order-items"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ua/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".ua/.understandignore",
+      "summary": "Quy định các mẫu loại trừ khỏi phân tích Understand Anything, gồm bí mật môi trường, cache kiểm thử và các artifact Parquet/DuckDB dung lượng lớn.",
+      "tags": [
+        "configuration",
+        "analysis-scope",
+        "ignore-rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Cấu hình Understand Anything xuất toàn bộ nội dung mô tả đồ thị bằng tiếng Việt.",
+      "tags": [
+        "configuration",
+        "localization",
+        "knowledge-graph"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:analytics_client_ui/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "analytics_client_ui/README.md",
+      "summary": "Hướng dẫn kiến trúc và cách chạy giao diện chat Analytics Client UI, từ trình duyệt qua backend đến MCP Server và PostgreSQL chỉ đọc.",
+      "tags": [
+        "documentation",
+        "client-ui",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "analytics_client_ui/__init__.py",
+      "summary": "Đánh dấu analytics_client_ui là Python package cho ứng dụng giao diện phân tích.",
+      "tags": [
+        "entry-point",
+        "package",
+        "client-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:analytics_client_ui/backend/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "analytics_client_ui/backend/.env.example",
+      "summary": "Cung cấp cấu hình mẫu host, port, MCP URL và timeout cho backend của Analytics Client UI.",
+      "tags": [
+        "configuration",
+        "environment",
+        "client-backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "analytics_client_ui/backend/__init__.py",
+      "summary": "Đánh dấu thư mục backend của Analytics Client UI là Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "client-backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:analytics_client_ui/backend/requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "analytics_client_ui/backend/requirements.txt",
+      "summary": "Khai báo các phụ thuộc runtime cho backend ASGI: Starlette, Uvicorn, Pydantic, python-dotenv và MCP.",
+      "tags": [
+        "documentation",
+        "dependencies",
+        "asgi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/assets/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "analytics_client_ui/frontend/assets/styles.css",
+      "summary": "Xây dựng hệ thống giao diện chat responsive với design tokens, light/dark mode, history drawer, bảng kết quả và trạng thái tương tác.",
+      "tags": [
+        "component",
+        "responsive-design",
+        "dark-mode",
+        "client-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "analytics_client_ui/frontend/index.html",
+      "summary": "Định nghĩa khung giao diện Analytics AI bằng tiếng Việt gồm lịch sử hội thoại, câu hỏi gợi ý, vùng tin nhắn, composer và bộ biểu tượng SVG; trang nạp ECharts và module app.js.",
+      "tags": [
+        "component",
+        "client-ui",
+        "chat-interface",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:evaluation/golden_cases.yaml",
+      "type": "config",
+      "name": "golden_cases.yaml",
+      "filePath": "evaluation/golden_cases.yaml",
+      "summary": "Đặc tả bộ golden cases đánh giá khả năng lập kế hoạch SQL và trả lời nghiệp vụ, bao phủ KPI, thời gian, trạng thái đơn và các ràng buộc an toàn.",
+      "tags": [
+        "configuration",
+        "evaluation",
+        "golden-test",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:init_db.py",
+      "type": "file",
+      "name": "init_db.py",
+      "filePath": "init_db.py",
+      "summary": "CLI khởi tạo PostgreSQL analytics_demo, thi hành các script schema/quyền, cập nhật biến môi trường và kiểm chứng kết nối chỉ đọc của ai_analyst.",
+      "tags": [
+        "entry-point",
+        "database",
+        "migration",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:pipelines/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "pipelines/__init__.py",
+      "summary": "Đánh dấu thư mục pipelines là Python package cho các tác vụ làm mới dữ liệu.",
+      "tags": [
+        "entry-point",
+        "package",
+        "data-pipeline"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:pipelines/refresh_worker.py",
+      "type": "file",
+      "name": "refresh_worker.py",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Worker lập lịch làm mới dữ liệu với cấu hình môi trường/CLI, khóa tiến trình, retry và cơ chế ngủ đến lần chạy kế tiếp.",
+      "tags": [
+        "service",
+        "scheduler",
+        "data-pipeline",
+        "retry",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pipelines/run_scheduled_refresh.py",
+      "type": "file",
+      "name": "run_scheduled_refresh.py",
+      "filePath": "pipelines/run_scheduled_refresh.py",
+      "summary": "Điều phối các bước refresh theo lịch dưới dạng subprocess, ghi log thời gian chạy và dừng pipeline bằng ngoại lệ có ngữ cảnh khi một bước thất bại.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "data-pipeline",
+        "logging",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:prompts/result_answerer.txt",
+      "type": "document",
+      "name": "result_answerer.txt",
+      "filePath": "prompts/result_answerer.txt",
+      "summary": "System prompt buộc bộ trả lời phân tích chỉ diễn giải rows DuckDB/Parquet, trình bày KPI đúng ngữ nghĩa và chống prompt injection từ dữ liệu.",
+      "tags": [
+        "documentation",
+        "prompt",
+        "analytics",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:prompts/sql_planner.txt",
+      "type": "document",
+      "name": "sql_planner.txt",
+      "filePath": "prompts/sql_planner.txt",
+      "summary": "System prompt chi tiết cho DuckDB SQL planner, giới hạn truy vấn vào analytics views, áp dụng bind parameters, công thức KPI và quy tắc SQL chỉ đọc an toàn.",
+      "tags": [
+        "documentation",
+        "prompt",
+        "sql-planning",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/seed_demo_data.py",
+      "type": "file",
+      "name": "seed_demo_data.py",
+      "filePath": "scripts/seed_demo_data.py",
+      "summary": "CLI sinh dữ liệu demo xác định theo seed cho cửa hàng, sản phẩm, đơn hàng và chi tiết đơn, sau đó chèn theo batch và đối soát số lượng.",
+      "tags": [
+        "entry-point",
+        "seed-data",
+        "database",
+        "data-generator",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/seed_incremental_orders.py",
+      "type": "file",
+      "name": "seed_incremental_orders.py",
+      "filePath": "scripts/seed_incremental_orders.py",
+      "summary": "CLI sinh và nạp các lô đơn hàng tăng dần theo ngày với ID ổn định, tỷ lệ paid cấu hình được và giới hạn thời gian không vượt hiện tại.",
+      "tags": [
+        "entry-point",
+        "seed-data",
+        "incremental-load",
+        "data-generator",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/test_duckdb.py",
+      "type": "file",
+      "name": "test_duckdb.py",
+      "filePath": "scripts/test_duckdb.py",
+      "summary": "Smoke test mở DuckDB, tạo bảng tạm, chèn dữ liệu và kiểm tra truy vấn tổng hợp cơ bản.",
+      "tags": [
+        "test",
+        "duckdb",
+        "smoke-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_mcp_client.py",
+      "type": "file",
+      "name": "test_mcp_client.py",
+      "filePath": "scripts/test_mcp_client.py",
+      "summary": "Client kiểm thử thủ công gọi công cụ analytics qua MCP Streamable HTTP và in phản hồi cho một câu hỏi đầu vào.",
+      "tags": [
+        "test",
+        "mcp",
+        "integration-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test_stores_parquet.py",
+      "type": "file",
+      "name": "test_stores_parquet.py",
+      "filePath": "scripts/test_stores_parquet.py",
+      "summary": "Smoke test đọc stores.parquet bằng DuckDB, đăng ký view analytics.stores và kiểm tra truy vấn danh sách cửa hàng.",
+      "tags": [
+        "test",
+        "duckdb",
+        "parquet",
+        "smoke-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:semantics/dataset_catalog.yaml",
+      "type": "config",
+      "name": "dataset_catalog.yaml",
+      "filePath": "semantics/dataset_catalog.yaml",
+      "summary": "Catalog ngữ nghĩa cho data lake Parquet, khai báo datasets, schema analytics, vị trí dữ liệu và quan hệ join được phép.",
+      "tags": [
+        "configuration",
+        "semantic-layer",
+        "parquet",
+        "data-catalog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:semantics/demo_catalog.yaml",
+      "type": "config",
+      "name": "demo_catalog.yaml",
+      "filePath": "semantics/demo_catalog.yaml",
+      "summary": "Catalog nghiệp vụ cho mô hình demo, mô tả bảng, cột, quan hệ, dimension values và các công thức KPI dùng để lập kế hoạch SQL.",
+      "tags": [
+        "configuration",
+        "semantic-layer",
+        "business-metrics",
+        "data-catalog"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "src/__init__.py",
+      "summary": "Khai báo package src chứa phần triển khai chính của Analytics Agent.",
+      "tags": [
+        "entry-point",
+        "package",
+        "analytics-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_refresh_worker.py",
+      "type": "file",
+      "name": "test_refresh_worker.py",
+      "filePath": "tests/test_refresh_worker.py",
+      "summary": "Bộ kiểm thử Pytest cho parsing lịch chạy, tính lần chạy kế tiếp, retry, CLI override và việc worker gọi đúng scheduled runner.",
+      "tags": [
+        "test",
+        "pytest",
+        "scheduler",
+        "data-pipeline"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_scheduled_refresh.py",
+      "type": "file",
+      "name": "test_scheduled_refresh.py",
+      "filePath": "tests/test_scheduled_refresh.py",
+      "summary": "Kiểm thử danh sách bước refresh và hành vi logging/error của subprocess runner khi bước thành công hoặc thất bại.",
+      "tags": [
+        "test",
+        "pytest",
+        "data-pipeline",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_seed_demo_data.py",
+      "type": "file",
+      "name": "test_seed_demo_data.py",
+      "filePath": "tests/test_seed_demo_data.py",
+      "summary": "Kiểm thử generator dữ liệu demo về số lượng, phạm vi ID, tính xác định, cân bằng tài chính và khoảng thời gian nửa mở.",
+      "tags": [
+        "test",
+        "pytest",
+        "data-pipeline",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_seed_incremental_orders.py",
+      "type": "file",
+      "name": "test_seed_incremental_orders.py",
+      "filePath": "tests/test_seed_incremental_orders.py",
+      "summary": "Kiểm thử logic ngày và generator lô đơn tăng dần về ID, tổng tiền, trạng thái và giới hạn timestamp theo hiện tại.",
+      "tags": [
+        "test",
+        "pytest",
+        "data-pipeline",
+        "validation"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "importEdges": [
+    {
+      "source": "file:scripts/ask_direct.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/show_catalog.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "file:src/mcp_server.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_orders.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_products.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_sales_items.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_stores.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_orders.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_products.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_sales_items.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_stores.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/source_database.py",
+      "target": "file:pipelines/source_config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/check_database.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_connection.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "file:scripts/test_sales_items_parquet.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/inspect_schema.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_golden_eval.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_golden_eval.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_dataset_catalog.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_duckdb_runtime.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_duckdb_runtime.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/analytics_client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/schemas.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/tests/test_api.py",
+      "target": "file:analytics_client_ui/backend/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/tests/test_api.py",
+      "target": "file:analytics_client_ui/backend/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/api.js",
+      "target": "file:analytics_client_ui/frontend/js/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "target": "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "file:pipelines/refresh_worker.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_scheduled_refresh.py",
+      "target": "file:pipelines/run_scheduled_refresh.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_seed_demo_data.py",
+      "target": "file:scripts/seed_demo_data.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_seed_incremental_orders.py",
+      "target": "file:scripts/seed_incremental_orders.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "allEdges": [
+    {
+      "source": "file:scripts/ask_direct.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/show_catalog.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:tests/test_agent.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:tests/test_agent.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:tests/test_agent.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:tests/test_agent.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:tests/test_answerer.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:tests/test_answerer.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "file:src/mcp_server.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp_server.py",
+      "target": "file:tests/test_mcp_server.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/planner.py",
+      "target": "file:tests/test_planner.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/prompt_loader.py",
+      "target": "file:tests/test_prompt_loader.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "file:tests/test_semantic.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/semantic.py",
+      "target": "file:tests/test_tools.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools.py",
+      "target": "file:tests/test_tools.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:pipelines/export_orders.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_products.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_sales_items.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/export_stores.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_orders.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_products.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_sales_items.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:pipelines/export_stores.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/source_database.py",
+      "target": "file:pipelines/source_config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/check_database.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_connection.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/refresh_recent_partitions.py",
+      "target": "file:tests/test_refresh_recent_partitions.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "file:scripts/test_sales_items_parquet.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/inspect_schema.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_golden_eval.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_golden_eval.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_dataset_catalog.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_duckdb_runtime.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_duckdb_runtime.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_runtime.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/duckdb_runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/dataset_catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/dataset_catalog.py",
+      "target": "file:tests/test_duckdb_executor.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_executor.py",
+      "target": "file:tests/test_duckdb_executor.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_duckdb_executor.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:tests/test_duckdb_executor.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_duckdb_schema_tools.py",
+      "target": "file:src/duckdb_schema_tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_schema_tools.py",
+      "target": "file:tests/test_duckdb_schema_tools.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:tests/test_duckdb_sql_guard.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/duckdb_sql_guard.py",
+      "target": "file:tests/test_duckdb_sql_guard.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Direction corrected (was test → production)"
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/analytics_client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/app/schemas.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/tests/test_api.py",
+      "target": "file:analytics_client_ui/backend/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/tests/test_api.py",
+      "target": "file:analytics_client_ui/backend/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/backend/app/main.py",
+      "target": "file:analytics_client_ui/backend/tests/test_api.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/api.js",
+      "target": "file:analytics_client_ui/frontend/js/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/app.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "target": "file:analytics_client_ui/frontend/js/chart-builder.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "target": "file:analytics_client_ui/frontend/js/formatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.products",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.stores",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.orders",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.products",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/01_create_demo_schema.sql:analytics.order_items",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "target": "table:sql/00_create_database.sql:00_create_database",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "target": "table:sql/00_create_database.sql:00_create_database",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "target": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "target": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:sql/03_verify_demo.sql:03_verify_demo",
+      "target": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/index.html",
+      "target": "file:analytics_client_ui/frontend/assets/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:analytics_client_ui/README.md",
+      "target": "file:analytics_client_ui/frontend/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:analytics_client_ui/backend/.env.example",
+      "target": "file:analytics_client_ui/backend/__init__.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "file:tests/test_refresh_worker.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_refresh_worker.py",
+      "target": "file:pipelines/refresh_worker.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:pipelines/run_scheduled_refresh.py",
+      "target": "file:tests/test_scheduled_refresh.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/seed_demo_data.py",
+      "target": "file:tests/test_seed_demo_data.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/seed_incremental_orders.py",
+      "target": "file:tests/test_seed_incremental_orders.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_scheduled_refresh.py",
+      "target": "file:pipelines/run_scheduled_refresh.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_seed_demo_data.py",
+      "target": "file:scripts/seed_demo_data.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_seed_incremental_orders.py",
+      "target": "file:scripts/seed_incremental_orders.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

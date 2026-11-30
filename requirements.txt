@@ -1,0 +1,9 @@
+# Python >= 3.11
+python-dotenv>=1.0,<2
+PyYAML>=6.0,<7
+sqlglot>=27,<31
+google-genai>=2.34,<3
+mcp>=2.0,<3
+pytest>=8.0,<10
+duckdb>=2.0,<3
+google-cloud-bigquery>=3.47,<4

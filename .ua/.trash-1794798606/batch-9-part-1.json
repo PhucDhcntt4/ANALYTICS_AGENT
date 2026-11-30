@@ -1,0 +1,1045 @@
+{
+  "nodes": [
+    {
+      "id": "file:.ua/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".ua/.understandignore",
+      "summary": "Quy định các mẫu loại trừ khỏi phân tích Understand Anything, gồm bí mật môi trường, cache kiểm thử và các artifact Parquet/DuckDB dung lượng lớn.",
+      "tags": [
+        "configuration",
+        "analysis-scope",
+        "ignore-rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Cấu hình Understand Anything xuất toàn bộ nội dung mô tả đồ thị bằng tiếng Việt.",
+      "tags": [
+        "configuration",
+        "localization",
+        "knowledge-graph"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:analytics_client_ui/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "analytics_client_ui/README.md",
+      "summary": "Hướng dẫn kiến trúc và cách chạy giao diện chat Analytics Client UI, từ trình duyệt qua backend đến MCP Server và PostgreSQL chỉ đọc.",
+      "tags": [
+        "documentation",
+        "client-ui",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "analytics_client_ui/__init__.py",
+      "summary": "Đánh dấu analytics_client_ui là Python package cho ứng dụng giao diện phân tích.",
+      "tags": [
+        "entry-point",
+        "package",
+        "client-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:analytics_client_ui/backend/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "analytics_client_ui/backend/.env.example",
+      "summary": "Cung cấp cấu hình mẫu host, port, MCP URL và timeout cho backend của Analytics Client UI.",
+      "tags": [
+        "configuration",
+        "environment",
+        "client-backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "analytics_client_ui/backend/__init__.py",
+      "summary": "Đánh dấu thư mục backend của Analytics Client UI là Python package.",
+      "tags": [
+        "entry-point",
+        "package",
+        "client-backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:analytics_client_ui/backend/requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "analytics_client_ui/backend/requirements.txt",
+      "summary": "Khai báo các phụ thuộc runtime cho backend ASGI: Starlette, Uvicorn, Pydantic, python-dotenv và MCP.",
+      "tags": [
+        "documentation",
+        "dependencies",
+        "asgi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/assets/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "analytics_client_ui/frontend/assets/styles.css",
+      "summary": "Xây dựng hệ thống giao diện chat responsive với design tokens, light/dark mode, history drawer, bảng kết quả và trạng thái tương tác.",
+      "tags": [
+        "component",
+        "responsive-design",
+        "dark-mode",
+        "client-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "analytics_client_ui/frontend/index.html",
+      "summary": "Định nghĩa khung giao diện Analytics AI bằng tiếng Việt gồm lịch sử hội thoại, câu hỏi gợi ý, vùng tin nhắn, composer và bộ biểu tượng SVG; trang nạp ECharts và module app.js.",
+      "tags": [
+        "component",
+        "client-ui",
+        "chat-interface",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:evaluation/golden_cases.yaml",
+      "type": "config",
+      "name": "golden_cases.yaml",
+      "filePath": "evaluation/golden_cases.yaml",
+      "summary": "Đặc tả bộ golden cases đánh giá khả năng lập kế hoạch SQL và trả lời nghiệp vụ, bao phủ KPI, thời gian, trạng thái đơn và các ràng buộc an toàn.",
+      "tags": [
+        "configuration",
+        "evaluation",
+        "golden-test",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:init_db.py",
+      "type": "file",
+      "name": "init_db.py",
+      "filePath": "init_db.py",
+      "summary": "CLI khởi tạo PostgreSQL analytics_demo, thi hành các script schema/quyền, cập nhật biến môi trường và kiểm chứng kết nối chỉ đọc của ai_analyst.",
+      "tags": [
+        "entry-point",
+        "database",
+        "migration",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:init_db.py:configure_console",
+      "type": "function",
+      "name": "configure_console",
+      "filePath": "init_db.py",
+      "summary": "Cấu hình logging ra console với định dạng phù hợp cho lệnh đang chạy.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        30,
+        35
+      ]
+    },
+    {
+      "id": "function:init_db.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "init_db.py",
+      "summary": "Khai báo và phân tích các đối số CLI dùng để cấu hình lần chạy.",
+      "tags": [
+        "cli",
+        "argument-parsing",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        43
+      ]
+    },
+    {
+      "id": "function:init_db.py:read_passwords",
+      "type": "function",
+      "name": "read_passwords",
+      "filePath": "init_db.py",
+      "summary": "Thu thập an toàn mật khẩu quản trị và mật khẩu analyst phục vụ quá trình khởi tạo.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        46,
+        55
+      ]
+    },
+    {
+      "id": "function:init_db.py:connection_kwargs",
+      "type": "function",
+      "name": "connection_kwargs",
+      "filePath": "init_db.py",
+      "summary": "Tạo bộ tham số kết nối PostgreSQL thống nhất từ đối số CLI, mật khẩu và tên database.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        58,
+        66
+      ]
+    },
+    {
+      "id": "function:init_db.py:create_database",
+      "type": "function",
+      "name": "create_database",
+      "filePath": "init_db.py",
+      "summary": "Kết nối database quản trị và tạo analytics_demo khi cơ sở dữ liệu chưa tồn tại.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        69,
+        88
+      ]
+    },
+    {
+      "id": "function:init_db.py:execute_sql_file",
+      "type": "function",
+      "name": "execute_sql_file",
+      "filePath": "init_db.py",
+      "summary": "Đọc một script SQL theo tên và thi hành nội dung bằng cursor hiện tại.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        91,
+        96
+      ]
+    },
+    {
+      "id": "function:init_db.py:create_schema_and_role",
+      "type": "function",
+      "name": "create_schema_and_role",
+      "filePath": "init_db.py",
+      "summary": "Thi hành các script tạo schema, role chỉ đọc và gán mật khẩu analyst.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        99,
+        117
+      ]
+    },
+    {
+      "id": "function:init_db.py:update_env",
+      "type": "function",
+      "name": "update_env",
+      "filePath": "init_db.py",
+      "summary": "Cập nhật DATABASE_URL và thông tin kết nối vào tệp môi trường của ứng dụng.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        120,
+        138
+      ]
+    },
+    {
+      "id": "function:init_db.py:verify_database",
+      "type": "function",
+      "name": "verify_database",
+      "filePath": "init_db.py",
+      "summary": "Kiểm chứng schema, dữ liệu mẫu, quyền truy cập và chế độ chỉ đọc bằng tài khoản analyst.",
+      "tags": [
+        "database",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        141,
+        203
+      ]
+    },
+    {
+      "id": "function:init_db.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "init_db.py",
+      "summary": "Điều phối toàn bộ quy trình khởi tạo, cập nhật cấu hình và kiểm chứng database từ CLI.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "cli"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        206,
+        220
+      ]
+    },
+    {
+      "id": "file:pipelines/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "pipelines/__init__.py",
+      "summary": "Đánh dấu thư mục pipelines là Python package cho các tác vụ làm mới dữ liệu.",
+      "tags": [
+        "entry-point",
+        "package",
+        "data-pipeline"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:pipelines/refresh_worker.py",
+      "type": "file",
+      "name": "refresh_worker.py",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Worker lập lịch làm mới dữ liệu với cấu hình môi trường/CLI, khóa tiến trình, retry và cơ chế ngủ đến lần chạy kế tiếp.",
+      "tags": [
+        "service",
+        "scheduler",
+        "data-pipeline",
+        "retry"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:parse_schedule_time",
+      "type": "function",
+      "name": "parse_schedule_time",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Phân tích giờ chạy cấu hình theo định dạng HH:MM hoặc HH:MM:SS và báo lỗi giá trị không hợp lệ.",
+      "tags": [
+        "validation",
+        "configuration",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        45,
+        57
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:parse_bool",
+      "type": "function",
+      "name": "parse_bool",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Chuyển chuỗi biến môi trường thành boolean với thông báo lỗi gắn đúng tên biến.",
+      "tags": [
+        "validation",
+        "configuration",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        60,
+        68
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:parse_non_negative_int",
+      "type": "function",
+      "name": "parse_non_negative_int",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Chuyển cấu hình chuỗi thành số nguyên không âm và từ chối giá trị sai.",
+      "tags": [
+        "validation",
+        "configuration",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        71,
+        87
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:load_worker_settings",
+      "type": "function",
+      "name": "load_worker_settings",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Nạp toàn bộ cấu hình worker từ môi trường, gồm timezone, lịch, retry, lock và log.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        90,
+        139
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:next_scheduled_run",
+      "type": "function",
+      "name": "next_scheduled_run",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Tính thời điểm chạy kế tiếp theo lịch hằng ngày hoặc khoảng phút trong timezone cấu hình.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        142,
+        174
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:worker_log",
+      "type": "function",
+      "name": "worker_log",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Ghi thông điệp vận hành của worker kèm timestamp nhất quán.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        177,
+        185
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:_lock_file",
+      "type": "function",
+      "name": "_lock_file",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Giành exclusive lock trên tệp để ngăn nhiều worker chạy đồng thời.",
+      "tags": [
+        "concurrency",
+        "file-lock",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        188,
+        205
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:_unlock_file",
+      "type": "function",
+      "name": "_unlock_file",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Giải phóng khóa tệp của worker sau khi hoàn thành hoặc gặp lỗi.",
+      "tags": [
+        "concurrency",
+        "file-lock",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        208,
+        222
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:worker_lock",
+      "type": "function",
+      "name": "worker_lock",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Context manager quản lý vòng đời lock file và dọn khóa an toàn.",
+      "tags": [
+        "concurrency",
+        "file-lock",
+        "utility"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        226,
+        264
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:run_pipeline",
+      "type": "function",
+      "name": "run_pipeline",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Khởi chạy scheduled refresh runner cho số tháng được yêu cầu và trả trạng thái thành công.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        267,
+        295
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:run_with_retries",
+      "type": "function",
+      "name": "run_with_retries",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Thực thi pipeline với số lần thử lại và khoảng chờ cấu hình được.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        298,
+        321
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:sleep_until",
+      "type": "function",
+      "name": "sleep_until",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Ngủ theo các đoạn có kiểm soát cho đến thời điểm mục tiêu, hỗ trợ tiêm clock/sleeper khi kiểm thử.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        324,
+        342
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:run_worker",
+      "type": "function",
+      "name": "run_worker",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Vận hành vòng lặp worker: tính lịch, chờ, lấy lock, chạy pipeline và lập lịch vòng tiếp theo.",
+      "tags": [
+        "scheduler",
+        "data-pipeline",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        345,
+        374
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Khai báo và phân tích các đối số CLI dùng để cấu hình lần chạy.",
+      "tags": [
+        "cli",
+        "argument-parsing",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        377,
+        412
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:settings_with_cli_overrides",
+      "type": "function",
+      "name": "settings_with_cli_overrides",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Kết hợp WorkerSettings từ môi trường với các giá trị override được cung cấp qua CLI.",
+      "tags": [
+        "utility",
+        "orchestration",
+        "service"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        415,
+        458
+      ]
+    },
+    {
+      "id": "function:pipelines/refresh_worker.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Khởi tạo logging, nạp cấu hình/override và chạy worker với xử lý lỗi ở cấp tiến trình.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "cli"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        461,
+        501
+      ]
+    },
+    {
+      "id": "class:pipelines/refresh_worker.py:WorkerSettings",
+      "type": "class",
+      "name": "WorkerSettings",
+      "filePath": "pipelines/refresh_worker.py",
+      "summary": "Mô hình cấu hình bất biến của worker, gom timezone, lịch chạy, retry, lock, log và tham số refresh.",
+      "tags": [
+        "data-model",
+        "configuration",
+        "scheduler"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        42
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:configure_console",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:configure_console",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:read_passwords",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:read_passwords",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:connection_kwargs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:connection_kwargs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:create_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:create_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:execute_sql_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:execute_sql_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:create_schema_and_role",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:create_schema_and_role",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:update_env",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:update_env",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:verify_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:verify_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:init_db.py",
+      "target": "function:init_db.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_schedule_time",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_schedule_time",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_bool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_bool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_non_negative_int",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_non_negative_int",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:load_worker_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:load_worker_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:next_scheduled_run",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:next_scheduled_run",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:worker_log",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:worker_log",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:_lock_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:_lock_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:_unlock_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:_unlock_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:worker_lock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:worker_lock",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_pipeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_with_retries",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_with_retries",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:sleep_until",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:sleep_until",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_worker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:run_worker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:settings_with_cli_overrides",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:settings_with_cli_overrides",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "function:pipelines/refresh_worker.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "class:pipelines/refresh_worker.py:WorkerSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "class:pipelines/refresh_worker.py:WorkerSettings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:analytics_client_ui/frontend/index.html",
+      "target": "file:analytics_client_ui/frontend/assets/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:analytics_client_ui/README.md",
+      "target": "file:analytics_client_ui/frontend/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:analytics_client_ui/backend/.env.example",
+      "target": "file:analytics_client_ui/backend/__init__.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:pipelines/refresh_worker.py",
+      "target": "file:tests/test_refresh_worker.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

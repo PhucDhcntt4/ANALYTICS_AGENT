@@ -1,0 +1,1175 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "summary": "Tài liệu tổng quan kiến trúc DuckDB Parquet AI Analytics Agent, hướng dẫn cài đặt, xuất dữ liệu, chạy Agent/MCP/UI, kiểm thử và vận hành worker refresh."
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/main.py",
+      "score": 4,
+      "name": "main.py",
+      "summary": "Khởi tạo ứng dụng Starlette phục vụ giao diện tĩnh, endpoint kiểm tra sức khỏe và API chat làm proxy đến Analytics MCP Server."
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/app.js",
+      "score": 4,
+      "name": "app.js",
+      "summary": "Điều phối toàn bộ giao diện chat phân tích: quản lý lịch sử cục bộ, render tin nhắn/bảng/biểu đồ, gửi câu hỏi, theo dõi thời gian phản hồi và gắn sự kiện UI."
+    },
+    {
+      "id": "file:src/planner.py",
+      "score": 2,
+      "name": "planner.py",
+      "summary": "Dùng Gemini sinh SQLPlan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ."
+    },
+    {
+      "id": "file:src/agent.py",
+      "score": 2,
+      "name": "agent.py",
+      "summary": "Điều phối toàn bộ luồng Analytics Agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ SQL, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:pipelines/source_database.py",
+      "fanIn": 9,
+      "name": "source_database.py"
+    },
+    {
+      "id": "file:src/semantic.py",
+      "fanIn": 8,
+      "name": "semantic.py"
+    },
+    {
+      "id": "file:src/dataset_catalog.py",
+      "fanIn": 6,
+      "name": "dataset_catalog.py"
+    },
+    {
+      "id": "file:src/duckdb_sql_guard.py",
+      "fanIn": 6,
+      "name": "duckdb_sql_guard.py"
+    },
+    {
+      "id": "file:src/planner.py",
+      "fanIn": 6,
+      "name": "planner.py"
+    },
+    {
+      "id": "file:src/config.py",
+      "fanIn": 5,
+      "name": "config.py"
+    },
+    {
+      "id": "file:src/agent.py",
+      "fanIn": 4,
+      "name": "agent.py"
+    },
+    {
+      "id": "file:src/duckdb_executor.py",
+      "fanIn": 4,
+      "name": "duckdb_executor.py"
+    },
+    {
+      "id": "file:src/tools.py",
+      "fanIn": 4,
+      "name": "tools.py"
+    },
+    {
+      "id": "file:tests/test_agent.py",
+      "fanIn": 4,
+      "name": "test_agent.py"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/formatters.js",
+      "fanIn": 3,
+      "name": "formatters.js"
+    },
+    {
+      "id": "file:src/answerer.py",
+      "fanIn": 3,
+      "name": "answerer.py"
+    },
+    {
+      "id": "file:src/duckdb_runtime.py",
+      "fanIn": 3,
+      "name": "duckdb_runtime.py"
+    },
+    {
+      "id": "file:src/duckdb_schema_tools.py",
+      "fanIn": 3,
+      "name": "duckdb_schema_tools.py"
+    },
+    {
+      "id": "file:src/prompt_loader.py",
+      "fanIn": 3,
+      "name": "prompt_loader.py"
+    },
+    {
+      "id": "file:tests/test_duckdb_executor.py",
+      "fanIn": 3,
+      "name": "test_duckdb_executor.py"
+    },
+    {
+      "id": "file:pipelines/refresh_recent_partitions.py",
+      "fanIn": 2,
+      "name": "refresh_recent_partitions.py"
+    },
+    {
+      "id": "file:tests/test_answerer.py",
+      "fanIn": 2,
+      "name": "test_answerer.py"
+    },
+    {
+      "id": "file:tests/test_tools.py",
+      "fanIn": 2,
+      "name": "test_tools.py"
+    },
+    {
+      "id": "table:sql/00_create_database.sql:00_create_database",
+      "fanIn": 2,
+      "name": "00_create_database.sql"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+      "fanOut": 9,
+      "name": "01_create_demo_schema.sql"
+    },
+    {
+      "id": "file:src/planner.py",
+      "fanOut": 7,
+      "name": "planner.py"
+    },
+    {
+      "id": "file:src/agent.py",
+      "fanOut": 6,
+      "name": "agent.py"
+    },
+    {
+      "id": "file:src/answerer.py",
+      "fanOut": 6,
+      "name": "answerer.py"
+    },
+    {
+      "id": "file:pipelines/refresh_recent_partitions.py",
+      "fanOut": 5,
+      "name": "refresh_recent_partitions.py"
+    },
+    {
+      "id": "file:src/tools.py",
+      "fanOut": 5,
+      "name": "tools.py"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/app/main.py",
+      "fanOut": 4,
+      "name": "main.py"
+    },
+    {
+      "id": "file:src/duckdb_executor.py",
+      "fanOut": 4,
+      "name": "duckdb_executor.py"
+    },
+    {
+      "id": "file:src/duckdb_schema_tools.py",
+      "fanOut": 4,
+      "name": "duckdb_schema_tools.py"
+    },
+    {
+      "id": "file:src/duckdb_sql_guard.py",
+      "fanOut": 4,
+      "name": "duckdb_sql_guard.py"
+    },
+    {
+      "id": "file:tests/test_agent.py",
+      "fanOut": 4,
+      "name": "test_agent.py"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/app.js",
+      "fanOut": 3,
+      "name": "app.js"
+    },
+    {
+      "id": "file:src/mcp_server.py",
+      "fanOut": 3,
+      "name": "mcp_server.py"
+    },
+    {
+      "id": "file:src/semantic.py",
+      "fanOut": 3,
+      "name": "semantic.py"
+    },
+    {
+      "id": "file:tests/test_duckdb_executor.py",
+      "fanOut": 3,
+      "name": "test_duckdb_executor.py"
+    },
+    {
+      "id": "document:README.md",
+      "fanOut": 2,
+      "name": "README.md"
+    },
+    {
+      "id": "file:analytics_client_ui/backend/tests/test_api.py",
+      "fanOut": 2,
+      "name": "test_api.py"
+    },
+    {
+      "id": "file:analytics_client_ui/frontend/js/chart-renderer.js",
+      "fanOut": 2,
+      "name": "chart-renderer.js"
+    },
+    {
+      "id": "file:scripts/run_golden_eval.py",
+      "fanOut": 2,
+      "name": "run_golden_eval.py"
+    },
+    {
+      "id": "file:scripts/run_planner.py",
+      "fanOut": 2,
+      "name": "run_planner.py"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:analytics_client_ui/backend/app/main.py",
+    "order": [
+      "file:analytics_client_ui/backend/app/main.py",
+      "file:analytics_client_ui/backend/app/analytics_client.py",
+      "file:analytics_client_ui/backend/app/config.py",
+      "file:analytics_client_ui/backend/app/schemas.py"
+    ],
+    "depthMap": {
+      "file:analytics_client_ui/backend/app/main.py": 0,
+      "file:analytics_client_ui/backend/app/analytics_client.py": 1,
+      "file:analytics_client_ui/backend/app/config.py": 1,
+      "file:analytics_client_ui/backend/app/schemas.py": 1
+    },
+    "byDepth": {
+      "0": [
+        "file:analytics_client_ui/backend/app/main.py"
+      ],
+      "1": [
+        "file:analytics_client_ui/backend/app/analytics_client.py",
+        "file:analytics_client_ui/backend/app/config.py",
+        "file:analytics_client_ui/backend/app/schemas.py"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Tài liệu tổng quan kiến trúc DuckDB Parquet AI Analytics Agent, hướng dẫn cài đặt, xuất dữ liệu, chạy Agent/MCP/UI, kiểm thử và vận hành worker refresh."
+      },
+      {
+        "id": "document:requirements.txt",
+        "name": "requirements.txt",
+        "type": "document",
+        "summary": "Khai báo các phụ thuộc Python và dải phiên bản cho Gemini, MCP, DuckDB/Parquet, SQLAlchemy/PostgreSQL, YAML, SQL guard và Pytest trên Python 3.11 trở lên."
+      },
+      {
+        "id": "document:analytics_client_ui/README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Hướng dẫn kiến trúc và cách chạy giao diện chat Analytics Client UI, từ trình duyệt qua backend đến MCP Server và PostgreSQL chỉ đọc."
+      },
+      {
+        "id": "document:analytics_client_ui/backend/requirements.txt",
+        "name": "requirements.txt",
+        "type": "document",
+        "summary": "Khai báo các phụ thuộc runtime cho backend ASGI: Starlette, Uvicorn, Pydantic, python-dotenv và MCP."
+      },
+      {
+        "id": "document:prompts/result_answerer.txt",
+        "name": "result_answerer.txt",
+        "type": "document",
+        "summary": "System prompt buộc bộ trả lời phân tích chỉ diễn giải rows DuckDB/Parquet, trình bày KPI đúng ngữ nghĩa và chống prompt injection từ dữ liệu."
+      },
+      {
+        "id": "document:prompts/sql_planner.txt",
+        "name": "sql_planner.txt",
+        "type": "document",
+        "summary": "System prompt chi tiết cho DuckDB SQL planner, giới hạn truy vấn vào analytics views, áp dụng bind parameters, công thức KPI và quy tắc SQL chỉ đọc an toàn."
+      }
+    ],
+    "infrastructure": [],
+    "data": [
+      {
+        "id": "table:sql/00_create_database.sql:00_create_database",
+        "name": "00_create_database.sql",
+        "type": "table",
+        "summary": "Tạo cơ sở dữ liệu PostgreSQL analytics_demo với UTF-8 từ template0, dành cho bước khởi tạo do quản trị viên thực hiện."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:01_create_demo_schema",
+        "name": "01_create_demo_schema.sql",
+        "type": "table",
+        "summary": "Khởi tạo schema nguồn demo_raw, dữ liệu mẫu cửa hàng/đơn hàng/sản phẩm và các view chỉ đọc tương ứng trong schema analytics. Dữ liệu cố ý có đơn nhiều dòng để kiểm thử lỗi nhân đôi doanh thu khi JOIN."
+      },
+      {
+        "id": "table:sql/02_create_readonly_role.sql:02_create_readonly_role",
+        "name": "02_create_readonly_role.sql",
+        "type": "table",
+        "summary": "Tạo và siết quyền role ai_analyst: chỉ được đọc schema analytics, không truy cập demo_raw, mặc định transaction chỉ đọc và có timeout ngắn."
+      },
+      {
+        "id": "table:sql/03_verify_demo.sql:03_verify_demo",
+        "name": "03_verify_demo.sql",
+        "type": "table",
+        "summary": "Chứa các truy vấn đối soát doanh thu mẫu theo cửa hàng và xác minh role AI không nhận quyền trên schema demo_raw."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:demo_raw.stores",
+        "name": "demo_raw.stores",
+        "type": "table",
+        "summary": "Bảng nguồn danh mục cửa hàng, định danh bằng id và ràng buộc tên cửa hàng duy nhất."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:demo_raw.orders",
+        "name": "demo_raw.orders",
+        "type": "table",
+        "summary": "Bảng nguồn đơn hàng liên kết cửa hàng, lưu thời điểm, tổng giá trị và trạng thái paid/cancelled."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:demo_raw.products",
+        "name": "demo_raw.products",
+        "type": "table",
+        "summary": "Bảng nguồn danh mục sản phẩm với tên sản phẩm và nhóm danh mục."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:demo_raw.order_items",
+        "name": "demo_raw.order_items",
+        "type": "table",
+        "summary": "Bảng nguồn chi tiết sản phẩm theo đơn hàng, gồm số lượng và đơn giá với các khóa ngoại cần thiết."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:analytics.stores",
+        "name": "analytics.stores",
+        "type": "table",
+        "summary": "View phân tích chỉ đọc công bố danh mục cửa hàng từ demo_raw.stores."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:analytics.orders",
+        "name": "analytics.orders",
+        "type": "table",
+        "summary": "View phân tích chỉ đọc công bố đơn hàng và các cột KPI cốt lõi từ demo_raw.orders."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:analytics.products",
+        "name": "analytics.products",
+        "type": "table",
+        "summary": "View phân tích chỉ đọc công bố danh mục sản phẩm từ demo_raw.products."
+      },
+      {
+        "id": "table:sql/01_create_demo_schema.sql:analytics.order_items",
+        "name": "analytics.order_items",
+        "type": "table",
+        "summary": "View phân tích chỉ đọc công bố các dòng sản phẩm của đơn hàng từ demo_raw.order_items."
+      }
+    ],
+    "config": [
+      {
+        "id": "config:.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Mẫu biến môi trường cho nguồn PostgreSQL, Gemini, semantic catalog, MCP Server và lịch refresh pipeline tự động."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_100353.json",
+        "name": "golden_eval_20261111_100353.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:03:53.971881+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_100623.json",
+        "name": "golden_eval_20261111_100623.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:06:23.251890+07:00, gồm 7 ca: 5 đạt và 2 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_100954.json",
+        "name": "golden_eval_20261111_100954.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:09:54.476192+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_101014.json",
+        "name": "golden_eval_20261111_101014.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:10:14.087219+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_101351.json",
+        "name": "golden_eval_20261111_101351.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:13:51.776393+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_101508.json",
+        "name": "golden_eval_20261111_101508.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:15:08.497729+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_101819.json",
+        "name": "golden_eval_20261111_101819.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:18:19.121994+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_102758.json",
+        "name": "golden_eval_20261111_102758.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:27:58.580495+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_103118.json",
+        "name": "golden_eval_20261111_103118.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:31:18.425018+07:00, gồm 7 ca: 7 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_105623.json",
+        "name": "golden_eval_20261111_105623.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:56:23.680205+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_110023.json",
+        "name": "golden_eval_20261111_110023.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:00:23.207526+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_110246.json",
+        "name": "golden_eval_20261111_110246.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:02:46.056789+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_110511.json",
+        "name": "golden_eval_20261111_110511.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:05:11.724147+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_111217.json",
+        "name": "golden_eval_20261111_111217.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:12:17.700584+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_111511.json",
+        "name": "golden_eval_20261111_111511.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:15:11.723313+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_112105.json",
+        "name": "golden_eval_20261111_112105.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:21:05.137404+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_113245.json",
+        "name": "golden_eval_20261111_113245.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:32:45.930480+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:evaluation/results/golden_eval_20261111_113724.json",
+        "name": "golden_eval_20261111_113724.json",
+        "type": "config",
+        "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:37:24.518382+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+      },
+      {
+        "id": "config:.ua/config.json",
+        "name": "config.json",
+        "type": "config",
+        "summary": "Cấu hình Understand Anything xuất toàn bộ nội dung mô tả đồ thị bằng tiếng Việt."
+      },
+      {
+        "id": "config:analytics_client_ui/backend/.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Cung cấp cấu hình mẫu host, port, MCP URL và timeout cho backend của Analytics Client UI."
+      },
+      {
+        "id": "config:evaluation/golden_cases.yaml",
+        "name": "golden_cases.yaml",
+        "type": "config",
+        "summary": "Đặc tả bộ golden cases đánh giá khả năng lập kế hoạch SQL và trả lời nghiệp vụ, bao phủ KPI, thời gian, trạng thái đơn và các ràng buộc an toàn."
+      },
+      {
+        "id": "config:semantics/dataset_catalog.yaml",
+        "name": "dataset_catalog.yaml",
+        "type": "config",
+        "summary": "Catalog ngữ nghĩa cho data lake Parquet, khai báo datasets, schema analytics, vị trí dữ liệu và quan hệ join được phép."
+      },
+      {
+        "id": "config:semantics/demo_catalog.yaml",
+        "name": "demo_catalog.yaml",
+        "type": "config",
+        "summary": "Catalog nghiệp vụ cho mô hình demo, mô tả bảng, cột, quan hệ, dimension values và các công thức KPI dùng để lập kế hoạch SQL."
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 10,
+    "list": [
+      {
+        "id": "layer:ui",
+        "name": "Giao diện Analytics Client UI",
+        "description": "Giao diện web, backend Starlette, MCP client và các module JavaScript/CSS phục vụ trải nghiệm hỏi đáp phân tích."
+      },
+      {
+        "id": "layer:ai-agent",
+        "name": "Lõi AI Analytics Agent",
+        "description": "Điều phối Gemini, bảo vệ và thực thi DuckDB SQL trên Parquet, cung cấp công cụ phân tích và MCP Server."
+      },
+      {
+        "id": "layer:semantic-prompts",
+        "name": "Ngữ nghĩa và Prompt AI",
+        "description": "Định nghĩa catalog dữ liệu, KPI nghiệp vụ và các system prompt an toàn cho planner cùng answerer."
+      },
+      {
+        "id": "layer:data-pipeline",
+        "name": "Pipeline Xuất và Làm mới Dữ liệu",
+        "description": "Xuất dữ liệu PostgreSQL sang Parquet, làm mới phân vùng, lập lịch worker và quản lý kết nối nguồn bằng SQLAlchemy."
+      },
+      {
+        "id": "layer:data",
+        "name": "Mô hình và Khởi tạo Dữ liệu SQL",
+        "description": "Định nghĩa database, bảng nguồn, analytics view, quyền chỉ đọc và truy vấn kiểm chứng cho dữ liệu demo PostgreSQL."
+      },
+      {
+        "id": "layer:operations",
+        "name": "CLI Vận hành và Chẩn đoán",
+        "description": "Cung cấp các entry point để khởi tạo dữ liệu, chạy Agent/planner, seed dữ liệu và kiểm tra catalog hoặc kết nối."
+      },
+      {
+        "id": "layer:evaluation",
+        "name": "Đánh giá và Hồi quy AI",
+        "description": "Lưu golden cases, kết quả đánh giá lịch sử và công cụ hồi quy chất lượng lập kế hoạch SQL cùng câu trả lời nghiệp vụ."
+      },
+      {
+        "id": "layer:test",
+        "name": "Kiểm thử và Đối soát Chất lượng",
+        "description": "Bao phủ Pytest, smoke test, kiểm thử tích hợp và các phép đối soát PostgreSQL–Parquet cho Agent, pipeline, MCP và UI."
+      },
+      {
+        "id": "layer:config",
+        "name": "Cấu hình Dự án và Phân tích",
+        "description": "Tập hợp mẫu biến môi trường và quy tắc Understand Anything điều khiển runtime, phạm vi phân tích và bản địa hóa đồ thị."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Tài liệu và Khai báo Phụ thuộc",
+        "description": "Mô tả kiến trúc, cách cài đặt và vận hành hệ thống, đồng thời khai báo phụ thuộc Python cho dự án và backend UI."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:scripts/ask_direct.py": {
+      "name": "ask_direct.py",
+      "type": "file",
+      "summary": "CLI tối giản để gửi trực tiếp một câu hỏi phân tích vào Analytics Agent và in kết quả có cấu trúc."
+    },
+    "file:scripts/run_planner.py": {
+      "name": "run_planner.py",
+      "type": "file",
+      "summary": "CLI thử nghiệm riêng bước lập kế hoạch SQL, hiển thị plan cùng metadata nghiệp vụ mà planner tạo ra."
+    },
+    "file:scripts/show_catalog.py": {
+      "name": "show_catalog.py",
+      "type": "file",
+      "summary": "Tiện ích dòng lệnh tải và hiển thị semantic catalog đã được xác thực để kiểm tra nhanh cấu hình nghiệp vụ."
+    },
+    "file:src/agent.py": {
+      "name": "agent.py",
+      "type": "file",
+      "summary": "Điều phối toàn bộ luồng Analytics Agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ SQL, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về."
+    },
+    "file:src/answerer.py": {
+      "name": "answerer.py",
+      "type": "file",
+      "summary": "Chuyển kế hoạch và dữ liệu truy vấn thành câu trả lời phân tích có cấu trúc bằng Gemini, với các ràng buộc chống suy diễn khi dữ liệu rỗng hoặc quá lớn."
+    },
+    "file:src/config.py": {
+      "name": "config.py",
+      "type": "file",
+      "summary": "Định nghĩa và nạp cấu hình runtime từ biến môi trường, gồm khóa Gemini, đường dẫn catalog, giới hạn dòng và timeout an toàn."
+    },
+    "file:src/mcp_server.py": {
+      "name": "mcp_server.py",
+      "type": "file",
+      "summary": "Công bố Analytics Agent dưới dạng MCP tool và khởi chạy FastMCP server qua giao tiếp stdio."
+    },
+    "file:src/planner.py": {
+      "name": "planner.py",
+      "type": "file",
+      "summary": "Dùng Gemini sinh SQLPlan có kiểu, bổ sung metadata catalog và thực thi nhiều kiểm tra nhất quán về tham số, thời gian và yêu cầu làm rõ."
+    },
+    "file:src/prompt_loader.py": {
+      "name": "prompt_loader.py",
+      "type": "file",
+      "summary": "Nạp template prompt từ thư mục được phép, chặn path traversal và render nội dung với biến bắt buộc."
+    },
+    "file:src/semantic.py": {
+      "name": "semantic.py",
+      "type": "file",
+      "summary": "Tải, cache và xác thực semantic catalog gồm bảng, quan hệ và metric nghiệp vụ trước khi cung cấp đặc tả cho planner và tools."
+    },
+    "file:src/tools.py": {
+      "name": "tools.py",
+      "type": "file",
+      "summary": "Cung cấp lớp công cụ phân tích mức cao để liệt kê schema, đọc metric, tra cứu giá trị chiều, kiểm tra SQL và thực thi truy vấn DuckDB chỉ đọc."
+    },
+    "file:tests/test_agent.py": {
+      "name": "test_agent.py",
+      "type": "file",
+      "summary": "Kiểm thử luồng điều phối của agent ở các nhánh thành công, làm rõ, dữ liệu rỗng, câu hỏi không hợp lệ, SQL bị từ chối và lỗi answerer."
+    },
+    "file:tests/test_answerer.py": {
+      "name": "test_answerer.py",
+      "type": "file",
+      "summary": "Kiểm thử answerer với Gemini giả lập, bao quát kết quả có cấu trúc và các trường hợp dữ liệu rỗng, quá lớn hoặc phản hồi thiếu trường."
+    },
+    "file:tests/test_mcp_server.py": {
+      "name": "test_mcp_server.py",
+      "type": "file",
+      "summary": "Xác minh MCP server công bố đúng analytics tool và chuyển tiếp lời gọi đến agent."
+    },
+    "file:tests/test_planner.py": {
+      "name": "test_planner.py",
+      "type": "file",
+      "summary": "Kiểm thử planner sinh SQLPlan, tải dimension values, yêu cầu làm rõ thời gian và từ chối tham số hoặc phản hồi Gemini không nhất quán."
+    },
+    "file:tests/test_prompt_loader.py": {
+      "name": "test_prompt_loader.py",
+      "type": "file",
+      "summary": "Kiểm thử việc nạp và render prompt, bao gồm thiếu biến template và phòng vệ path traversal."
+    },
+    "file:tests/test_semantic.py": {
+      "name": "test_semantic.py",
+      "type": "file",
+      "summary": "Xác minh semantic catalog demo mô tả chính xác metric doanh thu, tăng trưởng, đóng góp, trạng thái đơn và từ chối quan hệ sai."
+    },
+    "file:tests/test_tools.py": {
+      "name": "test_tools.py",
+      "type": "file",
+      "summary": "Kiểm thử các analytics tools truy xuất schema, metric, quan hệ, distinct values và kiểm tra SQL."
+    },
+    "file:pipelines/export_orders.py": {
+      "name": "export_orders.py",
+      "type": "file",
+      "summary": "Pipeline xuất đơn hàng từ PostgreSQL sang Parquet phân vùng theo tháng, kèm kiểm tra dữ liệu, thống kê phân vùng, ghi nguyên tử và manifest."
+    },
+    "file:pipelines/export_products.py": {
+      "name": "export_products.py",
+      "type": "file",
+      "summary": "Pipeline xuất dimension sản phẩm sang Parquet, xác thực bản ghi và file đầu ra rồi cập nhật manifest thống kê danh mục."
+    },
+    "file:pipelines/export_sales_items.py": {
+      "name": "export_sales_items.py",
+      "type": "file",
+      "summary": "Pipeline xuất chi tiết bán hàng từ PostgreSQL sang Parquet theo tháng, kiểm tra tính hợp lệ và ghi thống kê cùng manifest để phục vụ phân tích."
+    },
+    "file:pipelines/export_stores.py": {
+      "name": "export_stores.py",
+      "type": "file",
+      "summary": "Pipeline xuất dimension cửa hàng sang Parquet với xác thực khóa, schema Arrow và kiểm tra lại file đã ghi."
+    },
+    "file:pipelines/refresh_recent_partitions.py": {
+      "name": "refresh_recent_partitions.py",
+      "type": "file",
+      "summary": "Điều phối refresh các phân vùng gần đây cho orders và sales_items, dùng khóa chống chạy đồng thời và cập nhật dimension trước fact để giữ toàn vẹn tham chiếu."
+    },
+    "file:pipelines/source_config.py": {
+      "name": "source_config.py",
+      "type": "file",
+      "summary": "Định nghĩa cấu hình kết nối PostgreSQL nguồn và nạp DSN bắt buộc từ môi trường."
+    },
+    "file:pipelines/source_database.py": {
+      "name": "source_database.py",
+      "type": "file",
+      "summary": "Khởi tạo SQLAlchemy engine cho cơ sở dữ liệu nguồn và cung cấp phép kiểm tra kết nối dùng chung cho các pipeline."
+    },
+    "file:scripts/check_database.py": {
+      "name": "check_database.py",
+      "type": "file",
+      "summary": "CLI chẩn đoán kết nối và khảo sát các bảng chính trong PostgreSQL nguồn trước khi chạy pipeline xuất dữ liệu."
+    },
+    "file:scripts/test_connection.py": {
+      "name": "test_connection.py",
+      "type": "file",
+      "summary": "Kiểm tra nhanh khả năng kết nối PostgreSQL nguồn và trả mã lỗi phù hợp cho thao tác vận hành."
+    },
+    "file:scripts/test_orders_parquet.py": {
+      "name": "test_orders_parquet.py",
+      "type": "file",
+      "summary": "Đối soát số liệu và metric orders giữa PostgreSQL và Parquet để phát hiện sai lệch sau export."
+    },
+    "file:scripts/test_products_parquet.py": {
+      "name": "test_products_parquet.py",
+      "type": "file",
+      "summary": "Đối soát dimension products giữa PostgreSQL, Parquet và manifest, bao gồm số dòng và phân bố danh mục."
+    },
+    "file:scripts/test_sales_items_parquet.py": {
+      "name": "test_sales_items_parquet.py",
+      "type": "file",
+      "summary": "Bộ kiểm tra toàn diện cho sales_items Parquet: so sánh dòng và metric với PostgreSQL, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây."
+    },
+    "file:tests/test_refresh_recent_partitions.py": {
+      "name": "test_refresh_recent_partitions.py",
+      "type": "file",
+      "summary": "Kiểm thử phép tính tháng, hợp nhất thống kê phân vùng, thứ tự refresh và cơ chế khóa của pipeline incremental refresh."
+    },
+    "file:tests/test_sales_items_parquet_quick.py": {
+      "name": "test_sales_items_parquet_quick.py",
+      "type": "file",
+      "summary": "Kiểm thử nhanh lựa chọn khoảng tháng gần đây và validation tham số months_back cho công cụ đối soát sales_items."
+    },
+    "file:scripts/inspect_schema.py": {
+      "name": "inspect_schema.py",
+      "type": "file",
+      "summary": "CLI liệt kê các DuckDB view phân tích và in mô tả cột, kiểu dữ liệu cùng metadata nghiệp vụ của từng view."
+    },
+    "file:scripts/run_golden_eval.py": {
+      "name": "run_golden_eval.py",
+      "type": "file",
+      "summary": "Chạy bộ golden evaluation, gọi Analytics Agent cho từng case rồi so sánh kết quả với truy vấn tham chiếu theo tolerance số học."
+    },
+    "file:scripts/test_dataset_catalog.py": {
+      "name": "test_dataset_catalog.py",
+      "type": "file",
+      "summary": "Kiểm tra tích hợp dataset catalog, manifest và đường dẫn Parquet trước khi khởi tạo DuckDB runtime."
+    },
+    "file:scripts/test_duckdb_runtime.py": {
+      "name": "test_duckdb_runtime.py",
+      "type": "file",
+      "summary": "Kiểm tra DuckDB runtime tạo đúng view, quan hệ và số dòng, đồng thời xác minh khóa cấu hình cùng hạn chế truy cập ngoài."
+    },
+    "file:scripts/test_executor.py": {
+      "name": "test_executor.py",
+      "type": "file",
+      "summary": "CLI smoke test cho DuckDB executor bằng một truy vấn có tham số và hiển thị kết quả chuẩn hóa."
+    },
+    "file:src/dataset_catalog.py": {
+      "name": "dataset_catalog.py",
+      "type": "file",
+      "summary": "Nạp và xác thực catalog dataset Parquet, bảo vệ đường dẫn trong data lake, kiểm tra manifest, schema cột và quan hệ giữa dataset."
+    },
+    "file:src/duckdb_executor.py": {
+      "name": "duckdb_executor.py",
+      "type": "file",
+      "summary": "Thực thi SQL DuckDB đã được kiểm tra với tham số ràng buộc, giới hạn dòng và chuyển đổi kiểu kết quả sang biểu diễn JSON an toàn."
+    },
+    "file:src/duckdb_runtime.py": {
+      "name": "duckdb_runtime.py",
+      "type": "file",
+      "summary": "Tạo kết nối DuckDB chỉ đọc theo catalog và dựng các view trên Parquet với cấu hình an toàn, schema phân tích cố định và context manager quản lý vòng đời."
+    },
+    "file:src/duckdb_schema_tools.py": {
+      "name": "duckdb_schema_tools.py",
+      "type": "file",
+      "summary": "Cung cấp API liệt kê và mô tả DuckDB view, kết hợp schema runtime với semantic catalog để trả metadata cột và metric."
+    },
+    "file:src/duckdb_sql_guard.py": {
+      "name": "duckdb_sql_guard.py",
+      "type": "file",
+      "summary": "Phân tích AST SQL để chỉ cho phép truy vấn phân tích an toàn trên dataset được duyệt, kiểm tra cột, CTE, hàm nguy hiểm, SELECT * và quy tắc metric doanh thu."
+    },
+    "file:tests/test_duckdb_executor.py": {
+      "name": "test_duckdb_executor.py",
+      "type": "file",
+      "summary": "Kiểm thử parameter binding, chuẩn hóa kiểu dữ liệu, thực thi truy vấn an toàn, giới hạn dòng và các metric DuckDB quan trọng."
+    },
+    "file:tests/test_duckdb_schema_tools.py": {
+      "name": "test_duckdb_schema_tools.py",
+      "type": "file",
+      "summary": "Kiểm thử việc liệt kê và mô tả DuckDB view cùng nhánh từ chối view không tồn tại."
+    },
+    "file:tests/test_duckdb_sql_guard.py": {
+      "name": "test_duckdb_sql_guard.py",
+      "type": "file",
+      "summary": "Bộ kiểm thử chính sách SQL guard, bao quát truy vấn hợp lệ, CTE, hàm phân tích và hàng loạt mẫu SQL nguy hiểm hoặc không được duyệt."
+    },
+    "file:analytics_client_ui/backend/app/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Đánh dấu thư mục app là package Python của backend Analytics Client UI."
+    },
+    "file:analytics_client_ui/backend/app/analytics_client.py": {
+      "name": "analytics_client.py",
+      "type": "file",
+      "summary": "Cung cấp MCP client bất đồng bộ để gọi công cụ ask_analytics qua Streamable HTTP, chuẩn hóa kết quả JSON và chuyển lỗi giao tiếp thành ngoại lệ miền riêng."
+    },
+    "file:analytics_client_ui/backend/app/config.py": {
+      "name": "config.py",
+      "type": "file",
+      "summary": "Nạp biến môi trường cho backend UI, kiểm tra host, port, URL MCP và timeout rồi cung cấp cấu hình bất biến được cache."
+    },
+    "file:analytics_client_ui/backend/app/main.py": {
+      "name": "main.py",
+      "type": "file",
+      "summary": "Khởi tạo ứng dụng Starlette phục vụ giao diện tĩnh, endpoint kiểm tra sức khỏe và API chat làm proxy đến Analytics MCP Server."
+    },
+    "file:analytics_client_ui/backend/app/schemas.py": {
+      "name": "schemas.py",
+      "type": "file",
+      "summary": "Định nghĩa schema Pydantic cho yêu cầu chat, cấm trường dư và giới hạn độ dài câu hỏi."
+    },
+    "file:analytics_client_ui/backend/tests/test_api.py": {
+      "name": "test_api.py",
+      "type": "file",
+      "summary": "Kiểm thử endpoint health và chat của Starlette backend, gồm luồng proxy MCP thành công và trường hợp câu hỏi quá ngắn."
+    },
+    "file:analytics_client_ui/frontend/js/api.js": {
+      "name": "api.js",
+      "type": "file",
+      "summary": "Cung cấp lớp gọi HTTP dùng chung cho frontend, chuẩn hóa lỗi API và các hàm kiểm tra sức khỏe hoặc gửi câu hỏi phân tích."
+    },
+    "file:analytics_client_ui/frontend/js/app.js": {
+      "name": "app.js",
+      "type": "file",
+      "summary": "Điều phối toàn bộ giao diện chat phân tích: quản lý lịch sử cục bộ, render tin nhắn/bảng/biểu đồ, gửi câu hỏi, theo dõi thời gian phản hồi và gắn sự kiện UI."
+    },
+    "file:analytics_client_ui/frontend/js/chart-builder.js": {
+      "name": "chart-builder.js",
+      "type": "file",
+      "summary": "Suy luận đặc tả biểu đồ từ kết quả truy vấn bằng cách nhận diện dimension, measure, định dạng giá trị và chọn line, bar hoặc doughnut."
+    },
+    "file:analytics_client_ui/frontend/js/chart-renderer.js": {
+      "name": "chart-renderer.js",
+      "type": "file",
+      "summary": "Chuyển đặc tả biểu đồ thành cấu hình ECharts, dựng một hoặc nhiều panel responsive và quản lý vòng đời các chart instance."
+    },
+    "file:analytics_client_ui/frontend/js/config.js": {
+      "name": "config.js",
+      "type": "file",
+      "summary": "Xuất URL gốc dùng để ghép các endpoint backend cho API client của frontend."
+    },
+    "file:analytics_client_ui/frontend/js/formatters.js": {
+      "name": "formatters.js",
+      "type": "file",
+      "summary": "Cung cấp các formatter dùng chung cho tên cột, giá trị bảng phân tích và thời gian phản hồi theo quy ước tiếng Việt."
+    },
+    "config:.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Mẫu biến môi trường cho nguồn PostgreSQL, Gemini, semantic catalog, MCP Server và lịch refresh pipeline tự động."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Tài liệu tổng quan kiến trúc DuckDB Parquet AI Analytics Agent, hướng dẫn cài đặt, xuất dữ liệu, chạy Agent/MCP/UI, kiểm thử và vận hành worker refresh."
+    },
+    "document:requirements.txt": {
+      "name": "requirements.txt",
+      "type": "document",
+      "summary": "Khai báo các phụ thuộc Python và dải phiên bản cho Gemini, MCP, DuckDB/Parquet, SQLAlchemy/PostgreSQL, YAML, SQL guard và Pytest trên Python 3.11 trở lên."
+    },
+    "config:evaluation/results/golden_eval_20261111_100353.json": {
+      "name": "golden_eval_20261111_100353.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:03:53.971881+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_100623.json": {
+      "name": "golden_eval_20261111_100623.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:06:23.251890+07:00, gồm 7 ca: 5 đạt và 2 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_100954.json": {
+      "name": "golden_eval_20261111_100954.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:09:54.476192+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_101014.json": {
+      "name": "golden_eval_20261111_101014.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:10:14.087219+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_101351.json": {
+      "name": "golden_eval_20261111_101351.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:13:51.776393+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_101508.json": {
+      "name": "golden_eval_20261111_101508.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:15:08.497729+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_101819.json": {
+      "name": "golden_eval_20261111_101819.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:18:19.121994+07:00, gồm 7 ca: 6 đạt và 1 lỗi (đạt một phần). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_102758.json": {
+      "name": "golden_eval_20261111_102758.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:27:58.580495+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_103118.json": {
+      "name": "golden_eval_20261111_103118.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:31:18.425018+07:00, gồm 7 ca: 7 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_105623.json": {
+      "name": "golden_eval_20261111_105623.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T10:56:23.680205+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_110023.json": {
+      "name": "golden_eval_20261111_110023.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:00:23.207526+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_110246.json": {
+      "name": "golden_eval_20261111_110246.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:02:46.056789+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_110511.json": {
+      "name": "golden_eval_20261111_110511.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:05:11.724147+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_111217.json": {
+      "name": "golden_eval_20261111_111217.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:12:17.700584+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_111511.json": {
+      "name": "golden_eval_20261111_111511.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:15:11.723313+07:00, gồm 1 ca: 0 đạt và 1 lỗi (không đạt). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_112105.json": {
+      "name": "golden_eval_20261111_112105.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:21:05.137404+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_113245.json": {
+      "name": "golden_eval_20261111_113245.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:32:45.930480+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "config:evaluation/results/golden_eval_20261111_113724.json": {
+      "name": "golden_eval_20261111_113724.json",
+      "type": "config",
+      "summary": "Lưu kết quả chạy golden evaluation lúc 2026-11-11T11:37:24.518382+07:00, gồm 1 ca: 1 đạt và 0 lỗi (đạt toàn bộ). Trường results giữ chi tiết đầu ra và chẩn đoán của từng ca."
+    },
+    "table:sql/00_create_database.sql:00_create_database": {
+      "name": "00_create_database.sql",
+      "type": "table",
+      "summary": "Tạo cơ sở dữ liệu PostgreSQL analytics_demo với UTF-8 từ template0, dành cho bước khởi tạo do quản trị viên thực hiện."
+    },
+    "table:sql/01_create_demo_schema.sql:01_create_demo_schema": {
+      "name": "01_create_demo_schema.sql",
+      "type": "table",
+      "summary": "Khởi tạo schema nguồn demo_raw, dữ liệu mẫu cửa hàng/đơn hàng/sản phẩm và các view chỉ đọc tương ứng trong schema analytics. Dữ liệu cố ý có đơn nhiều dòng để kiểm thử lỗi nhân đôi doanh thu khi JOIN."
+    },
+    "table:sql/02_create_readonly_role.sql:02_create_readonly_role": {
+      "name": "02_create_readonly_role.sql",
+      "type": "table",
+      "summary": "Tạo và siết quyền role ai_analyst: chỉ được đọc schema analytics, không truy cập demo_raw, mặc định transaction chỉ đọc và có timeout ngắn."
+    },
+    "table:sql/03_verify_demo.sql:03_verify_demo": {
+      "name": "03_verify_demo.sql",
+      "type": "table",
+      "summary": "Chứa các truy vấn đối soát doanh thu mẫu theo cửa hàng và xác minh role AI không nhận quyền trên schema demo_raw."
+    },
+    "table:sql/01_create_demo_schema.sql:demo_raw.stores": {
+      "name": "demo_raw.stores",
+      "type": "table",
+      "summary": "Bảng nguồn danh mục cửa hàng, định danh bằng id và ràng buộc tên cửa hàng duy nhất."
+    },
+    "table:sql/01_create_demo_schema.sql:demo_raw.orders": {
+      "name": "demo_raw.orders",
+      "type": "table",
+      "summary": "Bảng nguồn đơn hàng liên kết cửa hàng, lưu thời điểm, tổng giá trị và trạng thái paid/cancelled."
+    },
+    "table:sql/01_create_demo_schema.sql:demo_raw.products": {
+      "name": "demo_raw.products",
+      "type": "table",
+      "summary": "Bảng nguồn danh mục sản phẩm với tên sản phẩm và nhóm danh mục."
+    },
+    "table:sql/01_create_demo_schema.sql:demo_raw.order_items": {
+      "name": "demo_raw.order_items",
+      "type": "table",
+      "summary": "Bảng nguồn chi tiết sản phẩm theo đơn hàng, gồm số lượng và đơn giá với các khóa ngoại cần thiết."
+    },
+    "table:sql/01_create_demo_schema.sql:analytics.stores": {
+      "name": "analytics.stores",
+      "type": "table",
+      "summary": "View phân tích chỉ đọc công bố danh mục cửa hàng từ demo_raw.stores."
+    },
+    "table:sql/01_create_demo_schema.sql:analytics.orders": {
+      "name": "analytics.orders",
+      "type": "table",
+      "summary": "View phân tích chỉ đọc công bố đơn hàng và các cột KPI cốt lõi từ demo_raw.orders."
+    },
+    "table:sql/01_create_demo_schema.sql:analytics.products": {
+      "name": "analytics.products",
+      "type": "table",
+      "summary": "View phân tích chỉ đọc công bố danh mục sản phẩm từ demo_raw.products."
+    },
+    "table:sql/01_create_demo_schema.sql:analytics.order_items": {
+      "name": "analytics.order_items",
+      "type": "table",
+      "summary": "View phân tích chỉ đọc công bố các dòng sản phẩm của đơn hàng từ demo_raw.order_items."
+    },
+    "file:.ua/.understandignore": {
+      "name": ".understandignore",
+      "type": "file",
+      "summary": "Quy định các mẫu loại trừ khỏi phân tích Understand Anything, gồm bí mật môi trường, cache kiểm thử và các artifact Parquet/DuckDB dung lượng lớn."
+    },
+    "config:.ua/config.json": {
+      "name": "config.json",
+      "type": "config",
+      "summary": "Cấu hình Understand Anything xuất toàn bộ nội dung mô tả đồ thị bằng tiếng Việt."
+    },
+    "document:analytics_client_ui/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Hướng dẫn kiến trúc và cách chạy giao diện chat Analytics Client UI, từ trình duyệt qua backend đến MCP Server và PostgreSQL chỉ đọc."
+    },
+    "file:analytics_client_ui/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Đánh dấu analytics_client_ui là Python package cho ứng dụng giao diện phân tích."
+    },
+    "config:analytics_client_ui/backend/.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Cung cấp cấu hình mẫu host, port, MCP URL và timeout cho backend của Analytics Client UI."
+    },
+    "file:analytics_client_ui/backend/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Đánh dấu thư mục backend của Analytics Client UI là Python package."
+    },
+    "document:analytics_client_ui/backend/requirements.txt": {
+      "name": "requirements.txt",
+      "type": "document",
+      "summary": "Khai báo các phụ thuộc runtime cho backend ASGI: Starlette, Uvicorn, Pydantic, python-dotenv và MCP."
+    },
+    "file:analytics_client_ui/frontend/assets/styles.css": {
+      "name": "styles.css",
+      "type": "file",
+      "summary": "Xây dựng hệ thống giao diện chat responsive với design tokens, light/dark mode, history drawer, bảng kết quả và trạng thái tương tác."
+    },
+    "file:analytics_client_ui/frontend/index.html": {
+      "name": "index.html",
+      "type": "file",
+      "summary": "Định nghĩa khung giao diện Analytics AI bằng tiếng Việt gồm lịch sử hội thoại, câu hỏi gợi ý, vùng tin nhắn, composer và bộ biểu tượng SVG; trang nạp ECharts và module app.js."
+    },
+    "config:evaluation/golden_cases.yaml": {
+      "name": "golden_cases.yaml",
+      "type": "config",
+      "summary": "Đặc tả bộ golden cases đánh giá khả năng lập kế hoạch SQL và trả lời nghiệp vụ, bao phủ KPI, thời gian, trạng thái đơn và các ràng buộc an toàn."
+    },
+    "file:init_db.py": {
+      "name": "init_db.py",
+      "type": "file",
+      "summary": "CLI khởi tạo PostgreSQL analytics_demo, thi hành các script schema/quyền, cập nhật biến môi trường và kiểm chứng kết nối chỉ đọc của ai_analyst."
+    },
+    "file:pipelines/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Đánh dấu thư mục pipelines là Python package cho các tác vụ làm mới dữ liệu."
+    },
+    "file:pipelines/refresh_worker.py": {
+      "name": "refresh_worker.py",
+      "type": "file",
+      "summary": "Worker lập lịch làm mới dữ liệu với cấu hình môi trường/CLI, khóa tiến trình, retry và cơ chế ngủ đến lần chạy kế tiếp."
+    },
+    "file:pipelines/run_scheduled_refresh.py": {
+      "name": "run_scheduled_refresh.py",
+      "type": "file",
+      "summary": "Điều phối các bước refresh theo lịch dưới dạng subprocess, ghi log thời gian chạy và dừng pipeline bằng ngoại lệ có ngữ cảnh khi một bước thất bại."
+    },
+    "document:prompts/result_answerer.txt": {
+      "name": "result_answerer.txt",
+      "type": "document",
+      "summary": "System prompt buộc bộ trả lời phân tích chỉ diễn giải rows DuckDB/Parquet, trình bày KPI đúng ngữ nghĩa và chống prompt injection từ dữ liệu."
+    },
+    "document:prompts/sql_planner.txt": {
+      "name": "sql_planner.txt",
+      "type": "document",
+      "summary": "System prompt chi tiết cho DuckDB SQL planner, giới hạn truy vấn vào analytics views, áp dụng bind parameters, công thức KPI và quy tắc SQL chỉ đọc an toàn."
+    },
+    "file:scripts/seed_demo_data.py": {
+      "name": "seed_demo_data.py",
+      "type": "file",
+      "summary": "CLI sinh dữ liệu demo xác định theo seed cho cửa hàng, sản phẩm, đơn hàng và chi tiết đơn, sau đó chèn theo batch và đối soát số lượng."
+    },
+    "file:scripts/seed_incremental_orders.py": {
+      "name": "seed_incremental_orders.py",
+      "type": "file",
+      "summary": "CLI sinh và nạp các lô đơn hàng tăng dần theo ngày với ID ổn định, tỷ lệ paid cấu hình được và giới hạn thời gian không vượt hiện tại."
+    },
+    "file:scripts/test_duckdb.py": {
+      "name": "test_duckdb.py",
+      "type": "file",
+      "summary": "Smoke test mở DuckDB, tạo bảng tạm, chèn dữ liệu và kiểm tra truy vấn tổng hợp cơ bản."
+    },
+    "file:scripts/test_mcp_client.py": {
+      "name": "test_mcp_client.py",
+      "type": "file",
+      "summary": "Client kiểm thử thủ công gọi công cụ analytics qua MCP Streamable HTTP và in phản hồi cho một câu hỏi đầu vào."
+    },
+    "file:scripts/test_stores_parquet.py": {
+      "name": "test_stores_parquet.py",
+      "type": "file",
+      "summary": "Smoke test đọc stores.parquet bằng DuckDB, đăng ký view analytics.stores và kiểm tra truy vấn danh sách cửa hàng."
+    },
+    "config:semantics/dataset_catalog.yaml": {
+      "name": "dataset_catalog.yaml",
+      "type": "config",
+      "summary": "Catalog ngữ nghĩa cho data lake Parquet, khai báo datasets, schema analytics, vị trí dữ liệu và quan hệ join được phép."
+    },
+    "config:semantics/demo_catalog.yaml": {
+      "name": "demo_catalog.yaml",
+      "type": "config",
+      "summary": "Catalog nghiệp vụ cho mô hình demo, mô tả bảng, cột, quan hệ, dimension values và các công thức KPI dùng để lập kế hoạch SQL."
+    },
+    "file:src/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Khai báo package src chứa phần triển khai chính của Analytics Agent."
+    },
+    "file:tests/test_refresh_worker.py": {
+      "name": "test_refresh_worker.py",
+      "type": "file",
+      "summary": "Bộ kiểm thử Pytest cho parsing lịch chạy, tính lần chạy kế tiếp, retry, CLI override và việc worker gọi đúng scheduled runner."
+    },
+    "file:tests/test_scheduled_refresh.py": {
+      "name": "test_scheduled_refresh.py",
+      "type": "file",
+      "summary": "Kiểm thử danh sách bước refresh và hành vi logging/error của subprocess runner khi bước thành công hoặc thất bại."
+    },
+    "file:tests/test_seed_demo_data.py": {
+      "name": "test_seed_demo_data.py",
+      "type": "file",
+      "summary": "Kiểm thử generator dữ liệu demo về số lượng, phạm vi ID, tính xác định, cân bằng tài chính và khoảng thời gian nửa mở."
+    },
+    "file:tests/test_seed_incremental_orders.py": {
+      "name": "test_seed_incremental_orders.py",
+      "type": "file",
+      "summary": "Kiểm thử logic ngày và generator lô đơn tăng dần về ID, tổng tiền, trạng thái và giới hạn timestamp theo hiện tại."
+    }
+  },
+  "totalNodes": 118,
+  "totalEdges": 925
+}

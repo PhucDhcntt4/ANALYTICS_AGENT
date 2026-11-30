@@ -1,0 +1,2679 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "analytics_client_ui/frontend/js/api.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "request",
+          "startLine": 11,
+          "endLine": 35,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "getHealth",
+          "startLine": 37,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "askAnalytics",
+          "startLine": 39,
+          "endLine": 45,
+          "params": [
+            "query",
+            "signal"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiError",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "getHealth",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "askAnalytics",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 5
+        },
+        {
+          "caller": "request",
+          "callee": "fetch",
+          "lineNumber": 14
+        },
+        {
+          "caller": "request",
+          "callee": "response.json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "getHealth",
+          "callee": "request",
+          "lineNumber": 37
+        },
+        {
+          "caller": "askAnalytics",
+          "callee": "request",
+          "lineNumber": 40
+        },
+        {
+          "caller": "askAnalytics",
+          "callee": "JSON.stringify",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "analytics_client_ui/frontend/js/app.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 554,
+      "nonEmptyLines": 495,
+      "functions": [
+        {
+          "name": "$",
+          "startLine": 11,
+          "endLine": 11,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "createId",
+          "startLine": 23,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "createChat",
+          "startLine": 27,
+          "endLine": 35,
+          "params": []
+        },
+        {
+          "name": "loadState",
+          "startLine": 37,
+          "endLine": 51,
+          "params": []
+        },
+        {
+          "name": "saveState",
+          "startLine": 53,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "currentChat",
+          "startLine": 64,
+          "endLine": 66,
+          "params": []
+        },
+        {
+          "name": "formatTime",
+          "startLine": 68,
+          "endLine": 79,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "showToast",
+          "startLine": 81,
+          "endLine": 86,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "icon",
+          "startLine": 88,
+          "endLine": 94,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "openHistory",
+          "startLine": 96,
+          "endLine": 100,
+          "params": []
+        },
+        {
+          "name": "closeHistory",
+          "startLine": 102,
+          "endLine": 106,
+          "params": []
+        },
+        {
+          "name": "newConversation",
+          "startLine": 108,
+          "endLine": 118,
+          "params": []
+        },
+        {
+          "name": "selectConversation",
+          "startLine": 120,
+          "endLine": 126,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "renderHistory",
+          "startLine": 128,
+          "endLine": 154,
+          "params": []
+        },
+        {
+          "name": "appendAnswerText",
+          "startLine": 156,
+          "endLine": 163,
+          "params": [
+            "container",
+            "text"
+          ]
+        },
+        {
+          "name": "renderDataTable",
+          "startLine": 165,
+          "endLine": 216,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "renderQueryDetails",
+          "startLine": 218,
+          "endLine": 253,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "renderUserMessage",
+          "startLine": 255,
+          "endLine": 263,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "renderAssistantMessage",
+          "startLine": 265,
+          "endLine": 336,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "renderThinking",
+          "startLine": 338,
+          "endLine": 351,
+          "params": []
+        },
+        {
+          "name": "updateThinkingElapsed",
+          "startLine": 353,
+          "endLine": 359,
+          "params": []
+        },
+        {
+          "name": "startResponseTimer",
+          "startLine": 361,
+          "endLine": 365,
+          "params": []
+        },
+        {
+          "name": "stopResponseTimer",
+          "startLine": 367,
+          "endLine": 370,
+          "params": []
+        },
+        {
+          "name": "renderMessages",
+          "startLine": 372,
+          "endLine": 395,
+          "params": []
+        },
+        {
+          "name": "render",
+          "startLine": 397,
+          "endLine": 400,
+          "params": []
+        },
+        {
+          "name": "resizeComposer",
+          "startLine": 402,
+          "endLine": 406,
+          "params": []
+        },
+        {
+          "name": "setBusy",
+          "startLine": 408,
+          "endLine": 413,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "submitQuestion",
+          "startLine": 415,
+          "endLine": 471,
+          "params": [
+            "question"
+          ]
+        },
+        {
+          "name": "checkConnection",
+          "startLine": 473,
+          "endLine": 485,
+          "params": []
+        },
+        {
+          "name": "initializeTheme",
+          "startLine": 487,
+          "endLine": 493,
+          "params": []
+        },
+        {
+          "name": "toggleTheme",
+          "startLine": 495,
+          "endLine": 501,
+          "params": []
+        },
+        {
+          "name": "bindEvents",
+          "startLine": 503,
+          "endLine": 546,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "$",
+          "callee": "document.getElementById",
+          "lineNumber": 11
+        },
+        {
+          "caller": "createId",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createChat",
+          "callee": "createId",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createChat",
+          "callee": "new Date().toISOString",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createChat",
+          "callee": "new Date().toISOString",
+          "lineNumber": 32
+        },
+        {
+          "caller": "loadState",
+          "callee": "JSON.parse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "loadState",
+          "callee": "localStorage.getItem",
+          "lineNumber": 39
+        },
+        {
+          "caller": "loadState",
+          "callee": "Array.isArray",
+          "lineNumber": 40
+        },
+        {
+          "caller": "loadState",
+          "callee": "createChat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "saveState",
+          "callee": "state.chats.slice(0, 25).map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "saveState",
+          "callee": "state.chats.slice",
+          "lineNumber": 54
+        },
+        {
+          "caller": "saveState",
+          "callee": "chat.messages.slice",
+          "lineNumber": 56
+        },
+        {
+          "caller": "saveState",
+          "callee": "localStorage.setItem",
+          "lineNumber": 58
+        },
+        {
+          "caller": "saveState",
+          "callee": "JSON.stringify",
+          "lineNumber": 60
+        },
+        {
+          "caller": "currentChat",
+          "callee": "state.chats.find",
+          "lineNumber": 65
+        },
+        {
+          "caller": "formatTime",
+          "callee": "new Intl.DateTimeFormat(\"vi-VN\", {\n      hour: \"2-digit\",\n      minute: \"2-digit\",\n      day: \"2-digit\",\n      month: \"2-digit\",\n    }).format",
+          "lineNumber": 70
+        },
+        {
+          "caller": "showToast",
+          "callee": "clearTimeout",
+          "lineNumber": 82
+        },
+        {
+          "caller": "showToast",
+          "callee": "$",
+          "lineNumber": 83
+        },
+        {
+          "caller": "showToast",
+          "callee": "$(\"toast\").classList.remove",
+          "lineNumber": 84
+        },
+        {
+          "caller": "showToast",
+          "callee": "$",
+          "lineNumber": 84
+        },
+        {
+          "caller": "showToast",
+          "callee": "setTimeout",
+          "lineNumber": 85
+        },
+        {
+          "caller": "showToast",
+          "callee": "$(\"toast\").classList.add",
+          "lineNumber": 85
+        },
+        {
+          "caller": "showToast",
+          "callee": "$",
+          "lineNumber": 85
+        },
+        {
+          "caller": "icon",
+          "callee": "document.createElementNS",
+          "lineNumber": 89
+        },
+        {
+          "caller": "icon",
+          "callee": "document.createElementNS",
+          "lineNumber": 90
+        },
+        {
+          "caller": "icon",
+          "callee": "use.setAttribute",
+          "lineNumber": 91
+        },
+        {
+          "caller": "icon",
+          "callee": "svg.append",
+          "lineNumber": 92
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$(\"historyDrawer\").classList.add",
+          "lineNumber": 97
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$",
+          "lineNumber": 97
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$(\"drawerBackdrop\").classList.add",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$(\"historyDrawer\").setAttribute",
+          "lineNumber": 99
+        },
+        {
+          "caller": "openHistory",
+          "callee": "$",
+          "lineNumber": 99
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$(\"historyDrawer\").classList.remove",
+          "lineNumber": 103
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$",
+          "lineNumber": 103
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$(\"drawerBackdrop\").classList.remove",
+          "lineNumber": 104
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$",
+          "lineNumber": 104
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$(\"historyDrawer\").setAttribute",
+          "lineNumber": 105
+        },
+        {
+          "caller": "closeHistory",
+          "callee": "$",
+          "lineNumber": 105
+        },
+        {
+          "caller": "newConversation",
+          "callee": "state.controller?.abort",
+          "lineNumber": 109
+        },
+        {
+          "caller": "newConversation",
+          "callee": "state.chats.find",
+          "lineNumber": 110
+        },
+        {
+          "caller": "newConversation",
+          "callee": "createChat",
+          "lineNumber": 111
+        },
+        {
+          "caller": "newConversation",
+          "callee": "state.chats.unshift",
+          "lineNumber": 112
+        },
+        {
+          "caller": "newConversation",
+          "callee": "saveState",
+          "lineNumber": 114
+        },
+        {
+          "caller": "newConversation",
+          "callee": "closeHistory",
+          "lineNumber": 115
+        },
+        {
+          "caller": "newConversation",
+          "callee": "render",
+          "lineNumber": 116
+        },
+        {
+          "caller": "newConversation",
+          "callee": "$(\"messageInput\").focus",
+          "lineNumber": 117
+        },
+        {
+          "caller": "newConversation",
+          "callee": "$",
+          "lineNumber": 117
+        },
+        {
+          "caller": "selectConversation",
+          "callee": "saveState",
+          "lineNumber": 123
+        },
+        {
+          "caller": "selectConversation",
+          "callee": "closeHistory",
+          "lineNumber": 124
+        },
+        {
+          "caller": "selectConversation",
+          "callee": "render",
+          "lineNumber": 125
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "$",
+          "lineNumber": 129
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "container.replaceChildren",
+          "lineNumber": 130
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "state.chats.filter",
+          "lineNumber": 132
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "document.createElement",
+          "lineNumber": 134
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "container.append",
+          "lineNumber": 137
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "document.createElement",
+          "lineNumber": 142
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "button.addEventListener",
+          "lineNumber": 145
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "selectConversation",
+          "lineNumber": 145
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "document.createElement",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "document.createElement",
+          "lineNumber": 149
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "formatTime",
+          "lineNumber": 150
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "button.append",
+          "lineNumber": 151
+        },
+        {
+          "caller": "renderHistory",
+          "callee": "container.append",
+          "lineNumber": 152
+        },
+        {
+          "caller": "appendAnswerText",
+          "callee": "String(text || \"\").split",
+          "lineNumber": 157
+        },
+        {
+          "caller": "appendAnswerText",
+          "callee": "String",
+          "lineNumber": 157
+        },
+        {
+          "caller": "appendAnswerText",
+          "callee": "document.createElement",
+          "lineNumber": 159
+        },
+        {
+          "caller": "appendAnswerText",
+          "callee": "paragraph.trim",
+          "lineNumber": 160
+        },
+        {
+          "caller": "appendAnswerText",
+          "callee": "container.append",
+          "lineNumber": 161
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "Array.isArray",
+          "lineNumber": 166
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "Array.isArray",
+          "lineNumber": 168
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "Object.keys",
+          "lineNumber": 170
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 171
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 174
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 176
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "title.append",
+          "lineNumber": 178
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "icon",
+          "lineNumber": 178
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createTextNode",
+          "lineNumber": 178
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 179
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "header.append",
+          "lineNumber": 182
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 184
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 186
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 188
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 189
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 191
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "formatColumnLabel",
+          "lineNumber": 192
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "headRow.append",
+          "lineNumber": 194
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "thead.append",
+          "lineNumber": 196
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 198
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 200
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "document.createElement",
+          "lineNumber": 202
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "formatCellValue",
+          "lineNumber": 204
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "String",
+          "lineNumber": 206
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "tr.append",
+          "lineNumber": 208
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "tbody.append",
+          "lineNumber": 210
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "table.append",
+          "lineNumber": 212
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "scroll.append",
+          "lineNumber": 213
+        },
+        {
+          "caller": "renderDataTable",
+          "callee": "card.append",
+          "lineNumber": 214
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 221
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 223
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "summary.append",
+          "lineNumber": 224
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "icon",
+          "lineNumber": 224
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createTextNode",
+          "lineNumber": 224
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "details.append",
+          "lineNumber": 225
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 227
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 230
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "content.append",
+          "lineNumber": 233
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 236
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 239
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "content.append",
+          "lineNumber": 241
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "Object.keys",
+          "lineNumber": 243
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 244
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "document.createElement",
+          "lineNumber": 247
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "JSON.stringify",
+          "lineNumber": 248
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "content.append",
+          "lineNumber": 249
+        },
+        {
+          "caller": "renderQueryDetails",
+          "callee": "details.append",
+          "lineNumber": 251
+        },
+        {
+          "caller": "renderUserMessage",
+          "callee": "document.createElement",
+          "lineNumber": 256
+        },
+        {
+          "caller": "renderUserMessage",
+          "callee": "document.createElement",
+          "lineNumber": 258
+        },
+        {
+          "caller": "renderUserMessage",
+          "callee": "wrapper.append",
+          "lineNumber": 261
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 266
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 268
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 270
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "avatar.append",
+          "lineNumber": 272
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "icon",
+          "lineNumber": 272
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 274
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 276
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "appendAnswerText",
+          "lineNumber": 278
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 279
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "Array.isArray",
+          "lineNumber": 282
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 285
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "message.result.limitations.join",
+          "lineNumber": 287
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 288
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "renderDataChart",
+          "lineNumber": 291
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 292
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "renderDataTable",
+          "lineNumber": 294
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 295
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "renderQueryDetails",
+          "lineNumber": 296
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 297
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 299
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 301
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 306
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "responseTime.append",
+          "lineNumber": 310
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "icon",
+          "lineNumber": 311
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createTextNode",
+          "lineNumber": 312
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "formatResponseTime",
+          "lineNumber": 312
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "responseTime.classList.toggle",
+          "lineNumber": 314
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "Number.isFinite",
+          "lineNumber": 316
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "Number",
+          "lineNumber": 316
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createElement",
+          "lineNumber": 319
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "copy.append",
+          "lineNumber": 322
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "icon",
+          "lineNumber": 322
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "document.createTextNode",
+          "lineNumber": 322
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "copy.addEventListener",
+          "lineNumber": 323
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "navigator.clipboard.writeText",
+          "lineNumber": 325
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "showToast",
+          "lineNumber": 326
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "showToast",
+          "lineNumber": 328
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "meta.append",
+          "lineNumber": 331
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "body.append",
+          "lineNumber": 332
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "layout.append",
+          "lineNumber": 333
+        },
+        {
+          "caller": "renderAssistantMessage",
+          "callee": "wrapper.append",
+          "lineNumber": 334
+        },
+        {
+          "caller": "renderThinking",
+          "callee": "document.createElement",
+          "lineNumber": 339
+        },
+        {
+          "caller": "updateThinkingElapsed",
+          "callee": "$",
+          "lineNumber": 354
+        },
+        {
+          "caller": "updateThinkingElapsed",
+          "callee": "formatResponseTime",
+          "lineNumber": 356
+        },
+        {
+          "caller": "updateThinkingElapsed",
+          "callee": "performance.now",
+          "lineNumber": 357
+        },
+        {
+          "caller": "startResponseTimer",
+          "callee": "clearInterval",
+          "lineNumber": 362
+        },
+        {
+          "caller": "startResponseTimer",
+          "callee": "updateThinkingElapsed",
+          "lineNumber": 363
+        },
+        {
+          "caller": "startResponseTimer",
+          "callee": "setInterval",
+          "lineNumber": 364
+        },
+        {
+          "caller": "stopResponseTimer",
+          "callee": "clearInterval",
+          "lineNumber": 368
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "currentChat",
+          "lineNumber": 373
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "Boolean",
+          "lineNumber": 374
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$(\"emptyState\").classList.toggle",
+          "lineNumber": 375
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$",
+          "lineNumber": 375
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$(\"messageList\").classList.toggle",
+          "lineNumber": 376
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$",
+          "lineNumber": 376
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$",
+          "lineNumber": 378
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "disposeAllCharts",
+          "lineNumber": 379
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "list.replaceChildren",
+          "lineNumber": 380
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "list.append",
+          "lineNumber": 384
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "renderUserMessage",
+          "lineNumber": 386
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "renderAssistantMessage",
+          "lineNumber": 387
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "list.append",
+          "lineNumber": 390
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "renderThinking",
+          "lineNumber": 390
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 392
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$",
+          "lineNumber": 393
+        },
+        {
+          "caller": "renderMessages",
+          "callee": "$",
+          "lineNumber": 393
+        },
+        {
+          "caller": "render",
+          "callee": "renderHistory",
+          "lineNumber": 398
+        },
+        {
+          "caller": "render",
+          "callee": "renderMessages",
+          "lineNumber": 399
+        },
+        {
+          "caller": "resizeComposer",
+          "callee": "$",
+          "lineNumber": 403
+        },
+        {
+          "caller": "resizeComposer",
+          "callee": "Math.min",
+          "lineNumber": 405
+        },
+        {
+          "caller": "setBusy",
+          "callee": "$(\"composerForm\").classList.toggle",
+          "lineNumber": 410
+        },
+        {
+          "caller": "setBusy",
+          "callee": "$",
+          "lineNumber": 410
+        },
+        {
+          "caller": "setBusy",
+          "callee": "$",
+          "lineNumber": 411
+        },
+        {
+          "caller": "setBusy",
+          "callee": "$",
+          "lineNumber": 412
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "question.trim",
+          "lineNumber": 416
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "currentChat",
+          "lineNumber": 419
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "new Date().toISOString",
+          "lineNumber": 420
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "chat.messages.push",
+          "lineNumber": 421
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "normalized.slice",
+          "lineNumber": 424
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "$",
+          "lineNumber": 427
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "resizeComposer",
+          "lineNumber": 428
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "saveState",
+          "lineNumber": 429
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "performance.now",
+          "lineNumber": 432
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "setBusy",
+          "lineNumber": 433
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "render",
+          "lineNumber": 434
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "startResponseTimer",
+          "lineNumber": 435
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "askAnalytics",
+          "lineNumber": 438
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "Math.round",
+          "lineNumber": 439
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "performance.now",
+          "lineNumber": 440
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "chat.messages.push",
+          "lineNumber": 442
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "new Date().toISOString",
+          "lineNumber": 447
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "showToast",
+          "lineNumber": 451
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "chat.messages.push",
+          "lineNumber": 453
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "Math.round",
+          "lineNumber": 457
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "performance.now",
+          "lineNumber": 457
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "new Date().toISOString",
+          "lineNumber": 458
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "stopResponseTimer",
+          "lineNumber": 462
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "new Date().toISOString",
+          "lineNumber": 463
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "setBusy",
+          "lineNumber": 466
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "saveState",
+          "lineNumber": 467
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "render",
+          "lineNumber": 468
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "$(\"messageInput\").focus",
+          "lineNumber": 469
+        },
+        {
+          "caller": "submitQuestion",
+          "callee": "$",
+          "lineNumber": 469
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "$",
+          "lineNumber": 474
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "getHealth",
+          "lineNumber": 476
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "indicator.classList.add",
+          "lineNumber": 477
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "indicator.classList.remove",
+          "lineNumber": 478
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "$",
+          "lineNumber": 479
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "indicator.classList.add",
+          "lineNumber": 481
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "indicator.classList.remove",
+          "lineNumber": 482
+        },
+        {
+          "caller": "checkConnection",
+          "callee": "$",
+          "lineNumber": 483
+        },
+        {
+          "caller": "initializeTheme",
+          "callee": "localStorage.getItem",
+          "lineNumber": 488
+        },
+        {
+          "caller": "initializeTheme",
+          "callee": "window.matchMedia",
+          "lineNumber": 489
+        },
+        {
+          "caller": "toggleTheme",
+          "callee": "localStorage.setItem",
+          "lineNumber": 499
+        },
+        {
+          "caller": "toggleTheme",
+          "callee": "render",
+          "lineNumber": 500
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"historyButton\").addEventListener",
+          "lineNumber": 504
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 504
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"closeHistoryButton\").addEventListener",
+          "lineNumber": 505
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 505
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"drawerBackdrop\").addEventListener",
+          "lineNumber": 506
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 506
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"newButton\").addEventListener",
+          "lineNumber": 507
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 507
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"drawerNewButton\").addEventListener",
+          "lineNumber": 508
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 508
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"brandLink\").addEventListener",
+          "lineNumber": 509
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 509
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "event.preventDefault",
+          "lineNumber": 510
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "newConversation",
+          "lineNumber": 511
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"themeButton\").addEventListener",
+          "lineNumber": 513
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 513
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"clearHistoryButton\").addEventListener",
+          "lineNumber": 514
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 514
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "confirm",
+          "lineNumber": 515
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "createChat",
+          "lineNumber": 517
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "saveState",
+          "lineNumber": 520
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "closeHistory",
+          "lineNumber": 521
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "render",
+          "lineNumber": 522
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"messageInput\").addEventListener",
+          "lineNumber": 525
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 525
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"messageInput\").addEventListener",
+          "lineNumber": 526
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 526
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "event.preventDefault",
+          "lineNumber": 528
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"composerForm\").requestSubmit",
+          "lineNumber": 529
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 529
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$(\"composerForm\").addEventListener",
+          "lineNumber": 532
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 532
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "event.preventDefault",
+          "lineNumber": 533
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "state.controller?.abort",
+          "lineNumber": 535
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "submitQuestion",
+          "lineNumber": 538
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "$",
+          "lineNumber": 538
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "document.querySelectorAll(\"[data-question]\").forEach",
+          "lineNumber": 541
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 541
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "button.addEventListener",
+          "lineNumber": 542
+        },
+        {
+          "caller": "bindEvents",
+          "callee": "submitQuestion",
+          "lineNumber": 543
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 32,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/frontend/js/chart-builder.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 156,
+      "nonEmptyLines": 124,
+      "functions": [
+        {
+          "name": "isNumericValue",
+          "startLine": 23,
+          "endLine": 29,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "isNumericColumn",
+          "startLine": 31,
+          "endLine": 37,
+          "params": [
+            "rows",
+            "column"
+          ]
+        },
+        {
+          "name": "detectValueFormat",
+          "startLine": 39,
+          "endLine": 53,
+          "params": [
+            "column"
+          ]
+        },
+        {
+          "name": "buildTitle",
+          "startLine": 55,
+          "endLine": 59,
+          "params": [
+            "dimension",
+            "measure"
+          ]
+        },
+        {
+          "name": "buildChartSpec",
+          "startLine": 61,
+          "endLine": 156,
+          "params": [
+            "result"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "buildChartSpec",
+          "line": 61,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isNumericValue",
+          "callee": "NUMERIC_VALUE.test",
+          "lineNumber": 28
+        },
+        {
+          "caller": "isNumericValue",
+          "callee": "String(value).trim",
+          "lineNumber": 28
+        },
+        {
+          "caller": "isNumericValue",
+          "callee": "String",
+          "lineNumber": 28
+        },
+        {
+          "caller": "isNumericColumn",
+          "callee": "rows\r\n    .map((row) => row[column])\r\n    .filter",
+          "lineNumber": 32
+        },
+        {
+          "caller": "isNumericColumn",
+          "callee": "rows\r\n    .map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "isNumericColumn",
+          "callee": "values.every",
+          "lineNumber": 36
+        },
+        {
+          "caller": "detectValueFormat",
+          "callee": "PERCENT_COLUMN.test",
+          "lineNumber": 40
+        },
+        {
+          "caller": "detectValueFormat",
+          "callee": "MONEY_COLUMN.test",
+          "lineNumber": 44
+        },
+        {
+          "caller": "detectValueFormat",
+          "callee": "COUNT_COLUMN.test",
+          "lineNumber": 48
+        },
+        {
+          "caller": "buildTitle",
+          "callee": "formatColumnLabel",
+          "lineNumber": 56
+        },
+        {
+          "caller": "buildTitle",
+          "callee": "formatColumnLabel(\r\n    dimension,\r\n  ).toLowerCase",
+          "lineNumber": 56
+        },
+        {
+          "caller": "buildTitle",
+          "callee": "formatColumnLabel",
+          "lineNumber": 56
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "[\"ok\", \"partial\"].includes",
+          "lineNumber": 62
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Array.isArray",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "data.rows.slice",
+          "lineNumber": 72
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Array.isArray",
+          "lineNumber": 74
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Object.keys",
+          "lineNumber": 76
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "columns.filter",
+          "lineNumber": 82
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "TIME_COLUMN.test",
+          "lineNumber": 83
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "isNumericColumn",
+          "lineNumber": 83
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "columns\r\n    .filter(\r\n      (column) =>\r\n        column !== dimension &&\r\n        !IDENTIFIER_COLUMN.test(column) &&\r\n        isNumericColumn(rows, column),\r\n    )\r\n    .slice",
+          "lineNumber": 92
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "columns\r\n    .filter",
+          "lineNumber": 92
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "IDENTIFIER_COLUMN.test",
+          "lineNumber": 96
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "isNumericColumn",
+          "lineNumber": 97
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "TIME_COLUMN.test",
+          "lineNumber": 106
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "measures.find",
+          "lineNumber": 107
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "detectValueFormat",
+          "lineNumber": 109
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "rows.reduce",
+          "lineNumber": 112
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Number",
+          "lineNumber": 114
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Boolean",
+          "lineNumber": 118
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Math.abs",
+          "lineNumber": 121
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "PERCENT_COLUMN.test",
+          "lineNumber": 124
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "SHARE_DIMENSION.test",
+          "lineNumber": 124
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "PRODUCT_DIMENSION.test",
+          "lineNumber": 137
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "buildTitle",
+          "lineNumber": 145
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Object.fromEntries",
+          "lineNumber": 150
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "measures.map",
+          "lineNumber": 151
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "detectValueFormat",
+          "lineNumber": 151
+        },
+        {
+          "caller": "buildChartSpec",
+          "callee": "Boolean",
+          "lineNumber": 154
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/frontend/js/chart-renderer.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 530,
+      "nonEmptyLines": 448,
+      "functions": [
+        {
+          "name": "cssVariable",
+          "startLine": 13,
+          "endLine": 19,
+          "params": [
+            "name",
+            "fallback"
+          ]
+        },
+        {
+          "name": "themeColors",
+          "startLine": 21,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "toNumber",
+          "startLine": 42,
+          "endLine": 45,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "formatAxisValue",
+          "startLine": 47,
+          "endLine": 58,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "buildToolbox",
+          "startLine": 60,
+          "endLine": 85,
+          "params": [
+            "colors"
+          ]
+        },
+        {
+          "name": "buildCartesianOption",
+          "startLine": 87,
+          "endLine": 303,
+          "params": [
+            "spec",
+            "colors"
+          ]
+        },
+        {
+          "name": "buildDoughnutOption",
+          "startLine": 305,
+          "endLine": 390,
+          "params": [
+            "spec",
+            "colors"
+          ]
+        },
+        {
+          "name": "initializeChart",
+          "startLine": 392,
+          "endLine": 420,
+          "params": [
+            "container",
+            "spec"
+          ]
+        },
+        {
+          "name": "renderDataChart",
+          "startLine": 422,
+          "endLine": 518,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "disposeAllCharts",
+          "startLine": 520,
+          "endLine": 530,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "renderDataChart",
+          "line": 422,
+          "isDefault": false
+        },
+        {
+          "name": "disposeAllCharts",
+          "line": 520,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cssVariable",
+          "callee": "getComputedStyle(document.documentElement)\r\n    .getPropertyValue(name)\r\n    .trim",
+          "lineNumber": 14
+        },
+        {
+          "caller": "cssVariable",
+          "callee": "getComputedStyle(document.documentElement)\r\n    .getPropertyValue",
+          "lineNumber": 14
+        },
+        {
+          "caller": "cssVariable",
+          "callee": "getComputedStyle",
+          "lineNumber": 14
+        },
+        {
+          "caller": "themeColors",
+          "callee": "cssVariable",
+          "lineNumber": 23
+        },
+        {
+          "caller": "themeColors",
+          "callee": "cssVariable",
+          "lineNumber": 24
+        },
+        {
+          "caller": "themeColors",
+          "callee": "cssVariable",
+          "lineNumber": 25
+        },
+        {
+          "caller": "themeColors",
+          "callee": "cssVariable",
+          "lineNumber": 26
+        },
+        {
+          "caller": "toNumber",
+          "callee": "Number",
+          "lineNumber": 43
+        },
+        {
+          "caller": "toNumber",
+          "callee": "Number.isFinite",
+          "lineNumber": 44
+        },
+        {
+          "caller": "formatAxisValue",
+          "callee": "Number",
+          "lineNumber": 48
+        },
+        {
+          "caller": "formatAxisValue",
+          "callee": "Number.isFinite",
+          "lineNumber": 50
+        },
+        {
+          "caller": "formatAxisValue",
+          "callee": "String",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatAxisValue",
+          "callee": "new Intl.NumberFormat(\"vi-VN\", {\r\n    notation: \"compact\",\r\n    maximumFractionDigits: 1,\r\n  }).format",
+          "lineNumber": 54
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "spec.rows.map",
+          "lineNumber": 88
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "String",
+          "lineNumber": 88
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "spec.measures.every",
+          "lineNumber": 91
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "formatAxisValue",
+          "lineNumber": 127
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "spec.measures.map",
+          "lineNumber": 138
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "formatColumnLabel",
+          "lineNumber": 139
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "spec.rows.map",
+          "lineNumber": 145
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "toNumber",
+          "lineNumber": 145
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "Array.isArray",
+          "lineNumber": 169
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "String",
+          "lineNumber": 179
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "lines.push",
+          "lineNumber": 188
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "formatColumnLabel",
+          "lineNumber": 189
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "formatCellValue",
+          "lineNumber": 190
+        },
+        {
+          "caller": "tooltipFormatter",
+          "callee": "lines.join",
+          "lineNumber": 194
+        },
+        {
+          "caller": "buildCartesianOption",
+          "callee": "buildToolbox",
+          "lineNumber": 293
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "Boolean",
+          "lineNumber": 307
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "spec.rows.map",
+          "lineNumber": 309
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "String",
+          "lineNumber": 310
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "toNumber",
+          "lineNumber": 311
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "[\r\n          String(row[spec.dimension] ?? \"—\"),\r\n          `${formatColumnLabel(measure)}: ` +\r\n            formatCellValue(row[measure], measure),\r\n        ].join",
+          "lineNumber": 335
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "String",
+          "lineNumber": 336
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "formatColumnLabel",
+          "lineNumber": 337
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "formatCellValue",
+          "lineNumber": 338
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "buildToolbox",
+          "lineNumber": 359
+        },
+        {
+          "caller": "buildDoughnutOption",
+          "callee": "formatColumnLabel",
+          "lineNumber": 363
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "themeColors",
+          "lineNumber": 397
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "window.echarts.init",
+          "lineNumber": 399
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "buildDoughnutOption",
+          "lineNumber": 405
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "buildCartesianOption",
+          "lineNumber": 406
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "chart.setOption",
+          "lineNumber": 408
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "chart.resize",
+          "lineNumber": 411
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "observer.observe",
+          "lineNumber": 414
+        },
+        {
+          "caller": "initializeChart",
+          "callee": "chartRegistry.set",
+          "lineNumber": 416
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "buildChartSpec",
+          "lineNumber": 423
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "document.createElement",
+          "lineNumber": 429
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "document.createElement",
+          "lineNumber": 432
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "document.createElement",
+          "lineNumber": 435
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "spec.measures.filter",
+          "lineNumber": 438
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "spec.measures.filter",
+          "lineNumber": 441
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "formatColumnLabel",
+          "lineNumber": 448
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "formatColumnLabel",
+          "lineNumber": 448
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "document.createElement",
+          "lineNumber": 453
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "header.append",
+          "lineNumber": 458
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "document.createElement",
+          "lineNumber": 460
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "document.createElement",
+          "lineNumber": 465
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "document.createElement",
+          "lineNumber": 469
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "panel.append",
+          "lineNumber": 472
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "document.createElement",
+          "lineNumber": 475
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "panel.append",
+          "lineNumber": 478
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "layout.append",
+          "lineNumber": 479
+        },
+        {
+          "caller": "appendPanel",
+          "callee": "renderPlans.push",
+          "lineNumber": 480
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "layout.classList.add",
+          "lineNumber": 484
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "appendPanel",
+          "lineNumber": 486
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "appendPanel",
+          "lineNumber": 497
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "appendPanel",
+          "lineNumber": 506
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "card.append",
+          "lineNumber": 509
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 511
+        },
+        {
+          "caller": "renderDataChart",
+          "callee": "initializeChart",
+          "lineNumber": 513
+        },
+        {
+          "caller": "disposeAllCharts",
+          "callee": "chartRegistry.values",
+          "lineNumber": 521
+        },
+        {
+          "caller": "disposeAllCharts",
+          "callee": "observer.disconnect",
+          "lineNumber": 522
+        },
+        {
+          "caller": "disposeAllCharts",
+          "callee": "chart.isDisposed",
+          "lineNumber": 524
+        },
+        {
+          "caller": "disposeAllCharts",
+          "callee": "chart.dispose",
+          "lineNumber": 525
+        },
+        {
+          "caller": "disposeAllCharts",
+          "callee": "chartRegistry.clear",
+          "lineNumber": 529
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/frontend/js/config.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "exports": [
+        {
+          "name": "API_BASE_URL",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/frontend/js/formatters.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 86,
+      "functions": [
+        {
+          "name": "formatColumnLabel",
+          "startLine": 40,
+          "endLine": 46,
+          "params": [
+            "column"
+          ]
+        },
+        {
+          "name": "formatCellValue",
+          "startLine": 48,
+          "endLine": 83,
+          "params": [
+            "value",
+            "column"
+          ]
+        },
+        {
+          "name": "formatResponseTime",
+          "startLine": 85,
+          "endLine": 102,
+          "params": [
+            "milliseconds"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatColumnLabel",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "formatCellValue",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "formatResponseTime",
+          "line": 85,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatColumnLabel",
+          "callee": "String(column || \"\").toLowerCase",
+          "lineNumber": 41
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "String",
+          "lineNumber": 41
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "key.replaceAll(\"_\", \" \").trim",
+          "lineNumber": 44
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "key.replaceAll",
+          "lineNumber": 44
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "words.charAt(0).toUpperCase",
+          "lineNumber": 45
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "words.charAt",
+          "lineNumber": 45
+        },
+        {
+          "caller": "formatColumnLabel",
+          "callee": "words.slice",
+          "lineNumber": 45
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "String(value).trim",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "String",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "NUMERIC_VALUE.test",
+          "lineNumber": 52
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "Number",
+          "lineNumber": 54
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "Number.isFinite",
+          "lineNumber": 55
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "String",
+          "lineNumber": 57
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "YEAR_COLUMN.test",
+          "lineNumber": 60
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "String",
+          "lineNumber": 61
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "Math.trunc",
+          "lineNumber": 61
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "PERCENT_COLUMN.test",
+          "lineNumber": 67
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "MONEY_COLUMN.test",
+          "lineNumber": 70
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "COUNT_COLUMN.test",
+          "lineNumber": 73
+        },
+        {
+          "caller": "formatCellValue",
+          "callee": "new Intl.NumberFormat(\"vi-VN\", {\n    minimumFractionDigits: 0,\n    maximumFractionDigits,\n  }).format",
+          "lineNumber": 77
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "Number",
+          "lineNumber": 86
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "Number.isFinite",
+          "lineNumber": 87
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "Math.round",
+          "lineNumber": 89
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "new Intl.NumberFormat(\"vi-VN\", {\n      minimumFractionDigits: 1,\n      maximumFractionDigits: 1,\n    }).format",
+          "lineNumber": 93
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "Math.floor",
+          "lineNumber": 99
+        },
+        {
+          "caller": "formatResponseTime",
+          "callee": "Math.round",
+          "lineNumber": 100
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

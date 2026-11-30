@@ -1,0 +1,4364 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/inspect_schema.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 46,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 8,
+          "endLine": 60,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "hasattr",
+          "lineNumber": 9
+        },
+        {
+          "caller": "main",
+          "callee": "sys.stdout.reconfigure",
+          "lineNumber": 10
+        },
+        {
+          "caller": "main",
+          "callee": "list_duckdb_views",
+          "lineNumber": 12
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 27
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 31
+        },
+        {
+          "caller": "main",
+          "callee": "describe_duckdb_view",
+          "lineNumber": 34
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/run_golden_eval.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 258,
+      "nonEmptyLines": 205,
+      "functions": [
+        {
+          "name": "to_decimal",
+          "startLine": 19,
+          "endLine": 26,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "values_equal",
+          "startLine": 29,
+          "endLine": 46,
+          "params": [
+            "expected",
+            "actual",
+            "tolerance"
+          ]
+        },
+        {
+          "name": "compare_rows",
+          "startLine": 49,
+          "endLine": 91,
+          "params": [
+            "reference_rows",
+            "agent_rows",
+            "tolerance"
+          ]
+        },
+        {
+          "name": "evaluate_case",
+          "startLine": 94,
+          "endLine": 164,
+          "params": [
+            "case"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 167,
+          "endLine": 254,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "to_decimal",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "values_equal",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "compare_rows",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "evaluate_case",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 167,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "to_decimal",
+          "callee": "isinstance",
+          "lineNumber": 20
+        },
+        {
+          "caller": "to_decimal",
+          "callee": "Decimal",
+          "lineNumber": 24
+        },
+        {
+          "caller": "to_decimal",
+          "callee": "str",
+          "lineNumber": 24
+        },
+        {
+          "caller": "values_equal",
+          "callee": "to_decimal",
+          "lineNumber": 34
+        },
+        {
+          "caller": "values_equal",
+          "callee": "to_decimal",
+          "lineNumber": 35
+        },
+        {
+          "caller": "values_equal",
+          "callee": "abs",
+          "lineNumber": 42
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "len",
+          "lineNumber": 56
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "len",
+          "lineNumber": 56
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "list",
+          "lineNumber": 62
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "list",
+          "lineNumber": 63
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "Decimal",
+          "lineNumber": 64
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "str",
+          "lineNumber": 64
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "enumerate",
+          "lineNumber": 69
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "all",
+          "lineNumber": 72
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "values_equal",
+          "lineNumber": 74
+        },
+        {
+          "caller": "compare_rows",
+          "callee": "remaining_rows.pop",
+          "lineNumber": 89
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 95
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "case.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 100
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "ask_analytics",
+          "lineNumber": 105
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "agent_result.get",
+          "lineNumber": 108
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "set",
+          "lineNumber": 110
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "case.get",
+          "lineNumber": 110
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "set",
+          "lineNumber": 111
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "agent_result.get(\"data\", {}).get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "agent_result.get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "expected_views.issubset",
+          "lineNumber": 119
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "agent_result.get(\"data\", {}).get",
+          "lineNumber": 124
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "agent_result.get",
+          "lineNumber": 124
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "compare_rows",
+          "lineNumber": 129
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "case.get",
+          "lineNumber": 132
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 141
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 142
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 143
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "sorted",
+          "lineNumber": 143
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 144
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "sorted",
+          "lineNumber": 144
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 145
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 146
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 147
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "print",
+          "lineNumber": 148
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "sorted",
+          "lineNumber": 159
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "sorted",
+          "lineNumber": 160
+        },
+        {
+          "caller": "evaluate_case",
+          "callee": "case.get",
+          "lineNumber": 161
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 169
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "GOLDEN_FILE.open",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "yaml.safe_load",
+          "lineNumber": 179
+        },
+        {
+          "caller": "main",
+          "callee": "SystemExit",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "results.append",
+          "lineNumber": 199
+        },
+        {
+          "caller": "main",
+          "callee": "evaluate_case",
+          "lineNumber": 199
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 201
+        },
+        {
+          "caller": "main",
+          "callee": "type",
+          "lineNumber": 203
+        },
+        {
+          "caller": "main",
+          "callee": "results.append",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "type",
+          "lineNumber": 211
+        },
+        {
+          "caller": "main",
+          "callee": "str",
+          "lineNumber": 212
+        },
+        {
+          "caller": "main",
+          "callee": "sum",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.now().astimezone().isoformat",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.now().astimezone",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.now",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 225
+        },
+        {
+          "caller": "main",
+          "callee": "RESULTS_DIR.mkdir",
+          "lineNumber": 229
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.now().strftime",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.now",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "output.write_text",
+          "lineNumber": 240
+        },
+        {
+          "caller": "main",
+          "callee": "json.dumps",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 253
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 254
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_dataset_catalog.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 143,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 15,
+          "endLine": 139,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "duckdb.connect",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 21
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 34
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 35
+        },
+        {
+          "caller": "main",
+          "callee": "catalog[\"datasets\"].items",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "list",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "\", \".join",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "str(\r\n                    description[1]\r\n                ).upper",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "str",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "definition[\r\n                    \"type\"\r\n                ].upper",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "dataset[\"columns\"].items",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "RuntimeError",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\r\n                count_query,\r\n                {\r\n                    \"location\": dataset[\r\n                        \"resolved_location\"\r\n                    ],\r\n                },\r\n            ).fetchone",
+          "lineNumber": 104
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 104
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "', '.join",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 131
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 132
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 134
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "connection.close",
+          "lineNumber": 139
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_duckdb_runtime.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 265,
+      "nonEmptyLines": 214,
+      "functions": [
+        {
+          "name": "expected_counts",
+          "startLine": 19,
+          "endLine": 49,
+          "params": []
+        },
+        {
+          "name": "validate_views",
+          "startLine": 52,
+          "endLine": 105,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_relationships",
+          "startLine": 108,
+          "endLine": 153,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_configuration_lock",
+          "startLine": 156,
+          "endLine": 168,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "validate_external_access",
+          "startLine": 171,
+          "endLine": 194,
+          "params": [
+            "connection"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 197,
+          "endLine": 261,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "expected_counts",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "validate_views",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "validate_relationships",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "validate_configuration_lock",
+          "line": 156,
+          "isDefault": false
+        },
+        {
+          "name": "validate_external_access",
+          "line": 171,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 197,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "expected_counts",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 21
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "datasets.items",
+          "lineNumber": 24
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "dataset.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "int",
+          "lineNumber": 28
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "int",
+          "lineNumber": 29
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "RuntimeError",
+          "lineNumber": 32
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "int",
+          "lineNumber": 41
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "sum",
+          "lineNumber": 44
+        },
+        {
+          "caller": "expected_counts",
+          "callee": "pq.ParquetFile",
+          "lineNumber": 45
+        },
+        {
+          "caller": "validate_views",
+          "callee": "expected_counts",
+          "lineNumber": 55
+        },
+        {
+          "caller": "validate_views",
+          "callee": "connection.execute(\r\n        \"\"\"\r\n        SELECT view_name\r\n        FROM duckdb_views()\r\n        WHERE schema_name = 'analytics'\r\n        ORDER BY view_name\r\n        \"\"\"\r\n    ).fetchall",
+          "lineNumber": 57
+        },
+        {
+          "caller": "validate_views",
+          "callee": "connection.execute",
+          "lineNumber": 57
+        },
+        {
+          "caller": "validate_views",
+          "callee": "set",
+          "lineNumber": 71
+        },
+        {
+          "caller": "validate_views",
+          "callee": "RuntimeError",
+          "lineNumber": 76
+        },
+        {
+          "caller": "validate_views",
+          "callee": "sorted",
+          "lineNumber": 78
+        },
+        {
+          "caller": "validate_views",
+          "callee": "sorted",
+          "lineNumber": 79
+        },
+        {
+          "caller": "validate_views",
+          "callee": "expected.items",
+          "lineNumber": 85
+        },
+        {
+          "caller": "validate_views",
+          "callee": "connection.execute(\r\n            f\"\"\"\r\n            SELECT COUNT(*)\r\n            FROM analytics.\"{view_name}\"\r\n            \"\"\"\r\n        ).fetchone",
+          "lineNumber": 87
+        },
+        {
+          "caller": "validate_views",
+          "callee": "connection.execute",
+          "lineNumber": 87
+        },
+        {
+          "caller": "validate_views",
+          "callee": "int",
+          "lineNumber": 94
+        },
+        {
+          "caller": "validate_views",
+          "callee": "RuntimeError",
+          "lineNumber": 98
+        },
+        {
+          "caller": "validate_relationships",
+          "callee": "checks.items",
+          "lineNumber": 142
+        },
+        {
+          "caller": "validate_relationships",
+          "callee": "int",
+          "lineNumber": 143
+        },
+        {
+          "caller": "validate_relationships",
+          "callee": "connection.execute(\r\n                sql\r\n            ).fetchone",
+          "lineNumber": 144
+        },
+        {
+          "caller": "validate_relationships",
+          "callee": "connection.execute",
+          "lineNumber": 144
+        },
+        {
+          "caller": "validate_relationships",
+          "callee": "RuntimeError",
+          "lineNumber": 150
+        },
+        {
+          "caller": "validate_configuration_lock",
+          "callee": "connection.execute",
+          "lineNumber": 160
+        },
+        {
+          "caller": "validate_configuration_lock",
+          "callee": "RuntimeError",
+          "lineNumber": 166
+        },
+        {
+          "caller": "validate_external_access",
+          "callee": "str",
+          "lineNumber": 174
+        },
+        {
+          "caller": "validate_external_access",
+          "callee": "(ROOT / \"requirements.txt\").resolve",
+          "lineNumber": 175
+        },
+        {
+          "caller": "validate_external_access",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT *\r\n            FROM read_parquet($outside_path)\r\n            \"\"\",\r\n            {\r\n                \"outside_path\": outside_path,\r\n            },\r\n        ).fetchall",
+          "lineNumber": 179
+        },
+        {
+          "caller": "validate_external_access",
+          "callee": "connection.execute",
+          "lineNumber": 179
+        },
+        {
+          "caller": "validate_external_access",
+          "callee": "RuntimeError",
+          "lineNumber": 192
+        },
+        {
+          "caller": "main",
+          "callee": "hasattr",
+          "lineNumber": 198
+        },
+        {
+          "caller": "main",
+          "callee": "sys.stdout.reconfigure",
+          "lineNumber": 199
+        },
+        {
+          "caller": "main",
+          "callee": "duckdb_connection",
+          "lineNumber": 203
+        },
+        {
+          "caller": "main",
+          "callee": "validate_views",
+          "lineNumber": 204
+        },
+        {
+          "caller": "main",
+          "callee": "validate_relationships",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "validate_configuration_lock",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "validate_external_access",
+          "lineNumber": 208
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT current_setting('TimeZone')\r\n            \"\"\"\r\n        ).fetchone",
+          "lineNumber": 210
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 210
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT current_setting('memory_limit')\r\n            \"\"\"\r\n        ).fetchone",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT current_setting('threads')\r\n            \"\"\"\r\n        ).fetchone",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute(\r\n                \"\"\"\r\n                SELECT current_setting(\r\n                    'max_execution_time'\r\n                )\r\n                \"\"\"\r\n            ).fetchone",
+          "lineNumber": 229
+        },
+        {
+          "caller": "main",
+          "callee": "connection.execute",
+          "lineNumber": 229
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 238
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 239
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 240
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "int",
+          "lineNumber": 245
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 248
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 249
+        },
+        {
+          "caller": "main",
+          "callee": "counts.items",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 257
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 258
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 259
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 260
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 261
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test_executor.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 10,
+          "endLine": 52,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "hasattr",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "sys.stdout.reconfigure",
+          "lineNumber": 12
+        },
+        {
+          "caller": "main",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "pprint",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "int",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "float",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/dataset_catalog.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 482,
+      "nonEmptyLines": 389,
+      "functions": [
+        {
+          "name": "_resolve_safe_path",
+          "startLine": 40,
+          "endLine": 77,
+          "params": [
+            "data_lake_root",
+            "relative_value",
+            "field_name"
+          ]
+        },
+        {
+          "name": "_validate_columns",
+          "startLine": 80,
+          "endLine": 125,
+          "params": [
+            "dataset_name",
+            "dataset"
+          ]
+        },
+        {
+          "name": "_validate_manifest",
+          "startLine": 128,
+          "endLine": 157,
+          "params": [
+            "dataset_name",
+            "manifest_path"
+          ]
+        },
+        {
+          "name": "_validate_dataset",
+          "startLine": 160,
+          "endLine": 279,
+          "params": [
+            "dataset_name",
+            "dataset",
+            "data_lake_root"
+          ]
+        },
+        {
+          "name": "_validate_relationships",
+          "startLine": 282,
+          "endLine": 356,
+          "params": [
+            "relationships",
+            "datasets"
+          ]
+        },
+        {
+          "name": "load_dataset_catalog",
+          "startLine": 360,
+          "endLine": 466,
+          "params": []
+        },
+        {
+          "name": "dataset_spec",
+          "startLine": 469,
+          "endLine": 482,
+          "params": [
+            "dataset_name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DatasetCatalogError",
+          "startLine": 36,
+          "endLine": 37,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DatasetCatalogError",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "_resolve_safe_path",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_columns",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_manifest",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_dataset",
+          "line": 160,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_relationships",
+          "line": 282,
+          "isDefault": false
+        },
+        {
+          "name": "load_dataset_catalog",
+          "line": 359,
+          "isDefault": false
+        },
+        {
+          "name": "dataset_spec",
+          "line": 469,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "isinstance",
+          "lineNumber": 46
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "Path",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "relative_path.is_absolute",
+          "lineNumber": 53
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "(\r\n        data_lake_root\r\n        / relative_path\r\n    ).resolve",
+          "lineNumber": 63
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "resolved_path.relative_to",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_resolve_safe_path",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "dataset.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "isinstance",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "columns.items",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "NAME_PATTERN.fullmatch",
+          "lineNumber": 92
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "isinstance",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "isinstance",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "column.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "isinstance",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "column.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "dataset.get",
+          "lineNumber": 119
+        },
+        {
+          "caller": "_validate_columns",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 122
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "manifest_path.exists",
+          "lineNumber": 132
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 133
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "json.loads",
+          "lineNumber": 138
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "manifest_path.read_text",
+          "lineNumber": 139
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 147
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "manifest.get",
+          "lineNumber": 151
+        },
+        {
+          "caller": "_validate_manifest",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 152
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "NAME_PATTERN.fullmatch",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 166
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "isinstance",
+          "lineNumber": 170
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 171
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 180
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 183
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 188
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 194
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 198
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "isinstance",
+          "lineNumber": 202
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 203
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 206
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "_validate_columns",
+          "lineNumber": 211
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "isinstance",
+          "lineNumber": 219
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "location.lower().endswith",
+          "lineNumber": 220
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "location.lower",
+          "lineNumber": 220
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 224
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "_resolve_safe_path",
+          "lineNumber": 229
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "sorted",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "glob.glob",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 240
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "copy.deepcopy",
+          "lineNumber": 245
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str(\r\n        resolved_location\r\n    ).replace",
+          "lineNumber": 247
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str",
+          "lineNumber": 247
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str(Path(file_path).resolve()).replace",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "Path(file_path).resolve",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "Path",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "dataset.get",
+          "lineNumber": 259
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "_resolve_safe_path",
+          "lineNumber": 262
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "_validate_manifest",
+          "lineNumber": 268
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str(\r\n            manifest_path\r\n        ).replace",
+          "lineNumber": 273
+        },
+        {
+          "caller": "_validate_dataset",
+          "callee": "str",
+          "lineNumber": 273
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "isinstance",
+          "lineNumber": 286
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 287
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "set",
+          "lineNumber": 291
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "isinstance",
+          "lineNumber": 294
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 295
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "relationship.get",
+          "lineNumber": 299
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "isinstance",
+          "lineNumber": 302
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "NAME_PATTERN.fullmatch",
+          "lineNumber": 303
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 305
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 310
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "relationship_names.add",
+          "lineNumber": 314
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "relationship.get",
+          "lineNumber": 317
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "isinstance",
+          "lineNumber": 322
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "reference.count",
+          "lineNumber": 323
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 325
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "reference.split",
+          "lineNumber": 330
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 334
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 343
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "relationship.get",
+          "lineNumber": 347
+        },
+        {
+          "caller": "_validate_relationships",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 354
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "CATALOG_PATH.exists",
+          "lineNumber": 361
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 362
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "yaml.safe_load",
+          "lineNumber": 368
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "CATALOG_PATH.read_text",
+          "lineNumber": 369
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 374
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "isinstance",
+          "lineNumber": 378
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 379
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 383
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 384
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 388
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 389
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 393
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 394
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 398
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "_resolve_safe_path",
+          "lineNumber": 402
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "(\r\n        ROOT / \"data_lake\"\r\n    ).resolve",
+          "lineNumber": 408
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 413
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 417
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "isinstance",
+          "lineNumber": 419
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 420
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "set",
+          "lineNumber": 424
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 430
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "sorted",
+          "lineNumber": 431
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 435
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "sorted",
+          "lineNumber": 437
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "_validate_dataset",
+          "lineNumber": 441
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_datasets.items",
+          "lineNumber": 447
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "raw_catalog.get",
+          "lineNumber": 450
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "_validate_relationships",
+          "lineNumber": 455
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "str(\r\n            data_lake_root\r\n        ).replace",
+          "lineNumber": 462
+        },
+        {
+          "caller": "load_dataset_catalog",
+          "callee": "str",
+          "lineNumber": 462
+        },
+        {
+          "caller": "dataset_spec",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 472
+        },
+        {
+          "caller": "dataset_spec",
+          "callee": "DatasetCatalogError",
+          "lineNumber": 479
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/duckdb_executor.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 252,
+      "nonEmptyLines": 202,
+      "functions": [
+        {
+          "name": "_jsonable",
+          "startLine": 24,
+          "endLine": 51,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_parameter_names",
+          "startLine": 54,
+          "endLine": 70,
+          "params": [
+            "sql"
+          ]
+        },
+        {
+          "name": "_validate_parameters",
+          "startLine": 73,
+          "endLine": 159,
+          "params": [
+            "sql",
+            "parameters"
+          ]
+        },
+        {
+          "name": "execute_duckdb_sql",
+          "startLine": 162,
+          "endLine": 252,
+          "params": [
+            "sql",
+            "parameters",
+            "max_rows"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuckDBExecutionError",
+          "startLine": 20,
+          "endLine": 21,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DuckDBExecutionError",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "_jsonable",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "_parameter_names",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_parameters",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "execute_duckdb_sql",
+          "line": 162,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_jsonable",
+          "callee": "isinstance",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "str",
+          "lineNumber": 28
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "isinstance",
+          "lineNumber": 30
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "value.isoformat",
+          "lineNumber": 34
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "isinstance",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "isinstance",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "_jsonable",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "isinstance",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "_jsonable",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_jsonable",
+          "callee": "value.items",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_parameter_names",
+          "callee": "sqlglot.parse_one",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_parameter_names",
+          "callee": "expression.find_all",
+          "lineNumber": 66
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "isinstance",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 82
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "len",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "type",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "values.items",
+          "lineNumber": 102
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "isinstance",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "name.replace(\r\n                \"_\",\r\n                \"a\",\r\n            ).isalnum",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "name.replace",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "name[0].isdigit",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "name.startswith",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 118
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "isinstance",
+          "lineNumber": 123
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 127
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "isinstance",
+          "lineNumber": 133
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "len",
+          "lineNumber": 134
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 136
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "_parameter_names",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "set",
+          "lineNumber": 142
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 148
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "sorted",
+          "lineNumber": 150
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "ValueError",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_validate_parameters",
+          "callee": "sorted",
+          "lineNumber": 156
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "load_settings",
+          "lineNumber": 169
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 171
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "_validate_parameters",
+          "lineNumber": 173
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 182
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 183
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "ValueError",
+          "lineNumber": 185
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "min",
+          "lineNumber": 189
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "max",
+          "lineNumber": 190
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "duckdb_connection",
+          "lineNumber": 209
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "connection.execute",
+          "lineNumber": 210
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "cursor.fetchall",
+          "lineNumber": 221
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "DuckDBExecutionError",
+          "lineNumber": 224
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "len",
+          "lineNumber": 228
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "_jsonable",
+          "lineNumber": 234
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "zip",
+          "lineNumber": 236
+        },
+        {
+          "caller": "execute_duckdb_sql",
+          "callee": "len",
+          "lineNumber": 244
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/duckdb_runtime.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 171,
+      "nonEmptyLines": 131,
+      "functions": [
+        {
+          "name": "_quote_identifier",
+          "startLine": 19,
+          "endLine": 26,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_quote_sql_string",
+          "startLine": 29,
+          "endLine": 36,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_create_view_sql",
+          "startLine": 39,
+          "endLine": 77,
+          "params": [
+            "schema_name",
+            "dataset_name",
+            "dataset"
+          ]
+        },
+        {
+          "name": "create_duckdb_connection",
+          "startLine": 80,
+          "endLine": 157,
+          "params": []
+        },
+        {
+          "name": "duckdb_connection",
+          "startLine": 161,
+          "endLine": 171,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_quote_identifier",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "_quote_sql_string",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "_create_view_sql",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "create_duckdb_connection",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "duckdb_connection",
+          "line": 160,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_quote_identifier",
+          "callee": "value.replace",
+          "lineNumber": 24
+        },
+        {
+          "caller": "_quote_sql_string",
+          "callee": "value.replace",
+          "lineNumber": 34
+        },
+        {
+          "caller": "_create_view_sql",
+          "callee": "\",\\n\".join",
+          "lineNumber": 44
+        },
+        {
+          "caller": "_create_view_sql",
+          "callee": "_quote_identifier",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_create_view_sql",
+          "callee": "_quote_identifier",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_create_view_sql",
+          "callee": "_quote_identifier",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_create_view_sql",
+          "callee": "_quote_sql_string",
+          "lineNumber": 63
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 84
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "duckdb.connect",
+          "lineNumber": 86
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 92
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 105
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 109
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "_quote_sql_string",
+          "lineNumber": 111
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 114
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "_quote_sql_string",
+          "lineNumber": 116
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 119
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 123
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 132
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "_quote_identifier",
+          "lineNumber": 134
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "catalog[\"datasets\"].items",
+          "lineNumber": 138
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "_create_view_sql",
+          "lineNumber": 140
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 146
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.execute",
+          "lineNumber": 149
+        },
+        {
+          "caller": "create_duckdb_connection",
+          "callee": "connection.close",
+          "lineNumber": 156
+        },
+        {
+          "caller": "duckdb_connection",
+          "callee": "create_duckdb_connection",
+          "lineNumber": 166
+        },
+        {
+          "caller": "duckdb_connection",
+          "callee": "connection.close",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/duckdb_schema_tools.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 149,
+      "functions": [
+        {
+          "name": "_quote_identifier",
+          "startLine": 16,
+          "endLine": 21,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "list_duckdb_views",
+          "startLine": 24,
+          "endLine": 58,
+          "params": []
+        },
+        {
+          "name": "describe_duckdb_view",
+          "startLine": 61,
+          "endLine": 179,
+          "params": [
+            "view_name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_quote_identifier",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "list_duckdb_views",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "describe_duckdb_view",
+          "line": 61,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_quote_identifier",
+          "callee": "value.replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 27
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "set",
+          "lineNumber": 29
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "duckdb_connection",
+          "lineNumber": 33
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "connection.execute(\r\n            \"\"\"\r\n            SELECT view_name\r\n            FROM duckdb_views()\r\n            WHERE schema_name = 'analytics'\r\n            ORDER BY view_name\r\n            \"\"\"\r\n        ).fetchall",
+          "lineNumber": 34
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "connection.execute",
+          "lineNumber": 34
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "str",
+          "lineNumber": 44
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "sorted",
+          "lineNumber": 49
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "sorted",
+          "lineNumber": 52
+        },
+        {
+          "caller": "list_duckdb_views",
+          "callee": "sorted",
+          "lineNumber": 55
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "isinstance",
+          "lineNumber": 66
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "ValueError",
+          "lineNumber": 67
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "view_name.strip().lower",
+          "lineNumber": 71
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "view_name.strip",
+          "lineNumber": 71
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "dataset_spec",
+          "lineNumber": 74
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "ValueError",
+          "lineNumber": 76
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "_quote_identifier",
+          "lineNumber": 81
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "duckdb_connection",
+          "lineNumber": 85
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "connection.execute(\r\n            f\"\"\"\r\n            DESCRIBE\r\n            SELECT *\r\n            FROM analytics.{view_identifier}\r\n            \"\"\"\r\n        ).fetchall",
+          "lineNumber": 86
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "connection.execute",
+          "lineNumber": 86
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "str",
+          "lineNumber": 95
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "str(row[1]).upper",
+          "lineNumber": 95
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "str",
+          "lineNumber": 95
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_catalog().get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_catalog",
+          "lineNumber": 101
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_tables.get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_table.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "expected_columns.items",
+          "lineNumber": 119
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_columns.get",
+          "lineNumber": 121
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "columns.append",
+          "lineNumber": 126
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "actual_columns.get",
+          "lineNumber": 130
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_column.get",
+          "lineNumber": 142
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "semantic_column.get",
+          "lineNumber": 148
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "set",
+          "lineNumber": 156
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "set",
+          "lineNumber": 160
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "sorted",
+          "lineNumber": 171
+        },
+        {
+          "caller": "describe_duckdb_view",
+          "callee": "sorted",
+          "lineNumber": 175
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/duckdb_sql_guard.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 465,
+      "nonEmptyLines": 378,
+      "functions": [
+        {
+          "name": "_contains_select_star",
+          "startLine": 136,
+          "endLine": 157,
+          "params": [
+            "expression"
+          ]
+        },
+        {
+          "name": "_projection_aliases",
+          "startLine": 160,
+          "endLine": 172,
+          "params": [
+            "expression"
+          ]
+        },
+        {
+          "name": "_validate_grouped_revenue_contribution",
+          "startLine": 175,
+          "endLine": 194,
+          "params": [
+            "expression"
+          ]
+        },
+        {
+          "name": "_scope_output_columns",
+          "startLine": 197,
+          "endLine": 212,
+          "params": [
+            "scope"
+          ]
+        },
+        {
+          "name": "_validate_scopes",
+          "startLine": 215,
+          "endLine": 321,
+          "params": [
+            "expression",
+            "datasets"
+          ]
+        },
+        {
+          "name": "check_duckdb_sql",
+          "startLine": 324,
+          "endLine": 465,
+          "params": [
+            "sql"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CheckedDuckDBSQL",
+          "startLine": 123,
+          "endLine": 126,
+          "methods": [],
+          "properties": [
+            "sql",
+            "referenced_views",
+            "fingerprint"
+          ]
+        },
+        {
+          "name": "DuckDBSQLRejected",
+          "startLine": 129,
+          "endLine": 130,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CheckedDuckDBSQL",
+          "line": 122,
+          "isDefault": false
+        },
+        {
+          "name": "DuckDBSQLRejected",
+          "line": 129,
+          "isDefault": false
+        },
+        {
+          "name": "_contains_select_star",
+          "line": 136,
+          "isDefault": false
+        },
+        {
+          "name": "_projection_aliases",
+          "line": 160,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_grouped_revenue_contribution",
+          "line": 175,
+          "isDefault": false
+        },
+        {
+          "name": "_scope_output_columns",
+          "line": 197,
+          "isDefault": false
+        },
+        {
+          "name": "_validate_scopes",
+          "line": 215,
+          "isDefault": false
+        },
+        {
+          "name": "check_duckdb_sql",
+          "line": 324,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_contains_select_star",
+          "callee": "isinstance",
+          "lineNumber": 142
+        },
+        {
+          "caller": "_contains_select_star",
+          "callee": "isinstance",
+          "lineNumber": 149
+        },
+        {
+          "caller": "_contains_select_star",
+          "callee": "isinstance",
+          "lineNumber": 150
+        },
+        {
+          "caller": "_projection_aliases",
+          "callee": "set",
+          "lineNumber": 163
+        },
+        {
+          "caller": "_projection_aliases",
+          "callee": "isinstance",
+          "lineNumber": 166
+        },
+        {
+          "caller": "_projection_aliases",
+          "callee": "aliases.add",
+          "lineNumber": 170
+        },
+        {
+          "caller": "_projection_aliases",
+          "callee": "alias.lower",
+          "lineNumber": 170
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "expression.args.get",
+          "lineNumber": 179
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "isinstance",
+          "lineNumber": 183
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "projection.alias.lower",
+          "lineNumber": 185
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "any",
+          "lineNumber": 187
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "isinstance",
+          "lineNumber": 188
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "projection.walk",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_validate_grouped_revenue_contribution",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 191
+        },
+        {
+          "caller": "_scope_output_columns",
+          "callee": "str(name).lower",
+          "lineNumber": 202
+        },
+        {
+          "caller": "_scope_output_columns",
+          "callee": "str",
+          "lineNumber": 202
+        },
+        {
+          "caller": "_scope_output_columns",
+          "callee": "str(name).strip",
+          "lineNumber": 204
+        },
+        {
+          "caller": "_scope_output_columns",
+          "callee": "str",
+          "lineNumber": 204
+        },
+        {
+          "caller": "_scope_output_columns",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 208
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "set",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "traverse_scope",
+          "lineNumber": 223
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "scope.sources.items",
+          "lineNumber": 226
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "alias.lower",
+          "lineNumber": 227
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "isinstance",
+          "lineNumber": 229
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "_scope_output_columns",
+          "lineNumber": 231
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "isinstance",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 241
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "(source.db or \"\").lower",
+          "lineNumber": 245
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "(source.name or \"\").lower",
+          "lineNumber": 246
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 249
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "column.lower",
+          "lineNumber": 259
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "referenced_views.add",
+          "lineNumber": 262
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "_projection_aliases",
+          "lineNumber": 264
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "column.name.lower",
+          "lineNumber": 267
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 273
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "column.db.lower",
+          "lineNumber": 277
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 278
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "(column.table or \"\").lower",
+          "lineNumber": 282
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "relation_columns.get",
+          "lineNumber": 285
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 288
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 293
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "relation_columns.items",
+          "lineNumber": 307
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "len",
+          "lineNumber": 316
+        },
+        {
+          "caller": "_validate_scopes",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 317
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 329
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 330
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "sql.strip",
+          "lineNumber": 334
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 335
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "len",
+          "lineNumber": 339
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 340
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "sqlglot.parse",
+          "lineNumber": 347
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 354
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "len",
+          "lineNumber": 358
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 359
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 365
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 366
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.args.get",
+          "lineNumber": 370
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 371
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "list",
+          "lineNumber": 375
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.find_all",
+          "lineNumber": 375
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "any",
+          "lineNumber": 377
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "_contains_select_star",
+          "lineNumber": 377
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 378
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "_validate_grouped_revenue_contribution",
+          "lineNumber": 383
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "list",
+          "lineNumber": 385
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.find_all",
+          "lineNumber": 385
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.args.get",
+          "lineNumber": 386
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "with_clause.args.get",
+          "lineNumber": 388
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 389
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "len",
+          "lineNumber": 393
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 394
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "load_dataset_catalog",
+          "lineNumber": 398
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.walk",
+          "lineNumber": 401
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 402
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 406
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "type",
+          "lineNumber": 408
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 413
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 417
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "isinstance",
+          "lineNumber": 418
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "node.sql_name().upper",
+          "lineNumber": 424
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "node.sql_name",
+          "lineNumber": 424
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "str(\r\n                    node.this\r\n                ).upper",
+          "lineNumber": 428
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "str",
+          "lineNumber": 428
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 432
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "_validate_scopes",
+          "lineNumber": 437
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "DuckDBSQLRejected",
+          "lineNumber": 443
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "expression.sql",
+          "lineNumber": 449
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "hashlib.sha256(\r\n        normalized_sql.encode(\"utf-8\")\r\n    ).hexdigest",
+          "lineNumber": 455
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "hashlib.sha256",
+          "lineNumber": 455
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "normalized_sql.encode",
+          "lineNumber": 456
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "CheckedDuckDBSQL",
+          "lineNumber": 459
+        },
+        {
+          "caller": "check_duckdb_sql",
+          "callee": "sorted",
+          "lineNumber": 461
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 8,
+        "functionCount": 6,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "tests/test_duckdb_executor.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 287,
+      "nonEmptyLines": 245,
+      "functions": [
+        {
+          "name": "test_extracts_parameter_names",
+          "startLine": 18,
+          "endLine": 32,
+          "params": []
+        },
+        {
+          "name": "test_accepts_exact_parameters",
+          "startLine": 35,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "test_rejects_missing_parameter",
+          "startLine": 50,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "test_rejects_extra_parameter",
+          "startLine": 65,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "test_rejects_reserved_parameter",
+          "startLine": 81,
+          "endLine": 95,
+          "params": []
+        },
+        {
+          "name": "test_jsonable_preserves_decimal",
+          "startLine": 98,
+          "endLine": 115,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unsafe_sql",
+          "startLine": 118,
+          "endLine": 124,
+          "params": []
+        },
+        {
+          "name": "test_executes_revenue_query",
+          "startLine": 127,
+          "endLine": 163,
+          "params": []
+        },
+        {
+          "name": "test_executes_sales_items_query",
+          "startLine": 166,
+          "endLine": 182,
+          "params": []
+        },
+        {
+          "name": "test_executes_safe_cte_query",
+          "startLine": 185,
+          "endLine": 201,
+          "params": []
+        },
+        {
+          "name": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "startLine": 204,
+          "endLine": 244,
+          "params": []
+        },
+        {
+          "name": "test_enforces_row_limit",
+          "startLine": 247,
+          "endLine": 263,
+          "params": []
+        },
+        {
+          "name": "test_normalizes_colon_parameters",
+          "startLine": 266,
+          "endLine": 287,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_extracts_parameter_names",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_exact_parameters",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_missing_parameter",
+          "line": 50,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_extra_parameter",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_reserved_parameter",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "test_jsonable_preserves_decimal",
+          "line": 98,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unsafe_sql",
+          "line": 118,
+          "isDefault": false
+        },
+        {
+          "name": "test_executes_revenue_query",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "test_executes_sales_items_query",
+          "line": 166,
+          "isDefault": false
+        },
+        {
+          "name": "test_executes_safe_cte_query",
+          "line": 185,
+          "isDefault": false
+        },
+        {
+          "name": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "line": 204,
+          "isDefault": false
+        },
+        {
+          "name": "test_enforces_row_limit",
+          "line": 247,
+          "isDefault": false
+        },
+        {
+          "name": "test_normalizes_colon_parameters",
+          "line": 266,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_extracts_parameter_names",
+          "callee": "_parameter_names",
+          "lineNumber": 19
+        },
+        {
+          "caller": "test_accepts_exact_parameters",
+          "callee": "_validate_parameters",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_rejects_missing_parameter",
+          "callee": "pytest.raises",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_rejects_missing_parameter",
+          "callee": "_validate_parameters",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_rejects_extra_parameter",
+          "callee": "pytest.raises",
+          "lineNumber": 66
+        },
+        {
+          "caller": "test_rejects_extra_parameter",
+          "callee": "_validate_parameters",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_rejects_reserved_parameter",
+          "callee": "pytest.raises",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_reserved_parameter",
+          "callee": "_validate_parameters",
+          "lineNumber": 86
+        },
+        {
+          "caller": "test_jsonable_preserves_decimal",
+          "callee": "_jsonable",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_jsonable_preserves_decimal",
+          "callee": "Decimal",
+          "lineNumber": 101
+        },
+        {
+          "caller": "test_jsonable_preserves_decimal",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_rejects_unsafe_sql",
+          "callee": "pytest.raises",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_rejects_unsafe_sql",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_executes_revenue_query",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_executes_revenue_query",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_executes_revenue_query",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 143
+        },
+        {
+          "caller": "test_executes_revenue_query",
+          "callee": "dataset_spec",
+          "lineNumber": 153
+        },
+        {
+          "caller": "test_executes_sales_items_query",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 167
+        },
+        {
+          "caller": "test_executes_sales_items_query",
+          "callee": "Decimal",
+          "lineNumber": 180
+        },
+        {
+          "caller": "test_executes_safe_cte_query",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 186
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 205
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 226
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "datetime.fromisoformat",
+          "lineNumber": 229
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "Decimal",
+          "lineNumber": 236
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "str",
+          "lineNumber": 236
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "len",
+          "lineNumber": 241
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "sum",
+          "lineNumber": 243
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "pytest.approx",
+          "lineNumber": 243
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "Decimal",
+          "lineNumber": 243
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "sum",
+          "lineNumber": 244
+        },
+        {
+          "caller": "test_store_revenue_contributions_sum_to_one_hundred_percent",
+          "callee": "Decimal",
+          "lineNumber": 244
+        },
+        {
+          "caller": "test_enforces_row_limit",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 248
+        },
+        {
+          "caller": "test_enforces_row_limit",
+          "callee": "result[\"rows\"][0][\"store_name\"].strip",
+          "lineNumber": 263
+        },
+        {
+          "caller": "test_normalizes_colon_parameters",
+          "callee": "execute_duckdb_sql",
+          "lineNumber": 267
+        },
+        {
+          "caller": "test_normalizes_colon_parameters",
+          "callee": "sum",
+          "lineNumber": 278
+        },
+        {
+          "caller": "test_normalizes_colon_parameters",
+          "callee": "int",
+          "lineNumber": 279
+        },
+        {
+          "caller": "test_normalizes_colon_parameters",
+          "callee": "dataset_spec(\"orders\")[\r\n            \"manifest_data\"\r\n        ][\"partitions\"].values",
+          "lineNumber": 280
+        },
+        {
+          "caller": "test_normalizes_colon_parameters",
+          "callee": "dataset_spec",
+          "lineNumber": 280
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 13,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_duckdb_schema_tools.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "test_lists_all_duckdb_views",
+          "startLine": 9,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "test_describes_orders",
+          "startLine": 23,
+          "endLine": 53,
+          "params": []
+        },
+        {
+          "name": "test_describes_sales_items",
+          "startLine": 56,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "startLine": 81,
+          "endLine": 88,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_lists_all_duckdb_views",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "test_describes_orders",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "test_describes_sales_items",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "line": 81,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_lists_all_duckdb_views",
+          "callee": "list_duckdb_views",
+          "lineNumber": 10
+        },
+        {
+          "caller": "test_describes_orders",
+          "callee": "describe_duckdb_view",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_describes_sales_items",
+          "callee": "describe_duckdb_view",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_rejects_unknown_view",
+          "callee": "pytest.raises",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_unknown_view",
+          "callee": "describe_duckdb_view",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_duckdb_sql_guard.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 430,
+      "nonEmptyLines": 365,
+      "functions": [
+        {
+          "name": "test_accepts_revenue_query",
+          "startLine": 9,
+          "endLine": 35,
+          "params": []
+        },
+        {
+          "name": "test_accepts_sales_items_query",
+          "startLine": 38,
+          "endLine": 57,
+          "params": []
+        },
+        {
+          "name": "test_allows_count_star",
+          "startLine": 60,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "test_accepts_conditional_aggregation",
+          "startLine": 73,
+          "endLine": 89,
+          "params": []
+        },
+        {
+          "name": "test_accepts_month_over_month_lag_query",
+          "startLine": 92,
+          "endLine": 122,
+          "params": []
+        },
+        {
+          "name": "test_accepts_extract_year_for_business_timezone",
+          "startLine": 125,
+          "endLine": 137,
+          "params": []
+        },
+        {
+          "name": "test_rejects_strftime_on_business_timestamp",
+          "startLine": 140,
+          "endLine": 153,
+          "params": []
+        },
+        {
+          "name": "test_accepts_descriptive_statistics_functions",
+          "startLine": 156,
+          "endLine": 172,
+          "params": []
+        },
+        {
+          "name": "test_accepts_math_and_date_functions",
+          "startLine": 175,
+          "endLine": 189,
+          "params": []
+        },
+        {
+          "name": "test_accepts_ranking_window_functions",
+          "startLine": 192,
+          "endLine": 209,
+          "params": []
+        },
+        {
+          "name": "test_accepts_grouped_revenue_contribution_with_global_total",
+          "startLine": 212,
+          "endLine": 235,
+          "params": []
+        },
+        {
+          "name": "test_rejects_grouped_revenue_contribution_without_global_total",
+          "startLine": 238,
+          "endLine": 256,
+          "params": []
+        },
+        {
+          "name": "test_rejects_delete",
+          "startLine": 259,
+          "endLine": 266,
+          "params": []
+        },
+        {
+          "name": "test_rejects_multiple_statements",
+          "startLine": 269,
+          "endLine": 279,
+          "params": []
+        },
+        {
+          "name": "test_rejects_select_star",
+          "startLine": 282,
+          "endLine": 289,
+          "params": []
+        },
+        {
+          "name": "test_rejects_non_analytics_schema",
+          "startLine": 292,
+          "endLine": 299,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "startLine": 302,
+          "endLine": 309,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unknown_column",
+          "startLine": 312,
+          "endLine": 322,
+          "params": []
+        },
+        {
+          "name": "test_rejects_read_parquet",
+          "startLine": 325,
+          "endLine": 336,
+          "params": []
+        },
+        {
+          "name": "test_rejects_dangerous_function",
+          "startLine": 339,
+          "endLine": 349,
+          "params": []
+        },
+        {
+          "name": "test_accepts_safe_non_recursive_cte",
+          "startLine": 352,
+          "endLine": 372,
+          "params": []
+        },
+        {
+          "name": "test_rejects_recursive_cte",
+          "startLine": 375,
+          "endLine": 384,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unapproved_source_inside_cte",
+          "startLine": 387,
+          "endLine": 396,
+          "params": []
+        },
+        {
+          "name": "test_rejects_unknown_cte_output_column",
+          "startLine": 399,
+          "endLine": 412,
+          "params": []
+        },
+        {
+          "name": "test_fingerprint_is_stable",
+          "startLine": 415,
+          "endLine": 430,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_accepts_revenue_query",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_sales_items_query",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "test_allows_count_star",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_conditional_aggregation",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_month_over_month_lag_query",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_extract_year_for_business_timezone",
+          "line": 125,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_strftime_on_business_timestamp",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_descriptive_statistics_functions",
+          "line": 156,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_math_and_date_functions",
+          "line": 175,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_ranking_window_functions",
+          "line": 192,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_grouped_revenue_contribution_with_global_total",
+          "line": 212,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_grouped_revenue_contribution_without_global_total",
+          "line": 238,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_delete",
+          "line": 259,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_multiple_statements",
+          "line": 269,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_select_star",
+          "line": 282,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_non_analytics_schema",
+          "line": 292,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unknown_view",
+          "line": 302,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unknown_column",
+          "line": 312,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_read_parquet",
+          "line": 325,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_dangerous_function",
+          "line": 339,
+          "isDefault": false
+        },
+        {
+          "name": "test_accepts_safe_non_recursive_cte",
+          "line": 352,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_recursive_cte",
+          "line": 375,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unapproved_source_inside_cte",
+          "line": 387,
+          "isDefault": false
+        },
+        {
+          "name": "test_rejects_unknown_cte_output_column",
+          "line": 399,
+          "isDefault": false
+        },
+        {
+          "name": "test_fingerprint_is_stable",
+          "line": 415,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_accepts_revenue_query",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 10
+        },
+        {
+          "caller": "test_accepts_revenue_query",
+          "callee": "len",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_accepts_sales_items_query",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_allows_count_star",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_accepts_conditional_aggregation",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_accepts_conditional_aggregation",
+          "callee": "checked.sql.upper",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_accepts_month_over_month_lag_query",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_accepts_month_over_month_lag_query",
+          "callee": "checked.sql.upper",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_accepts_extract_year_for_business_timezone",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_accepts_extract_year_for_business_timezone",
+          "callee": "checked.sql.upper",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_rejects_strftime_on_business_timestamp",
+          "callee": "pytest.raises",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_rejects_strftime_on_business_timestamp",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_accepts_descriptive_statistics_functions",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_accepts_descriptive_statistics_functions",
+          "callee": "checked.sql.upper",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_accepts_math_and_date_functions",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 176
+        },
+        {
+          "caller": "test_accepts_math_and_date_functions",
+          "callee": "checked.sql.upper",
+          "lineNumber": 187
+        },
+        {
+          "caller": "test_accepts_ranking_window_functions",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_accepts_ranking_window_functions",
+          "callee": "checked.sql.upper",
+          "lineNumber": 209
+        },
+        {
+          "caller": "test_accepts_grouped_revenue_contribution_with_global_total",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 213
+        },
+        {
+          "caller": "test_accepts_grouped_revenue_contribution_with_global_total",
+          "callee": "checked.sql.upper",
+          "lineNumber": 235
+        },
+        {
+          "caller": "test_rejects_grouped_revenue_contribution_without_global_total",
+          "callee": "pytest.raises",
+          "lineNumber": 239
+        },
+        {
+          "caller": "test_rejects_grouped_revenue_contribution_without_global_total",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 243
+        },
+        {
+          "caller": "test_rejects_delete",
+          "callee": "pytest.raises",
+          "lineNumber": 260
+        },
+        {
+          "caller": "test_rejects_delete",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 264
+        },
+        {
+          "caller": "test_rejects_multiple_statements",
+          "callee": "pytest.raises",
+          "lineNumber": 270
+        },
+        {
+          "caller": "test_rejects_multiple_statements",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 274
+        },
+        {
+          "caller": "test_rejects_select_star",
+          "callee": "pytest.raises",
+          "lineNumber": 283
+        },
+        {
+          "caller": "test_rejects_select_star",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 287
+        },
+        {
+          "caller": "test_rejects_non_analytics_schema",
+          "callee": "pytest.raises",
+          "lineNumber": 293
+        },
+        {
+          "caller": "test_rejects_non_analytics_schema",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 297
+        },
+        {
+          "caller": "test_rejects_unknown_view",
+          "callee": "pytest.raises",
+          "lineNumber": 303
+        },
+        {
+          "caller": "test_rejects_unknown_view",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 307
+        },
+        {
+          "caller": "test_rejects_unknown_column",
+          "callee": "pytest.raises",
+          "lineNumber": 313
+        },
+        {
+          "caller": "test_rejects_unknown_column",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 317
+        },
+        {
+          "caller": "test_rejects_read_parquet",
+          "callee": "pytest.raises",
+          "lineNumber": 326
+        },
+        {
+          "caller": "test_rejects_read_parquet",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 329
+        },
+        {
+          "caller": "test_rejects_dangerous_function",
+          "callee": "pytest.raises",
+          "lineNumber": 340
+        },
+        {
+          "caller": "test_rejects_dangerous_function",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 344
+        },
+        {
+          "caller": "test_accepts_safe_non_recursive_cte",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 353
+        },
+        {
+          "caller": "test_rejects_recursive_cte",
+          "callee": "pytest.raises",
+          "lineNumber": 376
+        },
+        {
+          "caller": "test_rejects_recursive_cte",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 377
+        },
+        {
+          "caller": "test_rejects_unapproved_source_inside_cte",
+          "callee": "pytest.raises",
+          "lineNumber": 388
+        },
+        {
+          "caller": "test_rejects_unapproved_source_inside_cte",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 389
+        },
+        {
+          "caller": "test_rejects_unknown_cte_output_column",
+          "callee": "pytest.raises",
+          "lineNumber": 400
+        },
+        {
+          "caller": "test_rejects_unknown_cte_output_column",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 404
+        },
+        {
+          "caller": "test_fingerprint_is_stable",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 416
+        },
+        {
+          "caller": "test_fingerprint_is_stable",
+          "callee": "check_duckdb_sql",
+          "lineNumber": 423
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 25,
+        "functionCount": 25,
+        "classCount": 0
+      }
+    }
+  ]
+}

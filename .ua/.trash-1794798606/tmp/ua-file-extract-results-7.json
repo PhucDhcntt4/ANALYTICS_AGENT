@@ -1,0 +1,756 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 18,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 18,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 18
+    }
+  },
+  "results": [
+    {
+      "path": "evaluation/results/golden_eval_20261111_100353.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 76,
+      "nonEmptyLines": 76,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_100623.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 515,
+      "nonEmptyLines": 515,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_100954.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 15,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101014.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 48,
+      "nonEmptyLines": 48,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101351.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 77,
+      "nonEmptyLines": 77,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101508.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 544,
+      "nonEmptyLines": 544,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101819.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 544,
+      "nonEmptyLines": 544,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_102758.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 30,
+      "nonEmptyLines": 30,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_103118.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 516,
+      "nonEmptyLines": 516,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_105623.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 235,
+      "nonEmptyLines": 235,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110023.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 235,
+      "nonEmptyLines": 235,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110246.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 235,
+      "nonEmptyLines": 235,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110511.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 223,
+      "nonEmptyLines": 223,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_111217.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 160,
+      "nonEmptyLines": 160,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_111511.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 160,
+      "nonEmptyLines": 160,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_112105.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 161,
+      "nonEmptyLines": 161,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_113245.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 90,
+      "nonEmptyLines": 90,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_113724.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 90,
+      "nonEmptyLines": 90,
+      "sections": [
+        {
+          "heading": "generated_at",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "total",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "passed",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "failed",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "results",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    }
+  ]
+}

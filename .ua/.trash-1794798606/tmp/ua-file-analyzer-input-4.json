@@ -1,0 +1,19 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {"path":"analytics_client_ui/backend/app/__init__.py","language":"python","sizeLines":1,"fileCategory":"code"},
+    {"path":"analytics_client_ui/backend/app/analytics_client.py","language":"python","sizeLines":67,"fileCategory":"code"},
+    {"path":"analytics_client_ui/backend/app/config.py","language":"python","sizeLines":47,"fileCategory":"code"},
+    {"path":"analytics_client_ui/backend/app/main.py","language":"python","sizeLines":89,"fileCategory":"code"},
+    {"path":"analytics_client_ui/backend/app/schemas.py","language":"python","sizeLines":9,"fileCategory":"code"},
+    {"path":"analytics_client_ui/backend/tests/test_api.py","language":"python","sizeLines":39,"fileCategory":"code"}
+  ],
+  "batchImportData": {
+    "analytics_client_ui/backend/app/__init__.py": [],
+    "analytics_client_ui/backend/app/analytics_client.py": [],
+    "analytics_client_ui/backend/app/config.py": [],
+    "analytics_client_ui/backend/app/main.py": ["analytics_client_ui/backend/app/analytics_client.py","analytics_client_ui/backend/app/config.py","analytics_client_ui/backend/app/schemas.py"],
+    "analytics_client_ui/backend/app/schemas.py": [],
+    "analytics_client_ui/backend/tests/test_api.py": ["analytics_client_ui/backend/app/__init__.py","analytics_client_ui/backend/app/main.py"]
+  }
+}

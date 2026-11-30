@@ -1,0 +1,581 @@
+{
+  "nodes": [
+    {
+      "id": "file:scripts/ask_direct.py",
+      "type": "file",
+      "name": "ask_direct.py",
+      "filePath": "scripts/ask_direct.py",
+      "summary": "CLI tối giản để gửi trực tiếp một câu hỏi phân tích vào Analytics Agent và in kết quả có cấu trúc.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "analytics-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/ask_direct.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/ask_direct.py",
+      "lineRange": [
+        11,
+        29
+      ],
+      "summary": "Điều phối entry point dòng lệnh của ask_direct.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/run_planner.py",
+      "type": "file",
+      "name": "run_planner.py",
+      "filePath": "scripts/run_planner.py",
+      "summary": "CLI thử nghiệm riêng bước lập kế hoạch SQL, hiển thị plan cùng metadata nghiệp vụ mà planner tạo ra.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "sql-planning"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/run_planner.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/run_planner.py",
+      "lineRange": [
+        10,
+        27
+      ],
+      "summary": "Điều phối entry point dòng lệnh của run_planner.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/show_catalog.py",
+      "type": "file",
+      "name": "show_catalog.py",
+      "filePath": "scripts/show_catalog.py",
+      "summary": "Tiện ích dòng lệnh tải và hiển thị semantic catalog đã được xác thực để kiểm tra nhanh cấu hình nghiệp vụ.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "semantic-catalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/show_catalog.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/show_catalog.py",
+      "lineRange": [
+        6,
+        17
+      ],
+      "summary": "Điều phối entry point dòng lệnh của show_catalog.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/agent.py",
+      "type": "file",
+      "name": "agent.py",
+      "filePath": "src/agent.py",
+      "summary": "Điều phối toàn bộ luồng Analytics Agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ SQL, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về.",
+      "tags": [
+        "service",
+        "orchestration",
+        "analytics-agent",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/agent.py:_parse_parameters",
+      "type": "function",
+      "name": "_parse_parameters",
+      "filePath": "src/agent.py",
+      "lineRange": [
+        21,
+        82
+      ],
+      "summary": "Đóng gói logic parse parameters phục vụ điều phối toàn bộ luồng analytics agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ sql, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/agent.py:_safe_parameters",
+      "type": "function",
+      "name": "_safe_parameters",
+      "filePath": "src/agent.py",
+      "lineRange": [
+        85,
+        95
+      ],
+      "summary": "Đóng gói logic safe parameters phục vụ điều phối toàn bộ luồng analytics agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ sql, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/agent.py:_business_is_verified",
+      "type": "function",
+      "name": "_business_is_verified",
+      "filePath": "src/agent.py",
+      "lineRange": [
+        98,
+        106
+      ],
+      "summary": "Đóng gói logic business is verified phục vụ điều phối toàn bộ luồng analytics agent từ kiểm tra câu hỏi, lập kế hoạch, bảo vệ sql, thực thi đến diễn giải kết quả; đồng thời chuẩn hóa tham số và trạng thái lỗi trả về.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/agent.py:ask_analytics",
+      "type": "function",
+      "name": "ask_analytics",
+      "filePath": "src/agent.py",
+      "lineRange": [
+        109,
+        242
+      ],
+      "summary": "Điều phối nghiệp vụ ask analytics và trả kết quả có cấu trúc cho thành phần gọi.",
+      "tags": [
+        "service",
+        "orchestration",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/answerer.py",
+      "type": "file",
+      "name": "answerer.py",
+      "filePath": "src/answerer.py",
+      "summary": "Chuyển kế hoạch và dữ liệu truy vấn thành câu trả lời phân tích có cấu trúc bằng Gemini, với các ràng buộc chống suy diễn khi dữ liệu rỗng hoặc quá lớn.",
+      "tags": [
+        "service",
+        "gemini",
+        "serialization",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/answerer.py:explain_result",
+      "type": "function",
+      "name": "explain_result",
+      "filePath": "src/answerer.py",
+      "lineRange": [
+        25,
+        132
+      ],
+      "summary": "Điều phối nghiệp vụ explain result và trả kết quả có cấu trúc cho thành phần gọi.",
+      "tags": [
+        "service",
+        "orchestration",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/answerer.py:AnalysisAnswer",
+      "type": "class",
+      "name": "AnalysisAnswer",
+      "filePath": "src/answerer.py",
+      "lineRange": [
+        18,
+        22
+      ],
+      "summary": "Mô hình AnalysisAnswer được answerer.py sử dụng để biểu diễn dữ liệu có cấu trúc.",
+      "tags": [
+        "data-model",
+        "python",
+        "type-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "src/config.py",
+      "summary": "Định nghĩa và nạp cấu hình runtime từ biến môi trường, gồm khóa Gemini, đường dẫn catalog, giới hạn dòng và timeout an toàn.",
+      "tags": [
+        "configuration",
+        "environment",
+        "validation",
+        "runtime"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/config.py:_bounded_integer",
+      "type": "function",
+      "name": "_bounded_integer",
+      "filePath": "src/config.py",
+      "lineRange": [
+        16,
+        24
+      ],
+      "summary": "Đóng gói logic bounded integer phục vụ định nghĩa và nạp cấu hình runtime từ biến môi trường, gồm khóa gemini, đường dẫn catalog, giới hạn dòng và timeout an toàn.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/config.py:load_settings",
+      "type": "function",
+      "name": "load_settings",
+      "filePath": "src/config.py",
+      "lineRange": [
+        37,
+        49
+      ],
+      "summary": "Đọc hoặc tổng hợp settings phục vụ định nghĩa và nạp cấu hình runtime từ biến môi trường, gồm khóa gemini, đường dẫn catalog, giới hạn dòng và timeout an toàn.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/config.py:validate_settings",
+      "type": "function",
+      "name": "validate_settings",
+      "filePath": "src/config.py",
+      "lineRange": [
+        52,
+        56
+      ],
+      "summary": "Xác thực settings và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/config.py:Settings",
+      "type": "class",
+      "name": "Settings",
+      "filePath": "src/config.py",
+      "lineRange": [
+        28,
+        34
+      ],
+      "summary": "Mô hình cấu hình có kiểu cho các tham số kết nối và runtime của pipeline.",
+      "tags": [
+        "configuration",
+        "data-model",
+        "python"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/ask_direct.py",
+      "target": "function:scripts/ask_direct.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/ask_direct.py",
+      "target": "function:scripts/ask_direct.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/ask_direct.py",
+      "target": "file:src/agent.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "function:scripts/run_planner.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "function:scripts/run_planner.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/run_planner.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/show_catalog.py",
+      "target": "function:scripts/show_catalog.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/show_catalog.py",
+      "target": "function:scripts/show_catalog.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/show_catalog.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_parse_parameters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_parse_parameters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_safe_parameters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_safe_parameters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_business_is_verified",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:_business_is_verified",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:ask_analytics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "function:src/agent.py:ask_analytics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/duckdb_sql_guard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/agent.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "function:src/answerer.py:explain_result",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "function:src/answerer.py:explain_result",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "class:src/answerer.py:AnalysisAnswer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "class:src/answerer.py:AnalysisAnswer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/answerer.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:_bounded_integer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:_bounded_integer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:load_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:load_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:validate_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "function:src/config.py:validate_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "class:src/config.py:Settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.py",
+      "target": "class:src/config.py:Settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

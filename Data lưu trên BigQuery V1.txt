@@ -1,0 +1,78 @@
+BigQuery
+. project_id = "deep-mechanism-381507"
+. dataset: my_dataset
+
+1. Bảng customers
+
+id				INT64		Khóa duy nhất
+phone			STRING		Giữ nguyên số điện thoại dạng chuỗi
+loai_khach		STRING		customer / employee
+gioi_tinh		STRING		nam / nu
+ngay_sinh		DATE		Cho phép NULL
+ngay_tao_khach	DATETIME	Giữ giờ Việt Nam
+tinh_thanh		STRING		Cho phép NULL
+
+Hai trường còn lại trong bảng đích:
+- tinh_thanh_moi: để NULL trong giai đoạn đầu.
+- synced_at: Notebook tự ghi thời điểm nạp.
+
+Bảng order_items
+
+29 trường dữ liệu nghiệp vụ đã thống nhất. 
+(Mỗi dòng = 1 dòng sản phẩm trong đơn hàng.)
+
+A. Thông tin định danh và đơn hàng
+#	Field			BigQuery Type	Ý nghĩa
+1	id				INT64			ID khách hàng (partner_id)
+2	ma_don			STRING			Mã đơn hàng duy nhất (Tham chiếu đơn hàng)
+3	order_source	STRING			sale / pos / v1 nếu tích hợp lịch sử
+4	order_id		INT64			ID đơn hàng trong bảng nguồn
+5	line_id			INT64			ID dòng đơn hàng trong bảng nguồn
+6	ngay_gio_don	DATETIME		Ngày giờ đơn hàng, giờ Việt Nam
+7	kenh			STRING			Kênh bán hàng
+8	cua_hang		STRING			Cửa hàng
+9	loai_don		STRING			Bán, Đổi, Trả, Nhận Sửa...
+10	ma_don_goc		STRING			Mã đơn hàng gốc khi đổi/trả
+11	ma_voucher		STRING			Mã voucher áp dụng
+
+B. Thông tin sản phẩm
+#	Field			BigQuery Type	Ý nghĩa
+12	ma_bien_the		INT64			product_product.id
+13	SKU				STRING			product_template.website_sku
+14	size			STRING			Size sản phẩm
+15	mau				STRING			Màu sắc
+16	la_qua_tang		BOOL			Sản phẩm quà tặng
+17	la_dich_vu		BOOL			Sản phẩm dịch vụ
+18	brand			STRING			Thương hiệu
+19	category		STRING			Danh mục
+20	parent_category	STRING			Danh mục cha
+21	chat_lieu		STRING			Chất liệu
+22	nha_cung_cap	STRING			Nhà cung cấp
+23	ngay_tao_sp		DATETIME		Ngày tạo sản phẩm, giờ VN
+24	ngay_ra_mat		DATE			Ngày mở bán sản phẩm, nếu cột nguồn là ngày
+
+C. Số lượng và doanh thu
+#	Field			BigQuery Type	Ý nghĩa
+25	qty				NUMERIC			Số lượng sản phẩm
+26	gia_ban			NUMERIC			Đơn giá bán
+27	thanh_tien		NUMERIC			Thành tiền dòng hàng, từ amount_total sau khi xác nhận quy tắc
+
+D. Bo sung them
+28. nvbh 			STRING			Họ tên NVBH
+29. point			NUMERIC			Điểm cá cùa NVBH	
+
+Trường synced_at sẽ do Notebook bổ sung.
+
+Một số kiểu dữ liệu cần chuyển đổi:
+- id, order_id, line_id, ma_bien_the: INT64.
+- qty, gia_ban, thanh_tien, point: NUMERIC.
+- la_qua_tang, la_dich_vu: BOOL (t/f trong CSV).
+- ngay_gio_don, ngay_tao_sp: DATETIME.
+- ngay_ra_mat: DATE.
+
+***Khóa dữ liệu
+Bảng			Khóa duy nhất
+customers		id
+order_items		(order_source, order_id, line_id)
+
+***Liên kết khách hàng ↔ đơn hàng	customers.id = order_items.id

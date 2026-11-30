@@ -1,0 +1,1321 @@
+{
+  "nodes": [
+    {
+      "id": "file:scripts/check_database.py",
+      "type": "file",
+      "name": "check_database.py",
+      "filePath": "scripts/check_database.py",
+      "summary": "CLI chẩn đoán kết nối và khảo sát các bảng chính trong PostgreSQL nguồn trước khi chạy pipeline xuất dữ liệu.",
+      "tags": [
+        "entry-point",
+        "database",
+        "diagnostics",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/check_database.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/check_database.py",
+      "lineRange": [
+        10,
+        48
+      ],
+      "summary": "Điều phối entry point dòng lệnh của check_database.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_connection.py",
+      "type": "file",
+      "name": "test_connection.py",
+      "filePath": "scripts/test_connection.py",
+      "summary": "Kiểm tra nhanh khả năng kết nối PostgreSQL nguồn và trả mã lỗi phù hợp cho thao tác vận hành.",
+      "tags": [
+        "entry-point",
+        "database",
+        "health-check",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_connection.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_connection.py",
+      "lineRange": [
+        6,
+        17
+      ],
+      "summary": "Điều phối entry point dòng lệnh của test_connection.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_orders_parquet.py",
+      "type": "file",
+      "name": "test_orders_parquet.py",
+      "filePath": "scripts/test_orders_parquet.py",
+      "summary": "Đối soát số liệu và metric orders giữa PostgreSQL và Parquet để phát hiện sai lệch sau export.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_orders_parquet.py:decimal_value",
+      "type": "function",
+      "name": "decimal_value",
+      "filePath": "scripts/test_orders_parquet.py",
+      "lineRange": [
+        27,
+        28
+      ],
+      "summary": "Đóng gói logic decimal value phục vụ đối soát số liệu và metric orders giữa postgresql và parquet để phát hiện sai lệch sau export.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_orders_parquet.py:read_postgres_metrics",
+      "type": "function",
+      "name": "read_postgres_metrics",
+      "filePath": "scripts/test_orders_parquet.py",
+      "lineRange": [
+        31,
+        70
+      ],
+      "summary": "Đọc hoặc tổng hợp postgres metrics phục vụ đối soát số liệu và metric orders giữa postgresql và parquet để phát hiện sai lệch sau export.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_orders_parquet.py:read_parquet_metrics",
+      "type": "function",
+      "name": "read_parquet_metrics",
+      "filePath": "scripts/test_orders_parquet.py",
+      "lineRange": [
+        73,
+        115
+      ],
+      "summary": "Đọc hoặc tổng hợp parquet metrics phục vụ đối soát số liệu và metric orders giữa postgresql và parquet để phát hiện sai lệch sau export.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_orders_parquet.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_orders_parquet.py",
+      "lineRange": [
+        118,
+        145
+      ],
+      "summary": "Điều phối entry point dòng lệnh của test_orders_parquet.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test_products_parquet.py",
+      "type": "file",
+      "name": "test_products_parquet.py",
+      "filePath": "scripts/test_products_parquet.py",
+      "summary": "Đối soát dimension products giữa PostgreSQL, Parquet và manifest, bao gồm số dòng và phân bố danh mục.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_products_parquet.py:read_postgresql",
+      "type": "function",
+      "name": "read_postgresql",
+      "filePath": "scripts/test_products_parquet.py",
+      "lineRange": [
+        32,
+        56
+      ],
+      "summary": "Đọc hoặc tổng hợp postgresql phục vụ đối soát dimension products giữa postgresql, parquet và manifest, bao gồm số dòng và phân bố danh mục.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_products_parquet.py:read_parquet",
+      "type": "function",
+      "name": "read_parquet",
+      "filePath": "scripts/test_products_parquet.py",
+      "lineRange": [
+        59,
+        81
+      ],
+      "summary": "Đọc hoặc tổng hợp parquet phục vụ đối soát dimension products giữa postgresql, parquet và manifest, bao gồm số dòng và phân bố danh mục.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_products_parquet.py:validate_manifest",
+      "type": "function",
+      "name": "validate_manifest",
+      "filePath": "scripts/test_products_parquet.py",
+      "lineRange": [
+        84,
+        110
+      ],
+      "summary": "Xác thực manifest và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_products_parquet.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_products_parquet.py",
+      "lineRange": [
+        113,
+        198
+      ],
+      "summary": "Điều phối entry point dòng lệnh của test_products_parquet.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test_sales_items_parquet.py",
+      "type": "file",
+      "name": "test_sales_items_parquet.py",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "summary": "Bộ kiểm tra toàn diện cho sales_items Parquet: so sánh dòng và metric với PostgreSQL, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-quality",
+        "parquet",
+        "postgresql",
+        "referential-integrity"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:normalize_datetime",
+      "type": "function",
+      "name": "normalize_datetime",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        61,
+        71
+      ],
+      "summary": "Chuẩn hóa normalize datetime thành biểu diễn an toàn để các bước phía sau sử dụng.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:read_postgresql_rows",
+      "type": "function",
+      "name": "read_postgresql_rows",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        74,
+        145
+      ],
+      "summary": "Đọc hoặc tổng hợp postgresql rows phục vụ bộ kiểm tra toàn diện cho sales_items parquet: so sánh dòng và metric với postgresql, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:create_duckdb_connection",
+      "type": "function",
+      "name": "create_duckdb_connection",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        148,
+        155
+      ],
+      "summary": "Tạo duckdb connection theo cấu hình và metadata đã được xác thực.",
+      "tags": [
+        "factory",
+        "construction",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:read_parquet_rows",
+      "type": "function",
+      "name": "read_parquet_rows",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        158,
+        222
+      ],
+      "summary": "Đọc hoặc tổng hợp parquet rows phục vụ bộ kiểm tra toàn diện cho sales_items parquet: so sánh dòng và metric với postgresql, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:read_postgresql_metrics",
+      "type": "function",
+      "name": "read_postgresql_metrics",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        225,
+        263
+      ],
+      "summary": "Đọc hoặc tổng hợp postgresql metrics phục vụ bộ kiểm tra toàn diện cho sales_items parquet: so sánh dòng và metric với postgresql, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:read_parquet_metrics",
+      "type": "function",
+      "name": "read_parquet_metrics",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        266,
+        299
+      ],
+      "summary": "Đọc hoặc tổng hợp parquet metrics phục vụ bộ kiểm tra toàn diện cho sales_items parquet: so sánh dòng và metric với postgresql, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:read_state_counts",
+      "type": "function",
+      "name": "read_state_counts",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        302,
+        327
+      ],
+      "summary": "Đọc hoặc tổng hợp state counts phục vụ bộ kiểm tra toàn diện cho sales_items parquet: so sánh dòng và metric với postgresql, kiểm tra tham chiếu, manifest và khoảng thời gian gần đây.",
+      "tags": [
+        "data-access",
+        "query",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:validate_integrity",
+      "type": "function",
+      "name": "validate_integrity",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        330,
+        396
+      ],
+      "summary": "Xác thực integrity và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:validate_product_references",
+      "type": "function",
+      "name": "validate_product_references",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        399,
+        431
+      ],
+      "summary": "Xác thực product references và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:validate_order_references",
+      "type": "function",
+      "name": "validate_order_references",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        434,
+        467
+      ],
+      "summary": "Xác thực order references và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:validate_manifest",
+      "type": "function",
+      "name": "validate_manifest",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        470,
+        540
+      ],
+      "summary": "Xác thực manifest và báo lỗi khi dữ liệu hoặc chính sách không được đáp ứng.",
+      "tags": [
+        "validation",
+        "security",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:compare_rows",
+      "type": "function",
+      "name": "compare_rows",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        543,
+        587
+      ],
+      "summary": "So sánh compare rows và phát hiện sai lệch vượt ngoài điều kiện cho phép.",
+      "tags": [
+        "comparison",
+        "data-quality",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:recent_date_range",
+      "type": "function",
+      "name": "recent_date_range",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        590,
+        615
+      ],
+      "summary": "Tính toán recent date range theo quy tắc thời gian của pipeline.",
+      "tags": [
+        "date-time",
+        "utility",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:parse_args",
+      "type": "function",
+      "name": "parse_args",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        618,
+        647
+      ],
+      "summary": "Chuẩn hóa parse args thành biểu diễn an toàn để các bước phía sau sử dụng.",
+      "tags": [
+        "utility",
+        "normalization",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test_sales_items_parquet.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test_sales_items_parquet.py",
+      "lineRange": [
+        650,
+        753
+      ],
+      "summary": "Điều phối entry point dòng lệnh của test_sales_items_parquet.py, từ khởi tạo phụ thuộc đến in kết quả hoặc báo lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_refresh_recent_partitions.py",
+      "type": "file",
+      "name": "test_refresh_recent_partitions.py",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "summary": "Kiểm thử phép tính tháng, hợp nhất thống kê phân vùng, thứ tự refresh và cơ chế khóa của pipeline incremental refresh.",
+      "tags": [
+        "test",
+        "incremental-refresh",
+        "locking",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_month_start_preserves_timezone",
+      "type": "function",
+      "name": "test_month_start_preserves_timezone",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        22,
+        40
+      ],
+      "summary": "Kiểm thử trường hợp month start preserves timezone trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_shift_month_crosses_year_boundary",
+      "type": "function",
+      "name": "test_shift_month_crosses_year_boundary",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        43,
+        58
+      ],
+      "summary": "Kiểm thử trường hợp shift month crosses year boundary trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_selects_two_recent_months",
+      "type": "function",
+      "name": "test_selects_two_recent_months",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        61,
+        89
+      ],
+      "summary": "Kiểm thử trường hợp selects two recent months trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_selects_months_across_year_boundary",
+      "type": "function",
+      "name": "test_selects_months_across_year_boundary",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        92,
+        124
+      ],
+      "summary": "Kiểm thử trường hợp selects months across year boundary trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_rejects_invalid_months_back",
+      "type": "function",
+      "name": "test_rejects_invalid_months_back",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        131,
+        145
+      ],
+      "summary": "Kiểm thử trường hợp rejects invalid months back trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_refresh_orders_merges_partition_statistics",
+      "type": "function",
+      "name": "test_refresh_orders_merges_partition_statistics",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        148,
+        235
+      ],
+      "summary": "Kiểm thử trường hợp refresh orders merges partition statistics trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_refresh_sales_items_merges_partition_statistics",
+      "type": "function",
+      "name": "test_refresh_sales_items_merges_partition_statistics",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        238,
+        325
+      ],
+      "summary": "Kiểm thử trường hợp refresh sales items merges partition statistics trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_main_apply_refreshes_dimensions_before_facts",
+      "type": "function",
+      "name": "test_main_apply_refreshes_dimensions_before_facts",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        328,
+        430
+      ],
+      "summary": "Kiểm thử trường hợp main apply refreshes dimensions before facts trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_prevents_concurrent_writer",
+      "type": "function",
+      "name": "test_refresh_lock_prevents_concurrent_writer",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        433,
+        455
+      ],
+      "summary": "Kiểm thử trường hợp refresh lock prevents concurrent writer trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_is_removed_after_failure",
+      "type": "function",
+      "name": "test_refresh_lock_is_removed_after_failure",
+      "filePath": "tests/test_refresh_recent_partitions.py",
+      "lineRange": [
+        458,
+        474
+      ],
+      "summary": "Kiểm thử trường hợp refresh lock is removed after failure trong phạm vi của test_refresh_recent_partitions.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_sales_items_parquet_quick.py",
+      "type": "file",
+      "name": "test_sales_items_parquet_quick.py",
+      "filePath": "tests/test_sales_items_parquet_quick.py",
+      "summary": "Kiểm thử nhanh lựa chọn khoảng tháng gần đây và validation tham số months_back cho công cụ đối soát sales_items.",
+      "tags": [
+        "test",
+        "date-time",
+        "data-quality",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_selects_two_months",
+      "type": "function",
+      "name": "test_recent_date_range_selects_two_months",
+      "filePath": "tests/test_sales_items_parquet_quick.py",
+      "lineRange": [
+        14,
+        38
+      ],
+      "summary": "Kiểm thử trường hợp recent date range selects two months trong phạm vi của test_sales_items_parquet_quick.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_rejects_invalid_months_back",
+      "type": "function",
+      "name": "test_recent_date_range_rejects_invalid_months_back",
+      "filePath": "tests/test_sales_items_parquet_quick.py",
+      "lineRange": [
+        45,
+        57
+      ],
+      "summary": "Kiểm thử trường hợp recent date range rejects invalid months back trong phạm vi của test_sales_items_parquet_quick.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/check_database.py",
+      "target": "function:scripts/check_database.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/check_database.py",
+      "target": "function:scripts/check_database.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/check_database.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_connection.py",
+      "target": "function:scripts/test_connection.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_connection.py",
+      "target": "function:scripts/test_connection.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_connection.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:decimal_value",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:decimal_value",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:read_postgres_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:read_postgres_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:read_parquet_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:read_parquet_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "function:scripts/test_orders_parquet.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_orders_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:read_postgresql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:read_postgresql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:read_parquet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:read_parquet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:validate_manifest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:validate_manifest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "function:scripts/test_products_parquet.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_products_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:normalize_datetime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:normalize_datetime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_postgresql_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_postgresql_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:create_duckdb_connection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:create_duckdb_connection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_parquet_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_parquet_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_postgresql_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_postgresql_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_parquet_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_parquet_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_state_counts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:read_state_counts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_integrity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_integrity",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_product_references",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_product_references",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_order_references",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_order_references",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_manifest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:validate_manifest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:compare_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:compare_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:recent_date_range",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:recent_date_range",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:parse_args",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:parse_args",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "function:scripts/test_sales_items_parquet.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test_sales_items_parquet.py",
+      "target": "file:pipelines/source_database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_month_start_preserves_timezone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_month_start_preserves_timezone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_shift_month_crosses_year_boundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_shift_month_crosses_year_boundary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_selects_two_recent_months",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_selects_two_recent_months",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_selects_months_across_year_boundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_selects_months_across_year_boundary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_rejects_invalid_months_back",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_rejects_invalid_months_back",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_orders_merges_partition_statistics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_orders_merges_partition_statistics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_sales_items_merges_partition_statistics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_sales_items_merges_partition_statistics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_main_apply_refreshes_dimensions_before_facts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_main_apply_refreshes_dimensions_before_facts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_prevents_concurrent_writer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_prevents_concurrent_writer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_is_removed_after_failure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "function:tests/test_refresh_recent_partitions.py:test_refresh_lock_is_removed_after_failure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_refresh_recent_partitions.py",
+      "target": "file:pipelines/refresh_recent_partitions.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_selects_two_months",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_selects_two_months",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_rejects_invalid_months_back",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "function:tests/test_sales_items_parquet_quick.py:test_recent_date_range_rejects_invalid_months_back",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "file:scripts/test_sales_items_parquet.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_sales_items_parquet_quick.py",
+      "target": "file:scripts/test_sales_items_parquet.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

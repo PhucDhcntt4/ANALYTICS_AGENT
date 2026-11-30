@@ -1,0 +1,504 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "analytics_client_ui/backend/app/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/backend/app/analytics_client.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 67,
+      "nonEmptyLines": 54,
+      "classes": [
+        {
+          "name": "AnalyticsServiceError",
+          "startLine": 12,
+          "endLine": 13,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AnalyticsMCPClient",
+          "startLine": 16,
+          "endLine": 67,
+          "methods": [
+            "__init__",
+            "ask"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AnalyticsServiceError",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "AnalyticsMCPClient",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ask",
+          "callee": "streamable_http_client",
+          "lineNumber": 23
+        },
+        {
+          "caller": "ask",
+          "callee": "ClientSession",
+          "lineNumber": 29
+        },
+        {
+          "caller": "ask",
+          "callee": "session.initialize",
+          "lineNumber": 34
+        },
+        {
+          "caller": "ask",
+          "callee": "session.call_tool",
+          "lineNumber": 35
+        },
+        {
+          "caller": "ask",
+          "callee": "AnalyticsServiceError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ask",
+          "callee": "getattr",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ask",
+          "callee": "AnalyticsServiceError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ask",
+          "callee": "getattr",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ask",
+          "callee": "isinstance",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ask",
+          "callee": "getattr",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ask",
+          "callee": "getattr",
+          "lineNumber": 55
+        },
+        {
+          "caller": "ask",
+          "callee": "json.loads",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ask",
+          "callee": "isinstance",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ask",
+          "callee": "AnalyticsServiceError",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "analytics_client_ui/backend/app/config.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "get_settings",
+          "startLine": 26,
+          "endLine": 47,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "Settings",
+          "startLine": 18,
+          "endLine": 22,
+          "methods": [],
+          "properties": [
+            "app_host",
+            "app_port",
+            "analytics_mcp_url",
+            "analytics_timeout_seconds"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Settings",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "get_settings",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv(\"APP_HOST\", \"127.0.0.1\").strip",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_settings",
+          "callee": "int",
+          "lineNumber": 28
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv",
+          "lineNumber": 28
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv(\n        \"ANALYTICS_MCP_URL\",\n        \"http://127.0.0.1:8003/mcp\",\n    ).strip().rstrip",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv(\n        \"ANALYTICS_MCP_URL\",\n        \"http://127.0.0.1:8003/mcp\",\n    ).strip",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get_settings",
+          "callee": "float",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_settings",
+          "callee": "os.getenv",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_settings",
+          "callee": "ValueError",
+          "lineNumber": 36
+        },
+        {
+          "caller": "get_settings",
+          "callee": "mcp_url.startswith",
+          "lineNumber": 37
+        },
+        {
+          "caller": "get_settings",
+          "callee": "ValueError",
+          "lineNumber": 38
+        },
+        {
+          "caller": "get_settings",
+          "callee": "ValueError",
+          "lineNumber": 40
+        },
+        {
+          "caller": "get_settings",
+          "callee": "Settings",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "analytics_client_ui/backend/app/main.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 89,
+      "nonEmptyLines": 72,
+      "functions": [
+        {
+          "name": "health",
+          "startLine": 29,
+          "endLine": 36,
+          "params": [
+            "_request"
+          ]
+        },
+        {
+          "name": "chat",
+          "startLine": 39,
+          "endLine": 57,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "homepage",
+          "startLine": 60,
+          "endLine": 61,
+          "params": [
+            "_request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "health",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "chat",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "homepage",
+          "line": 60,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "health",
+          "callee": "JSONResponse",
+          "lineNumber": 30
+        },
+        {
+          "caller": "chat",
+          "callee": "request.json",
+          "lineNumber": 41
+        },
+        {
+          "caller": "chat",
+          "callee": "ChatRequest.model_validate",
+          "lineNumber": 42
+        },
+        {
+          "caller": "chat",
+          "callee": "JSONResponse",
+          "lineNumber": 44
+        },
+        {
+          "caller": "chat",
+          "callee": "analytics_client.ask",
+          "lineNumber": 50
+        },
+        {
+          "caller": "chat",
+          "callee": "JSONResponse",
+          "lineNumber": 52
+        },
+        {
+          "caller": "chat",
+          "callee": "str",
+          "lineNumber": 53
+        },
+        {
+          "caller": "chat",
+          "callee": "JSONResponse",
+          "lineNumber": 57
+        },
+        {
+          "caller": "homepage",
+          "callee": "FileResponse",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "analytics_client_ui/backend/app/schemas.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "ChatRequest",
+          "startLine": 6,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "query"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatRequest",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "analytics_client_ui/backend/tests/test_api.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "test_health",
+          "startLine": 6,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "test_chat_proxies_mcp",
+          "startLine": 14,
+          "endLine": 32,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_chat_rejects_short_question",
+          "startLine": 35,
+          "endLine": 39,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_health",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "test_chat_proxies_mcp",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "test_chat_rejects_short_question",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_health",
+          "callee": "TestClient",
+          "lineNumber": 7
+        },
+        {
+          "caller": "test_health",
+          "callee": "client.get",
+          "lineNumber": 8
+        },
+        {
+          "caller": "test_health",
+          "callee": "response.json",
+          "lineNumber": 11
+        },
+        {
+          "caller": "test_chat_proxies_mcp",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 22
+        },
+        {
+          "caller": "test_chat_proxies_mcp",
+          "callee": "TestClient",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_chat_proxies_mcp",
+          "callee": "client.post",
+          "lineNumber": 25
+        },
+        {
+          "caller": "test_chat_proxies_mcp",
+          "callee": "response.json",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_chat_proxies_mcp",
+          "callee": "response.json",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_chat_rejects_short_question",
+          "callee": "TestClient",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_chat_rejects_short_question",
+          "callee": "client.post",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

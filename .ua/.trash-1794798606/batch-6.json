@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Mẫu biến môi trường cho nguồn PostgreSQL, Gemini, semantic catalog, MCP Server và lịch refresh pipeline tự động.",
+      "tags": ["configuration", "biến-môi-trường", "mcp", "data-pipeline"],
+      "complexity": "simple",
+      "languageNotes": "Tách rõ cấu hình runtime truy vấn khỏi nhóm tham số lập lịch, retry và phạm vi dữ liệu của pipeline worker."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan kiến trúc DuckDB Parquet AI Analytics Agent, hướng dẫn cài đặt, xuất dữ liệu, chạy Agent/MCP/UI, kiểm thử và vận hành worker refresh.",
+      "tags": ["documentation", "entry-point", "kiến-trúc", "hướng-dẫn-vận-hành"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Khai báo các phụ thuộc Python và dải phiên bản cho Gemini, MCP, DuckDB/Parquet, SQLAlchemy/PostgreSQL, YAML, SQL guard và Pytest trên Python 3.11 trở lên.",
+      "tags": ["dependencies", "python", "build-system", "data-stack"],
+      "complexity": "simple",
+      "languageNotes": "Mỗi phụ thuộc đều có cận dưới và cận trên để giữ khả năng cập nhật trong cùng thế hệ API mà không khóa tuyệt đối phiên bản."
+    }
+  ],
+  "edges": [
+    {"source":"document:README.md","target":"config:.env.example","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:README.md","target":"document:requirements.txt","type":"documents","direction":"forward","weight":0.5}
+  ]
+}

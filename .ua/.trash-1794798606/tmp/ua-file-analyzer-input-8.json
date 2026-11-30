@@ -1,0 +1,35 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {
+      "path": "sql/00_create_database.sql",
+      "language": "sql",
+      "sizeLines": 9,
+      "fileCategory": "data"
+    },
+    {
+      "path": "sql/01_create_demo_schema.sql",
+      "language": "sql",
+      "sizeLines": 99,
+      "fileCategory": "data"
+    },
+    {
+      "path": "sql/02_create_readonly_role.sql",
+      "language": "sql",
+      "sizeLines": 36,
+      "fileCategory": "data"
+    },
+    {
+      "path": "sql/03_verify_demo.sql",
+      "language": "sql",
+      "sizeLines": 34,
+      "fileCategory": "data"
+    }
+  ],
+  "batchImportData": {
+    "sql/00_create_database.sql": [],
+    "sql/01_create_demo_schema.sql": [],
+    "sql/02_create_readonly_role.sql": [],
+    "sql/03_verify_demo.sql": []
+  }
+}

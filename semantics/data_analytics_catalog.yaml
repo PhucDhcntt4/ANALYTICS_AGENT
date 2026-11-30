@@ -1,0 +1,273 @@
+version: 1
+
+# Giá trị logic mà catalog hiện tại của dự án yêu cầu.
+# Dataset BigQuery thật được cấu hình riêng trong .env.
+schema: analytics
+
+business:
+  currency: VND
+  timezone: Asia/Ho_Chi_Minh
+  date_interval: half_open
+
+  # Người dùng xác nhận nguồn này chỉ chứa đơn đã thanh toán.
+  kpis_verified: true
+  paid_only_source: true
+  notes:
+    - Nguồn hiện tại chỉ chứa đơn đã thanh toán; không có cột trạng thái thanh toán để lọc.
+    - KPI bán hàng chỉ tính các dòng có loai_don bằng Bán.
+    - Điểm được lưu ở cấp dòng sản phẩm; tổng điểm đơn hàng bằng tổng point của các dòng thuộc cùng ma_don.
+    - Đơn có điểm là đơn loại Bán có tổng point lớn hơn 0.
+    - nvbh là nhân viên bán hàng; các dòng thuộc cùng một đơn sử dụng cùng một giá trị nvbh.
+    - Dữ liệu nvbh và point hiện là dữ liệu mô phỏng phục vụ kiểm thử.
+
+tables:
+  customers:
+    description: Thông tin khách hàng.
+    primary_key: id
+    distinct_allowed:
+      - loai_khach
+      - gioi_tinh
+      - tinh_thanh
+      - tinh_thanh_moi
+    columns:
+      id:
+        data_type: INTEGER
+        semantic_type: identifier
+        description: Mã định danh khách hàng.
+      phone:
+        data_type: STRING
+        semantic_type: identifier
+        description: Số điện thoại khách hàng.
+      loai_khach:
+        data_type: STRING
+        semantic_type: dimension
+        description: Loại khách hàng.
+      gioi_tinh:
+        data_type: STRING
+        semantic_type: dimension
+        description: Giới tính khách hàng.
+      ngay_sinh:
+        data_type: DATE
+        semantic_type: time
+        description: Ngày sinh khách hàng.
+      ngay_tao_khach:
+        data_type: DATETIME
+        semantic_type: time
+        description: Thời điểm tạo thông tin khách hàng.
+      tinh_thanh:
+        data_type: STRING
+        semantic_type: dimension
+        description: Tỉnh thành theo dữ liệu ban đầu.
+      tinh_thanh_moi:
+        data_type: STRING
+        semantic_type: dimension
+        description: Tỉnh thành đã chuẩn hóa.
+      synced_at:
+        data_type: TIMESTAMP
+        semantic_type: time
+        description: Thời điểm đồng bộ dữ liệu.
+
+  order_items:
+    description: Chi tiết từng dòng sản phẩm trong đơn hàng; một đơn có thể có nhiều dòng.
+    primary_key: line_id
+    distinct_allowed:
+      - order_source
+      - kenh
+      - cua_hang
+      - loai_don
+      - brand
+      - category
+      - parent_category
+      - size
+      - mau
+      - la_qua_tang
+      - la_dich_vu
+      - nvbh
+    columns:
+      id:
+        data_type: INTEGER
+        semantic_type: foreign_key
+        description: Mã khách hàng, liên kết với customers.id.
+      ma_don:
+        data_type: STRING
+        semantic_type: identifier
+        description: Mã đơn hàng.
+      order_source:
+        data_type: STRING
+        semantic_type: dimension
+        description: Nguồn tạo đơn hàng; giá trị pos là POS/Offline, giá trị sale là Facebook/Online.
+      order_id:
+        data_type: INTEGER
+        semantic_type: identifier
+        description: Mã định danh đơn hàng; có thể lặp lại trên nhiều dòng sản phẩm của cùng một đơn.
+      line_id:
+        data_type: INTEGER
+        semantic_type: identifier
+        description: Mã dòng hàng trong đơn.
+      ngay_gio_don:
+        data_type: TIMESTAMP
+        semantic_type: time
+        description: Thời điểm phát sinh đơn; khi phân tích ngày tháng phải dùng múi giờ Asia/Ho_Chi_Minh.
+      kenh:
+        data_type: STRING
+        semantic_type: dimension
+        description: Kênh bán hàng.
+      cua_hang:
+        data_type: STRING
+        semantic_type: dimension
+        description: Cửa hàng phát sinh đơn.
+      loai_don:
+        data_type: STRING
+        semantic_type: dimension
+        description: Loại nghiệp vụ đơn hàng; dữ liệu hiện tại gồm Bán, Đổi và Trả đặt.
+      ma_don_goc:
+        data_type: STRING
+        semantic_type: identifier
+        description: Mã đơn gốc nếu dòng thuộc đơn đổi hoặc đơn liên quan.
+      ma_voucher:
+        data_type: STRING
+        semantic_type: dimension
+        description: Mã voucher áp dụng.
+      ma_bien_the:
+        data_type: INTEGER
+        semantic_type: identifier
+        description: Mã biến thể sản phẩm.
+      sku:
+        data_type: STRING
+        semantic_type: identifier
+        description: SKU sản phẩm; cột BigQuery gốc tên là SKU.
+      size:
+        data_type: STRING
+        semantic_type: dimension
+        description: Kích cỡ sản phẩm.
+      mau:
+        data_type: STRING
+        semantic_type: dimension
+        description: Màu sản phẩm.
+      la_qua_tang:
+        data_type: BOOL
+        semantic_type: dimension
+        description: Cho biết dòng hàng có phải quà tặng hay không.
+      la_dich_vu:
+        data_type: BOOL
+        semantic_type: dimension
+        description: Cho biết dòng hàng có phải dịch vụ hay không.
+      brand:
+        data_type: STRING
+        semantic_type: dimension
+        description: Thương hiệu sản phẩm.
+      category:
+        data_type: STRING
+        semantic_type: dimension
+        description: Danh mục sản phẩm.
+      parent_category:
+        data_type: STRING
+        semantic_type: dimension
+        description: Danh mục cha của sản phẩm.
+      chat_lieu:
+        data_type: STRING
+        semantic_type: dimension
+        description: Chất liệu sản phẩm.
+      nha_cung_cap:
+        data_type: STRING
+        semantic_type: dimension
+        description: Nhà cung cấp sản phẩm.
+      ngay_tao_sp:
+        data_type: TIMESTAMP
+        semantic_type: time
+        description: Thời điểm tạo sản phẩm.
+      ngay_ra_mat:
+        data_type: DATE
+        semantic_type: time
+        description: Ngày sản phẩm ra mắt.
+      qty:
+        data_type: NUMERIC
+        semantic_type: measure
+        description: Số lượng trên dòng hàng.
+      gia_ban:
+        data_type: NUMERIC
+        semantic_type: measure
+        description: Giá bán đơn vị.
+      thanh_tien:
+        data_type: NUMERIC
+        semantic_type: measure
+        description: Thành tiền của dòng hàng.
+      nvbh:
+        data_type: STRING
+        semantic_type: dimension
+        description: Tên nhân viên bán hàng phụ trách đơn. Các dòng thuộc cùng một đơn có cùng nhân viên.
+      point:
+        data_type: NUMERIC
+        semantic_type: measure
+        description: Số điểm được ghi nhận trên dòng sản phẩm. Giá trị 0 nghĩa là dòng hoặc đơn không được cộng điểm.
+      synced_at:
+        data_type: TIMESTAMP
+        semantic_type: time
+        description: Thời điểm đồng bộ dữ liệu.
+
+relationships:
+  - from: order_items.id
+    to: customers.id
+    cardinality: many-to-one
+    description: Nhiều dòng sản phẩm có thể thuộc về cùng một khách hàng.
+
+metrics:
+  gross_line_amount:
+    description: Tổng thành tiền dòng hàng của đơn đã thanh toán loại Bán.
+    source: order_items
+    expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))
+    time_column: order_items.ngay_gio_don
+
+  total_quantity:
+    description: Tổng số lượng trên các dòng thuộc đơn đã thanh toán loại Bán.
+    source: order_items
+    expression: SUM(IF(oi.loai_don = 'Bán', oi.qty, 0))
+    time_column: order_items.ngay_gio_don
+
+  order_count:
+    description: Số mã đơn đã thanh toán loại Bán phân biệt.
+    source: order_items
+    expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL))
+    time_column: order_items.ngay_gio_don
+
+  average_order_value:
+    description: Tổng thành tiền đơn đã thanh toán loại Bán chia cho số mã đơn phân biệt.
+    source: order_items
+    formula: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0)) / NULLIF(COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL)), 0)
+    time_column: order_items.ngay_gio_don
+
+  sales_amount:
+    description: Tổng thành tiền các dòng thuộc đơn loại Bán.
+    source: order_items
+    expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))
+    time_column: order_items.ngay_gio_don
+
+  sales_order_count:
+    description: Số mã đơn Bán phân biệt.
+    source: order_items
+    expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL))
+    time_column: order_items.ngay_gio_don
+
+  paid_sales_revenue:
+    description: Doanh thu đơn hàng đã thanh toán. Nguồn hiện tại chỉ chứa đơn đã thanh toán; chỉ tính loại đơn Bán.
+    source: order_items
+    expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))
+    time_column: order_items.ngay_gio_don
+
+  total_points:
+    description: Tổng số điểm phát sinh từ các dòng thuộc đơn loại Bán.
+    source: order_items
+    expression: SUM(IF(oi.loai_don = 'Bán', COALESCE(oi.point, 0), 0))
+    time_column: order_items.ngay_gio_don
+
+  orders_with_points:
+    description: Số đơn bán hàng phân biệt có phát sinh điểm.
+    source: order_items
+    expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán' AND COALESCE(oi.point, 0) > 0, oi.ma_don, NULL))
+    time_column: order_items.ngay_gio_don
+
+  average_points_per_earning_order:
+    description: Tổng điểm chia cho số đơn bán hàng có phát sinh điểm.
+    source: order_items
+    formula: SUM(IF(oi.loai_don = 'Bán', COALESCE(oi.point, 0), 0)) / NULLIF(COUNT(DISTINCT IF(oi.loai_don = 'Bán' AND COALESCE(oi.point, 0) > 0, oi.ma_don, NULL)), 0)
+    time_column: order_items.ngay_gio_don

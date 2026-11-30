@@ -1,0 +1,59 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:evaluation/results/golden_eval_20261111_100353.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_100623.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_100954.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_101014.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_101351.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_101508.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_101819.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_102758.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_103118.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_105623.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_110023.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_110246.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_110511.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_111217.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_111511.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_112105.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_113245.json' has no edges (orphan)",
+    "Node 'config:evaluation/results/golden_eval_20261111_113724.json' has no edges (orphan)",
+    "Node 'file:.ua/.understandignore' has no edges (orphan)",
+    "Node 'config:.ua/config.json' has no edges (orphan)",
+    "Node 'file:analytics_client_ui/__init__.py' has no edges (orphan)",
+    "Node 'document:analytics_client_ui/backend/requirements.txt' has no edges (orphan)",
+    "Node 'config:evaluation/golden_cases.yaml' has no edges (orphan)",
+    "Node 'file:pipelines/__init__.py' has no edges (orphan)",
+    "Node 'document:prompts/result_answerer.txt' has no edges (orphan)",
+    "Node 'document:prompts/sql_planner.txt' has no edges (orphan)",
+    "Node 'config:semantics/dataset_catalog.yaml' has no edges (orphan)",
+    "Node 'config:semantics/demo_catalog.yaml' has no edges (orphan)",
+    "Node 'file:src/__init__.py' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 513,
+    "totalEdges": 925,
+    "totalLayers": 10,
+    "tourSteps": 13,
+    "nodeTypes": {
+      "file": 76,
+      "function": 372,
+      "class": 23,
+      "config": 24,
+      "document": 6,
+      "table": 12
+    },
+    "edgeTypes": {
+      "contains": 395,
+      "exports": 374,
+      "imports": 89,
+      "tested_by": 23,
+      "calls": 26,
+      "documents": 3,
+      "migrates": 8,
+      "depends_on": 6,
+      "configures": 1
+    }
+  }
+}

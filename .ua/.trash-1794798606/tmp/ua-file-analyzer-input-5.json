@@ -1,0 +1,19 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {"path":"analytics_client_ui/frontend/js/api.js","language":"javascript","sizeLines":45,"fileCategory":"code"},
+    {"path":"analytics_client_ui/frontend/js/app.js","language":"javascript","sizeLines":554,"fileCategory":"code"},
+    {"path":"analytics_client_ui/frontend/js/chart-builder.js","language":"javascript","sizeLines":156,"fileCategory":"code"},
+    {"path":"analytics_client_ui/frontend/js/chart-renderer.js","language":"javascript","sizeLines":530,"fileCategory":"code"},
+    {"path":"analytics_client_ui/frontend/js/config.js","language":"javascript","sizeLines":1,"fileCategory":"code"},
+    {"path":"analytics_client_ui/frontend/js/formatters.js","language":"javascript","sizeLines":102,"fileCategory":"code"}
+  ],
+  "batchImportData": {
+    "analytics_client_ui/frontend/js/api.js": ["analytics_client_ui/frontend/js/config.js"],
+    "analytics_client_ui/frontend/js/app.js": ["analytics_client_ui/frontend/js/api.js","analytics_client_ui/frontend/js/chart-renderer.js","analytics_client_ui/frontend/js/formatters.js"],
+    "analytics_client_ui/frontend/js/chart-builder.js": ["analytics_client_ui/frontend/js/formatters.js"],
+    "analytics_client_ui/frontend/js/chart-renderer.js": ["analytics_client_ui/frontend/js/chart-builder.js","analytics_client_ui/frontend/js/formatters.js"],
+    "analytics_client_ui/frontend/js/config.js": [],
+    "analytics_client_ui/frontend/js/formatters.js": []
+  }
+}

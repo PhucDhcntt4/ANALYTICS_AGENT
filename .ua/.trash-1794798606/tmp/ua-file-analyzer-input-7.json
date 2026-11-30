@@ -1,0 +1,133 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {
+      "path": "evaluation/results/golden_eval_20261111_100353.json",
+      "language": "json",
+      "sizeLines": 75,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_100623.json",
+      "language": "json",
+      "sizeLines": 514,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_100954.json",
+      "language": "json",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101014.json",
+      "language": "json",
+      "sizeLines": 47,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101351.json",
+      "language": "json",
+      "sizeLines": 76,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101508.json",
+      "language": "json",
+      "sizeLines": 543,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_101819.json",
+      "language": "json",
+      "sizeLines": 543,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_102758.json",
+      "language": "json",
+      "sizeLines": 29,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_103118.json",
+      "language": "json",
+      "sizeLines": 515,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_105623.json",
+      "language": "json",
+      "sizeLines": 234,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110023.json",
+      "language": "json",
+      "sizeLines": 234,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110246.json",
+      "language": "json",
+      "sizeLines": 234,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_110511.json",
+      "language": "json",
+      "sizeLines": 222,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_111217.json",
+      "language": "json",
+      "sizeLines": 159,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_111511.json",
+      "language": "json",
+      "sizeLines": 159,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_112105.json",
+      "language": "json",
+      "sizeLines": 160,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_113245.json",
+      "language": "json",
+      "sizeLines": 89,
+      "fileCategory": "config"
+    },
+    {
+      "path": "evaluation/results/golden_eval_20261111_113724.json",
+      "language": "json",
+      "sizeLines": 89,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "evaluation/results/golden_eval_20261111_100353.json": [],
+    "evaluation/results/golden_eval_20261111_100623.json": [],
+    "evaluation/results/golden_eval_20261111_100954.json": [],
+    "evaluation/results/golden_eval_20261111_101014.json": [],
+    "evaluation/results/golden_eval_20261111_101351.json": [],
+    "evaluation/results/golden_eval_20261111_101508.json": [],
+    "evaluation/results/golden_eval_20261111_101819.json": [],
+    "evaluation/results/golden_eval_20261111_102758.json": [],
+    "evaluation/results/golden_eval_20261111_103118.json": [],
+    "evaluation/results/golden_eval_20261111_105623.json": [],
+    "evaluation/results/golden_eval_20261111_110023.json": [],
+    "evaluation/results/golden_eval_20261111_110246.json": [],
+    "evaluation/results/golden_eval_20261111_110511.json": [],
+    "evaluation/results/golden_eval_20261111_111217.json": [],
+    "evaluation/results/golden_eval_20261111_111511.json": [],
+    "evaluation/results/golden_eval_20261111_112105.json": [],
+    "evaluation/results/golden_eval_20261111_113245.json": [],
+    "evaluation/results/golden_eval_20261111_113724.json": []
+  }
+}

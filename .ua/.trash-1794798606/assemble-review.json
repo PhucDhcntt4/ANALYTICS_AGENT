@@ -1,0 +1,15 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Merge counts are internally consistent across 15 files representing 10 logical batches: 513 nodes and 926 edges in, 513 nodes and 925 edges out.",
+    "The tested_by linker correctly reversed 18 inverted test-to-production edges and dropped one semantically broken test-to-test edge; all 23 retained tested_by edges run production-to-test, have valid endpoints, and use the expected forward direction and 0.5 weight.",
+    "No Could not fix items were reported or found: there are no missing node IDs, unknown node types, unknown complexity values, duplicate IDs, duplicate edge triplets, or dangling edge endpoints.",
+    "All 110 original importMap source entries resolve to graph nodes, and all 89 declared import relationships already have matching imports edges; no cross-batch imports were added.",
+    "No evidence-backed changes to assembled-graph.json were necessary."
+  ]
+}

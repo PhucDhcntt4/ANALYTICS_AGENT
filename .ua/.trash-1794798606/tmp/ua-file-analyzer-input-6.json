@@ -1,0 +1,13 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {"path":".env.example","language":"config","sizeLines":23,"fileCategory":"config"},
+    {"path":"README.md","language":"markdown","sizeLines":164,"fileCategory":"docs"},
+    {"path":"requirements.txt","language":"txt","sizeLines":11,"fileCategory":"docs"}
+  ],
+  "batchImportData": {
+    ".env.example": [],
+    "README.md": [],
+    "requirements.txt": []
+  }
+}

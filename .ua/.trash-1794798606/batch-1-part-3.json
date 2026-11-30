@@ -1,0 +1,1566 @@
+{
+  "nodes": [
+    {
+      "id": "file:tests/test_answerer.py",
+      "type": "file",
+      "name": "test_answerer.py",
+      "filePath": "tests/test_answerer.py",
+      "summary": "Kiểm thử answerer với Gemini giả lập, bao quát kết quả có cấu trúc và các trường hợp dữ liệu rỗng, quá lớn hoặc phản hồi thiếu trường.",
+      "tags": [
+        "test",
+        "gemini",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_answerer.py:revenue_plan",
+      "type": "function",
+      "name": "revenue_plan",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        49,
+        69
+      ],
+      "summary": "Đóng gói logic revenue plan phục vụ kiểm thử answerer với gemini giả lập, bao quát kết quả có cấu trúc và các trường hợp dữ liệu rỗng, quá lớn hoặc phản hồi thiếu trường.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_answerer.py:database_result",
+      "type": "function",
+      "name": "database_result",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        72,
+        82
+      ],
+      "summary": "Đóng gói logic database result phục vụ kiểm thử answerer với gemini giả lập, bao quát kết quả có cấu trúc và các trường hợp dữ liệu rỗng, quá lớn hoặc phản hồi thiếu trường.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_answerer.py:test_answerer_returns_structured_answer",
+      "type": "function",
+      "name": "test_answerer_returns_structured_answer",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        85,
+        112
+      ],
+      "summary": "Kiểm thử trường hợp answerer returns structured answer trong phạm vi của test_answerer.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_answerer.py:test_answerer_rejects_empty_rows",
+      "type": "function",
+      "name": "test_answerer_rejects_empty_rows",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        115,
+        131
+      ],
+      "summary": "Kiểm thử trường hợp answerer rejects empty rows trong phạm vi của test_answerer.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_answerer.py:test_answerer_rejects_too_many_rows",
+      "type": "function",
+      "name": "test_answerer_rejects_too_many_rows",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        134,
+        153
+      ],
+      "summary": "Kiểm thử trường hợp answerer rejects too many rows trong phạm vi của test_answerer.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_answerer.py:test_incomplete_answer_is_rejected",
+      "type": "function",
+      "name": "test_incomplete_answer_is_rejected",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        156,
+        171
+      ],
+      "summary": "Kiểm thử trường hợp incomplete answer is rejected trong phạm vi của test_answerer.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/test_answerer.py:FakeModels",
+      "type": "class",
+      "name": "FakeModels",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        10,
+        33
+      ],
+      "summary": "Test double mô phỏng Models để kiểm thử không phụ thuộc dịch vụ thật.",
+      "tags": [
+        "test-double",
+        "test",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/test_answerer.py:FakeGeminiClient",
+      "type": "class",
+      "name": "FakeGeminiClient",
+      "filePath": "tests/test_answerer.py",
+      "lineRange": [
+        36,
+        46
+      ],
+      "summary": "Test double mô phỏng GeminiClient để kiểm thử không phụ thuộc dịch vụ thật.",
+      "tags": [
+        "test-double",
+        "test",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_mcp_server.py",
+      "type": "file",
+      "name": "test_mcp_server.py",
+      "filePath": "tests/test_mcp_server.py",
+      "summary": "Xác minh MCP server công bố đúng analytics tool và chuyển tiếp lời gọi đến agent.",
+      "tags": [
+        "test",
+        "mcp-server",
+        "integration",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_mcp_server.py:test_server_exposes_analytics_tool",
+      "type": "function",
+      "name": "test_server_exposes_analytics_tool",
+      "filePath": "tests/test_mcp_server.py",
+      "lineRange": [
+        5,
+        15
+      ],
+      "summary": "Kiểm thử trường hợp server exposes analytics tool trong phạm vi của test_mcp_server.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_mcp_server.py:test_analytics_tool_calls_agent",
+      "type": "function",
+      "name": "test_analytics_tool_calls_agent",
+      "filePath": "tests/test_mcp_server.py",
+      "lineRange": [
+        18,
+        41
+      ],
+      "summary": "Kiểm thử trường hợp analytics tool calls agent trong phạm vi của test_mcp_server.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_planner.py",
+      "type": "file",
+      "name": "test_planner.py",
+      "filePath": "tests/test_planner.py",
+      "summary": "Kiểm thử planner sinh SQLPlan, tải dimension values, yêu cầu làm rõ thời gian và từ chối tham số hoặc phản hồi Gemini không nhất quán.",
+      "tags": [
+        "test",
+        "sql-planning",
+        "gemini",
+        "pytest"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_planner.py:fake_metadata",
+      "type": "function",
+      "name": "fake_metadata",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        40,
+        49
+      ],
+      "summary": "Đóng gói logic fake metadata phục vụ kiểm thử planner sinh sqlplan, tải dimension values, yêu cầu làm rõ thời gian và từ chối tham số hoặc phản hồi gemini không nhất quán.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_gemini_returns_structured_sql_plan",
+      "type": "function",
+      "name": "test_gemini_returns_structured_sql_plan",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        52,
+        76
+      ],
+      "summary": "Kiểm thử trường hợp gemini returns structured sql plan trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_dimension_values_are_loaded_from_approved_columns",
+      "type": "function",
+      "name": "test_dimension_values_are_loaded_from_approved_columns",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        79,
+        104
+      ],
+      "summary": "Kiểm thử trường hợp dimension values are loaded from approved columns trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_gemini_can_request_clarification",
+      "type": "function",
+      "name": "test_gemini_can_request_clarification",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        107,
+        122
+      ],
+      "summary": "Kiểm thử trường hợp gemini can request clarification trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_missing_year_is_clarified_before_gemini",
+      "type": "function",
+      "name": "test_missing_year_is_clarified_before_gemini",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        125,
+        137
+      ],
+      "summary": "Kiểm thử trường hợp missing year is clarified before gemini trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_explicit_or_relative_year_does_not_require_clarification",
+      "type": "function",
+      "name": "test_explicit_or_relative_year_does_not_require_clarification",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        149,
+        152
+      ],
+      "summary": "Kiểm thử trường hợp explicit or relative year does not require clarification trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_duplicate_parameter_names_are_rejected",
+      "type": "function",
+      "name": "test_duplicate_parameter_names_are_rejected",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        155,
+        170
+      ],
+      "summary": "Kiểm thử trường hợp duplicate parameter names are rejected trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_invalid_question_is_rejected_before_api_call",
+      "type": "function",
+      "name": "test_invalid_question_is_rejected_before_api_call",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        173,
+        177
+      ],
+      "summary": "Kiểm thử trường hợp invalid question is rejected before api call trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_incomplete_gemini_response_is_rejected",
+      "type": "function",
+      "name": "test_incomplete_gemini_response_is_rejected",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        180,
+        184
+      ],
+      "summary": "Kiểm thử trường hợp incomplete gemini response is rejected trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:_comparison_plan",
+      "type": "function",
+      "name": "_comparison_plan",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        187,
+        207
+      ],
+      "summary": "Đóng gói logic comparison plan phục vụ kiểm thử planner sinh sqlplan, tải dimension values, yêu cầu làm rõ thời gian và từ chối tham số hoặc phản hồi gemini không nhất quán.",
+      "tags": [
+        "utility",
+        "business-logic",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_explicit_comparison_months_are_accepted_when_both_are_covered",
+      "type": "function",
+      "name": "test_explicit_comparison_months_are_accepted_when_both_are_covered",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        210,
+        219
+      ],
+      "summary": "Kiểm thử trường hợp explicit comparison months are accepted when both are covered trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_explicit_comparison_months_reject_an_invented_adjacent_month",
+      "type": "function",
+      "name": "test_explicit_comparison_months_reject_an_invented_adjacent_month",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        222,
+        232
+      ],
+      "summary": "Kiểm thử trường hợp explicit comparison months reject an invented adjacent month trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_planner.py:test_single_explicit_month_does_not_trigger_comparison_check",
+      "type": "function",
+      "name": "test_single_explicit_month_does_not_trigger_comparison_check",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        235,
+        241
+      ],
+      "summary": "Kiểm thử trường hợp single explicit month does not trigger comparison check trong phạm vi của test_planner.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/test_planner.py:FakeModels",
+      "type": "class",
+      "name": "FakeModels",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        17,
+        31
+      ],
+      "summary": "Test double mô phỏng Models để kiểm thử không phụ thuộc dịch vụ thật.",
+      "tags": [
+        "test-double",
+        "test",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/test_planner.py:FakeGeminiClient",
+      "type": "class",
+      "name": "FakeGeminiClient",
+      "filePath": "tests/test_planner.py",
+      "lineRange": [
+        34,
+        36
+      ],
+      "summary": "Test double mô phỏng GeminiClient để kiểm thử không phụ thuộc dịch vụ thật.",
+      "tags": [
+        "test-double",
+        "test",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_prompt_loader.py",
+      "type": "file",
+      "name": "test_prompt_loader.py",
+      "filePath": "tests/test_prompt_loader.py",
+      "summary": "Kiểm thử việc nạp và render prompt, bao gồm thiếu biến template và phòng vệ path traversal.",
+      "tags": [
+        "test",
+        "prompt-management",
+        "security",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_prompt_loader.py:test_load_answerer_prompt",
+      "type": "function",
+      "name": "test_load_answerer_prompt",
+      "filePath": "tests/test_prompt_loader.py",
+      "lineRange": [
+        6,
+        10
+      ],
+      "summary": "Kiểm thử trường hợp load answerer prompt trong phạm vi của test_prompt_loader.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_prompt_loader.py:test_render_planner_prompt",
+      "type": "function",
+      "name": "test_render_planner_prompt",
+      "filePath": "tests/test_prompt_loader.py",
+      "lineRange": [
+        13,
+        23
+      ],
+      "summary": "Kiểm thử trường hợp render planner prompt trong phạm vi của test_prompt_loader.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_prompt_loader.py:test_missing_template_variable_is_rejected",
+      "type": "function",
+      "name": "test_missing_template_variable_is_rejected",
+      "filePath": "tests/test_prompt_loader.py",
+      "lineRange": [
+        26,
+        31
+      ],
+      "summary": "Kiểm thử trường hợp missing template variable is rejected trong phạm vi của test_prompt_loader.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_prompt_loader.py:test_prompt_path_traversal_is_rejected",
+      "type": "function",
+      "name": "test_prompt_path_traversal_is_rejected",
+      "filePath": "tests/test_prompt_loader.py",
+      "lineRange": [
+        34,
+        36
+      ],
+      "summary": "Kiểm thử trường hợp prompt path traversal is rejected trong phạm vi của test_prompt_loader.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_semantic.py",
+      "type": "file",
+      "name": "test_semantic.py",
+      "filePath": "tests/test_semantic.py",
+      "summary": "Xác minh semantic catalog demo mô tả chính xác metric doanh thu, tăng trưởng, đóng góp, trạng thái đơn và từ chối quan hệ sai.",
+      "tags": [
+        "test",
+        "semantic-catalog",
+        "business-metrics",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_demo_catalog_contains_certified_demo_metrics",
+      "type": "function",
+      "name": "test_demo_catalog_contains_certified_demo_metrics",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        11,
+        36
+      ],
+      "summary": "Kiểm thử trường hợp demo catalog contains certified demo metrics trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_revenue_uses_order_total_and_paid_filter",
+      "type": "function",
+      "name": "test_revenue_uses_order_total_and_paid_filter",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        39,
+        44
+      ],
+      "summary": "Kiểm thử trường hợp revenue uses order total and paid filter trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_revenue_growth_uses_conditional_aggregation",
+      "type": "function",
+      "name": "test_revenue_growth_uses_conditional_aggregation",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        47,
+        54
+      ],
+      "summary": "Kiểm thử trường hợp revenue growth uses conditional aggregation trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_revenue_contribution_uses_store_dimension",
+      "type": "function",
+      "name": "test_revenue_contribution_uses_store_dimension",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        57,
+        63
+      ],
+      "summary": "Kiểm thử trường hợp revenue contribution uses store dimension trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_order_status_metrics_use_all_orders_as_denominator",
+      "type": "function",
+      "name": "test_order_status_metrics_use_all_orders_as_denominator",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        66,
+        74
+      ],
+      "summary": "Kiểm thử trường hợp order status metrics use all orders as denominator trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_order_values_by_invalid_state_are_not_described_as_revenue",
+      "type": "function",
+      "name": "test_order_values_by_invalid_state_are_not_described_as_revenue",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        77,
+        81
+      ],
+      "summary": "Kiểm thử trường hợp order values by invalid state are not described as revenue trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_semantic.py:test_invalid_relationship_is_rejected",
+      "type": "function",
+      "name": "test_invalid_relationship_is_rejected",
+      "filePath": "tests/test_semantic.py",
+      "lineRange": [
+        84,
+        115
+      ],
+      "summary": "Kiểm thử trường hợp invalid relationship is rejected trong phạm vi của test_semantic.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_tools.py",
+      "type": "file",
+      "name": "test_tools.py",
+      "filePath": "tests/test_tools.py",
+      "summary": "Kiểm thử các analytics tools truy xuất schema, metric, quan hệ, distinct values và kiểm tra SQL.",
+      "tags": [
+        "test",
+        "analytics-tools",
+        "duckdb",
+        "pytest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_list_tables",
+      "type": "function",
+      "name": "test_list_tables",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        14,
+        30
+      ],
+      "summary": "Kiểm thử trường hợp list tables trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_describe_orders",
+      "type": "function",
+      "name": "test_describe_orders",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        33,
+        44
+      ],
+      "summary": "Kiểm thử trường hợp describe orders trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_get_revenue_metric",
+      "type": "function",
+      "name": "test_get_revenue_metric",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        47,
+        54
+      ],
+      "summary": "Kiểm thử trường hợp get revenue metric trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_unknown_metric_is_rejected",
+      "type": "function",
+      "name": "test_unknown_metric_is_rejected",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        57,
+        59
+      ],
+      "summary": "Kiểm thử trường hợp unknown metric is rejected trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_get_relationships",
+      "type": "function",
+      "name": "test_get_relationships",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        62,
+        75
+      ],
+      "summary": "Kiểm thử trường hợp get relationships trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_get_distinct_order_states",
+      "type": "function",
+      "name": "test_get_distinct_order_states",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        78,
+        87
+      ],
+      "summary": "Kiểm thử trường hợp get distinct order states trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_disallowed_distinct_column_is_rejected",
+      "type": "function",
+      "name": "test_disallowed_distinct_column_is_rejected",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        90,
+        95
+      ],
+      "summary": "Kiểm thử trường hợp disallowed distinct column is rejected trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_tools.py:test_validate_sql",
+      "type": "function",
+      "name": "test_validate_sql",
+      "filePath": "tests/test_tools.py",
+      "lineRange": [
+        98,
+        114
+      ],
+      "summary": "Kiểm thử trường hợp validate sql trong phạm vi của test_tools.py.",
+      "tags": [
+        "test",
+        "validation",
+        "pytest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:revenue_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:revenue_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:database_result",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:database_result",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_returns_structured_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_returns_structured_answer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_rejects_empty_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_rejects_empty_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_rejects_too_many_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_answerer_rejects_too_many_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_incomplete_answer_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "function:tests/test_answerer.py:test_incomplete_answer_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "class:tests/test_answerer.py:FakeModels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "class:tests/test_answerer.py:FakeModels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "class:tests/test_answerer.py:FakeGeminiClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "class:tests/test_answerer.py:FakeGeminiClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/answerer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/answerer.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_answerer.py",
+      "target": "file:src/planner.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "function:tests/test_mcp_server.py:test_server_exposes_analytics_tool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "function:tests/test_mcp_server.py:test_server_exposes_analytics_tool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "function:tests/test_mcp_server.py:test_analytics_tool_calls_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "function:tests/test_mcp_server.py:test_analytics_tool_calls_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "file:src/mcp_server.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_mcp_server.py",
+      "target": "file:src/mcp_server.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:fake_metadata",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:fake_metadata",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_gemini_returns_structured_sql_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_gemini_returns_structured_sql_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_dimension_values_are_loaded_from_approved_columns",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_dimension_values_are_loaded_from_approved_columns",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_gemini_can_request_clarification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_gemini_can_request_clarification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_missing_year_is_clarified_before_gemini",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_missing_year_is_clarified_before_gemini",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_or_relative_year_does_not_require_clarification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_or_relative_year_does_not_require_clarification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_duplicate_parameter_names_are_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_duplicate_parameter_names_are_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_invalid_question_is_rejected_before_api_call",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_invalid_question_is_rejected_before_api_call",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_incomplete_gemini_response_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_incomplete_gemini_response_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:_comparison_plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:_comparison_plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_comparison_months_are_accepted_when_both_are_covered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_comparison_months_are_accepted_when_both_are_covered",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_comparison_months_reject_an_invented_adjacent_month",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_explicit_comparison_months_reject_an_invented_adjacent_month",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_single_explicit_month_does_not_trigger_comparison_check",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "function:tests/test_planner.py:test_single_explicit_month_does_not_trigger_comparison_check",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "class:tests/test_planner.py:FakeModels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "class:tests/test_planner.py:FakeModels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "class:tests/test_planner.py:FakeGeminiClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "class:tests/test_planner.py:FakeGeminiClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "file:src/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_planner.py",
+      "target": "file:src/planner.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_load_answerer_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_load_answerer_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_render_planner_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_render_planner_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_missing_template_variable_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_missing_template_variable_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_prompt_path_traversal_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "function:tests/test_prompt_loader.py:test_prompt_path_traversal_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_prompt_loader.py",
+      "target": "file:src/prompt_loader.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_demo_catalog_contains_certified_demo_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_demo_catalog_contains_certified_demo_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_uses_order_total_and_paid_filter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_uses_order_total_and_paid_filter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_growth_uses_conditional_aggregation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_growth_uses_conditional_aggregation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_contribution_uses_store_dimension",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_revenue_contribution_uses_store_dimension",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_order_status_metrics_use_all_orders_as_denominator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_order_status_metrics_use_all_orders_as_denominator",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_order_values_by_invalid_state_are_not_described_as_revenue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_order_values_by_invalid_state_are_not_described_as_revenue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_invalid_relationship_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "function:tests/test_semantic.py:test_invalid_relationship_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_semantic.py",
+      "target": "file:src/semantic.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_list_tables",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_list_tables",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_describe_orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_describe_orders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_revenue_metric",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_revenue_metric",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_unknown_metric_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_unknown_metric_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_relationships",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_relationships",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_distinct_order_states",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_get_distinct_order_states",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_disallowed_distinct_column_is_rejected",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_disallowed_distinct_column_is_rejected",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_validate_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "function:tests/test_tools.py:test_validate_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/semantic.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/tools.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_tools.py",
+      "target": "file:src/tools.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

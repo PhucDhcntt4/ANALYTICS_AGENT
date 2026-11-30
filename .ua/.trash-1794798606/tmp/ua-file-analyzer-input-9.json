@@ -1,0 +1,184 @@
+{
+  "projectRoot": "C:\\D\\ĐÔNG HẢI\\DATA\\analytics_agent_mcp",
+  "batchFiles": [
+    {
+      "path": ".ua/.understandignore",
+      "language": "unknown",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "analytics_client_ui/README.md",
+      "language": "markdown",
+      "sizeLines": 59,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "analytics_client_ui/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "analytics_client_ui/backend/.env.example",
+      "language": "config",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": "analytics_client_ui/backend/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "analytics_client_ui/backend/requirements.txt",
+      "language": "txt",
+      "sizeLines": 5,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "analytics_client_ui/frontend/assets/styles.css",
+      "language": "css",
+      "sizeLines": 1162,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "analytics_client_ui/frontend/index.html",
+      "language": "html",
+      "sizeLines": 184,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "evaluation/golden_cases.yaml",
+      "language": "yaml",
+      "sizeLines": 287,
+      "fileCategory": "config"
+    },
+    {
+      "path": "init_db.py",
+      "language": "python",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pipelines/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pipelines/refresh_worker.py",
+      "language": "python",
+      "sizeLines": 505,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pipelines/run_scheduled_refresh.py",
+      "language": "python",
+      "sizeLines": 233,
+      "fileCategory": "code"
+    },
+    {
+      "path": "prompts/result_answerer.txt",
+      "language": "txt",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "prompts/sql_planner.txt",
+      "language": "txt",
+      "sizeLines": 175,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "scripts/seed_demo_data.py",
+      "language": "python",
+      "sizeLines": 295,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/seed_incremental_orders.py",
+      "language": "python",
+      "sizeLines": 342,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_duckdb.py",
+      "language": "python",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_mcp_client.py",
+      "language": "python",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_stores_parquet.py",
+      "language": "python",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "semantics/dataset_catalog.yaml",
+      "language": "yaml",
+      "sizeLines": 134,
+      "fileCategory": "config"
+    },
+    {
+      "path": "semantics/demo_catalog.yaml",
+      "language": "yaml",
+      "sizeLines": 358,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/__init__.py",
+      "language": "python",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_refresh_worker.py",
+      "language": "python",
+      "sizeLines": 176,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".ua/.understandignore": [],
+    ".ua/config.json": [],
+    "analytics_client_ui/README.md": [],
+    "analytics_client_ui/__init__.py": [],
+    "analytics_client_ui/backend/.env.example": [],
+    "analytics_client_ui/backend/__init__.py": [],
+    "analytics_client_ui/backend/requirements.txt": [],
+    "analytics_client_ui/frontend/assets/styles.css": [],
+    "analytics_client_ui/frontend/index.html": [],
+    "evaluation/golden_cases.yaml": [],
+    "init_db.py": [],
+    "pipelines/__init__.py": [],
+    "pipelines/refresh_worker.py": [],
+    "pipelines/run_scheduled_refresh.py": [],
+    "prompts/result_answerer.txt": [],
+    "prompts/sql_planner.txt": [],
+    "scripts/seed_demo_data.py": [],
+    "scripts/seed_incremental_orders.py": [],
+    "scripts/test_duckdb.py": [],
+    "scripts/test_mcp_client.py": [],
+    "scripts/test_stores_parquet.py": [],
+    "semantics/dataset_catalog.yaml": [],
+    "semantics/demo_catalog.yaml": [],
+    "src/__init__.py": [],
+    "tests/test_refresh_worker.py": [
+      "pipelines/refresh_worker.py"
+    ]
+  }
+}
