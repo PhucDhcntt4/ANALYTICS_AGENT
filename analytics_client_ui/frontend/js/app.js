@@ -5,6 +5,7 @@ import {
   formatResponseTime,
 } from "./formatters.js";
 import { disposeAllCharts, renderDataChart } from "./chart-renderer.js";
+import { renderMarkdown } from "./markdown-renderer.js";
 
 const STORE_KEY = "analytics-client-conversations-v1";
 const THEME_KEY = "analytics-client-theme";
@@ -18,6 +19,7 @@ const state = {
   toastTimer: null,
   requestStartedAt: 0,
   responseTimer: null,
+  scrollTarget: null,
 };
 
 function createId() {
@@ -120,6 +122,7 @@ function newConversation() {
 function selectConversation(id) {
   if (state.busy) return;
   state.currentId = id;
+  state.scrollTarget = "bottom";
   saveState();
   closeHistory();
   render();
@@ -150,15 +153,6 @@ function renderHistory() {
     time.textContent = formatTime(chat.updatedAt);
     button.append(title, time);
     container.append(button);
-  }
-}
-
-function appendAnswerText(container, text) {
-  const paragraphs = String(text || "").split(/\n{2,}/);
-  for (const paragraph of paragraphs) {
-    const element = document.createElement("p");
-    element.textContent = paragraph.trim();
-    container.append(element);
   }
 }
 
@@ -275,7 +269,7 @@ function renderAssistantMessage(message) {
   body.className = "assistant-body";
   const answer = document.createElement("div");
   answer.className = "assistant-answer";
-  appendAnswerText(answer, message.content);
+  renderMarkdown(answer, message.content);
   body.append(answer);
 
   if (
@@ -389,8 +383,31 @@ function renderMessages() {
   }
   if (state.busy && chat.id === state.currentId) list.append(renderThinking());
 
+  const scrollTarget = state.scrollTarget;
+  state.scrollTarget = null;
   requestAnimationFrame(() => {
-    $("conversationScroll").scrollTop = $("conversationScroll").scrollHeight;
+    const scroller = $("conversationScroll");
+    if (scrollTarget === "latest-assistant") {
+      const answers = list.querySelectorAll(".message.assistant");
+      const latest = answers[answers.length - 1];
+      if (!latest) return;
+      const top =
+        latest.getBoundingClientRect().top -
+        scroller.getBoundingClientRect().top +
+        scroller.scrollTop -
+        18;
+      scroller.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+      return;
+    }
+    if (scrollTarget === "bottom") {
+      scroller.scrollTo({
+        top: scroller.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   });
 }
 
@@ -403,6 +420,43 @@ function resizeComposer() {
   const input = $("messageInput");
   input.style.height = "auto";
   input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+  syncComposerHeight();
+}
+
+function syncComposerHeight() {
+  requestAnimationFrame(() => {
+    const dock = $("composerDock");
+    if (!dock) return;
+    const height = Math.ceil(dock.getBoundingClientRect().height);
+    document.documentElement.style.setProperty(
+      "--composer-height",
+      `${height}px`,
+    );
+    updateScrollBottomButton();
+  });
+}
+
+function updateScrollBottomButton() {
+  const scroller = $("conversationScroll");
+  const button = $("scrollBottomButton");
+  if (!scroller || !button) return;
+
+  const distanceFromBottom =
+    scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
+  const hasScrollableContent =
+    scroller.scrollHeight > scroller.clientHeight + 2;
+  button.classList.toggle(
+    "hidden",
+    !hasScrollableContent || distanceFromBottom < 120,
+  );
+}
+
+function scrollConversationToBottom() {
+  const scroller = $("conversationScroll");
+  scroller.scrollTo({
+    top: scroller.scrollHeight,
+    behavior: "smooth",
+  });
 }
 
 function setBusy(value) {
@@ -430,12 +484,18 @@ async function submitQuestion(question) {
 
   state.controller = new AbortController();
   state.requestStartedAt = performance.now();
+  state.scrollTarget = "bottom";
   setBusy(true);
   render();
   startResponseTimer();
 
+  let receivedAssistant = false;
   try {
-    const result = await askAnalytics(normalized, state.controller.signal);
+    const result = await askAnalytics(
+      normalized,
+      chat.id,
+      state.controller.signal,
+    );
     const responseTimeMs = Math.round(
       performance.now() - state.requestStartedAt,
     );
@@ -446,6 +506,7 @@ async function submitQuestion(question) {
       responseTimeMs,
       createdAt: new Date().toISOString(),
     });
+    receivedAssistant = true;
   } catch (error) {
     if (error?.name === "AbortError") {
       showToast("Đã dừng yêu cầu");
@@ -457,12 +518,16 @@ async function submitQuestion(question) {
         responseTimeMs: Math.round(performance.now() - state.requestStartedAt),
         createdAt: new Date().toISOString(),
       });
+      receivedAssistant = true;
     }
   } finally {
     stopResponseTimer();
     chat.updatedAt = new Date().toISOString();
     state.controller = null;
     state.requestStartedAt = 0;
+    state.scrollTarget = receivedAssistant
+      ? "latest-assistant"
+      : "bottom";
     setBusy(false);
     saveState();
     render();
@@ -501,6 +566,15 @@ function toggleTheme() {
 }
 
 function bindEvents() {
+  $("conversationScroll").addEventListener(
+    "scroll",
+    updateScrollBottomButton,
+    { passive: true },
+  );
+  $("scrollBottomButton").addEventListener(
+    "click",
+    scrollConversationToBottom,
+  );
   $("historyButton").addEventListener("click", openHistory);
   $("closeHistoryButton").addEventListener("click", closeHistory);
   $("drawerBackdrop").addEventListener("click", closeHistory);
@@ -550,5 +624,11 @@ loadState();
 bindEvents();
 render();
 resizeComposer();
+updateScrollBottomButton();
+if ("ResizeObserver" in window) {
+  const composerObserver = new ResizeObserver(syncComposerHeight);
+  composerObserver.observe($("composerDock"));
+}
+window.addEventListener("resize", syncComposerHeight);
 checkConnection();
 $("messageInput").focus();

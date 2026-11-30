@@ -26,16 +26,19 @@ def test_analytics_tool_calls_agent(
     monkeypatch.setattr(
         mcp_server,
         "ask_analytics",
-        lambda question: {
+        lambda question, conversation_id=None: {
             **expected,
             "question": question,
+            "conversation_id": conversation_id,
         },
     )
 
     result = mcp_server.ask_analytics_tool(
-        "Doanh thu tháng 10/2026?"
+        "Doanh thu tháng 10/2026?",
+        conversation_id="chat-001",
     )
 
     assert result["status"] == "ok"
     assert result["answer"] == "Kết quả kiểm thử"
     assert result["question"] == "Doanh thu tháng 10/2026?"
+    assert result["conversation_id"] == "chat-001"

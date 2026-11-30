@@ -36,10 +36,13 @@ async function request(path, options = {}) {
 
 export const getHealth = () => request("/api/health");
 
-export const askAnalytics = (query, signal) =>
+export const askAnalytics = (query, conversationId, signal) =>
   request("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({
+      query,
+      conversation_id: conversationId,
+    }),
     signal,
   });

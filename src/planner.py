@@ -265,9 +265,60 @@ def _planner_instructions(metadata: dict[str, Any]) -> str:
     )
 
 
+def _normalize_conversation_history(
+    history: list[dict[str, Any]] | None,
+) -> list[dict[str, str]]:
+    """Giới hạn và làm sạch lịch sử trước khi gửi Gemini."""
+
+    if history is None:
+        return []
+
+    if not isinstance(history, list):
+        raise ValueError(
+            "conversation_history phải là danh sách"
+        )
+
+    normalized: list[dict[str, str]] = []
+
+    # Chỉ gửi 6 lượt gần nhất để tránh prompt quá dài.
+    for raw_turn in history[-6:]:
+        if not isinstance(raw_turn, dict):
+            continue
+
+        role = raw_turn.get("role")
+        content = raw_turn.get("content")
+        status = raw_turn.get("status")
+
+        if role not in {"user", "assistant"}:
+            continue
+
+        if not isinstance(content, str):
+            continue
+
+        content = content.strip()
+
+        if not content:
+            continue
+
+        turn = {
+            "role": role,
+            "content": content[:1500],
+        }
+
+        if isinstance(status, str) and status:
+            turn["status"] = status
+
+        normalized.append(turn)
+
+    return normalized
+
+
 def plan_sql(
     question: str,
     *,
+    conversation_history: (
+        list[dict[str, Any]] | None
+    ) = None,
     ai_client: Any | None = None,
 ) -> SQLPlan:
     """Tạo kế hoạch SQL bằng Gemini nhưng tuyệt đối chưa chạy SQL."""
@@ -277,9 +328,16 @@ def plan_sql(
     if not 3 <= len(question) <= 2000:
         raise ValueError("Câu hỏi phải có từ 3 đến 2000 ký tự")
 
+    normalized_history = _normalize_conversation_history(
+        conversation_history
+    )
+
     # Quy tắc xác định thời gian phải mang tính tất định. Không để mô hình
     # tự chọn năm hiện tại khi người dùng chỉ nêu một tháng cụ thể.
-    if _needs_year_clarification(question):
+    if (
+        _needs_year_clarification(question)
+        and not normalized_history
+    ):
         return SQLPlan(
             status="clarify",
             sql="",
@@ -320,7 +378,15 @@ def plan_sql(
 
     try:
         instructions = _planner_instructions(metadata)
-        contents = question
+        planner_input = {
+            "conversation_history": normalized_history,
+            "current_question": question,
+        }
+        contents = json.dumps(
+            planner_input,
+            ensure_ascii=False,
+            indent=2,
+        )
 
         for attempt in range(2):
             response = client.models.generate_content(
@@ -347,7 +413,8 @@ def plan_sql(
                 if attempt == 1:
                     raise
                 contents = (
-                    f"Câu hỏi gốc:\n{question}\n\n"
+                    "Dữ liệu hội thoại và câu hỏi hiện tại:\n"
+                    f"{json.dumps(planner_input, ensure_ascii=False, indent=2)}\n\n"
                     "Kế hoạch SQL trước không hợp lệ:\n"
                     f"{plan.model_dump_json(indent=2)}\n\n"
                     f"Lỗi kiểm tra: {exc}\n"

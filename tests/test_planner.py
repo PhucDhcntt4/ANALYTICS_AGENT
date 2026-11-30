@@ -172,6 +172,82 @@ def test_gemini_can_request_clarification() -> None:
     assert client.models.request is not None
 
 
+def test_planner_receives_conversation_history() -> None:
+    client = FakeGeminiClient(
+        {
+            "status": "clarify",
+            "sql": "",
+            "parameters": [],
+            "clarification": (
+                "Bạn muốn xem POS của cửa hàng nào?"
+            ),
+            "explanation": (
+                "Câu hỏi tiếp nối nhưng thiếu cửa hàng."
+            ),
+        }
+    )
+    history = [
+        {
+            "role": "user",
+            "content": "Doanh thu từng cửa hàng năm 2025",
+            "status": None,
+        },
+        {
+            "role": "assistant",
+            "content": "Kho Vạn Hạnh có doanh thu cao nhất.",
+            "status": "ok",
+        },
+    ]
+
+    plan_sql(
+        "Chỉ lấy POS thôi",
+        conversation_history=history,
+        ai_client=client,
+    )
+
+    request = client.models.request
+    assert request is not None
+    payload = json.loads(request["contents"])
+    assert payload["current_question"] == "Chỉ lấy POS thôi"
+    assert payload["conversation_history"] == [
+        {
+            "role": "user",
+            "content": "Doanh thu từng cửa hàng năm 2025",
+        },
+        {
+            "role": "assistant",
+            "content": "Kho Vạn Hạnh có doanh thu cao nhất.",
+            "status": "ok",
+        },
+    ]
+
+
+def test_month_without_year_can_use_conversation_history() -> None:
+    client = FakeGeminiClient(
+        {
+            "status": "clarify",
+            "sql": "",
+            "parameters": [],
+            "clarification": "Câu hỏi kiểm thử.",
+            "explanation": "Gemini đã được gọi.",
+        }
+    )
+
+    plan_sql(
+        "Doanh thu tháng 10 là bao nhiêu?",
+        conversation_history=[
+            {
+                "role": "user",
+                "content": "Phân tích dữ liệu năm 2025",
+                "status": None,
+            }
+        ],
+        ai_client=client,
+    )
+
+    assert client.models.request is not None
+
+
 def test_missing_year_is_clarified_before_gemini() -> None:
     client = FakeGeminiClient({})
 

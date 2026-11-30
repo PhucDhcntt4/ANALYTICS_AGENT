@@ -16,6 +16,7 @@
   --danger: #d64545;
   --shadow: 0 18px 60px rgba(28, 31, 45, 0.09);
   --header-height: 64px;
+  --composer-height: 116px;
   --content-width: 860px;
   font-family:
     Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -222,11 +223,75 @@ svg {
 
 .conversation-scroll {
   position: fixed;
-  inset: var(--header-height) 0 0;
+  inset: var(--header-height) 0 var(--composer-height);
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 36px 22px 190px;
+  padding: 36px 22px 40px;
   scroll-behavior: smooth;
+  scroll-padding-block: 24px 40px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+  overscroll-behavior-y: contain;
+}
+
+.conversation-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.conversation-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversation-scroll::-webkit-scrollbar-thumb {
+  min-height: 52px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 48%, transparent);
+  background-clip: padding-box;
+}
+
+.conversation-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 68%, transparent);
+  background-clip: padding-box;
+}
+
+.scroll-bottom-button {
+  position: fixed;
+  z-index: 26;
+  left: 50%;
+  bottom: calc(var(--composer-height) + 12px);
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid #d9dce3;
+  border-radius: 50%;
+  color: #17181c;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(18, 20, 27, 0.18);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background 150ms ease,
+    opacity 150ms ease;
+}
+
+.scroll-bottom-button:hover {
+  transform: translateX(-50%) translateY(-2px);
+  background: #f3f4f7;
+}
+
+.scroll-bottom-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  outline-offset: 3px;
+}
+
+.scroll-bottom-button svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
 }
 
 .empty-state {
@@ -417,12 +482,151 @@ svg {
 }
 
 .assistant-answer {
-  font-size: 15px;
-  line-height: 1.72;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .assistant-answer p {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
+}
+
+.assistant-answer > :first-child {
+  margin-top: 0;
+}
+
+.assistant-answer > :last-child {
+  margin-bottom: 0;
+}
+
+.assistant-answer h2,
+.assistant-answer h3,
+.assistant-answer h4,
+.assistant-answer h5 {
+  margin: 24px 0 10px;
+  color: var(--text);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.assistant-answer h2 { font-size: 1.35rem; }
+.assistant-answer h3 { font-size: 1.2rem; }
+.assistant-answer h4,
+.assistant-answer h5 { font-size: 1.05rem; }
+
+.assistant-answer ul,
+.assistant-answer ol {
+  margin: 8px 0 16px;
+  padding-left: 26px;
+}
+
+.assistant-answer li {
+  margin: 5px 0;
+  padding-left: 3px;
+}
+
+.assistant-answer strong {
+  font-weight: 700;
+}
+
+.assistant-answer a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.assistant-answer :not(pre) > code {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  font: 0.88em/1.5 "Cascadia Code", Consolas, monospace;
+}
+
+.assistant-answer blockquote {
+  margin: 16px 0;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.assistant-answer hr {
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.markdown-code-block {
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid #2b2e38;
+  border-radius: 12px;
+  background: #171922;
+}
+
+.markdown-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px;
+  color: #b8bdc9;
+  background: #232630;
+  font-size: 12px;
+}
+
+.markdown-code-header button {
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  color: #dfe2ea;
+  background: transparent;
+  cursor: pointer;
+}
+
+.markdown-code-header button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.markdown-code-block pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  color: #e7e9ef;
+  font: 13px/1.65 "Cascadia Code", Consolas, monospace;
+  white-space: pre;
+}
+
+.markdown-table-scroll {
+  margin: 16px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.markdown-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.markdown-table-scroll th,
+.markdown-table-scroll td {
+  padding: 10px 13px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.markdown-table-scroll th {
+  background: var(--surface-soft);
+  font-weight: 700;
+}
+
+.markdown-table-scroll tr:last-child td { border-bottom: 0; }
+.markdown-table-scroll th:last-child,
+.markdown-table-scroll td:last-child { border-right: 0; }
 }
 
 .message-meta {
@@ -639,8 +843,10 @@ svg {
   position: fixed;
   z-index: 20;
   inset: auto 0 0;
-  padding: 22px 22px 16px;
-  background: linear-gradient(transparent, var(--bg) 30%);
+  padding: 14px 22px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 .composer {

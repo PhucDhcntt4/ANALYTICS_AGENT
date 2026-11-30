@@ -3,6 +3,7 @@ from datetime import datetime
 from src.agent import _parse_parameters, ask_analytics
 from src.answerer import AnalysisAnswer
 from src.bigquery_runtime import BigQuerySQLRejected
+from src.conversation_store import conversation_store
 from src.planner import SQLParameter, SQLPlan
 
 
@@ -227,4 +228,98 @@ def test_agent_returns_partial_when_answerer_fails() -> None:
     assert result["status"] == "partial"
     assert result["data"]["rows"][0]["total_revenue"] == "3500000.00"
     assert result["limitations"]
+
+
+def test_agent_stores_conversation_history() -> None:
+    conversation_store.clear_all()
+
+    def fake_planner(question: str) -> SQLPlan:
+        return SQLPlan.model_validate(
+            {
+                "status": "clarify",
+                "sql": "",
+                "parameters": [],
+                "clarification": (
+                    "Bạn muốn xem doanh thu năm nào?"
+                ),
+                "explanation": "Câu hỏi thiếu năm.",
+            }
+        )
+
+    result = ask_analytics(
+        "Doanh thu là bao nhiêu?",
+        conversation_id="chat-001",
+        planner=fake_planner,
+    )
+
+    assert result["status"] == "clarify"
+    assert result["conversation_id"] == "chat-001"
+    assert conversation_store.get_history("chat-001") == [
+        {
+            "role": "user",
+            "content": "Doanh thu là bao nhiêu?",
+            "status": None,
+        },
+        {
+            "role": "assistant",
+            "content": "Bạn muốn xem doanh thu năm nào?",
+            "status": "clarify",
+        },
+    ]
+
+    conversation_store.clear_all()
+
+
+def test_agent_rejects_invalid_conversation_id() -> None:
+    result = ask_analytics(
+        "Doanh thu năm 2025?",
+        conversation_id="invalid id contains spaces",
+    )
+
+    assert result["status"] == "error"
+    assert "conversation_id" in result["answer"]
+
+
+def test_agent_passes_history_to_planner() -> None:
+    conversation_store.clear_all()
+    conversation_store.append(
+        "chat-follow-up",
+        role="user",
+        content="Doanh thu từng cửa hàng năm 2025",
+    )
+    conversation_store.append(
+        "chat-follow-up",
+        role="assistant",
+        content="Kho Vạn Hạnh đứng đầu.",
+        status="ok",
+    )
+    captured: dict = {}
+
+    def fake_planner(
+        question: str,
+        *,
+        conversation_history: list[dict],
+    ) -> SQLPlan:
+        captured["question"] = question
+        captured["history"] = conversation_history
+        return SQLPlan.model_validate(
+            {
+                "status": "clarify",
+                "sql": "",
+                "parameters": [],
+                "clarification": "Câu hỏi kiểm thử.",
+                "explanation": "Đã nhận lịch sử.",
+            }
+        )
+
+    ask_analytics(
+        "Chỉ lấy POS thôi",
+        conversation_id="chat-follow-up",
+        planner=fake_planner,
+    )
+
+    assert captured["question"] == "Chỉ lấy POS thôi"
+    assert len(captured["history"]) == 2
+    assert captured["history"][0]["role"] == "user"
+    conversation_store.clear_all()
 

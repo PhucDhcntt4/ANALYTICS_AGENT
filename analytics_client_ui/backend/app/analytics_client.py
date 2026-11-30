@@ -18,7 +18,11 @@ class AnalyticsMCPClient:
         self.url = url
         self.timeout_seconds = timeout_seconds
 
-    async def ask(self, question: str) -> dict[str, Any]:
+    async def ask(
+        self,
+        question: str,
+        conversation_id: str,
+    ) -> dict[str, Any]:
         try:
             async with streamable_http_client(
                 self.url,
@@ -34,7 +38,10 @@ class AnalyticsMCPClient:
                     await session.initialize()
                     result = await session.call_tool(
                         "ask_analytics",
-                        arguments={"question": question},
+                        arguments={
+                            "question": question,
+                            "conversation_id": conversation_id,
+                        },
                         read_timeout_seconds=self.timeout_seconds,
                     )
         except Exception as exc:

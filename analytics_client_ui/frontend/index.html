@@ -41,6 +41,9 @@
       <symbol id="i-arrow" viewBox="0 0 24 24">
         <path d="M5 12h14m-6-6 6 6-6 6" />
       </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 4v15m-6-6 6 6 6-6" />
+      </symbol>
       <symbol id="i-chart" viewBox="0 0 24 24">
         <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" />
       </symbol>
@@ -158,7 +161,17 @@
           <div id="bottomAnchor"></div>
         </div>
 
-        <div class="composer-dock">
+        <button
+          class="scroll-bottom-button hidden"
+          id="scrollBottomButton"
+          type="button"
+          aria-label="Cuộn xuống cuối cuộc trò chuyện"
+          title="Cuộn xuống cuối"
+        >
+          <svg><use href="#i-down" /></svg>
+        </button>
+
+        <div class="composer-dock" id="composerDock">
           <form class="composer" id="composerForm">
             <textarea
               id="messageInput"

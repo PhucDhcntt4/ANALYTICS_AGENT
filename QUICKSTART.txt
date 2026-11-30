@@ -1,0 +1,51 @@
+HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY NHANH
+=======================================
+
+Yêu cầu:
+- Python 3.11 trở lên
+- Google Cloud CLI
+- Quyền truy cập BigQuery
+
+
+1. CÀI ĐẶT
+-----------
+
+Mở PowerShell tại thư mục gốc dự án và chạy lần lượt:
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+Copy-Item analytics_client_ui\backend\.env.example analytics_client_ui\backend\.env
+gcloud auth application-default login
+
+Mở file .env và khai báo tối thiểu:
+
+BIGQUERY_PROJECT_ID=your-google-cloud-project-id
+BIGQUERY_ANALYTICS_DATASET_ID=data_analytics
+GEMINI_API_KEY=your-gemini-api-key
+
+
+2. KHỞI CHẠY MCP SERVER
+-----------------------
+
+Mở Terminal 1 và chạy:
+
+.\.venv\Scripts\python.exe -X utf8 -m src.mcp_server
+
+
+3. KHỞI CHẠY GIAO DIỆN WEB
+--------------------------
+
+Mở Terminal 2 tại thư mục gốc dự án và chạy:
+
+.\.venv\Scripts\python.exe -X utf8 -m uvicorn analytics_client_ui.backend.app.main:app --host 127.0.0.1 --port 8200 --reload
+
+Mở trình duyệt tại:
+
+http://127.0.0.1:8200
+
+
+4. CHẠY KIỂM TRA
+----------------
+
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q

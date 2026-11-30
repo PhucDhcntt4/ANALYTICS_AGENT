@@ -11,10 +11,10 @@ from zoneinfo import ZoneInfo
 
 from .answerer import AnalysisAnswer, explain_result
 from .bigquery_runtime import BigQuerySQLRejected
+from .conversation_store import conversation_store
 from .planner import SQLParameter, SQLPlan, plan_sql
 from .semantic import catalog
 from .tools import execute_readonly_sql
-
 
 log = logging.getLogger(__name__)
 
@@ -117,9 +117,12 @@ def _business_is_verified() -> bool:
     )
 
 
-def ask_analytics(
+def _ask_analytics_once(
     question: str,
     *,
+    conversation_history: (
+        list[dict[str, Any]] | None
+    ) = None,
     planner: Any = plan_sql,
     executor: Any = execute_readonly_sql,
     answerer: Any = explain_result,
@@ -156,7 +159,13 @@ def ask_analytics(
     try:
         stage_started = time.perf_counter()
         try:
-            plan: SQLPlan = planner(question)
+            if conversation_history:
+                plan: SQLPlan = planner(
+                    question,
+                    conversation_history=conversation_history,
+                )
+            else:
+                plan = planner(question)
         finally:
             stage_ms["planner"] = (
                 time.perf_counter() - stage_started
@@ -310,3 +319,69 @@ def ask_analytics(
             stage_ms["bigquery"],
             stage_ms["answerer"],
         )
+
+
+def ask_analytics(
+    question: str,
+    *,
+    conversation_id: str | None = None,
+    planner: Any = plan_sql,
+    executor: Any = execute_readonly_sql,
+    answerer: Any = explain_result,
+) -> dict[str, Any]:
+    """Xử lý câu hỏi và lưu lượt hội thoại vào RAM."""
+
+    normalized_question = (
+        question.strip()
+        if isinstance(question, str)
+        else ""
+    )
+
+    history: list[dict[str, Any]] = []
+
+    if conversation_id is not None:
+        try:
+            # Kiểm tra ID trước khi gọi Gemini hoặc BigQuery.
+            history = conversation_store.get_history(
+                conversation_id
+            )
+        except ValueError as exc:
+            return {
+                "status": "error",
+                "answer": str(exc),
+            }
+
+    result = _ask_analytics_once(
+        question,
+        conversation_history=history,
+        planner=planner,
+        executor=executor,
+        answerer=answerer,
+    )
+
+    if (
+        conversation_id is None
+        or not 3 <= len(normalized_question) <= 2000
+    ):
+        return result
+
+    conversation_store.append(
+        conversation_id,
+        role="user",
+        content=normalized_question,
+    )
+
+    answer = result.get("answer")
+
+    if isinstance(answer, str) and answer.strip():
+        conversation_store.append(
+            conversation_id,
+            role="assistant",
+            content=answer,
+            status=result.get("status"),
+        )
+
+    return {
+        "conversation_id": conversation_id,
+        **result,
+    }

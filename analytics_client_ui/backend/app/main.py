@@ -47,7 +47,10 @@ async def chat(request: Request) -> JSONResponse:
         )
 
     try:
-        result = await analytics_client.ask(payload.query)
+        result = await analytics_client.ask(
+            payload.query,
+            payload.conversation_id,
+        )
     except AnalyticsServiceError as exc:
         return JSONResponse(
             {"detail": str(exc)},

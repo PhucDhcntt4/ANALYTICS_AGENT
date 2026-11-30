@@ -25,13 +25,20 @@ server = MCPServer(
     name="ask_analytics",
     description=(
         "Trả lời câu hỏi phân tích dữ liệu. "
-        "Ví dụ: doanh thu, số đơn, AOV, sản phẩm bán ra."
+        "conversation_id được dùng để ghi nhớ các lượt "
+        "trong cùng một cuộc trò chuyện."
     ),
 )
-def ask_analytics_tool(question: str) -> dict[str, Any]:
-    """Chuyển câu hỏi cho Analytics Agent."""
+def ask_analytics_tool(
+    question: str,
+    conversation_id: str | None = None,
+) -> dict[str, Any]:
+    """Chuyển câu hỏi và ID hội thoại cho Analytics Agent."""
 
-    return ask_analytics(question)
+    return ask_analytics(
+        question,
+        conversation_id=conversation_id,
+    )
 
 
 def main() -> None:

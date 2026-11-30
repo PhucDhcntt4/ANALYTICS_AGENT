@@ -12,11 +12,15 @@ def test_health() -> None:
 
 
 def test_chat_proxies_mcp(monkeypatch) -> None:
-    async def fake_ask(question: str) -> dict:
+    async def fake_ask(
+        question: str,
+        conversation_id: str,
+    ) -> dict:
         return {
             "status": "ok",
             "answer": "Kết quả kiểm thử",
             "question": question,
+            "conversation_id": conversation_id,
         }
 
     monkeypatch.setattr(main.analytics_client, "ask", fake_ask)
@@ -24,16 +28,39 @@ def test_chat_proxies_mcp(monkeypatch) -> None:
     with TestClient(main.app) as client:
         response = client.post(
             "/api/chat",
-            json={"query": "Doanh thu tháng 10/2026?"},
+            json={
+                "query": "Doanh thu tháng 10/2026?",
+                "conversation_id": "chat-test-001",
+            },
         )
 
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
     assert response.json()["question"] == "Doanh thu tháng 10/2026?"
+    assert response.json()["conversation_id"] == "chat-test-001"
 
 
 def test_chat_rejects_short_question() -> None:
     with TestClient(main.app) as client:
-        response = client.post("/api/chat", json={"query": "x"})
+        response = client.post(
+            "/api/chat",
+            json={
+                "query": "x",
+                "conversation_id": "chat-test-001",
+            },
+        )
+
+    assert response.status_code == 422
+
+
+def test_chat_rejects_invalid_conversation_id() -> None:
+    with TestClient(main.app) as client:
+        response = client.post(
+            "/api/chat",
+            json={
+                "query": "Doanh thu năm 2025?",
+                "conversation_id": "invalid id",
+            },
+        )
 
     assert response.status_code == 422
