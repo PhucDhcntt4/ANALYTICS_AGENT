@@ -172,6 +172,7 @@ def build_analysis_metadata(
     return {
         "business_notes": data["business"].get("notes", []),
         "query_policy": data["business"].get("query_policy", {}),
+        "default_filters": data["business"].get("default_filters", {}),
         "date_interval": data["business"].get("date_interval", "half_open"),
         "dimension_values": dimension_values,
         "entities": data.get("entities", {}),

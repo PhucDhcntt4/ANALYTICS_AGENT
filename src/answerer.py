@@ -89,6 +89,7 @@ def _build_result_profile(
     columns: list[str],
     *,
     truncated: bool,
+    column_metadata: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Tính thống kê chắc chắn trên toàn bộ kết quả trước khi gọi LLM.
 
@@ -126,28 +127,46 @@ def _build_result_profile(
         }
 
     measures: list[dict[str, Any]] = []
+    summary_values: dict[str, Any] = {}
+    semantic_by_name = {c['name']: c for c in (column_metadata or [])}
+    explicit_contract = bool(semantic_by_name) and all(
+        'aggregation' in semantic_by_name.get(c, {}) for c in columns
+    )
     for column, name in normalized.items():
-        if not any(hint in name for hint in _MEASURE_HINTS):
-            continue
-        if any(exclusion in name for exclusion in _MEASURE_EXCLUSIONS):
-            continue
-
+        spec = semantic_by_name.get(column, {})
+        if explicit_contract:
+            if spec.get('semantic_type') not in {'currency', 'count', 'number', 'percentage'}:
+                continue
+        else:
+            if not any(hint in name for hint in _MEASURE_HINTS):
+                continue
+            if any(exclusion in name for exclusion in _MEASURE_EXCLUSIONS):
+                continue
         values = [
-            number
-            for row in rows
+            number for row in rows
             if (number := _decimal_value(row.get(column))) is not None
         ]
         if not values:
             continue
-        measures.append(
-            {
-                "column": column,
-                "non_null_rows": len(values),
-                "sum": _json_number(sum(values, Decimal(0))),
-                "minimum": _json_number(min(values)),
-                "maximum": _json_number(max(values)),
-            }
-        )
+        aggregation = spec.get('aggregation', 'none' if explicit_contract else 'sum')
+        # Cohort summary repeated next to Top-N rows must never be added.
+        if aggregation == 'constant':
+            if len(values) == len(rows) and len(set(values)) == 1:
+                summary_values[column] = _json_number(values[0])
+            continue
+        stats = {
+            'column': column,
+            'non_null_rows': len(values),
+            'minimum': _json_number(min(values)),
+            'maximum': _json_number(max(values)),
+            'aggregation': aggregation,
+            'loaded_rows_only': truncated,
+        }
+        if aggregation == 'sum' and not truncated:
+            stats['sum'] = _json_number(sum(values, Decimal(0)))
+        measures.append(stats)
+    if summary_values:
+        profile['constant_summary_values'] = summary_values
     if measures:
         profile["measure_summaries"] = measures[:12]
 
@@ -197,7 +216,7 @@ def explain_result(
     # cùng tổng số dòng và không được suy ra min/max toàn cục từ mẫu.
     # Do not send direct identifiers / phone to the AI provider. Presence
     # statistics are computed from raw rows before redaction.
-    sensitive = {str(c.get('name')) for c in data.get('column_metadata', []) if c.get('source_field') in {'customers.id','customers.phone'}}
+    sensitive = {str(c.get('name')) for c in data.get('column_metadata', []) if c.get('source_field') in {'customers.id','customers.phone'} or c.get('semantic_type') in {'phone','identifier'}}
     answer_rows = [{k: ('[redacted]' if v is not None else None) if k in sensitive or _normalized_name(k) in _PHONE_HINTS or _normalized_name(k) in {'id','customer_id','ma_khach','ma_khach_hang'} else v for k,v in row.items()} for row in rows[:50]]
     columns = data.get("columns", [])
     if not columns:
@@ -206,6 +225,7 @@ def explain_result(
         rows,
         columns,
         truncated=bool(data.get("truncated", False)),
+        column_metadata=data.get("column_metadata", []),
     )
 
     settings = load_settings()
@@ -220,6 +240,8 @@ def explain_result(
         "columns": columns,
         "rows": answer_rows,
         "result_profile": result_profile,
+        "column_metadata": data.get("column_metadata", []),
+        "adaptive_verification": data.get("adaptive_verification", {}),
         "result_row_count": len(rows),
         "sample_row_count": len(answer_rows),
         "sample_is_partial": len(rows) > len(answer_rows),

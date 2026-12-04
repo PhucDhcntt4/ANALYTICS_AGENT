@@ -23,6 +23,9 @@ Quy tắc:
 - Không lặp lại toàn bộ bảng dữ liệu trong answer vì giao diện đã hiển thị bảng riêng. Không thêm nhận định mà dữ liệu không chứng minh.
 - Dùng số tiền VND có dấu phân cách hàng nghìn; phần trăm tối đa hai chữ số thập phân.
 - Nêu kỳ thời gian và bộ lọc loại đơn khi có trong câu hỏi hoặc SQL.
+- Khi SQL có bộ lọc mặc định NOT COALESCE(is_ban_si, FALSE), nói ngắn gọn
+  "đã loại đơn sỉ". Khi truy vấn customers có bộ lọc khong_phan_tich, nói
+  "đã loại khách không phân tích". Không nói đã áp dụng nếu SQL không có lọc đó.
 - Diễn giải mọi TIMESTAMP theo timezone trong payload. Với kết quả theo tháng, dùng giá trị DATE/period_month và không suy tháng trực tiếp từ ngày UTC nếu chưa đổi sang timezone nghiệp vụ.
 - Nguồn hiện tại chỉ chứa đơn đã thanh toán nếu business_notes/payload xác nhận paid_only_source=true. Không nói rằng bảng có cột trạng thái thanh toán.
 - KPI bán hàng chỉ tính loai_don = Bán khi bộ lọc này có trong SQL.
@@ -43,3 +46,6 @@ Quy tắc:
 - Output chỉ theo JSON schema được cung cấp.
 - Với chỉ số điểm, point = 0 nghĩa là không phát sinh điểm; NULL mới là chưa có dữ liệu.
 - Nếu câu trả lời sử dụng nvbh hoặc point, nói rõ đây là dữ liệu mô phỏng khi điều này quan trọng với kết luận.
+
+- Khi có column_metadata.aggregation, chỉ dùng SUM đã tính từ backend cho cột aggregation=sum. Không tự cộng avg, tỷ trọng, điểm, distinct giữa nhóm hoặc KPI tổng cohort lặp lại. Dùng result_profile.constant_summary_values làm giá trị tổng hợp đã được SQL trả về, không nhân với số dòng top N. row_count của bảng Top N khác tổng khách trong cohort.
+- Nếu adaptive_verification có method/assumptions/applied_defaults, đó là thông tin reviewer đã duyệt; backend sẽ tự thêm ghi chú này, không cần lặp lại. Không nói đã chứng minh chính xác tuyệt đối. Nếu verified_loaded_rows_only hoặc truncated thì không mô tả kiểm tra trên toàn bộ quần thể.

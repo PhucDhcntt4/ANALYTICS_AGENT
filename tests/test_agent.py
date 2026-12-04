@@ -4,8 +4,6 @@ from types import SimpleNamespace
 import src.agent as agent_module
 from src.agent import (
     _parse_parameters,
-    _rfm_followup_requires_general_sql_planner,
-    _requires_general_sql_planner,
     ask_analytics,
 )
 from src.answerer import AnalysisAnswer
@@ -14,7 +12,7 @@ from src.bigquery_runtime import (
     BigQuerySQLRejected,
 )
 from src.conversation_store import conversation_store
-from src.planner import SQLParameter, SQLPlan
+from src.sql_plan import SQLParameter, SQLPlan
 
 
 def test_timestamp_parameter_keeps_timezone_for_bigquery() -> None:
@@ -30,46 +28,6 @@ def test_timestamp_parameter_keeps_timezone_for_bigquery() -> None:
 
     assert isinstance(values["start_date"], datetime)
     assert values["start_date"].utcoffset() is not None
-
-
-def test_advanced_statistics_are_routed_to_general_google_sql() -> None:
-    assert _requires_general_sql_planner(
-        "Tính trung vị doanh thu trên mỗi đơn Bán năm 2025"
-    )
-    assert _requires_general_sql_planner(
-        "Tính moving average doanh thu 3 tháng"
-    )
-    assert _requires_general_sql_planner(
-        "Phân tích RFM của tập khách hàng năm 2025"
-    )
-    assert _requires_general_sql_planner(
-        "Tính Recency, Frequency và Monetary cho từng khách"
-    )
-    assert not _requires_general_sql_planner(
-        "Tổng doanh thu theo từng tháng năm 2025"
-    )
-
-
-def test_rfm_confirmation_uses_conversation_history() -> None:
-    history = [
-        {
-            "role": "user",
-            "content": "Phân tích và phân khúc RFM năm 2025",
-        },
-        {
-            "role": "assistant",
-            "content": "Đề xuất chấm RFM 1-5 theo ngũ phân vị.",
-        },
-    ]
-
-    assert _rfm_followup_requires_general_sql_planner(
-        "Đồng ý, áp dụng đề xuất đó",
-        history,
-    )
-    assert not _rfm_followup_requires_general_sql_planner(
-        "Tổng doanh thu năm 2024 là bao nhiêu?",
-        history,
-    )
 
 
 def sql_plan() -> SQLPlan:
@@ -181,8 +139,13 @@ def test_agent_executes_sql_plan(monkeypatch) -> None:
 def test_agent_uses_configured_planner_when_not_injected(monkeypatch) -> None:
     monkeypatch.setattr(
         agent_module,
-        "_configured_planner",
-        lambda: (lambda question: sql_plan()),
+        "plan_analysis",
+        lambda question, **_kwargs: None,
+    )
+    monkeypatch.setattr(
+        agent_module,
+        "plan_sql_semantic",
+        lambda question, **_kwargs: sql_plan(),
     )
     monkeypatch.setattr(
         agent_module,
@@ -470,6 +433,47 @@ def test_agent_rejects_invalid_conversation_id() -> None:
 
     assert result["status"] == "error"
     assert "conversation_id" in result["answer"]
+
+
+def test_rfm_confirmation_expands_previous_request_for_planner() -> None:
+    conversation_store.clear_all()
+    conversation_store.append(
+        "chat-rfm",
+        role="user",
+        content=(
+            "Phân tích RFM khách hàng nam năm 2025 và chấm 1-5 theo "
+            "ngũ phân vị."
+        ),
+    )
+    conversation_store.append(
+        "chat-rfm",
+        role="assistant",
+        content="Bạn xác nhận áp dụng cách chấm RFM theo ngũ phân vị?",
+        status="clarify",
+    )
+    captured: dict = {}
+
+    def fake_planner(question: str, *, conversation_history: list[dict]) -> SQLPlan:
+        captured["question"] = question
+        return SQLPlan.model_validate(
+            {
+                "status": "clarify",
+                "sql": "",
+                "parameters": [],
+                "clarification": "Dừng sau khi kiểm tra planner input.",
+                "explanation": "test",
+            }
+        )
+
+    ask_analytics(
+        "đúng áp dụng",
+        conversation_id="chat-rfm",
+        planner=fake_planner,
+    )
+
+    assert "Phân tích RFM khách hàng nam năm 2025" in captured["question"]
+    assert "Không hỏi lại" in captured["question"]
+    conversation_store.clear_all()
 
 
 def test_agent_passes_history_to_planner() -> None:

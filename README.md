@@ -1,7 +1,7 @@
 # Analytics MCP Agent
 
 Analytics MCP Agent cho phép người dùng đặt câu hỏi phân tích bằng tiếng Việt.
-Hệ thống dùng Gemini để lập kế hoạch SQL, kiểm tra SQL qua lớp bảo vệ,
+Hệ thống dùng Gemini hoặc OpenAI để lập kế hoạch phân tích, kiểm tra SQL qua lớp bảo vệ,
 truy vấn trực tiếp Google BigQuery và diễn giải kết quả trên giao diện web.
 
 ## 1. Kiến trúc hiện tại
@@ -17,7 +17,8 @@ MCP Server (:8003/mcp)
     |
     v
 Analytics Agent
-    |-- Planner + Semantic Catalog + Gemini
+    |-- Semantic Planner + Business Dictionary + AI
+    |-- AnalysisPlan Validator + SQL Generator
     |-- BigQuery SQL Guard
     |-- BigQuery Runtime
     `-- Answerer + Gemini
@@ -97,8 +98,8 @@ Quy tắc hiện tại:
 - Khoảng thời gian dùng điều kiện nửa kín:
   `start_date <= time < end_date`.
 - Nguồn hiện tại chỉ chứa đơn đã thanh toán.
-- KPI bán hàng chỉ tính dòng có `loai_don = 'Bán'`.
-- Doanh thu dùng `thanh_tien`; không cộng `gia_ban` trực tiếp.
+- Doanh thu là tổng `thanh_tien` trong phạm vi câu hỏi; không tự lọc `loai_don = 'Bán'` và không cộng `gia_ban`.
+- Chỉ số nói rõ đơn Bán, số lượng bán hoặc khách đã mua vẫn dùng `loai_don = 'Bán'`.
 - Số đơn dùng `COUNT(DISTINCT ma_don)`.
 - `point` được lưu ở cấp dòng sản phẩm.
 - `nvbh` là nhân viên bán hàng của đơn.
@@ -107,8 +108,8 @@ KPI đã khai báo:
 
 | KPI | Ý nghĩa |
 |---|---|
-| `paid_sales_revenue` | Doanh thu của đơn Bán đã thanh toán |
-| `sales_amount` | Tổng thành tiền của dòng Bán |
+| `paid_sales_revenue` | Tổng `thanh_tien` trên nguồn đã thanh toán |
+| `sales_amount` | Tổng `thanh_tien` trong phạm vi phân tích |
 | `order_count` | Số mã đơn Bán phân biệt |
 | `total_quantity` | Tổng số lượng sản phẩm Bán |
 | `average_order_value` | Doanh thu chia số đơn Bán |
@@ -120,12 +121,13 @@ KPI đã khai báo:
 
 ```text
 1. Client gửi câu hỏi đến MCP tool ask_analytics.
-2. Planner đọc Semantic Catalog và tạo SQLPlan có cấu trúc.
-3. Agent chuyển parameter sang kiểu BigQuery DATE/DATETIME/TIMESTAMP phù hợp.
-4. SQL Guard kiểm tra SQL chỉ đọc, bảng và cột được phép.
-5. BigQuery Runtime bind parameter và thực thi truy vấn.
-6. Answerer diễn giải kết quả mà không tự suy đoán số liệu.
-7. Client hiển thị câu trả lời, bảng, SQL, thời gian và biểu đồ.
+2. Semantic Planner đọc Catalog, Business Dictionary và tạo AnalysisPlan.
+3. Validator kiểm tra field, metric, scope, mốc thời gian và quy tắc nghiệp vụ.
+4. SQL Generator biên dịch AnalysisPlan thành GoogleSQL có parameter.
+5. SQL Guard kiểm tra SQL chỉ đọc, bảng và cột được phép.
+6. BigQuery Runtime bind parameter và thực thi truy vấn.
+7. Answerer diễn giải kết quả mà không tự suy đoán số liệu.
+8. Client hiển thị câu trả lời, bảng, SQL, thời gian và biểu đồ.
 ```
 
 ## 6. An toàn truy vấn
@@ -148,7 +150,7 @@ Lớp bảo vệ có các nhiệm vụ chính:
 - Python 3.11 trở lên.
 - Google Cloud CLI (`gcloud`, `bq`).
 - Quyền đọc BigQuery dataset đích.
-- Gemini API key.
+- API key của provider được chọn (`gemini` hoặc `openai`).
 
 ## 8. Cài đặt
 
@@ -182,8 +184,11 @@ BIGQUERY_PROJECT_ID=YOUR_PROJECT_ID
 BIGQUERY_ANALYTICS_DATASET_ID=data_analytics
 BIGQUERY_LOCATION=asia-southeast1
 
+AI_PROVIDER=gemini
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 GEMINI_MODEL=gemini-3.5-flash
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
 SEMANTIC_PATH=semantics/data_analytics_catalog.yaml
 
 MCP_HOST=127.0.0.1
@@ -298,6 +303,13 @@ Script hiện tại tạo 2.000 khách hàng và 7.000.000 dòng
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m scripts.generate_retail_mock_data
 .\.venv\Scripts\python.exe -X utf8 -m scripts.convert_order_items_to_parquet
+.\.venv\Scripts\python.exe -X utf8 -m scripts.validate_retail_mock_data
+```
+
+Nạp hai file mô phỏng vào các bảng BigQuery hiện có:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.load_mock_data_to_bigquery
 ```
 
 Kết quả được tạo trong:
@@ -327,10 +339,10 @@ Kiểm tra riêng catalog:
 ```text
 analytics_agent_mcp/
 |-- analytics_client_ui/       # Client backend và giao diện web
-|-- prompts/                   # Prompt Planner và Answerer
+|-- prompts/                   # Prompt Analysis Planner, SQL Generator và Answerer
 |-- scripts/                   # CLI, MCP test và tạo dữ liệu mô phỏng
 |-- semantics/                 # Semantic Catalog hiện tại
-|-- src/                       # Agent, Planner, SQL Guard, BigQuery, MCP
+|-- src/                       # Agent, semantic pipeline, SQL Guard, BigQuery, MCP
 |-- tests/                     # Test cho luồng Agent hiện tại
 |-- .env.example               # Cấu hình mẫu
 |-- requirements.txt           # Thư viện Python

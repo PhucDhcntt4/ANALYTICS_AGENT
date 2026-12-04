@@ -16,6 +16,7 @@ def plan_sql_semantic(
     conversation_history: list[dict[str, Any]] | None = None,
     correction_context: str | None = None,
     analysis_plan: AnalysisPlan | None = None,
+    request_id: str | None = None,
 ) -> SQLPlan:
     """Plan business intent first, then compile it to guarded SQL."""
 
@@ -26,4 +27,9 @@ def plan_sql_semantic(
     return generate_sql(
         analysis_plan,
         execution_feedback=correction_context,
+        audit_context=(
+            {"request_id": request_id, "question": question}
+            if request_id
+            else None
+        ),
     )

@@ -119,10 +119,15 @@ def test_unimplemented_first_event_not_silently_ignored(data):
 def test_scope_shared_by_three_calculations(data):
     p=next(c['plan'] for c in cases() if c['id']=='TC07')
     sql=compile_plan(p,data,'data_analytics')
-    assert sql.sql.count('oi.category = @category_2')==3
+    category_parameter = next(
+        parameter.name
+        for parameter in sql.parameters
+        if parameter.value == 'PHIEU QUA TANG (PQT)'
+    )
+    assert sql.sql.count(f'oi.category = @{category_parameter}')==3
     assert 'DATE(MAX(IF(' in sql.sql
-    assert 'SUM(IF((oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS tong_doanh_thu_toan_lich_su' in sql.sql
-    assert not any(p.name.startswith('is_ban_si') for p in sql.parameters)
+    assert 'AS tong_doanh_thu_toan_lich_su' in sql.sql
+    assert any(p.name.startswith('is_ban_si') for p in sql.parameters)
 
 
 def test_bool_param_and_date_normalization(data):

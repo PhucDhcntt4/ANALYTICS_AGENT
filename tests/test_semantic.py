@@ -77,7 +77,8 @@ def test_sales_metrics_use_paid_sales_source_rules() -> None:
     orders = data["metrics"]["order_count"]
 
     assert revenue["source"] == "order_items"
-    assert "oi.loai_don = 'Bán'" in revenue["expression"]
+    assert revenue["expression"] == "SUM(COALESCE(oi.thanh_tien, 0))"
+    assert "concept" not in revenue["compiler"]
     assert orders["source"] == "order_items"
     assert "COUNT(DISTINCT" in orders["expression"]
     assert orders["time_column"] == "order_items.ngay_gio_don"
@@ -92,6 +93,7 @@ def test_revenue_contribution_metric_uses_global_output_total() -> None:
     assert "SUM(SUM(" in metric["expression"]
     assert "OVER ()" in metric["expression"]
     assert "100 *" in metric["expression"]
+    assert "loai_don" not in metric["expression"]
 
 
 def test_new_customer_metric_uses_first_valid_order_rule() -> None:
@@ -118,7 +120,8 @@ def test_catalog_defines_consistent_product_purchase_scope() -> None:
     assert "ngày mua gần nhất và tổng tiền" in notes
     assert "không được lấy MAX" in notes
     assert "LEFT JOIN" in notes
-    assert "Không tự loại khách không phân tích, nhân viên, khách sỉ" in notes
+    assert "Mặc định loại dòng bán sỉ" in notes
+    assert "mặc định loại khách" in notes
 
 
 def test_invalid_relationship_is_rejected(tmp_path: Path) -> None:

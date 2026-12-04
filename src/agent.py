@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import inspect
 import logging
-import unicodedata
 import time
 import uuid
 import hashlib
@@ -20,26 +19,16 @@ from .bigquery_runtime import (
 )
 from .config import load_settings
 from .conversation_store import conversation_store
-from .planner import plan_sql
 from .semantic import catalog
 from .semantic_pipeline import plan_sql_semantic
 from .analysis_planner import plan_analysis
 from .analysis_validator import AnalysisValidationError
 from .result_validator import validate_result, output_metadata
-from .sql_generator import SQLGenerationError
 from .sql_plan import SQLParameter, SQLPlan
+from .sql_audit import write_sql_audit
 from .tools import execute_readonly_sql
 
 log = logging.getLogger(__name__)
-
-
-def _configured_planner() -> Any:
-    """Select the semantic pipeline or the legacy direct-SQL planner."""
-
-    mode = getattr(load_settings(), "planner_mode", "semantic")
-    if mode == "legacy":
-        return plan_sql
-    return plan_sql_semantic
 
 
 def _parse_parameters(
@@ -169,115 +158,6 @@ def _invoke_planner(
     return planner(question, **kwargs)
 
 
-def _is_capability_clarification(plan: SQLPlan) -> bool:
-    """Distinguish unsupported machinery from genuine user ambiguity."""
-
-    if plan.status != "clarify":
-        return False
-    message = f"{plan.clarification} {plan.explanation}".casefold()
-    return any(
-        marker in message
-        for marker in (
-            "unsupported",
-            "chưa hỗ trợ",
-            "chưa được compiler hỗ trợ",
-            "không được compiler hỗ trợ",
-            "không nằm trong danh sách",
-        )
-    )
-
-
-def _requires_general_sql_planner(question: str) -> bool:
-    """Route advanced statistics/window requests to unrestricted GoogleSQL.
-
-    The typed semantic plan remains the preferred path for registered KPIs.
-    It intentionally has a small aggregate vocabulary, so forcing an advanced
-    request through it can silently turn a median into an average. Routing is
-    based on mathematical capability, not on a particular business report.
-    """
-
-    folded = "".join(
-        character
-        for character in unicodedata.normalize("NFD", question.casefold())
-        if unicodedata.category(character) != "Mn"
-    ).replace("đ", "d")
-    markers = (
-        "trung vi",
-        "median",
-        "phan vi",
-        "percentile",
-        "quantile",
-        "do lech chuan",
-        "stddev",
-        "standard deviation",
-        "phuong sai",
-        "variance",
-        "tuong quan",
-        "correlation",
-        "hoi quy",
-        "regression",
-        "trung binh truot",
-        "moving average",
-        "rolling average",
-        "luy ke",
-        "running total",
-        "cumulative",
-        "z-score",
-        "z score",
-        "ntile",
-        "rfm",
-        "recency",
-        "frequency",
-        "monetary",
-    )
-    return any(marker in folded for marker in markers)
-
-
-def _rfm_followup_requires_general_sql_planner(
-    question: str,
-    conversation_history: list[dict[str, Any]] | None,
-) -> bool:
-    """Giữ câu xác nhận RFM ở planner GoogleSQL tổng quát.
-
-    Lượt xác nhận thường chỉ là "áp dụng đề xuất" nên bản thân câu hiện tại
-    không chứa từ RFM. Chỉ dùng lịch sử khi câu hiện tại có hình thức xác nhận
-    hoặc lựa chọn phương pháp, tránh để một chủ đề RFM cũ ảnh hưởng câu hỏi mới.
-    """
-
-    if not conversation_history:
-        return False
-
-    folded_question = "".join(
-        character
-        for character in unicodedata.normalize("NFD", question.casefold())
-        if unicodedata.category(character) != "Mn"
-    ).replace("đ", "d")
-    confirmation_markers = (
-        "ap dung",
-        "dong y",
-        "theo de xuat",
-        "dung de xuat",
-        "cham diem 1-5",
-        "cham theo ngu phan vi",
-        "chi xem r/f/m tho",
-        "rfm tho",
-        "cach do",
-        "phuong phap do",
-    )
-    if not any(
-        marker in folded_question
-        for marker in confirmation_markers
-    ):
-        return False
-
-    recent_text = " ".join(
-        str(message.get("content", ""))
-        for message in conversation_history[-4:]
-        if isinstance(message, dict)
-    )
-    return _requires_general_sql_planner(recent_text)
-
-
 def _ask_analytics_once(
     question: str,
     *,
@@ -298,7 +178,8 @@ def _ask_analytics_once(
 
     question = question.strip()
 
-    if not 3 <= len(question) <= 2000:
+    min_length = 1 if conversation_history else 3
+    if not min_length <= len(question) <= 2000:
         return {
             "status": "error",
             "answer": "Câu hỏi phải có từ 3 đến 2000 ký tự.",
@@ -310,19 +191,7 @@ def _ask_analytics_once(
             "answer": "Các KPI hoặc phạm vi dữ liệu chưa được nghiệp vụ xác nhận.",
         }
 
-    active_planner = planner or _configured_planner()
-    if (
-        planner is None
-        and active_planner is plan_sql_semantic
-        and (
-            _requires_general_sql_planner(question)
-            or _rfm_followup_requires_general_sql_planner(
-                question,
-                conversation_history,
-            )
-        )
-    ):
-        active_planner = plan_sql
+    active_planner = planner or plan_sql_semantic
     request_id = uuid.uuid4().hex
     semantic_plan = None
     total_started = time.perf_counter()
@@ -333,33 +202,25 @@ def _ask_analytics_once(
     }
 
     try:
+        if planner is None and load_settings().planner_mode == "adaptive":
+            from .adaptive_pipeline import ask_adaptive
+            return ask_adaptive(
+                question, history=conversation_history, request_id=request_id,
+                executor=executor, answerer=answerer,
+                parse_parameters=_parse_parameters, stage_ms=stage_ms,
+            )
         stage_started = time.perf_counter()
         try:
             if active_planner is plan_sql_semantic:
-                try:
-                    semantic_plan = plan_analysis(
-                        question,
-                        conversation_history=conversation_history,
-                    )
-                    plan = plan_sql_semantic(
-                        question,
-                        analysis_plan=semantic_plan,
-                    )
-                except (AnalysisValidationError, SQLGenerationError, ValueError) as exc:
-                    if not load_settings().allow_llm_sql_fallback:
-                        raise
-                    log.warning(
-                        "Semantic planner chưa biểu diễn được yêu cầu; "
-                        "chuyển sang GoogleSQL read-only tổng quát: %s",
-                        exc,
-                    )
-                    semantic_plan = None
-                    active_planner = plan_sql
-                    plan = _invoke_planner(
-                        active_planner,
-                        question,
-                        conversation_history=conversation_history,
-                    )
+                semantic_plan = plan_analysis(
+                    question,
+                    conversation_history=conversation_history,
+                )
+                plan = plan_sql_semantic(
+                    question,
+                    analysis_plan=semantic_plan,
+                    request_id=request_id,
+                )
             else:
                 plan = _invoke_planner(active_planner, question, conversation_history=conversation_history)
         finally:
@@ -370,32 +231,27 @@ def _ask_analytics_once(
         repair_attempts = 0
         while True:
             if plan.status == "clarify":
-                if (
-                    active_planner is plan_sql_semantic
-                    and load_settings().allow_llm_sql_fallback
-                    and _is_capability_clarification(plan)
-                ):
-                    semantic_plan = None
-                    active_planner = plan_sql
-                    stage_started = time.perf_counter()
-                    try:
-                        plan = _invoke_planner(
-                            active_planner,
-                            question,
-                            conversation_history=conversation_history,
-                        )
-                    finally:
-                        stage_ms["planner"] += (
-                            time.perf_counter() - stage_started
-                        ) * 1000
-                    continue
                 return {
                     "status": "clarify",
                     "answer": plan.clarification,
                     "explanation": plan.explanation,
                 }
 
+            audit_attempt = repair_attempts + 1
+            write_sql_audit(
+                event="sql_generated",
+                request_id=request_id,
+                question=question,
+                sql=plan.sql,
+                parameters={
+                    parameter.name: parameter.value
+                    for parameter in plan.parameters
+                },
+                attempt=audit_attempt,
+                explanation=plan.explanation,
+            )
             parameters = _parse_parameters(plan.parameters)
+            safe_audit_parameters = _safe_parameters(parameters)
 
             # execute_readonly_sql gọi BigQuery SQL Guard trước khi query.
             stage_started = time.perf_counter()
@@ -408,11 +264,35 @@ def _ask_analytics_once(
                 stage_ms["bigquery"] += (
                     time.perf_counter() - stage_started
                 ) * 1000
+                write_sql_audit(
+                    event="sql_executed",
+                    request_id=request_id,
+                    question=question,
+                    sql=result.get("sql", plan.sql),
+                    parameters=safe_audit_parameters,
+                    attempt=audit_attempt,
+                    explanation=plan.explanation,
+                    details={
+                        "sql_hash": result.get("sql_hash"),
+                        "bigquery_job_id": result.get("bigquery_job_id"),
+                        "row_count": result.get("row_count"),
+                    },
+                )
                 break
             except BigQueryExecutionError as exc:
                 stage_ms["bigquery"] += (
                     time.perf_counter() - stage_started
                 ) * 1000
+                write_sql_audit(
+                    event="sql_execution_failed",
+                    request_id=request_id,
+                    question=question,
+                    sql=exc.sql or plan.sql,
+                    parameters=safe_audit_parameters,
+                    attempt=audit_attempt,
+                    explanation=plan.explanation,
+                    details={"error": exc.detail},
+                )
                 if (
                     repair_attempts >= 2
                     or not _planner_supports_correction(active_planner)
@@ -437,13 +317,33 @@ def _ask_analytics_once(
                 stage_started = time.perf_counter()
                 try:
                     if semantic_plan is not None:
-                        plan = plan_sql_semantic(question, analysis_plan=semantic_plan, correction_context=correction_context)
+                        plan = plan_sql_semantic(
+                            question,
+                            analysis_plan=semantic_plan,
+                            correction_context=correction_context,
+                            request_id=request_id,
+                        )
                     else:
                         plan = _invoke_planner(active_planner, question, conversation_history=conversation_history, correction_context=correction_context)
                 finally:
                     stage_ms["planner"] += (
                         time.perf_counter() - stage_started
                     ) * 1000
+            except BigQuerySQLRejected as exc:
+                stage_ms["bigquery"] += (
+                    time.perf_counter() - stage_started
+                ) * 1000
+                write_sql_audit(
+                    event="sql_rejected",
+                    request_id=request_id,
+                    question=question,
+                    sql=plan.sql,
+                    parameters=safe_audit_parameters,
+                    attempt=audit_attempt,
+                    explanation=plan.explanation,
+                    details={"error": str(exc)},
+                )
+                raise
 
         executed_sql = result.get("sql", plan.sql)
         if semantic_plan is not None:
@@ -589,6 +489,83 @@ def _ask_analytics_once(
         )
 
 
+_AFFIRMATIVE_FOLLOW_UPS = {
+    "dung",
+    "dung ap dung",
+    "dong y",
+    "ok",
+    "ok ap dung",
+    "xac nhan",
+    "yes",
+}
+
+
+def _fold_vietnamese(value: str) -> str:
+    """Normalize short Vietnamese confirmations without adding dependencies."""
+
+    import unicodedata
+
+    normalized = unicodedata.normalize("NFD", value.casefold().strip())
+    return " ".join(
+        "".join(
+            character
+            for character in normalized
+            if unicodedata.category(character) != "Mn"
+        )
+        .replace("đ", "d")
+        .split()
+    )
+
+
+def _resolve_confirmed_rfm_follow_up(
+    question: str,
+    history: list[dict[str, Any]],
+) -> str:
+    """Attach a terse confirmation to the RFM request it confirms.
+
+    The conversation remains stored exactly as the user wrote it. Only the
+    planner input is expanded so a stateless model cannot lose the cohort,
+    period or scoring rule from the previous turn.
+    """
+
+    if _fold_vietnamese(question) not in _AFFIRMATIVE_FOLLOW_UPS:
+        return question
+    if not history:
+        return question
+
+    last_assistant = next(
+        (
+            item
+            for item in reversed(history)
+            if item.get("role") == "assistant"
+        ),
+        None,
+    )
+    if not last_assistant or last_assistant.get("status") != "clarify":
+        return question
+    assistant_text = str(last_assistant.get("content", ""))
+    if "rfm" not in assistant_text.casefold():
+        return question
+
+    previous_user = next(
+        (
+            str(item.get("content", "")).strip()
+            for item in reversed(history)
+            if item.get("role") == "user"
+            and "rfm" in str(item.get("content", "")).casefold()
+        ),
+        "",
+    )
+    if not previous_user:
+        return question
+    return (
+        f"{previous_user}\n\n"
+        "Xác nhận của người dùng: áp dụng phương pháp RFM 1-5 theo ngũ phân "
+        "vị trên chính cohort đã nêu; Recency thấp hơn nhận điểm cao hơn, "
+        "Frequency và Monetary cao hơn nhận điểm cao hơn. Không hỏi lại."
+    )
+
+
 def ask_analytics(
     question: str,
     *,
@@ -619,8 +596,14 @@ def ask_analytics(
                 "answer": str(exc),
             }
 
+    # The adaptive planner resolves confirmations/follow-ups for any method.
+    # Preserve the legacy RFM confirmation shim only in legacy mode.
+    effective_question = normalized_question
+    if planner is not None or load_settings().planner_mode == "semantic":
+        effective_question = _resolve_confirmed_rfm_follow_up(normalized_question, history)
+
     result = _ask_analytics_once(
-        question,
+        effective_question,
         conversation_history=history,
         planner=planner,
         executor=executor,
@@ -629,7 +612,7 @@ def ask_analytics(
 
     if (
         conversation_id is None
-        or not 3 <= len(normalized_question) <= 2000
+        or not (1 if history else 3) <= len(normalized_question) <= 2000
     ):
         return result
 

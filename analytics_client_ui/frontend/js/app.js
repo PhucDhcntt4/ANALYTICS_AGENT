@@ -242,6 +242,7 @@ function renderDataTable(data, onPageChange = null) {
   const pageSizes = [10, 20, 50, 100];
   const sourceRows = data.rows;
   const metadataByName = new Map((data.column_metadata || []).map(item => [item.name, item]));
+  const schemaByName = new Map((data.column_schema || []).map(item => [item.name, item]));
   let pageSize = 20;
   let currentPage = 1;
   const activeFilters = new Map();
@@ -291,42 +292,103 @@ function renderDataTable(data, onPageChange = null) {
       .trim()
       .toLocaleLowerCase("vi");
 
+  const IDENTIFIER_COLUMN =
+    /(^id$|_id$|^ma_|(^|_)(code|sku|barcode|phone|sdt|dien_thoai)($|_))/i;
+  const MEASURE_OR_TIME_COLUMN =
+    /(revenue|amount|sales|doanh_thu|thanh_tien|price|gia|qty|quantity|count|total|aov|percent|percentage|pct|rate|ratio|ty_le|date|time|day|week|month|year|period|ngay|thang|nam)/i;
+  const NUMERIC_TEXT = /^-?\d+(?:[.,]\d+)?$/;
+  const DATE_TEXT = /^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/;
+
+  const isFilterableColumn = (column) => {
+    // A filter has no value when the whole result contains only one row.
+    if (sourceRows.length <= 1) return false;
+
+    const values = sourceRows
+      .map((row) => row[column])
+      .filter((value) => value !== null && value !== undefined && value !== "");
+    const distinctCount = new Set(values.map((value) => String(value))).size;
+    // A selector with zero/one option is useless. Keep dropdowns bounded so
+    // that free-form dimensions cannot accidentally create hundreds of
+    // options from the current result page.
+    if (distinctCount < 2 || distinctCount > 50) return false;
+
+    const metadata = metadataByName.get(column);
+    if (metadata) {
+      if (metadata.filterable === false) return false;
+      if (metadata.filterable === true) return true;
+      // Backward compatibility for conversations saved before the backend
+      // started emitting the explicit filterable flag.
+      return metadata.semantic_type === "dimension";
+    }
+
+    const schema = schemaByName.get(column);
+    const dataType = String(schema?.data_type || "").toUpperCase();
+    if (schema && !["STRING", "BOOL", "BOOLEAN"].includes(dataType)) {
+      return false;
+    }
+    if (IDENTIFIER_COLUMN.test(column) || MEASURE_OR_TIME_COLUMN.test(column)) {
+      return false;
+    }
+
+    // Generic read-only SQL may not carry semantic metadata. In that case,
+    // use a conservative fallback and expose only small string/boolean sets.
+    if (!values.length) return false;
+    if (
+      values.every((value) =>
+        ["boolean", "string"].includes(typeof value),
+      ) === false
+    ) {
+      return false;
+    }
+    if (
+      values.every((value) =>
+        NUMERIC_TEXT.test(String(value).trim()) ||
+        DATE_TEXT.test(String(value).trim()),
+      )
+    ) {
+      return false;
+    }
+    return true;
+  };
+
+  const filterableColumns = new Set(
+    columns.filter((column) => isFilterableColumn(column)),
+  );
+
   for (const column of columns) {
     const th = document.createElement("th");
+    if (!filterableColumns.has(column)) {
+      filterRow.append(th);
+      continue;
+    }
     const distinctValues = [
       ...new Map(
         sourceRows.map((row) => [String(row[column] ?? ""), row[column]]),
       ).values(),
     ];
-    let control;
-
-    if (distinctValues.length <= 30) {
-      control = document.createElement("select");
-      const allOption = document.createElement("option");
-      allOption.value = "";
-      allOption.textContent = "Tất cả";
-      control.append(allOption);
-      distinctValues
-        .sort((left, right) =>
-          String(left ?? "").localeCompare(String(right ?? ""), "vi", {
-            numeric: true,
-          }),
-        )
-        .forEach((value) => {
-          const option = document.createElement("option");
-          option.value = String(value ?? "");
-          option.textContent =
-            value === null || value === undefined || value === ""
-              ? "(Trống)"
-              : formatCellValue(value, column, metadataByName.get(column) || null);
-          control.append(option);
-        });
-    } else {
-      control = document.createElement("input");
-      control.type = "search";
-      control.placeholder = "Lọc…";
-      control.autocomplete = "off";
-    }
+    // Catalog-approved categorical fields use an exact-value selector. A
+    // free-text input is deliberately avoided because IDs, money and dates
+    // must never silently become table filters.
+    const control = document.createElement("select");
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "Tất cả";
+    control.append(allOption);
+    distinctValues
+      .sort((left, right) =>
+        String(left ?? "").localeCompare(String(right ?? ""), "vi", {
+          numeric: true,
+        }),
+      )
+      .forEach((value) => {
+        const option = document.createElement("option");
+        option.value = String(value ?? "");
+        option.textContent =
+          value === null || value === undefined || value === ""
+            ? "(Trống)"
+            : formatCellValue(value, column, metadataByName.get(column) || null);
+        control.append(option);
+      });
 
     control.className = "table-filter-control";
     control.setAttribute("aria-label", `Lọc theo ${formatColumnLabel(column)}`);
@@ -335,7 +397,8 @@ function renderDataTable(data, onPageChange = null) {
     th.append(control);
     filterRow.append(th);
   }
-  thead.append(headRow, filterRow);
+  thead.append(headRow);
+  if (filterControls.size) thead.append(filterRow);
 
   const tbody = document.createElement("tbody");
   table.append(thead, tbody);

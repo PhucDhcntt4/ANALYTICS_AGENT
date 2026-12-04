@@ -20,7 +20,9 @@ from .config import load_settings
 from .prompt_loader import render_prompt
 from .semantic import catalog
 from .sql_plan import SQLPlan, validate_sql_plan_contract
+from .sql_audit import write_sql_audit
 from .structured_sql_compiler import compile_plan
+from .semantic_resolver import default_business_filters
 
 
 class SQLGenerationError(ValueError):
@@ -82,6 +84,18 @@ def build_sql_metadata(
     for request in plan.dimensions:
         name, spec = resolve_dimension_spec(data, request.field)
         selected_dimensions[request.field] = {"name": name, **spec}
+    resolved_default_filters = {
+        source: [
+            condition.model_dump(mode="json")
+            for condition in default_business_filters(plan, source, data)
+        ]
+        for source in required_tables
+    }
+    resolved_default_filters = {
+        source: conditions
+        for source, conditions in resolved_default_filters.items()
+        if conditions
+    }
     return {
         "dataset": bigquery_dataset_id(),
         "timezone": data["business"]["timezone"],
@@ -102,6 +116,7 @@ def build_sql_metadata(
             for reference, spec in data.get("filter_rules", {}).items()
             if _field_table(reference) in required_tables
         },
+        "default_filters": resolved_default_filters,
         "tables": {name: data["tables"][name] for name in required_tables},
         "relationships": [
             relation
@@ -124,34 +139,41 @@ def _output_aliases(sql: str) -> set[str]:
     }
 
 
-def _selected_expression(sql: str, alias: str) -> exp.Expression | None:
-    """Return the final SELECT expression for an output alias."""
+def _selected_expressions(sql: str, alias: str) -> list[exp.Expression]:
+    """Return every SELECT expression defining ``alias`` across the query.
+
+    Deterministic reports frequently aggregate a source field in one CTE and
+    then pass the resulting alias through calendar-fill, window-comparison and
+    final projection CTEs.  Looking only at the final SELECT incorrectly treats
+    that safe alias reference as if it were supposed to read the raw fact
+    column again.  Keeping every definition lets validation follow that simple
+    lineage while still requiring at least one genuine source aggregation.
+    """
 
     try:
         tree = sqlglot.parse_one(sql, read="bigquery")
     except sqlglot.errors.ParseError:
-        return None
-    for expression in tree.selects:
-        if expression.alias_or_name.casefold() == alias.casefold():
-            return expression.this if isinstance(expression, exp.Alias) else expression
-    return None
+        return []
+    result: list[exp.Expression] = []
+    for select in tree.find_all(exp.Select):
+        for expression in select.expressions:
+            if expression.alias_or_name.casefold() == alias.casefold():
+                result.append(
+                    expression.this
+                    if isinstance(expression, exp.Alias)
+                    else expression
+                )
+    return result
 
 
 def _validate_calculation_expression(
     sql: str,
     calculation: Any,
 ) -> None:
-    expression = _selected_expression(sql, calculation.alias)
-    if expression is None:
+    expressions = _selected_expressions(sql, calculation.alias)
+    if not expressions:
         return
     expected_column = calculation.field.rsplit(".", 1)[-1].casefold()
-    columns = {column.name.casefold() for column in expression.find_all(exp.Column)}
-    if expected_column not in columns:
-        raise SQLGenerationError(
-            f"Calculation {calculation.alias!r} must use column "
-            f"{calculation.field}, got columns {sorted(columns)}"
-        )
-
     aggregate_type = {
         "sum": exp.Sum,
         "count": exp.Count,
@@ -160,15 +182,42 @@ def _validate_calculation_expression(
         "max": exp.Max,
         "avg": exp.Avg,
     }[calculation.operation]
-    aggregate = expression.find(aggregate_type)
-    if aggregate is None:
+    all_columns: set[str] = set()
+    found_source_column = False
+    found_operation = False
+    for expression in expressions:
+        columns = {
+            column.name.casefold()
+            for column in expression.find_all(exp.Column)
+        }
+        all_columns.update(columns)
+        if expected_column not in columns:
+            continue
+        found_source_column = True
+        aggregate = expression.find(aggregate_type)
+        if aggregate is None:
+            continue
+        if (
+            calculation.operation == "count_distinct"
+            and aggregate.find(exp.Distinct) is None
+        ):
+            continue
+        found_operation = True
+        break
+
+    if not found_source_column:
         raise SQLGenerationError(
-            f"Calculation {calculation.alias!r} must use "
-            f"{calculation.operation}"
+            f"Calculation {calculation.alias!r} must use column "
+            f"{calculation.field}, got columns {sorted(all_columns)}"
         )
-    if calculation.operation == "count_distinct" and aggregate.find(exp.Distinct) is None:
+    if not found_operation:
+        suffix = (
+            " COUNT DISTINCT"
+            if calculation.operation == "count_distinct"
+            else f" {calculation.operation}"
+        )
         raise SQLGenerationError(
-            f"Calculation {calculation.alias!r} must use COUNT DISTINCT"
+            f"Calculation {calculation.alias!r} must use{suffix}"
         )
 
 
@@ -292,6 +341,14 @@ def validate_generated_sql(
         if deterministic.sql != sql_plan.sql or deterministic.parameters != sql_plan.parameters:
             raise SQLGenerationError("SQL differs from deterministic compilation of the approved plan")
         return
+    for source in ("order_items", "customers"):
+        if source not in required_tables:
+            continue
+        for condition in default_business_filters(analysis_plan, source, data):
+            if not _filter_is_represented(checked_sql, sql_plan, condition):
+                raise SQLGenerationError(
+                    f"SQL is missing a default business filter: {condition.field}"
+                )
     parameter_map = {parameter.name: parameter for parameter in sql_plan.parameters}
     if analysis_plan.time_range:
         for name, value in (
@@ -344,6 +401,7 @@ def generate_sql(
     semantic_catalog: dict[str, Any] | None = None,
     execution_feedback: str | None = None,
     max_attempts: int = 3,
+    audit_context: dict[str, str] | None = None,
 ) -> SQLPlan:
     """Generate guarded SQL from a validated AnalysisPlan only."""
 
@@ -397,9 +455,36 @@ def generate_sql(
                     contents=contents,
                     output_model=SQLPlan,
                 )
+                if audit_context:
+                    write_sql_audit(
+                        event="sql_candidate",
+                        request_id=audit_context["request_id"],
+                        question=audit_context["question"],
+                        sql=sql_plan.sql,
+                        parameters={
+                            parameter.name: parameter.value
+                            for parameter in sql_plan.parameters
+                        },
+                        attempt=attempt + 1,
+                        explanation=sql_plan.explanation,
+                    )
                 validate_generated_sql(analysis_plan, sql_plan, data)
                 return sql_plan
             except (ValidationError, ValueError) as exc:
+                if sql_plan is not None and audit_context:
+                    write_sql_audit(
+                        event="sql_validation_failed",
+                        request_id=audit_context["request_id"],
+                        question=audit_context["question"],
+                        sql=sql_plan.sql,
+                        parameters={
+                            parameter.name: parameter.value
+                            for parameter in sql_plan.parameters
+                        },
+                        attempt=attempt + 1,
+                        explanation=sql_plan.explanation,
+                        details={"error": str(exc)},
+                    )
                 if sql_plan is not None:
                     logger.debug(
                         "Generated SQLPlan attempt %s failed validation: %s; plan=%s",
@@ -413,6 +498,27 @@ def generate_sql(
                     condition.model_dump(mode="json")
                     for condition in analysis_plan.filters
                 ]
+                default_filter_checklist = {
+                    source: [
+                        condition.model_dump(mode="json")
+                        for condition in default_business_filters(
+                            analysis_plan,
+                            source,
+                            data,
+                        )
+                    ]
+                    for source in _required_tables(analysis_plan, data)
+                }
+                default_filter_checklist = {
+                    source: conditions
+                    for source, conditions in default_filter_checklist.items()
+                    if conditions
+                }
+                time_range_checklist = (
+                    analysis_plan.time_range.model_dump(mode="json")
+                    if analysis_plan.time_range
+                    else None
+                )
                 contents = (
                     "Validated AnalysisPlan and metadata:\n"
                     f"{json.dumps(generator_input, ensure_ascii=False, indent=2)}\n\n"
@@ -420,8 +526,15 @@ def generate_sql(
                     "Mandatory user-filter checklist (every item must be "
                     "represented exactly in the regenerated SQL):\n"
                     f"{json.dumps(required_filter_checklist, ensure_ascii=False, indent=2)}\n"
+                    "Mandatory default business-filter checklist (every item "
+                    "must be represented exactly; these are resolved defaults, "
+                    "not optional suggestions):\n"
+                    f"{json.dumps(default_filter_checklist, ensure_ascii=False, indent=2)}\n"
+                    "Mandatory time-range checklist:\n"
+                    f"{json.dumps(time_range_checklist, ensure_ascii=False, indent=2)}\n"
                     "Regenerate the complete SQLPlan while preserving the AnalysisPlan. "
-                    "Do not add tables, metrics, dimensions, or filters."
+                    "Do not add tables, metrics, dimensions, or filters beyond "
+                    "the AnalysisPlan and resolved default business filters."
                 )
     finally:
         close_ai_client(handle)

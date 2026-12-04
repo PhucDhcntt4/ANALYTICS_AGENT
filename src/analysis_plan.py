@@ -8,9 +8,12 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr,
+    field_validator, model_validator,
+)
 
 
 _FIELD_REFERENCE = re.compile(
@@ -70,6 +73,13 @@ class DimensionRequest(BaseModel):
         return None if value is None else _validate_identifier(value)
 
 
+# The LLM exchanges JSON, not arbitrary Python objects. A concrete union also
+# produces a typed anyOf schema accepted by Structured Outputs. Strict scalar
+# types preserve e.g. True vs 1 and "001" vs 1 when building SQL parameters.
+FilterScalar = StrictStr | StrictBool | StrictInt | Annotated[StrictFloat, Field(allow_inf_nan=False)]
+FilterValue = FilterScalar | list[FilterScalar] | None
+
+
 class FilterCondition(BaseModel):
     """A typed filter requested by the user or required by a metric."""
 
@@ -90,7 +100,15 @@ class FilterCondition(BaseModel):
         "is_not_null",
         "between",
     ]
-    value: Any = None
+    value: FilterValue = Field(
+        default=None,
+        description=(
+            "JSON scalar for comparisons; nonempty scalar array for in/not_in; "
+            "two scalar values for between; null for is_null/is_not_null. "
+            "Use ISO 8601 strings for dates/timestamps and preserve native JSON "
+            "boolean and numeric types."
+        ),
+    )
     source: Literal["user", "metric", "business_rule"] = "user"
 
     _field = field_validator("field")(_validate_field_reference)
@@ -114,6 +132,8 @@ class FilterCondition(BaseModel):
 
         if self.value is None:
             raise ValueError(f"operator {self.operator} bắt buộc có value")
+        if isinstance(self.value, list):
+            raise ValueError(f"operator {self.operator} cần một giá trị scalar")
         return self
 
 

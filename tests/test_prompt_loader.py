@@ -12,23 +12,17 @@ def test_load_answerer_prompt() -> None:
 
 def test_render_planner_prompt() -> None:
     prompt = render_prompt(
-        "sql_planner.txt",
+        "analysis_planner.txt",
         vietnam_date="2026-11-03",
-        metadata_json='{"tables": ["orders"]}',
     )
 
     assert "2026-11-03" in prompt
-    assert '"orders"' in prompt
     assert "$vietnam_date" not in prompt
-    assert "$metadata_json" not in prompt
 
 
 def test_missing_template_variable_is_rejected() -> None:
     with pytest.raises(KeyError):
-        render_prompt(
-            "sql_planner.txt",
-            vietnam_date="2026-11-03",
-        )
+        render_prompt("analysis_planner.txt")
 
 
 def test_prompt_path_traversal_is_rejected() -> None:

@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from src.answerer import explain_result
-from src.planner import SQLPlan
+from src.sql_plan import SQLPlan
 
 
 class FakeModels:

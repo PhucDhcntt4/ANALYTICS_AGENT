@@ -9,7 +9,14 @@ from typing import Any
 from .analysis_plan import AnalysisPlan, FilterCondition
 from .sql_plan import SQLParameter, SQLPlan
 from .analysis_validator import validate_analysis_plan
-from .semantic_resolver import scoped_filters, time_filters, normalized_parameter, _merge_filters
+from .semantic_resolver import (
+    _merge_filters,
+    default_business_filters,
+    has_scope_specific_defaults,
+    normalized_parameter,
+    scoped_filters,
+    time_filters,
+)
 
 
 _TYPE_MAP = {
@@ -149,6 +156,8 @@ def _calculation_sql(
 ) -> str:
     field_sql = _column_sql(field_reference, "oi")
     if operation == "sum":
+        if predicate == "TRUE":
+            return f"SUM(COALESCE({field_sql}, 0))"
         return f"SUM(IF({predicate}, {field_sql}, 0))"
     if operation == "count":
         return f"COUNTIF({predicate} AND {field_sql} IS NOT NULL)"
@@ -189,6 +198,10 @@ def _metric_sql(metric, plan, metadata, parameters, common=None):
     if not definition:
         raise ValueError(f"Metric {metric.name} does not have a deterministic aggregate definition")
     conditions = scoped_filters(plan, metric.scope, [], None, spec["source"], metadata)
+    conditions = _merge_filters(
+        default_business_filters(plan, spec["source"], metadata, local_filters=conditions),
+        conditions,
+    )
     if definition.get("concept"):
         conditions = _merge_filters(conditions, [FilterCondition.model_validate(f) for f in metadata["business_concepts"][definition["concept"]]["required_filters"]])
     conditions = _merge_filters((common or []) if not metric.scope else [], conditions)
@@ -207,7 +220,13 @@ def _metric_sql(metric, plan, metadata, parameters, common=None):
 
 
 def _calc_sql(calc, plan, metadata, parameters, common=None):
-    filters = _merge_filters((common or []) if not (calc.scope or calc.event_type) else [], scoped_filters(plan, calc.scope, calc.filters, calc.event_type, calc.field.split('.')[0], metadata))
+    source = calc.field.split('.')[0]
+    local = scoped_filters(plan, calc.scope, calc.filters, calc.event_type, source, metadata)
+    filters = _merge_filters(
+        default_business_filters(plan, source, metadata, local_filters=local),
+        (common or []) if not (calc.scope or calc.event_type) else [],
+        local,
+    )
     predicate = _filters_sql(filters, table_alias="oi", parameters=parameters, metadata=metadata)
     expression = _calculation_sql(calc.operation, calc.field, predicate)
     if calc.output_type == "date":
@@ -224,6 +243,30 @@ def _order_limit(plan):
     order = "\nORDER BY " + ", ".join(f"{s.field} {s.direction.upper()}" for s in plan.sort) if plan.sort else ""
     limit = f"\nLIMIT {plan.limit}" if plan.limit else ""
     return order + limit
+
+
+def _is_duplicated_time_range_filter(condition, time_range) -> bool:
+    """Detect Planner filters that merely repeat the typed report range.
+
+    Comparison queries intentionally read one or more periods before the
+    visible report start so that the first output row has a real baseline.
+    Keeping a duplicated ``>= report_start`` filter would silently remove that
+    baseline and turn January's previous value into zero.
+    """
+
+    if not time_range or condition.field != time_range.field:
+        return False
+
+    def normalized(value):
+        return str(value).strip().replace(" ", "T").replace("Z", "+00:00")
+
+    return (
+        condition.operator == "gte"
+        and normalized(condition.value) == normalized(time_range.start)
+    ) or (
+        condition.operator == "lt"
+        and normalized(condition.value) == normalized(time_range.end)
+    )
 
 
 def can_compile_customer_plan(plan, metadata):
@@ -282,9 +325,15 @@ def compile_customer_plan(plan, metadata, dataset):
         for condition in required
         if condition.field.startswith('order_items.')
     ]
+    customer_required = _merge_filters(
+        customer_required,
+        default_business_filters(plan, "customers", metadata),
+    )
+    # Fact defaults are resolved for each calculation/event below.
+    customer_filters = _merge_filters(plan.filters, customer_required)
     filters = [
         _filters_sql(
-            [*plan.filters, *customer_required],
+            customer_filters,
             table_alias='c',
             parameters=parameters,
             metadata=metadata,
@@ -301,7 +350,14 @@ def compile_customer_plan(plan, metadata, dataset):
         outputs.append(f"{value} AS {c.alias}")
     flags = {}
     for e in plan.event_conditions:
-        predicate = _filters_sql(scoped_filters(plan, e.scope, e.filters, e.event_type, e.source, metadata), table_alias='oi', parameters=parameters, metadata=metadata)
+        local = scoped_filters(plan, e.scope, e.filters, e.event_type, e.source, metadata)
+        predicate = _filters_sql(
+            _merge_filters(
+                default_business_filters(plan, e.source, metadata, local_filters=local),
+                local,
+            ),
+            table_alias='oi', parameters=parameters, metadata=metadata,
+        )
         facts.append(f"COUNTIF({predicate}) > 0 AS {e.name}")
         flags[e.name] = f"COALESCE(f.{e.name}, FALSE) IS {'TRUE' if e.quantifier == 'exists' else 'FALSE'}"
     grouped = {name for group in plan.event_any_groups for name in group}
@@ -316,9 +372,10 @@ def compile_customer_plan(plan, metadata, dataset):
     return SQLPlan(status='sql', sql=sql, parameters=parameters.parameters, clarification='', explanation='Deterministic customer grain; scoped metrics and independent event flags.')
 
 
-def _dimension_sql(d, metadata, filters=None):
+def _dimension_sql(d, metadata, filters=None, table_aliases=None):
     table,col=d.field.split('.')
-    alias='oi' if table=='order_items' else 'c'
+    aliases = table_aliases or {}
+    alias=aliases.get(table, 'oi' if table=='order_items' else 'c')
     value=f'{alias}.{col}'
     # One business platform may be represented by multiple physical values.
     # Use catalog-driven grouping for platform outputs only; ordinary store
@@ -371,6 +428,235 @@ def _dimension_sql(d, metadata, filters=None):
     return value
 
 
+def compile_first_event_count_plan(plan, metadata, dataset):
+    """Compile catalog-declared first-event cohorts deterministically.
+
+    The event population is built over the complete fact history.  Only after
+    selecting the first event per customer do we apply the report period and
+    cohort dimensions/filters.  This distinction is essential for metrics
+    such as ``new_customer_count``: filtering facts to 2025 before finding the
+    first order would incorrectly classify returning customers as new.
+    """
+
+    validate_analysis_plan(plan, metadata)
+    if (
+        plan.status != "analysis"
+        or plan.entity != "customer"
+        or len(plan.metrics) != 1
+        or plan.calculations
+        or plan.event_conditions
+        or plan.event_any_groups
+        or plan.comparison
+    ):
+        return None
+
+    metric = plan.metrics[0]
+    metric_spec = metadata["metrics"][metric.name]
+    compiler = metric_spec.get("compiler", {})
+    if compiler.get("type") != "first_event_count":
+        return None
+
+    concept_name = compiler.get("concept")
+    concept = metadata.get("business_concepts", {}).get(concept_name, {})
+    if concept.get("type") != "first_event" or concept_name not in plan.concepts:
+        return None
+
+    source = metric_spec["source"]
+    if source != "order_items":
+        return None
+    if any(d.field.split(".", 1)[0] not in {source, "customers"} for d in plan.dimensions):
+        return None
+    if any(f.field.split(".", 1)[0] not in {source, "customers"} for f in plan.filters):
+        return None
+
+    scopes = {scope.name: scope for scope in plan.scopes}
+    scope = scopes.get(metric.scope) if metric.scope else None
+    if metric.scope and scope is None:
+        return None
+    if scope and scope.source != source:
+        return None
+
+    customer_key = concept["customer_key"]
+    event_key = concept["event_key"]
+    event_time = concept["event_time"]
+    if any(ref.split(".", 1)[0] != source for ref in (customer_key, event_key, event_time)):
+        return None
+
+    parameters = _ParameterBuilder(metadata)
+    population_filters = [
+        FilterCondition.model_validate(raw)
+        for raw in concept.get("required_filters", [])
+    ]
+    population_filters = _merge_filters(
+        population_filters,
+        default_business_filters(plan, source, metadata),
+    )
+
+    # Scope predicates describe the selected first event, not the history used
+    # to discover that event.  A global report range has the same cohort role.
+    cohort_filters = list(scope.filters if scope else [])
+    if scope and scope.time_range:
+        cohort_filters = _merge_filters(cohort_filters, time_filters(scope.time_range))
+    cohort_filters = _merge_filters(
+        cohort_filters,
+        [f for f in plan.filters if f.field.startswith(f"{source}.")],
+        time_filters(plan.time_range),
+    )
+    customer_filters = [
+        f for f in plan.filters if f.field.startswith("customers.")
+    ]
+    customer_filters = _merge_filters(
+        customer_filters,
+        default_business_filters(plan, "customers", metadata),
+    )
+
+    projected_fields = {
+        d.field
+        for d in plan.dimensions
+        if d.field.startswith(f"{source}.")
+    }
+    projected_fields.update(
+        f.field for f in cohort_filters if f.field.startswith(f"{source}.")
+    )
+    projected_fields.difference_update({customer_key, event_key, event_time})
+
+    event_time_column = event_time.split(".", 1)[1]
+    event_key_column = event_key.split(".", 1)[1]
+    customer_key_column = customer_key.split(".", 1)[1]
+    projections = [
+        f"oi.{customer_key_column} AS customer_id",
+        f"oi.{event_key_column} AS event_id",
+        f"MIN(oi.{event_time_column}) AS {event_time_column}",
+    ]
+    for reference in sorted(projected_fields):
+        column = reference.split(".", 1)[1]
+        projections.append(
+            "ARRAY_AGG("
+            f"oi.{column} IGNORE NULLS ORDER BY oi.{event_time_column} "
+            f"LIMIT 1)[SAFE_OFFSET(0)] AS {column}"
+        )
+
+    population_sql = _filters_sql(
+        population_filters,
+        table_alias="oi",
+        parameters=parameters,
+        metadata=metadata,
+    )
+    cohort_sql = _filters_sql(
+        cohort_filters,
+        table_alias="fo",
+        parameters=parameters,
+        metadata=metadata,
+    )
+    customer_sql = _filters_sql(
+        customer_filters,
+        table_alias="c",
+        parameters=parameters,
+        metadata=metadata,
+    )
+
+    dimension_aliases = [
+        dimension.alias or dimension.field.split(".", 1)[1]
+        for dimension in plan.dimensions
+    ]
+    dimension_sql = [
+        _dimension_sql(
+            dimension,
+            metadata,
+            cohort_filters,
+            table_aliases={source: "fo", "customers": "c"},
+        )
+        for dimension in plan.dimensions
+    ]
+    selected_dimensions = [
+        f"{expression} AS {alias}"
+        for expression, alias in zip(dimension_sql, dimension_aliases)
+    ]
+    metric_alias = metric.alias or metric.name
+    select_items = [
+        *selected_dimensions,
+        f"COUNT(DISTINCT c.id) AS {metric_alias}",
+    ]
+    group_by = (
+        "\nGROUP BY " + ", ".join(dimension_aliases)
+        if dimension_aliases
+        else ""
+    )
+    prefix = (
+        "WITH valid_events AS (\n"
+        "  SELECT\n    "
+        + ",\n    ".join(projections)
+        + f"\n  FROM {dataset}.{source} AS oi"
+        + f"\n  WHERE {population_sql}"
+        + f"\n  GROUP BY oi.{customer_key_column}, oi.{event_key_column}"
+        + "\n),\nfirst_events AS (\n"
+        "  SELECT *\n"
+        "  FROM valid_events\n"
+        "  QUALIFY ROW_NUMBER() OVER ("
+        f"PARTITION BY customer_id ORDER BY {event_time_column}, event_id) = 1\n"
+        ")"
+    )
+    cohort_query = (
+        "SELECT\n  "
+        + ",\n  ".join(select_items)
+        + f"\nFROM first_events AS fo\nJOIN {dataset}.customers AS c ON c.id = fo.customer_id"
+        + f"\nWHERE ({cohort_sql}) AND ({customer_sql})"
+        + group_by
+    )
+
+    # When a catalog dimension maps several physical values to a fixed set of
+    # business labels, preserve requested labels that have zero matching rows.
+    # This makes a request for Shopee/TikTok/Lazada/Tiki return all four groups,
+    # including ``Tiki = 0``, instead of silently omitting the empty group.
+    zero_fill_labels = []
+    if len(plan.dimensions) == 1:
+        dimension = plan.dimensions[0]
+        store_dimension = metadata.get("dimensions", {}).get("store", {})
+        if dimension.field == store_dimension.get("field"):
+            selected_values = set()
+            for condition in cohort_filters:
+                if condition.field != dimension.field or condition.operator not in {"eq", "in"}:
+                    continue
+                values = condition.value if isinstance(condition.value, list) else [condition.value]
+                selected_values.update(str(value) for value in values)
+            for label, raw_values in store_dimension.get("value_groups", {}).items():
+                if selected_values.intersection(str(value) for value in raw_values):
+                    zero_fill_labels.append(str(label))
+
+    if zero_fill_labels:
+        dimension_alias = dimension_aliases[0]
+        labels = ", ".join(
+            "'" + label.replace("'", "''") + "'"
+            for label in zero_fill_labels
+        )
+        sql = (
+            prefix
+            + ",\ncohort_counts AS (\n"
+            + cohort_query
+            + "\n),\ndimension_values AS (\n"
+            + f"  SELECT {dimension_alias} FROM UNNEST([{labels}]) AS {dimension_alias}\n"
+            + ")\nSELECT\n"
+            + f"  dv.{dimension_alias} AS {dimension_alias},\n"
+            + f"  COALESCE(cc.{metric_alias}, 0) AS {metric_alias}\n"
+            + "FROM dimension_values AS dv\n"
+            + "LEFT JOIN cohort_counts AS cc "
+            + f"ON cc.{dimension_alias} = dv.{dimension_alias}"
+            + _order_limit(plan)
+        )
+    else:
+        sql = prefix + "\n" + cohort_query + _order_limit(plan)
+    return SQLPlan(
+        status="sql",
+        sql=sql,
+        parameters=parameters.parameters,
+        clarification="",
+        explanation=(
+            "Deterministic first-event cohort: discover each customer's first "
+            "event over full history, then apply the report period and cohort filters."
+        ),
+    )
+
+
 def compile_aggregate_plan(plan, metadata, dataset):
     """Generic aggregation/share and complete monthly comparison. Fail closed for unsupported features."""
     validate_analysis_plan(plan, metadata)
@@ -386,11 +672,34 @@ def compile_aggregate_plan(plan, metadata, dataset):
     if any(metadata['metrics'][m.name]['source']!='order_items' or (m.name!=share and not metadata['metrics'][m.name].get('compiler')) for m in plan.metrics):
         return None
     parameters=_ParameterBuilder(metadata)
-    common=_required_filters(plan,metadata)
+    common=_merge_filters(
+        _required_filters(plan,metadata),
+        default_business_filters(plan, "order_items", metadata),
+    )
     # Global concepts/filters restrict population; scoped metric predicates stay local.
     fact_filters=[f for f in [*plan.filters,*common] if f.field.split('.')[0]=='order_items']
+    if plan.comparison:
+        fact_filters = [
+            condition
+            for condition in fact_filters
+            if not _is_duplicated_time_range_filter(
+                condition,
+                plan.time_range,
+            )
+        ]
     customer_filters=[f for f in [*plan.filters,*common] if f.field.split('.')[0]=='customers']
     presence=_presence_sql(plan,metadata)
+    customer_referenced = (
+        plan.entity == "customer"
+        or bool(customer_filters)
+        or bool(presence)
+        or any(d.field.startswith('customers.') for d in plan.dimensions)
+    )
+    if customer_referenced:
+        customer_filters = _merge_filters(
+            customer_filters,
+            default_business_filters(plan, "customers", metadata),
+        )
     needs_customer=bool(customer_filters or presence or any(d.field.startswith('customers.') for d in plan.dimensions))
     from_sql=f'FROM {dataset}.order_items AS oi'+(f' JOIN {dataset}.customers AS c ON oi.id = c.id' if needs_customer else '')
     where=[_filters_sql(fact_filters,table_alias='oi',parameters=parameters,metadata=metadata)]
@@ -501,6 +810,7 @@ def compile_monthly_ecommerce_customer_report(plan, metadata, dataset):
     start = parameters.add("order_items.ngay_gio_don", plan.time_range.start)
     end = parameters.add("order_items.ngay_gio_don", plan.time_range.end)
     sale = parameters.add("order_items.loai_don", "Bán")
+    wholesale = parameters.add("order_items.is_ban_si", True)
     sale_source = parameters.add("order_items.order_source", "sale")
     ecommerce = parameters.add("order_items.kenh", "Ecom")
     pos_source = parameters.add("order_items.order_source", "pos")
@@ -511,6 +821,7 @@ def compile_monthly_ecommerce_customer_report(plan, metadata, dataset):
     hcm = parameters.add("customers.tinh_thanh_moi", "Hồ Chí Minh")
     hanoi = parameters.add("customers.tinh_thanh_moi", "Hà Nội")
     dong_nai = parameters.add("customers.tinh_thanh_moi", "Đồng Nai")
+    excluded_customer = parameters.add("customers.khong_phan_tich", True)
 
     sql = f"""WITH months AS (
   SELECT period_month
@@ -529,6 +840,7 @@ valid_orders AS (
     ARRAY_AGG(oi.kenh IGNORE NULLS ORDER BY oi.ngay_gio_don, oi.line_id LIMIT 1)[SAFE_OFFSET(0)] AS kenh
   FROM {dataset}.order_items AS oi
   WHERE oi.loai_don = @{sale}
+    AND COALESCE(oi.is_ban_si, FALSE) != @{wholesale}
   GROUP BY oi.id, oi.ma_don
 ),
 first_orders AS (
@@ -588,7 +900,7 @@ customer_month AS (
       WHEN latest_orders.order_source = @{sale_source} AND latest_orders.kenh = @{online} THEN 'Online'
       WHEN latest_orders.order_source = @{sale_source} AND latest_orders.kenh = @{ecommerce} THEN 'E-commerce'
       WHEN latest_orders.order_source = @{pos_source} AND latest_orders.kenh = @{s2d} THEN 'S2D'
-      WHEN latest_orders.order_source = @{pos_source} AND latest_orders.kenh = @{tttm} THEN 'TTTM'
+      WHEN latest_orders.kenh = @{tttm} THEN 'TTTM'
       ELSE 'Other'
     END AS latest_source_group,
     COALESCE(prior_other_source.bought_other_source, FALSE) AS bought_other_source
@@ -601,6 +913,7 @@ customer_month AS (
   LEFT JOIN prior_other_source
     ON prior_other_source.period_month = cohort.period_month
    AND prior_other_source.customer_id = cohort.customer_id
+  WHERE COALESCE(c.khong_phan_tich, FALSE) != @{excluded_customer}
 ),
 monthly AS (
   SELECT
@@ -662,11 +975,176 @@ ORDER BY period_month ASC"""
     )
 
 
+def compile_rfm_scored_report(plan, metadata, dataset):
+    """Compile a deterministic quintile RFM report for a filtered cohort."""
+
+    validate_analysis_plan(plan, metadata)
+    matching = [
+        metric
+        for metric in plan.metrics
+        if metadata["metrics"][metric.name]
+        .get("compiler", {})
+        .get("type")
+        == "rfm_scored_report"
+    ]
+    if len(plan.metrics) != 1 or len(matching) != 1:
+        return None
+    if (
+        plan.status != "analysis"
+        or plan.entity != "customer"
+        or not plan.time_range
+        or plan.time_range.field != "order_items.ngay_gio_don"
+        or plan.dimensions
+        or plan.calculations
+        or plan.event_conditions
+        or plan.event_any_groups
+        or plan.scopes
+        or plan.comparison
+    ):
+        return None
+
+    customer_filters = [
+        condition
+        for condition in plan.filters
+        if condition.field.startswith("customers.")
+    ]
+    fact_filters = [
+        condition
+        for condition in plan.filters
+        if condition.field.startswith("order_items.")
+    ]
+    if len(customer_filters) + len(fact_filters) != len(plan.filters):
+        return None
+
+    parameters = _ParameterBuilder(metadata)
+    customer_filters = _merge_filters(
+        customer_filters,
+        default_business_filters(plan, "customers", metadata),
+    )
+    fact_filters = _merge_filters(
+        fact_filters,
+        default_business_filters(plan, "order_items", metadata),
+    )
+    customer_where = _filters_sql(
+        customer_filters,
+        table_alias="c",
+        parameters=parameters,
+        metadata=metadata,
+    )
+    fact_where = _filters_sql(
+        fact_filters,
+        table_alias="oi",
+        parameters=parameters,
+        metadata=metadata,
+    )
+    start = parameters.add(
+        "order_items.ngay_gio_don", plan.time_range.start
+    )
+    end = parameters.add(
+        "order_items.ngay_gio_don", plan.time_range.end
+    )
+    sale = parameters.add("order_items.loai_don", "Bán")
+    timezone = metadata["business"]["timezone"]
+    requested_limit = plan.limit or 5
+    top_limit = min(requested_limit, 100)
+
+    sql = f"""WITH base_customers AS (
+  SELECT c.id AS customer_id
+  FROM {dataset}.customers AS c
+  WHERE {customer_where}
+),
+eligible_sales AS (
+  SELECT
+    oi.id AS customer_id,
+    oi.ma_don,
+    oi.ngay_gio_don,
+    oi.thanh_tien
+  FROM {dataset}.order_items AS oi
+  JOIN base_customers AS bc ON bc.customer_id = oi.id
+  WHERE oi.loai_don = @{sale}
+    AND oi.ngay_gio_don >= @{start}
+    AND oi.ngay_gio_don < @{end}
+    AND ({fact_where})
+),
+raw_rfm AS (
+  SELECT
+    customer_id,
+    DATE_DIFF(
+      DATE_SUB(DATE(@{end}, '{timezone}'), INTERVAL 1 DAY),
+      DATE(MAX(ngay_gio_don), '{timezone}'),
+      DAY
+    ) AS recency_days,
+    COUNT(DISTINCT ma_don) AS frequency,
+    SUM(COALESCE(thanh_tien, 0)) AS monetary
+  FROM eligible_sales
+  GROUP BY customer_id
+),
+scored_rfm AS (
+  SELECT
+    customer_id,
+    recency_days,
+    frequency,
+    monetary,
+    CAST(CEIL(5 * CUME_DIST() OVER (ORDER BY recency_days DESC)) AS INT64) AS r_score,
+    CAST(CEIL(5 * CUME_DIST() OVER (ORDER BY frequency ASC)) AS INT64) AS f_score,
+    CAST(CEIL(5 * CUME_DIST() OVER (ORDER BY monetary ASC)) AS INT64) AS m_score
+  FROM raw_rfm
+),
+summary AS (
+  SELECT
+    COUNT(*) AS total_customers,
+    COUNTIF(r_score = 5 AND f_score = 5 AND m_score = 5) AS rfm_555_customers,
+    AVG(recency_days) AS avg_recency_days,
+    AVG(frequency) AS avg_frequency,
+    AVG(monetary) AS avg_monetary
+  FROM scored_rfm
+),
+top_customers AS (
+  SELECT *
+  FROM scored_rfm
+  ORDER BY monetary DESC, frequency DESC, recency_days ASC, customer_id
+  LIMIT {top_limit}
+)
+SELECT
+  top_customers.customer_id,
+  top_customers.recency_days,
+  top_customers.frequency,
+  top_customers.monetary,
+  top_customers.r_score,
+  top_customers.f_score,
+  top_customers.m_score,
+  summary.total_customers,
+  summary.rfm_555_customers,
+  summary.avg_recency_days,
+  summary.avg_frequency,
+  summary.avg_monetary
+FROM top_customers
+CROSS JOIN summary
+ORDER BY monetary DESC, frequency DESC, recency_days ASC, customer_id"""
+    return SQLPlan(
+        status="sql",
+        sql=sql,
+        parameters=parameters.parameters,
+        clarification="",
+        explanation=(
+            "Deterministic RFM quintile report: R uses lower recency as better; "
+            "F and M use higher values as better; summary is repeated beside "
+            "the requested top Monetary customers."
+        ),
+    )
+
+
 def compile_plan(plan, metadata, dataset):
     # Dataset name is configuration, never user-supplied SQL.
     if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',dataset): raise ValueError('Invalid dataset identifier')
+    if plan.status == 'analysis' and has_scope_specific_defaults(plan, metadata):
+        if can_compile_customer_plan(plan, metadata):
+            return compile_customer_plan(plan, metadata, dataset)
+        return None  # shared fact WHERE cannot represent different scope defaults safely
     return (
-        compile_monthly_ecommerce_customer_report(plan, metadata, dataset)
+        compile_rfm_scored_report(plan, metadata, dataset)
+        or compile_monthly_ecommerce_customer_report(plan, metadata, dataset)
+        or compile_first_event_count_plan(plan, metadata, dataset)
         or compile_customer_plan(plan,metadata,dataset)
         or compile_aggregate_plan(plan,metadata,dataset)
     )

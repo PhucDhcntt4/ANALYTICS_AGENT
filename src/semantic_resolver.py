@@ -25,6 +25,75 @@ def time_filters(time_range):
             for op, value in (("gte", time_range.start), ("lt", time_range.end))]
 
 
+def requests_wholesale(plan: AnalysisPlan, local_filters=()) -> bool:
+    """A wholesale override belongs to the current scope, never a sibling."""
+    for condition in [*plan.filters, *local_filters]:
+        values = condition.value if isinstance(condition.value, list) else [condition.value]
+        if condition.field == "order_items.is_ban_si":
+            if condition.operator in {"eq", "in"} and any(value is True for value in values):
+                return True
+            if condition.operator == "ne" and condition.value is False:
+                return True
+            if condition.operator == "not_in" and values == [False]:
+                return True
+        if condition.field == "order_items.cua_hang":
+            if condition.operator in {"eq", "in"} and any(
+                str(value).strip().casefold() == "direct" for value in values
+            ):
+                return True
+    return False
+
+
+def default_business_filters(plan: AnalysisPlan, source: str, metadata, *, local_filters=()):
+    """Resolve catalog defaults at the actual grain/scope being compiled.
+
+    Explicit field predicates replace the corresponding default. A wholesale
+    comparison/exclusion in another scope must not disable this scope's filter.
+    """
+    result = []
+    explicit = [*plan.filters, *local_filters]
+    for raw in metadata.get("business", {}).get("default_filters", {}).get(source, []):
+        if raw.get("unless") == "wholesale_requested" and requests_wholesale(plan, local_filters):
+            continue
+        # Only an explicit request for the excluded value overrides a default.
+        # A compatible predicate (e.g. IS NOT NULL) does not remove it.
+        if raw.get('operator') == 'ne' and raw.get('value') is True:
+            if any(f.field == raw['field'] and (
+                (f.operator == 'eq' and f.value is True) or
+                (f.operator == 'in' and True in f.value) or
+                (f.operator == 'ne' and f.value is False) or
+                (f.operator == 'not_in' and f.value == [False])
+            ) for f in explicit):
+                continue
+        payload = {key: value for key, value in raw.items() if key not in {"unless", "description"}}
+        result.append(FilterCondition.model_validate(payload))
+    return result
+
+
+def has_scope_specific_defaults(plan: AnalysisPlan, metadata) -> bool:
+    """Conservative compiler routing for scope-specific default overrides.
+
+    Some older compilers push fact defaults into a shared WHERE clause.
+    Reject those shapes rather than silently change a sibling population.
+    The adaptive SQL route supports them without that restriction.
+    """
+    for req in [*plan.metrics, *plan.calculations, *plan.event_conditions]:
+        if req in plan.metrics:
+            source = metadata['metrics'][req.name]['source']
+            local = scoped_filters(plan, req.scope, [], None, source, metadata)
+        elif req in plan.calculations:
+            source = req.field.split('.')[0]
+            local = scoped_filters(plan, req.scope, req.filters, req.event_type, source, metadata)
+        else:
+            source = req.source
+            local = scoped_filters(plan, req.scope, req.filters, req.event_type, source, metadata)
+        global_defaults = default_business_filters(plan, source, metadata)
+        local_defaults = default_business_filters(plan, source, metadata, local_filters=local)
+        if global_defaults != local_defaults:
+            return True
+    return False
+
+
 def scoped_filters(plan, scope_name, local_filters, event_type, source, metadata):
     scopes = {s.name: s for s in plan.scopes}
     scope = scopes.get(scope_name) if scope_name else None

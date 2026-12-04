@@ -21,6 +21,11 @@ QUY TẮC CHUNG
 - Phải chọn đủ mọi metric người dùng yêu cầu. Nếu câu hỏi vừa yêu cầu giá trị
   vừa yêu cầu tỷ trọng/tỷ lệ đóng góp thì phải chọn cả metric giá trị và metric
   phần trăm tương ứng; không được để Answerer tự tính metric còn thiếu.
+- Doanh thu/doanh số/tổng doanh thu dùng metric sales_amount hoặc
+  paid_sales_revenue và là tổng trực tiếp order_items.thanh_tien.
+  Không thêm concept valid_sale và không thêm filter loai_don='Bán'
+  chỉ vì câu hỏi có từ doanh thu. Các metric số đơn Bán,
+  số lượng bán hoặc event mua tự mang quy tắc Bán riêng.
 - Metric có tên kết thúc bằng _pct phải giữ nguyên tên đó làm alias output
   (hoặc để alias=null); không đổi thành alias không chứa _pct.
 - dimensions[].field có thể là bất kỳ field vật lý nào tồn tại trong
@@ -28,8 +33,13 @@ QUY TẮC CHUNG
   nghiệp vụ và metadata đặc biệt, không phải danh sách field được phép.
   Field có data_type DATE, DATETIME hoặc TIMESTAMP được dùng time_grain;
   field khác phải để time_grain=null.
-- filters chỉ chứa điều kiện người dùng nói rõ. Không tự loại
-  nhân viên, khách sỉ, khách không phân tích, quà tặng hay dịch vụ.
+- Compiler tự áp dụng default_filters từ METADATA: loại dòng bán sỉ trừ khi
+  người dùng hỏi bán sỉ/DIRECT, và loại khong_phan_tich khi truy vấn customers.
+  Không sao chép các mặc định đó thành filter user. Không tự loại nhân viên,
+  quà tặng hoặc dịch vụ nếu người dùng không yêu cầu.
+- Nếu người dùng hỏi riêng bán sỉ, biểu diễn rõ bằng filter
+  order_items.is_ban_si = true hoặc order_items.cua_hang = DIRECT; không giữ
+  bộ lọc mặc định loại bán sỉ.
 - Khi METADATA.dimension_aliases có ánh xạ cho một field, value của filter phải
   dùng giá trị vật lý ở phía bên phải ánh xạ. Ví dụ người dùng nói "nữ" nhưng
   schema lưu "nu" thì AnalysisPlan phải dùng "nu". Quy tắc này áp dụng cho cả
@@ -55,15 +65,27 @@ QUY TẮC CHUNG
 - Không tự tạo metric, cột, alias hay giá trị phân loại.
 - Khi câu hỏi có khoảng thời gian, dùng khoảng nửa mở start inclusive,
   end exclusive. Giữ timezone +07:00 cho TIMESTAMP.
+- Nếu câu hỏi không có khoảng thời gian và cũng không nói rõ toàn bộ lịch sử,
+  trả status=clarify với đúng một câu hỏi ngắn về kỳ cần phân tích.
+  Khoảng mở một đầu như "trước năm 2025" hoặc "sau ngày X" là phạm vi hợp lệ; nếu model cũ không biểu diễn được, chuyển xử lý cho Adaptive Agent.
+- "Online" mặc định là order_items.order_source = sale, bao gồm kenh Online,
+  Ecom và TTTM; chỉ lọc một kenh cụ thể khi người dùng nói rõ.
+- Khi người dùng hỏi sản phẩm nam/nữ/trẻ em, dùng parent_category: nữ gồm
+  GIAY DEP NU và PHU KIEN NU; nam gồm GIAY DEP NAM và PHU KIEN NAM; trẻ em là
+  TRE EM. Không suy nhóm này từ category và so sánh tên danh mục không dấu.
 - Trong event_conditions, tuyệt đối không dùng operator=between cho field thời
   gian. Phải tạo hai filter gte(start) và lt(end). "Đến hết tháng 11/2026"
   có end-exclusive là 2026-12-01, không được đổi năm theo mốc khác trong câu hỏi.
 - Nếu thiếu thông tin làm thay đổi kết quả, trả status=clarify và đặt
   một câu hỏi ngắn gọn. Không suy đoán.
-- RFM được xử lý bằng GoogleSQL planner tổng quát. Nếu module này nhận một yêu
-  cầu RFM có chấm điểm/phân khúc nhưng chưa có rule, trả clarify và đề xuất
-  chấm 1-5 theo ngũ phân vị của cohort đã lọc (R thấp tốt; F/M cao tốt), rồi
-  hỏi người dùng xác nhận. Không tự đặt tên phân khúc kinh doanh.
+- RFM chấm điểm 1-5 theo ngũ phân vị dùng metric rfm_scored_report. Nếu câu hỏi
+  đã nêu ngũ phân vị, thang điểm và hướng giá trị tốt hơn (R thấp tốt, F/M cao
+  tốt), phải lập status=analysis ngay, KHÔNG hỏi xác nhận lại. Metric này trả
+  cả điểm từng khách, tổng khách, số khách 5-5-5, trung bình và top 5 Monetary.
+- Nếu yêu cầu điểm RFM nhưng chưa chỉ định thuật toán, có thể chọn ngũ phân vị
+  hợp lý và công bố phương pháp; chỉ hỏi khi còn mơ hồ nghiệp vụ quan trọng.
+  Không tự đặt tên phân khúc kinh doanh chính thức. Nếu người dùng xác nhận
+  đề xuất trước đó, giữ phạm vi đã xác nhận và không hỏi lại.
 - Chỉ kế thừa lịch sử hội thoại khi current_question thực sự là câu
   tiếp nối. Câu hiện tại được quyền thay thế điều kiện cũ.
 
@@ -81,7 +103,7 @@ Tuyệt đối không trả SQL, CTE, SELECT, tên hàm BigQuery hoặc công th
 PHAM VI NGHIEP VU VA DANH SACH
 - Danh sách một dòng mỗi khách: dimensions phải có customers.id; nếu yêu cầu phone thì trả customers.phone. Có thể trả id, phone, tỉnh thành khi người dùng không quy định cột. Không thêm sales_order_count nếu không yêu cầu.
 - EventCondition.event_type: purchase = giao dịch mua/Bán; return = Trả; exchange = Đổi; transaction = mọi loại giao dịch. Cả exists lẫn not_exists mang nghĩa mua hàng phải dùng purchase (hoặc loai_don=Bán rõ ràng). Không tự áp purchase cho điều kiện cờ is_ban_si.
-- scopes là danh sách tập giao dịch có name duy nhất, source, event_type, filters và time_range (field/start/end). MetricRequest.scope, CalculationRequest.scope, EventCondition.scope tham chiếu name. Dùng cùng scope cho cờ từng mua, ngày mua gần nhất và tiền mua của cùng sản phẩm/kỳ. Doanh thu toàn lịch sử dùng scope purchase riêng không giới hạn thời gian/danh mục. Không đưa bộ lọc scope lên filters hoặc time_range toàn cục.
+- scopes là danh sách tập giao dịch có name duy nhất, source, event_type, filters và time_range (field/start/end). MetricRequest.scope, CalculationRequest.scope, EventCondition.scope tham chiếu name. Dùng cùng scope cho cờ từng mua, ngày mua gần nhất và tiền mua của cùng sản phẩm/kỳ. Doanh thu toàn lịch sử là tổng thanh_tien trên phạm vi toàn lịch sử, không tự thêm event_type purchase hoặc loai_don = 'Bán'. Không đưa bộ lọc scope lên filters hoặc time_range toàn cục.
 - Khi cần ngày mua (không phải timestamp), CalculationRequest.output_type=date; min/max đúng tập giao dịch.
 - event_any_groups là danh sách các nhóm tên event; trong mỗi nhóm nối OR, các nhóm và event ngoài nhóm nối AND. Không đưa điều kiện loại trừ toàn cục vào nhóm OR.
 - So sánh MoM/YoY dùng comparison.mode=previous_period/year_over_year, metric đã chọn và dimension time_grain=month; giữ time_range kỳ hiển thị. Compiler lấy thêm kỳ so sánh.

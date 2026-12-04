@@ -8,6 +8,7 @@ htmlcov/
 .idea/
 .vscode/
 *.log
+logs/
 # Local Analytics Data Lake
 data_lake/
 *.parquet

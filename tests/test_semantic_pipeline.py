@@ -24,9 +24,15 @@ def test_semantic_pipeline_passes_validated_plan_to_sql_generator(
         captured["history"] = conversation_history
         return analysis_plan
 
-    def fake_generator(plan, *, execution_feedback=None):
+    def fake_generator(
+        plan,
+        *,
+        execution_feedback=None,
+        audit_context=None,
+    ):
         captured["plan"] = plan
         captured["feedback"] = execution_feedback
+        captured["audit_context"] = audit_context
         return sql_plan
 
     monkeypatch.setattr(
@@ -41,11 +47,19 @@ def test_semantic_pipeline_passes_validated_plan_to_sql_generator(
     result = plan_sql_semantic(
         "Revenue?",
         conversation_history=[{"role": "user", "content": "2025"}],
-        correction_context="BigQuery type mismatch",
     )
 
     assert result is sql_plan
     assert captured["question"] == "Revenue?"
     assert captured["history"][0]["content"] == "2025"
     assert captured["plan"] is analysis_plan
+    assert captured["feedback"] is None
+
+    retry = plan_sql_semantic(
+        "Revenue?",
+        analysis_plan=analysis_plan,
+        correction_context="BigQuery type mismatch",
+    )
+
+    assert retry is sql_plan
     assert captured["feedback"] == "BigQuery type mismatch"

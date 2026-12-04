@@ -7,7 +7,26 @@ import os
 from datetime import datetime, timezone
 
 from src.config import load_settings
-from src.planner import build_dimension_values
+from src.semantic import catalog
+from src.tools import get_distinct_values
+
+
+def build_dimension_values() -> dict[str, dict[str, object]]:
+    """Lấy cache phân loại trực tiếp từ các cột đã duyệt."""
+
+    values: dict[str, dict[str, object]] = {}
+    for table_name, table in catalog()["tables"].items():
+        for column_name in table.get("distinct_allowed", []):
+            result = get_distinct_values(
+                table_name,
+                column_name,
+                limit=50,
+            )
+            values[f"{table_name}.{column_name}"] = {
+                "values": result["values"],
+                "truncated": result["truncated"],
+            }
+    return values
 
 
 def main() -> None:

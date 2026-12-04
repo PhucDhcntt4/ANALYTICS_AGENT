@@ -113,6 +113,10 @@ def test_sql_metadata_only_contains_selected_business_components() -> None:
     assert set(metadata["concepts"]) == {"valid_sale"}
     assert set(metadata["tables"]) == {"order_items"}
     assert "expression" in metadata["metrics"]["sales_amount"]
+    wholesale_filter = metadata["default_filters"]["order_items"][0]
+    assert wholesale_filter["field"] == "order_items.is_ban_si"
+    assert wholesale_filter["operator"] == "ne"
+    assert wholesale_filter["value"] is True
 
 
 def test_sql_metadata_infers_unregistered_catalog_dimension() -> None:

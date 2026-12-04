@@ -16,6 +16,7 @@ from sqlglot import exp
 
 from .config import load_settings
 from .semantic import catalog
+from .sql_diagnostics import format_sql_parse_error
 
 
 class BigQuerySQLRejected(ValueError):
@@ -48,6 +49,14 @@ def _dataset() -> str:
 def bigquery_dataset_id() -> str:
     """Dataset vật lý đang được Analytics Agent sử dụng."""
     return _dataset()
+
+
+def bigquery_project_id() -> str:
+    """Google Cloud project đang được Analytics Agent sử dụng."""
+    project = _project()
+    if not project:
+        raise RuntimeError("Thiếu BIGQUERY_PROJECT_ID")
+    return project
 
 
 def bigquery_table_reference(table_name: str) -> str:
@@ -89,7 +98,7 @@ def _prepare_sql(sql: str) -> str:
     # Keep only a generous transport guard near BigQuery's query-size class.
     if len(sql.encode("utf-8")) > 1_000_000:
         raise BigQuerySQLRejected("SQL vượt quá 1 MB")
-    # Planner prompts and older DuckDB plans can emit $$name or $name;
+    # Mô hình có thể sinh $$name hoặc $name;
     # normalize both to GoogleSQL's named parameter syntax.
     normalized = re.sub(r"\$\$([A-Za-z_][A-Za-z0-9_]*)", r"@\1", sql)
     normalized = re.sub(r"(?<!\$)\$([A-Za-z_][A-Za-z0-9_]*)", r"@\1", normalized)
@@ -110,7 +119,9 @@ def check_bigquery_sql(sql: str) -> tuple[str, list[str], str]:
     try:
         statements = [s for s in sqlglot.parse(normalized, read="bigquery") if s]
     except sqlglot.errors.ParseError as exc:
-        raise BigQuerySQLRejected("Không phân tích được GoogleSQL") from exc
+        raise BigQuerySQLRejected(
+            format_sql_parse_error(exc, parser_version=getattr(sqlglot, "__version__", ""))
+        ) from exc
     if len(statements) != 1 or not isinstance(statements[0], exp.Query):
         raise BigQuerySQLRejected("Chỉ cho phép một câu SELECT")
     tree = statements[0]

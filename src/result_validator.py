@@ -7,13 +7,28 @@ def output_metadata(plan, catalog):
     emitted = set()
     for d in plan.dimensions:
         t,c=d.field.split('.')
-        spec=catalog['tables'][t]['columns'][c]
+        table_spec=catalog['tables'][t]
+        spec=table_spec['columns'][c]
         name=d.alias or c
         semantic=spec.get('semantic_type','unknown')
         if d.time_grain: semantic='date'
         if c=='phone': semantic='phone'
         if c in {'id','order_id','line_id','ma_don'}: semantic='identifier'
-        fields.append({'name':name,'semantic_type':semantic,'source_field':d.field})
+        # The client must not guess that every short result column is a
+        # categorical filter.  Only catalog-approved dimensions with a
+        # bounded business vocabulary (``distinct_allowed``) expose a table
+        # filter.  Measures, identifiers and time buckets therefore never
+        # receive a meaningless "Tất cả" control.
+        filterable=(
+            semantic == 'dimension'
+            and c in set(table_spec.get('distinct_allowed', []))
+        )
+        fields.append({
+            'name':name,
+            'semantic_type':semantic,
+            'source_field':d.field,
+            'filterable':filterable,
+        })
         emitted.add(name)
     for m in plan.metrics:
         spec=catalog['metrics'][m.name]

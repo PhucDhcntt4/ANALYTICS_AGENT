@@ -26,6 +26,10 @@ QUY TẮC BẮT BUỘC
 - Dùng chính xác expression/formula metric trong metadata; không thay đổi
   định nghĩa. Alias bảng phải phù hợp với expression được cung cấp.
 - Áp dụng tất cả required_filters của business concept được chọn.
+- Áp dụng đầy đủ mọi điều kiện trong metadata.default_filters. Đây là bộ lọc
+  nghiệp vụ bắt buộc đã được hệ thống giải quyết cho câu hỏi hiện tại, không
+  phải gợi ý tùy chọn. Với điều kiện ne true có filter_rule null_as=false,
+  dùng COALESCE(cột, FALSE) != @parameter để giữ lại giá trị NULL.
 - time_grain=month dùng DATE_TRUNC(DATE(cột, 'Asia/Ho_Chi_Minh'), MONTH).
   Tương tự cho day, week, quarter và year; trả kiểu DATE cho calendar bucket.
 - Nếu AnalysisPlan có time_range, bắt buộc dùng @start_date và @end_date

@@ -110,8 +110,8 @@ def test_customer_plan_compiles_one_fact_scan_and_event_flags() -> None:
     assert result.sql.count("data_analytics.order_items") == 1
     assert result.sql.count("JOIN fact_by_customer") == 1
     assert "COUNTIF" in result.sql
-    assert "f.has_purchase_after_start IS TRUE" in result.sql
-    assert "f.no_purchase_in_excluded_period IS FALSE" in result.sql
+    assert "COALESCE(f.has_purchase_after_start, FALSE) IS TRUE" in result.sql
+    assert "COALESCE(f.no_purchase_in_excluded_period, FALSE) IS FALSE" in result.sql
     assert "MAX(IF(" in result.sql
     assert "MIN(oi.ngay_gio_don)" not in result.sql
     assert {item.value for item in result.parameters} >= {
@@ -146,8 +146,7 @@ def test_customer_plan_compiles_phone_presence_concept() -> None:
     )
 
     assert result is not None
-    assert "c.phone IS NOT NULL" in result.sql
-    assert "TRIM(CAST(c.phone AS STRING)) != ''" in result.sql
+    assert "NULLIF(TRIM(CAST(c.phone AS STRING)), '') IS NOT NULL" in result.sql
 
 
 def test_monthly_ecommerce_report_compiles_all_documented_outputs() -> None:
@@ -206,6 +205,164 @@ def test_monthly_ecommerce_report_compiles_all_documented_outputs() -> None:
     validate_generated_sql(plan, result, metadata)
 
 
+def test_new_customer_platform_cohort_finds_first_order_before_period_filter() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "customer",
+            "metrics": [
+                {
+                    "name": "new_customer_count",
+                    "alias": "so_khach_moi",
+                    "scope": "ecom_scope",
+                }
+            ],
+            "dimensions": [
+                {"field": "order_items.cua_hang", "alias": "san_tm_dt"}
+            ],
+            "concepts": ["new_customer"],
+            "scopes": [
+                {
+                    "name": "ecom_scope",
+                    "source": "order_items",
+                    "event_type": "purchase",
+                    "filters": [
+                        {
+                            "field": "order_items.order_source",
+                            "operator": "eq",
+                            "value": "sale",
+                        },
+                        {
+                            "field": "order_items.kenh",
+                            "operator": "eq",
+                            "value": "Ecom",
+                        },
+                        {
+                            "field": "order_items.cua_hang",
+                            "operator": "in",
+                            "value": [
+                                "SHOPEE (SÀN)",
+                                "SHOPEE ZUCIA (SÀN)",
+                                "TIKTOK (SÀN)",
+                                "LAZADA (SÀN)",
+                                "TIKI (SÀN)",
+                            ],
+                        },
+                    ],
+                    "time_range": {
+                        "field": "order_items.ngay_gio_don",
+                        "start": "2025-01-01T00:00:00+07:00",
+                        "end": "2026-01-01T00:00:00+07:00",
+                    },
+                }
+            ],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "sort": [{"field": "so_khach_moi", "direction": "desc"}],
+            "explanation": "New ecommerce customers by first-order platform.",
+        }
+    )
+    metadata = catalog()
+
+    result = compile_plan(plan, metadata, "data_analytics")
+
+    assert result is not None
+    assert "valid_events AS" in result.sql
+    assert "first_events AS" in result.sql
+    assert "THEN 'Shopee'" in result.sql
+    assert "COUNT(DISTINCT c.id) AS so_khach_moi" in result.sql
+    assert "dimension_values AS" in result.sql
+    assert "'Tiki'" in result.sql
+    assert "COALESCE(cc.so_khach_moi, 0) AS so_khach_moi" in result.sql
+    assert result.sql.count("2025-01-01") == 0  # Boundaries stay parameterized.
+    assert {parameter.value for parameter in result.parameters} >= {
+        "Bán",
+        "sale",
+        "Ecom",
+        "2025-01-01T00:00:00+07:00",
+        "2026-01-01T00:00:00+07:00",
+    }
+    history_sql, cohort_sql = result.sql.split("FROM first_events AS fo", 1)
+    for parameter in result.parameters:
+        if parameter.value in {
+            "2025-01-01T00:00:00+07:00",
+            "2026-01-01T00:00:00+07:00",
+        }:
+            assert f"@{parameter.name}" not in history_sql
+            assert f"@{parameter.name}" in cohort_sql
+    validate_generated_sql(plan, result, metadata)
+
+
+def test_monthly_revenue_comparison_validates_aggregate_lineage_through_ctes() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "sales",
+            "metrics": [{"name": "sales_amount"}],
+            "dimensions": [
+                {
+                    "field": "order_items.ngay_gio_don",
+                    "time_grain": "month",
+                    "alias": "month",
+                }
+            ],
+            # The planner commonly emits both the typed range and equivalent
+            # user filters. The compiler must de-duplicate these for MoM.
+            "filters": [
+                {
+                    "field": "order_items.ngay_gio_don",
+                    "operator": "gte",
+                    "value": "2025-01-01 00:00:00+07:00",
+                },
+                {
+                    "field": "order_items.ngay_gio_don",
+                    "operator": "lt",
+                    "value": "2026-01-01 00:00:00+07:00",
+                },
+            ],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "sort": [{"field": "month", "direction": "asc"}],
+            "comparison": {
+                "mode": "previous_period",
+                "metric": "sales_amount",
+                "include_absolute_change": True,
+                "include_percentage_change": True,
+            },
+            "explanation": "Monthly revenue and month-over-month growth.",
+        }
+    )
+    metadata = catalog()
+
+    result = compile_plan(plan, metadata, "data_analytics")
+
+    assert result is not None
+    assert "oi.thanh_tien" in result.sql
+    assert "COALESCE(oi.is_ban_si, FALSE)" in result.sql
+    assert "LAG(sales_amount, 1)" in result.sql
+    assert "sales_amount_change_pct" in result.sql
+    start_parameter = next(
+        parameter.name
+        for parameter in result.parameters
+        if parameter.value == "2025-01-01T00:00:00+07:00"
+    )
+    # The report start is only the final visibility boundary. It must not
+    # filter the monthly CTE because that CTE also needs December 2024 as the
+    # January 2025 MoM baseline.
+    assert result.sql.count(f"@{start_parameter}") == 1
+    assert any(
+        parameter.value == "2024-12-01T00:00:00+07:00"
+        for parameter in result.parameters
+    )
+    validate_generated_sql(plan, result, metadata)
+
+
 def test_ecommerce_platform_comparison_compiles_all_metrics_and_groups_shopee() -> None:
     plan = AnalysisPlan.model_validate(
         {
@@ -238,7 +395,7 @@ def test_ecommerce_platform_comparison_compiles_all_metrics_and_groups_shopee() 
                     ],
                 }
             ],
-            "concepts": ["valid_sale"],
+            "concepts": [],
             "time_range": {
                 "field": "order_items.ngay_gio_don",
                 "start": "2025-01-01T00:00:00+07:00",
@@ -261,3 +418,111 @@ def test_ecommerce_platform_comparison_compiles_all_metrics_and_groups_shopee() 
     assert "OVER ()" in result.sql
     assert "ORDER BY doanh_thu DESC" in result.sql
     validate_generated_sql(plan, result, metadata)
+
+
+def test_revenue_sums_amount_without_sale_type_filter() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "sales",
+            "metrics": [
+                {"name": "sales_amount", "alias": "doanh_thu"}
+            ],
+            "dimensions": [],
+            "filters": [],
+            "concepts": [],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "sort": [],
+            "clarification": "",
+            "explanation": "Total revenue from thanh_tien.",
+        }
+    )
+
+    result = compile_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "oi.thanh_tien" in result.sql
+    assert "COALESCE(oi.is_ban_si, FALSE)" in result.sql
+    assert "loai_don" not in result.sql
+    assert "Bán" not in {parameter.value for parameter in result.parameters}
+
+
+def test_direct_store_disables_default_wholesale_exclusion() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "sales",
+            "metrics": [{"name": "sales_amount", "alias": "doanh_thu"}],
+            "filters": [
+                {
+                    "field": "order_items.cua_hang",
+                    "operator": "eq",
+                    "value": "DIRECT",
+                }
+            ],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "explanation": "Wholesale revenue for DIRECT.",
+        }
+    )
+
+    result = compile_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "is_ban_si" not in result.sql
+    assert "DIRECT" in {parameter.value for parameter in result.parameters}
+
+
+def test_customer_query_applies_default_analysis_exclusion() -> None:
+    payload = customer_campaign_plan().model_dump()
+    payload["filters"] = []
+    plan = AnalysisPlan.model_validate(payload)
+
+    result = compile_customer_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "COALESCE(c.khong_phan_tich, FALSE)" in result.sql
+    assert "true" in {parameter.value for parameter in result.parameters}
+
+
+def test_compiles_rfm_quintile_summary_and_top_monetary() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "customer",
+            "metrics": [{"name": "rfm_scored_report"}],
+            "filters": [
+                {
+                    "field": "customers.gioi_tinh",
+                    "operator": "eq",
+                    "value": "nam",
+                }
+            ],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "limit": 5,
+            "explanation": "RFM quintiles for male customers in 2025.",
+        }
+    )
+
+    result = compile_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "CUME_DIST() OVER (ORDER BY recency_days DESC)" in result.sql
+    assert "CUME_DIST() OVER (ORDER BY frequency ASC)" in result.sql
+    assert "CUME_DIST() OVER (ORDER BY monetary ASC)" in result.sql
+    assert "rfm_555_customers" in result.sql
+    assert "LIMIT 5" in result.sql
+    assert "COALESCE(c.khong_phan_tich, FALSE)" in result.sql
+    assert "COALESCE(oi.is_ban_si, FALSE)" in result.sql
+    assert "DATE_SUB(DATE(" in result.sql

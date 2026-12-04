@@ -1,6 +1,6 @@
 # Analytics Client UI
 
-Giao diện chat dành riêng cho PostgreSQL Analytics Agent. Trình duyệt chỉ gọi
+Giao diện chat dành riêng cho BigQuery Analytics Agent. Trình duyệt chỉ gọi
 Client Backend; backend kết nối tới Analytics MCP Server bằng Streamable HTTP.
 
 ## Kiến trúc
