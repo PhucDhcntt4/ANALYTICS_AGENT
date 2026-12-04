@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-03",
+  "project": "project-72eb0aff-1f57-42cd-9a6",
+  "dataset": "data_analytics",
+  "location": "asia-southeast1",
+  "method": "Read-only BigQuery connector: compiled SQL and independent reference SQL in separate CTEs, row counts + EXCEPT DISTINCT both directions. Synthetic edge tests use inline CTE fixtures. No table mutations.",
+  "scope": "Approved AnalysisPlan -> deterministic compiler -> BigQuery. Full provider/MCP/UI not executed; SDK dependencies unavailable in this environment.",
+  "local_tests": {
+    "passed": 29,
+    "skipped_modules": 1,
+    "skipped_reason": "sqlglot / Google BigQuery SDK unavailable"
+  },
+  "cases": [
+    {
+      "id": "TC01",
+      "job_id": "job_qQkI-ErpQ3Q810csEQwucN_439sr",
+      "actual_rows": 12,
+      "expected_rows": 12,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "44450a40657c01dadddf3ea8bab897eecf65e08640931e54c2f8133e68876554",
+      "summary": {
+        "total_revenue": "8027435217000"
+      }
+    },
+    {
+      "id": "TC02",
+      "job_id": "job_9zsx-0pDMNxAf_Slrx2IXIeeYzcc",
+      "actual_rows": 60,
+      "expected_rows": 60,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "80894a7d027fe0ac27fc8e313a9d7b347848e7f77fc49809c31e8fd002571da1",
+      "summary": {
+        "total_revenue": "8027435217000"
+      }
+    },
+    {
+      "id": "TC03",
+      "job_id": "job_cHtuxIT_j8qM2s21o_s5om3kL7ic",
+      "actual_rows": 12,
+      "expected_rows": 12,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "0842f85affba8982ecde7e06926eb1d3107dca405c5badc8630e631f35b92618",
+      "summary": {
+        "total_revenue": "8027435217000",
+        "january_baseline": "613804970000",
+        "january_growth": "-19.6907272"
+      }
+    },
+    {
+      "id": "TC04",
+      "job_id": "job_Tacm1rfdJr9WQmb6dkyhEVEGsl6g",
+      "actual_rows": 5,
+      "expected_rows": 5,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "4b416b08c3a9aca65bc195f6c9b85092bd2089812bc7e5618400bde4c0ea835a",
+      "summary": {
+        "total_revenue": "8027435217000",
+        "share_total": "99.9999999"
+      }
+    },
+    {
+      "id": "TC05",
+      "job_id": "job_u0dgjEneBh1-UGI2jUBLhvT_brOW",
+      "actual_rows": 50,
+      "expected_rows": 50,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "210539dcd0d0726815fe5be2f4bb1e8475b43b0e4f372afeed278993dd57fcd9",
+      "summary": {
+        "with_phone": 37,
+        "total_orders": 47236,
+        "total_revenue": "766352688000",
+        "min_date": "2026-09-23",
+        "max_date": "2026-09-30"
+      }
+    },
+    {
+      "id": "TC06",
+      "job_id": "job_bMrAMCtisuCVrEB8LRwTvVW3FmSA",
+      "actual_rows": 108,
+      "expected_rows": 108,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "61fe8c92662bbe3913945c1e04b43b21cb2b6e7068d41958dcf058f09293b2b6",
+      "summary": {
+        "with_phone": 108,
+        "hcm": 92,
+        "hn": 13,
+        "dn": 3
+      }
+    },
+    {
+      "id": "TC07",
+      "job_id": "job_Y4QTlwE_Qxfg1-sGb5vQWsyMHXQA",
+      "actual_rows": 269,
+      "expected_rows": 269,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "pass": true,
+      "sql_sha256": "bde6b7ad4b1160897bd8143f5fe0ad0e7149d12567744cd4596e3a525aa2a0af",
+      "summary": {
+        "with_phone": 199,
+        "total_pqt": "107805687000",
+        "total_revenue": "4145161640000",
+        "min_date": "2026-07-21",
+        "max_date": "2026-09-30"
+      }
+    }
+  ],
+  "synthetic_edge_cases": [
+    {
+      "id": "EDGE01_kids",
+      "job_id": "job__V0WpYa233YYf_QryUXmN5Jexy3e",
+      "actual_ids": [
+        1,
+        8,
+        13,
+        15
+      ],
+      "expected_ids": [
+        1,
+        8,
+        13,
+        15
+      ],
+      "pass": true
+    },
+    {
+      "id": "EDGE02_never_purchased",
+      "job_id": "job_1x9a4PnIgtfodobj6W--A7v4cbZR",
+      "actual_ids": [
+        2,
+        3,
+        7
+      ],
+      "expected_ids": [
+        2,
+        3,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "id": "EDGE03_or_groups",
+      "job_id": "job_mARV6lZj2fmW3OcjgcKf8bUzcDWE",
+      "actual_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "expected_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "pass": true
+    }
+  ]
+}

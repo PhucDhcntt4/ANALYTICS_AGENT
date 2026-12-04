@@ -72,3 +72,58 @@ class AnalyticsMCPClient:
         raise AnalyticsServiceError(
             "Analytics MCP Server không trả JSON hợp lệ."
         )
+
+    async def clear_conversation(
+        self,
+        conversation_id: str,
+    ) -> dict[str, Any]:
+        """Yêu cầu MCP xóa một cuộc hội thoại khỏi RAM."""
+
+        try:
+            async with streamable_http_client(
+                self.url,
+                terminate_on_close=False,
+            ) as streams:
+                read_stream, write_stream = streams
+
+                async with ClientSession(
+                    read_stream,
+                    write_stream,
+                    read_timeout_seconds=self.timeout_seconds,
+                ) as session:
+                    await session.initialize()
+                    result = await session.call_tool(
+                        "clear_conversation",
+                        arguments={
+                            "conversation_id": conversation_id,
+                        },
+                        read_timeout_seconds=self.timeout_seconds,
+                    )
+        except Exception as exc:
+            raise AnalyticsServiceError(
+                "Không thể xóa cuộc hội thoại trên Analytics MCP Server."
+            ) from exc
+
+        if getattr(result, "is_error", False):
+            raise AnalyticsServiceError(
+                "Analytics MCP tool không thể xóa cuộc hội thoại."
+            )
+
+        structured = getattr(result, "structured_content", None)
+        if isinstance(structured, dict):
+            return structured
+
+        for content in getattr(result, "content", []):
+            text = getattr(content, "text", None)
+            if not text:
+                continue
+            try:
+                parsed = json.loads(text)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(parsed, dict):
+                return parsed
+
+        raise AnalyticsServiceError(
+            "Analytics MCP Server không trả kết quả xóa hợp lệ."
+        )

@@ -1,0 +1,416 @@
+field,value,cnt
+brand,ĐÔNG HẢI,1535313
+brand,(NULL),499454
+brand,ZUCIA,279954
+brand,ZUCIANI,199168
+brand,Z by ZUCIANI,39285
+brand,NO NAME,5310
+brand,DOHA,744
+brand,KATY PERRY,341
+brand,CÉLINE DION,79
+category,DICH VU,367076
+category,GIFT,334886
+category,GIAY CAO GOT (WGC),320048
+category,SANDAL CAO GOT (WSC),153691
+category,GIAY TAY (MGT),112026
+category,GIAY BUP BE (WGU),102666
+category,SANDAL DE XUONG (WSX),99056
+category,PHIEU QUA TANG (PQT),82614
+category,GIAY MOI (MGM),80086
+category,DEP CAO GOT (WDC),78762
+category,DEP QUAI (MDQ),78463
+category,DEP QUAI NGANG (WDQ),72336
+category,SANDAL DE BANG (WSD),62606
+category,NIT TANG DO NAM (NTD),55922
+category,SANDAL (MSD),46001
+category,VI NGANG NAM (VIN),43904
+category,DEP DE XUONG (WDX),32097
+category,NIT KIM NAM (NKM),29868
+category,NIT NU (NKM),29724
+category,GIAY MOI (WGM),28605
+category,SAPO (WSP),26859
+category,TUI DEO VAI (TDV),26725
+category,GIÀY SNEAKER (WSN),21823
+category,DEP KEP (MDK),20843
+category,VO,20760
+category,GIÀY CASUAL (WCA),20066
+category,DEP KEP (WDK),17270
+category,LINH TINH,16405
+category,SAPO (MSP),15376
+category,GIAY THE THAO (WTT),14599
+category,VI CAM TAY (VCT),14474
+category,GIAY BOOT (WGO),11923
+category,GIAY DE XUONG (WGX),10984
+category,SANDAL (KSD),10862
+category,SANDAL KEP (WSK),10752
+category,GIAY TANG CHIEU CAO (MGC),9780
+category,TUI XACH TRUNG (TXT),9718
+category,LOT QUE-MUS,7449
+category,VI DUNG NAM (VID),7257
+category,GIAY THE THAO (KTT),6962
+category,GIAY THE THAO (MTT),6520
+category,TUI XACH NHO (TXN),6168
+category,All,4756
+category,VI DI TIEC (VDT),4373
+category,GIÀY CASUAL (MCA),3245
+category,GIÀY SNEAKER (MSN),3133
+category,BALO NU (BLO),2974
+category,XIRA,2419
+category,TUI XACH LON (TXL),2354
+category,TUI CHEO NAM (TDV),2069
+category,VI CAM TAY NAM (VIC),1796
+category,GIAY RO (MGR),1776
+category,BALO NAM (BLO),1594
+category,GIAY BUP BE (KGU),1513
+category,BAN CHAI,985
+category,GIAY BOOT (MGO),846
+category,CAP NAM (CAP),754
+category,DEP QUAI TE (KDQ),590
+category,GIAY HYBRID (MHB),220
+category,DAU KHOA,215
+category,VALI (VAL),22
+category,BALO TE (BLO),2
+chat_lieu,(NULL),808076
+chat_lieu,Leather,771644
+chat_lieu,Da tổng hợp (PU),727697
+chat_lieu,Microfiber (da vi sợi),151487
+chat_lieu,Knit (vải dệt),55128
+chat_lieu,PVC (Monogram),23788
+chat_lieu,Canvas (vải),13721
+chat_lieu,Nilong (Polyester),6716
+chat_lieu,Tencel,881
+chat_lieu,Lace Fabric (vải ren),506
+chat_lieu,Thun,2
+chat_lieu,Polycarbonate (nhựa PC),2
+cua_hang,Kho 229,354237
+cua_hang,Kho 238,264999
+cua_hang,SHOPDONGHAI.COM (SO),235436
+cua_hang,Kho Quang Trung,208644
+cua_hang,FACEBOOK (SO),201554
+cua_hang,Kho 4547-2527,174258
+cua_hang,Kho Trường Chinh,151490
+cua_hang,Kho AEON Bình Tân,132733
+cua_hang,Kho 737,127681
+cua_hang,Kho AEON Tân Phú,106198
+cua_hang,SHOPEE (SÀN),95154
+cua_hang,Kho 426,85884
+cua_hang,Kho Vạn Hạnh,72060
+cua_hang,Kho 222 (HN),65179
+cua_hang,Kho 24,56711
+cua_hang,Kho 516,39358
+cua_hang,DIRECT,30392
+cua_hang,Kho Biên Hòa,25269
+cua_hang,Kho 57 (HN),20214
+cua_hang,ZALO (SO),17210
+cua_hang,TIKTOK (SÀN),16695
+cua_hang,Kho Sala,12677
+cua_hang,ZALO OA (SO),12260
+cua_hang,LAZADA (SÀN),8661
+cua_hang,Kho Vincom Q9,7318
+cua_hang,Kho Sảnh Sự Kiện AEON Bình Tân,7225
+cua_hang,Kho ThiSo Mall,6792
+cua_hang,PHONE (SO),6370
+cua_hang,Kho 284 XVNT,6121
+cua_hang,Kho Sảnh Sự Kiện AEON Tân Phú,4590
+cua_hang,LIVESTREAM (SO),1823
+cua_hang,Kho Pearl Plaza,998
+cua_hang,Kho Taka,975
+cua_hang,TIKI (SÀN),844
+cua_hang,INSTAGRAM (SO),575
+cua_hang,RE (SO),495
+cua_hang,(NULL),413
+cua_hang,ZUCIANI.VN WEB (SO),41
+cua_hang,ZUCIANI.VN FACEBOOK (SO),33
+cua_hang,EMAIL (SO),22
+cua_hang,SHOPEE ZUCIA (SÀN),18
+cua_hang,SO: AEON Mall Tân Phú,15
+cua_hang,FACEBOOK VIDEO (SO),13
+cua_hang,SO: AEON Mall Bình Tân,12
+cua_hang,SO: TTTM ThiSo Mall,1
+gioi_tinh,nu,434194
+gioi_tinh,nam,149701
+gioi_tinh,(NULL),8
+is_ban_si,false,2529256
+is_ban_si,true,30392
+kenh,Offline,1907044
+kenh,Online,506661
+kenh,Ecom,121372
+kenh,S2D,14149
+kenh,TTTM,10422
+khong_phan_tich,false,583866
+khong_phan_tich,true,37
+la_dich_vu,false,2189220
+la_dich_vu,true,370428
+la_qua_tang,false,2224762
+la_qua_tang,true,334886
+loai_don,Bán,2080368
+loai_don,Đổi,172022
+loai_don,Nhận Sửa,86210
+loai_don,Trả sửa,81857
+loai_don,Trả đặt,73353
+loai_don,Nhận Đặt,33001
+loai_don,Trả,29829
+loai_don,Đơn K,2135
+loai_don,Hoàn tiền nhận sửa,502
+loai_don,Hoàn tiền nhận đặt,371
+loai_khach,customer,583362
+loai_khach,employee,541
+mau,Đen,828022
+mau,(NULL),819563
+mau,Nâu,213543
+mau,Kem,212240
+mau,Trắng,71131
+mau,Cafe,60682
+mau,Xanh,54037
+mau,Đen Bóng,52336
+mau,Xám,47295
+mau,Hồng,45765
+mau,Đỏ,40390
+mau,Vàng,34270
+mau,Kem Bóng,23146
+mau,Xanh Lá,21113
+mau,Bò,19615
+mau,Rêu,8082
+mau,Cam,4424
+mau,Tím,3961
+mau,Xanh Navy,33
+nha_cung_cap,(NULL),403715
+nha_cung_cap,Đông Hải,292617
+nha_cung_cap,Hợp Phát,249933
+nha_cung_cap,Út (Giày),168200
+nha_cung_cap,Hà 32,153978
+nha_cung_cap,Phú (Nịt),132062
+nha_cung_cap,Harley,106404
+nha_cung_cap,Thiên Hương,95093
+nha_cung_cap,Đông Hải (PQT),82614
+nha_cung_cap,Nguyên Phước 85,75987
+nha_cung_cap,RIXI,55245
+nha_cung_cap,Vinh 77,53397
+nha_cung_cap,Treehouse,51907
+nha_cung_cap,Thoa 57,46266
+nha_cung_cap,Nghĩa (Dép),41583
+nha_cung_cap,Nhật Nam 71,41398
+nha_cung_cap,Jin Yang,37741
+nha_cung_cap,Hưng G.Vàng,31871
+nha_cung_cap,Zudian,30985
+nha_cung_cap,Sina Cova,25889
+nha_cung_cap,YuanJin,24301
+nha_cung_cap,Comfort,22935
+nha_cung_cap,HZ,22040
+nha_cung_cap,NAM THANH,20198
+nha_cung_cap,Red Dragonfly,19047
+nha_cung_cap,Minh Hưng 56,18384
+nha_cung_cap,Degis 31,17131
+nha_cung_cap,Hồng 72,15533
+nha_cung_cap,Dũng Yểm,14183
+nha_cung_cap,1B42,13331
+nha_cung_cap,Cường 82,12821
+nha_cung_cap,Bảo 52,12679
+nha_cung_cap,Khả Hân,11310
+nha_cung_cap,Yoyo,11108
+nha_cung_cap,Văn 74,7887
+nha_cung_cap,Tháp,7873
+nha_cung_cap,XuRiHang,7573
+nha_cung_cap,Thục Văn,7485
+nha_cung_cap,Thái Taiwan,7369
+nha_cung_cap,Thi 25,7231
+nha_cung_cap,Ruichang,6914
+nha_cung_cap,Metropolis,5947
+nha_cung_cap,Thượng Đình,5761
+nha_cung_cap,Civilian,5757
+nha_cung_cap,Hằng (lót quế),5613
+nha_cung_cap,CMS,3962
+nha_cung_cap,Thuận Hưng (Vớ),3515
+nha_cung_cap,Hanyishang,3452
+nha_cung_cap,FENDA,3424
+nha_cung_cap,JB,3082
+nha_cung_cap,Enbery,2954
+nha_cung_cap,ITALIAN,2903
+nha_cung_cap,Yameina,2861
+nha_cung_cap,Felan,2616
+nha_cung_cap,R&T,2575
+nha_cung_cap,Kim Nguyên( túi ví),2356
+nha_cung_cap,Kaicheng,2256
+nha_cung_cap,JYYS,1903
+nha_cung_cap,MANDY,1870
+nha_cung_cap,VERRSE,1841
+nha_cung_cap,Children Sun,1785
+nha_cung_cap,Jia Ming,1636
+nha_cung_cap,Shasta,1585
+nha_cung_cap,Angela,1423
+nha_cung_cap,Hongxiang,1389
+nha_cung_cap,Thiện 53,1386
+nha_cung_cap,Jerry Yan,1384
+nha_cung_cap,Trần Trung,1297
+nha_cung_cap,REDWOOD,1206
+nha_cung_cap,Huanai,1204
+nha_cung_cap,Reed Pely,1133
+nha_cung_cap,SANDY,1127
+nha_cung_cap,Bảo 93,1066
+nha_cung_cap,TUJU,1060
+nha_cung_cap,TAMU,870
+nha_cung_cap,MD,773
+nha_cung_cap,Flink,744
+nha_cung_cap,Muji,690
+nha_cung_cap,Masha,587
+nha_cung_cap,Dai Ni,570
+nha_cung_cap,Jing Jin,567
+nha_cung_cap,Tianyu,544
+nha_cung_cap,JOY,502
+nha_cung_cap,Lushidani,424
+nha_cung_cap,FEFE,410
+nha_cung_cap,Huy Hoàng 33,406
+nha_cung_cap,Tutu,398
+nha_cung_cap,Hong Sheng,368
+nha_cung_cap,Satchi,364
+nha_cung_cap,KATY PERRY,341
+nha_cung_cap,Nhựt 92,311
+nha_cung_cap,Hùng 73,307
+nha_cung_cap,Tú 94,266
+nha_cung_cap,HT,244
+nha_cung_cap,Triết 07,227
+nha_cung_cap,Belsports,222
+nha_cung_cap,Hong Mayi,210
+nha_cung_cap,Lycan,191
+nha_cung_cap,FANI,174
+nha_cung_cap,SGIRL,157
+nha_cung_cap,VASARI,142
+nha_cung_cap,MSK,139
+nha_cung_cap,MAMIOQ,134
+nha_cung_cap,LEFE,121
+nha_cung_cap,Shoes Accessories,105
+nha_cung_cap,TKT,85
+nha_cung_cap,LIM,85
+nha_cung_cap,Bugatti,79
+nha_cung_cap,RML,66
+nha_cung_cap,Bi 90,48
+nha_cung_cap,DUXI,48
+nha_cung_cap,Hải (Giày),42
+nha_cung_cap,Wings,37
+nha_cung_cap,Crown kids,32
+nha_cung_cap,RX,21
+nha_cung_cap,Christina,14
+nha_cung_cap,Kim Cương,11
+nha_cung_cap,Ngọc Hà 96,7
+nha_cung_cap,Thu,4
+nha_cung_cap,Phi 65/26,3
+nha_cung_cap,Công Xira HQ,3
+nha_cung_cap,Sakos,2
+nha_cung_cap,Nguyên Vũ (xi bóng),1
+nha_cung_cap,Điệp 68,1
+nha_cung_cap,Thắng 05,1
+nha_cung_cap,Mingkuang,1
+nha_cung_cap,Tuấn 97,1
+nha_cung_cap,Miffy,1
+order_source,pos,1921189
+order_source,sale,638459
+parent_category,GIAY DEP NU,1084143
+parent_category,All,801003
+parent_category,GIAY DEP NAM,378315
+parent_category,PHU KIEN NAM,143164
+parent_category,PHU KIEN NU,96510
+parent_category,LINH TINH,31828
+parent_category,TRE EM,19929
+parent_category,(NULL),4756
+size,(NULL),1075459
+size,37,283667
+size,38,246304
+size,36,231636
+size,39,224493
+size,35,152631
+size,40,102883
+size,41,84618
+size,42,74250
+size,43,50309
+size,44,16850
+size,34,2415
+size,33,2307
+size,45,2100
+size,32,2036
+size,31,2005
+size,30,1289
+size,29,899
+size,28,871
+size,27,795
+size,26,766
+size,25,340
+size,46,117
+size,21,82
+size,22,79
+size,35.5,79
+size,23,77
+size,36.5,72
+size,24,60
+size,20,57
+size,37.5,28
+size,4-5,12
+size,18,12
+size,19,12
+size,17,12
+size,6-7,9
+size,8-9,9
+size,10-11,8
+tinh_thanh,Hồ Chí Minh,411953
+tinh_thanh,Hà Nội,37473
+tinh_thanh,Đồng Nai,14957
+tinh_thanh,(NULL),14364
+tinh_thanh,Bình Dương,9618
+tinh_thanh,Long An,6943
+tinh_thanh,Bà Rịa - Vũng Tàu,5195
+tinh_thanh,Tây Ninh,4140
+tinh_thanh,Tiền Giang,3705
+tinh_thanh,Bình Phước,3451
+tinh_thanh,Bình Thuận,3209
+tinh_thanh,Lâm Đồng,3207
+tinh_thanh,Đồng Tháp,2987
+tinh_thanh,Kiên Giang,2915
+tinh_thanh,Thanh Hóa,2701
+tinh_thanh,An Giang,2655
+tinh_thanh,Bến Tre,2603
+tinh_thanh,Khánh Hòa,2446
+tinh_thanh,Hải Phòng,2299
+tinh_thanh,Cần Thơ,2157
+tinh_thanh,Bình Định,2074
+tinh_thanh,Đắk Lắk,2046
+tinh_thanh,Đà Nẵng,1903
+tinh_thanh,Nghệ An,1887
+tinh_thanh,Trà Vinh,1718
+tinh_thanh,Hải Dương,1611
+tinh_thanh,Quảng Ngãi,1590
+tinh_thanh,Quảng Ninh,1564
+tinh_thanh,Sóc Trăng,1486
+tinh_thanh,Bắc Ninh,1441
+tinh_thanh,Vĩnh Long,1391
+tinh_thanh,Nam Định,1364
+tinh_thanh,Gia Lai,1349
+tinh_thanh,Hưng Yên,1346
+tinh_thanh,Phú Yên,1237
+tinh_thanh,Cà Mau,1193
+tinh_thanh,Quảng Nam,1136
+tinh_thanh,Bắc Giang,1131
+tinh_thanh,Phú Thọ,1114
+tinh_thanh,Thái Bình,1053
+tinh_thanh,Thừa Thiên Huế,1048
+tinh_thanh,Ninh Thuận,1018
+tinh_thanh,Vĩnh Phúc,1001
+tinh_thanh,Đắk Nông,931
+tinh_thanh,Bạc Liêu,880
+tinh_thanh,Hà Tĩnh,828
+tinh_thanh,Ninh Bình,799
+tinh_thanh,Quảng Bình,764
+tinh_thanh,Hòa Bình,689
+tinh_thanh,Hà Nam,668
+tinh_thanh,Thái Nguyên,657
+tinh_thanh,Hậu Giang,628
+tinh_thanh,Lào Cai,604
+tinh_thanh,Sơn La,571
+tinh_thanh,Kon Tum,543
+tinh_thanh,Quảng Trị,495
+tinh_thanh,Lai Châu,472
+tinh_thanh,Hà Giang,469
+tinh_thanh,Điện Biên,446
+tinh_thanh,Cao Bằng,440
+tinh_thanh,Yên Bái,431
+tinh_thanh,Lạng Sơn,376
+tinh_thanh,Tuyên Quang,313
+tinh_thanh,Bắc Kạn,220

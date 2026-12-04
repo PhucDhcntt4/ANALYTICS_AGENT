@@ -1,4 +1,8 @@
 const COLUMN_LABELS = {
+  id: "Mã khách hàng",
+  customer_id: "Mã khách hàng",
+  order_id: "Mã đơn hàng",
+  line_id: "Mã dòng hàng",
   store_name: "Cửa hàng",
   product_name: "Sản phẩm",
   category_name: "Danh mục",
@@ -35,6 +39,11 @@ const NUMERIC_VALUE = /^-?\d+(?:\.\d+)?$/;
 const MONEY_COLUMN = /(revenue|amount|order_value|aov|average_order_value|price|sales|doanh_thu|gia_tri)/i;
 const PERCENT_COLUMN = /(_pct|percent|percentage|rate|ratio|ty_le)/i;
 const COUNT_COLUMN = /(count|orders|qty|quantity|units|so_luong|total_qty)/i;
+// Identifier có thể được BigQuery trả dưới dạng số nhưng không
+// phải đại lượng để định dạng. Giữ nguyên chuỗi cũng giúp không
+// làm mất số 0 ở đầu của phone, SKU, barcode hoặc mã nghiệp vụ.
+const IDENTIFIER_COLUMN =
+  /(^id$|_id$|^ma_|(^|_)(code|sku|barcode|phone|sdt|dien_thoai)($|_))/i;
 const YEAR_COLUMN = /(^|_)(year|nam)($|_)/i;
 const MONTH_COLUMN = /(^|_)(month|thang)($|_)/i;
 const QUARTER_COLUMN = /(^|_)(quarter|quy)($|_)/i;
@@ -105,16 +114,20 @@ export function formatColumnLabel(column) {
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Giá trị";
 }
 
-export function formatCellValue(value, column) {
+export function formatCellValue(value, column, metadata = null) {
   if (value === null || value === undefined || value === "") return "—";
 
   const raw = String(value).trim();
+  const columnName = String(column || "");
+
+  // ID/mã là nhãn phân loại: 1255 phải hiển thị là "1255",
+  // không phải "1.255"; phone "090..." phải giữ số 0 đầu.
+  if (["identifier", "phone"].includes(metadata?.semantic_type) || IDENTIFIER_COLUMN.test(columnName)) return raw;
+
   if (!NUMERIC_VALUE.test(raw)) return raw;
 
   const numeric = Number(raw);
   if (!Number.isFinite(numeric)) return raw;
-
-  const columnName = String(column || "");
 
   // Năm là nhãn thời gian, không phải đại lượng cần phân tách hàng nghìn.
   if (YEAR_COLUMN.test(columnName)) {
@@ -124,14 +137,14 @@ export function formatCellValue(value, column) {
   let maximumFractionDigits = 4;
   let suffix = "";
 
-  if (PERCENT_COLUMN.test(columnName)) {
+  if (metadata?.semantic_type === "percentage" || (!metadata && PERCENT_COLUMN.test(columnName))) {
     maximumFractionDigits = 2;
     suffix = "%";
-  } else if (MONEY_COLUMN.test(columnName)) {
+  } else if (metadata?.semantic_type === "count" || (!metadata && COUNT_COLUMN.test(columnName))) {
+    maximumFractionDigits = 2;
+  } else if (metadata?.semantic_type === "currency" || (!metadata && MONEY_COLUMN.test(columnName))) {
     maximumFractionDigits = 2;
     suffix = " VND";
-  } else if (COUNT_COLUMN.test(columnName)) {
-    maximumFractionDigits = 2;
   }
 
   const formatted = new Intl.NumberFormat("vi-VN", {

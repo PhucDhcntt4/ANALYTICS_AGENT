@@ -7,6 +7,7 @@ pydantic>=2.10,<3
 
 # AI Planner, Answerer and MCP
 google-genai>=2.34,<3
+openai>=2.0,<4
 mcp>=2.0,<3
 anyio>=4.0,<5
 

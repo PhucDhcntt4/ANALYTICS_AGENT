@@ -1,0 +1,811 @@
+version: 1
+schema: analytics
+
+business:
+  name: Retail Analytics V1
+  currency: VND
+  timezone: Asia/Ho_Chi_Minh
+  customer_code_prefix: CUS-
+  customer_code_numeric_width: 9
+  kpis_verified: true # Áp dụng cho mô hình dữ liệu Retail Analytics V1.
+  # Các trạng thái được tính là doanh thu.
+  valid_order_states:
+    - paid
+  # Tất cả trạng thái đơn hàng của bộ dữ liệu Retail Analytics V1.
+  all_order_states:
+    - paid
+    - cancelled
+    - exchanged
+  cancelled_order_states:
+    - cancelled
+  date_interval: half_open # start <= date < end
+  notes:
+    - Một dòng analytics.orders tương ứng đúng một đơn hàng.
+    - Doanh thu và AOV chỉ tính đơn paid.
+    - Tổng số đơn theo trạng thái được tính trên tất cả đơn.
+    - Tỷ lệ hủy bằng số đơn cancelled chia cho tổng số đơn.
+    - Không SUM orders.amount_total sau khi JOIN sales_items vì sẽ nhân doanh thu theo số dòng sản phẩm.
+    - sales_items là dữ liệu dòng sản phẩm đã làm giàu từ nguồn đơn hàng.
+    - Doanh thu và số lượng sản phẩm bán chỉ tính các dòng thuộc đơn paid.
+    - Đơn exchanged là đơn đổi hàng và không được tính như doanh thu mới.
+    - Khi tính doanh thu phải lọc trạng thái thuộc valid_order_states hoặc is_revenue_eligible bằng true.
+
+tables:
+  stores:
+    description: Danh mục cửa hàng đã làm giàu với tỉnh/thành, quản lý và thông tin địa điểm.
+    primary_key: id
+    columns:
+      id:
+        description: Mã định danh duy nhất của cửa hàng.
+        data_type: bigint
+        semantic_type: identifier
+      store_code:
+        description: Mã nghiệp vụ dùng để nhận diện cửa hàng.
+        data_type: text
+        semantic_type: identifier
+      store_name:
+        description: Tên hiển thị của cửa hàng.
+        data_type: text
+        semantic_type: dimension
+      province_id:
+        description: Mã định danh tỉnh/thành của cửa hàng.
+        data_type: bigint
+        semantic_type: identifier
+      province_code:
+        description: Mã tỉnh/thành nơi cửa hàng hoạt động.
+        data_type: text
+        semantic_type: dimension
+      province_name:
+        description: Tên tỉnh/thành nơi cửa hàng hoạt động.
+        data_type: text
+        semantic_type: dimension
+      manager_id:
+        description: Mã định danh người quản lý cửa hàng.
+        data_type: bigint
+        semantic_type: identifier
+      manager_code:
+        description: Mã nghiệp vụ người quản lý cửa hàng.
+        data_type: text
+        semantic_type: dimension
+      manager_name:
+        description: Tên người quản lý cửa hàng.
+        data_type: text
+        semantic_type: dimension
+      address:
+        description: Địa chỉ cửa hàng.
+        data_type: text
+        semantic_type: dimension
+      opened_at:
+        description: Ngày cửa hàng bắt đầu hoạt động.
+        data_type: date
+        semantic_type: time
+      status:
+        description: Trạng thái hiện tại của cửa hàng.
+        data_type: text
+        semantic_type: dimension
+      created_at:
+        description: Thời điểm tạo bản ghi cửa hàng.
+        data_type: timestamp
+        semantic_type: time
+      updated_at:
+        description: Thời điểm cập nhật gần nhất bản ghi cửa hàng.
+        data_type: timestamp
+        semantic_type: time
+    distinct_allowed:
+      - store_code
+      - store_name
+      - province_name
+      - manager_name
+      - status
+
+  orders:
+    description: Đơn hàng đã chuẩn hóa và làm giàu; một dòng tương ứng đúng một đơn hàng, có thông tin cửa hàng, nhân viên, trạng thái, phương thức thanh toán và nguồn khách hàng.
+    primary_key: id
+    columns:
+      id:
+        description: Mã định danh duy nhất của đơn hàng.
+        data_type: bigint
+        semantic_type: identifier
+      order_code:
+        description: Mã nghiệp vụ hiển thị của đơn hàng.
+        data_type: string
+        semantic_type: identifier
+      customer_id:
+        description: Mã khách hàng đặt đơn.
+        data_type: integer
+        semantic_type: foreign_key
+      location_id:
+        description: Mã cửa hàng phát sinh đơn hàng.
+        data_type: bigint
+        semantic_type: foreign_key
+      employee_id:
+        description: Mã nhân viên xử lý đơn hàng.
+        data_type: integer
+        semantic_type: foreign_key
+      employee_code:
+        description: Mã nghiệp vụ của nhân viên xử lý đơn hàng.
+        data_type: string
+        semantic_type: dimension
+      employee_name:
+        description: Tên hiển thị của nhân viên xử lý đơn hàng.
+        data_type: string
+        semantic_type: dimension
+      order_state_id:
+        description: Mã định danh trạng thái đơn hàng trong danh mục trạng thái.
+        data_type: integer
+        semantic_type: foreign_key
+      state:
+        description: Mã trạng thái đơn hàng.
+        data_type: string
+        semantic_type: dimension
+      state_name:
+        description: Tên hiển thị của trạng thái đơn hàng.
+        data_type: string
+        semantic_type: dimension
+      is_revenue_eligible:
+        description: Cờ xác định đơn hàng có được tính vào doanh thu theo định nghĩa nghiệp vụ hay không.
+        data_type: boolean
+        semantic_type: dimension
+      payment_method_id:
+        description: Mã định danh phương thức thanh toán.
+        data_type: integer
+        semantic_type: foreign_key
+      payment_method_code:
+        description: Mã phương thức thanh toán.
+        data_type: string
+        semantic_type: dimension
+      payment_method_name:
+        description: Tên phương thức thanh toán.
+        data_type: string
+        semantic_type: dimension
+      customer_source_id:
+        description: Mã định danh nguồn tiếp cận khách hàng.
+        data_type: integer
+        semantic_type: foreign_key
+      customer_source_code:
+        description: Mã nguồn khách hàng, ví dụ Facebook hoặc Website.
+        data_type: string
+        semantic_type: dimension
+      customer_source_name:
+        description: Tên hiển thị nguồn khách hàng.
+        data_type: string
+        semantic_type: dimension
+      date_order:
+        description: Thời điểm ghi nhận đơn hàng, BigQuery TIMESTAMP biểu diễn thời điểm tuyệt đối; các kỳ nghiệp vụ dùng múi giờ Asia/Ho_Chi_Minh.
+        data_type: timestamp
+        semantic_type: time
+      order_year:
+        description: Năm ghi nhận đơn hàng theo múi giờ nghiệp vụ.
+        data_type: integer
+        semantic_type: time
+      order_quarter:
+        description: Quý ghi nhận đơn hàng, từ 1 đến 4.
+        data_type: integer
+        semantic_type: time
+      order_month:
+        description: Tháng ghi nhận đơn hàng, từ 1 đến 12.
+        data_type: integer
+        semantic_type: time
+      order_day:
+        description: Ngày trong tháng ghi nhận đơn hàng.
+        data_type: integer
+        semantic_type: time
+      subtotal:
+        description: Tổng tiền hàng trước giảm giá, thuế và phí giao hàng, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      discount_amount:
+        description: Tổng tiền giảm giá của đơn hàng, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      tax_amount:
+        description: Tổng tiền thuế của đơn hàng, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      shipping_amount:
+        description: Phí giao hàng của đơn hàng, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      amount_total:
+        description: Tổng giá trị của toàn bộ đơn hàng, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      created_at:
+        description: Thời điểm tạo bản ghi đơn hàng.
+        data_type: timestamp
+        semantic_type: time
+      updated_at:
+        description: Thời điểm cập nhật bản ghi đơn hàng gần nhất.
+        data_type: timestamp
+        semantic_type: time
+      etl_loaded_at:
+        description: Thời điểm ETL nạp bản ghi vào BigQuery.
+        data_type: timestamp
+        semantic_type: time
+      etl_run_id:
+        description: Mã lần chạy ETL đã nạp bản ghi.
+        data_type: string
+        semantic_type: identifier
+    distinct_allowed:
+      - state
+      - state_name
+      - payment_method_code
+      - payment_method_name
+      - customer_source_code
+      - customer_source_name
+      - employee_code
+      - employee_name
+
+  products:
+    description: Danh mục sản phẩm đã làm giàu với tên danh mục, thương hiệu và nhà cung cấp.
+    primary_key: id
+    columns:
+      id:
+        description: Mã định danh duy nhất của sản phẩm.
+        data_type: bigint
+        semantic_type: identifier
+      sku:
+        description: Mã SKU dùng để nhận diện sản phẩm.
+        data_type: text
+        semantic_type: identifier
+      product_name:
+        description: Tên sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      category_id:
+        description: Mã định danh danh mục của sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      category_code:
+        description: Mã danh mục của sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      category_name:
+        description: Tên nhóm sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      brand_id:
+        description: Mã định danh thương hiệu gắn với sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      brand_code:
+        description: Mã thương hiệu của sản phẩm, ví dụ BRAND-11.
+        data_type: text
+        semantic_type: dimension
+      brand_name:
+        description: Tên hiển thị của thương hiệu sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      supplier_id:
+        description: Mã định danh nhà cung cấp của sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      supplier_code:
+        description: Mã nhà cung cấp của sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      supplier_name:
+        description: Tên hiển thị nhà cung cấp của sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      barcode:
+        description: Mã vạch sản phẩm, có thể dùng để tra cứu chính xác.
+        data_type: text
+        semantic_type: identifier
+      cost_price:
+        description: Giá vốn hiện tại trong danh mục sản phẩm, không phải giá vốn lịch sử tại thời điểm bán.
+        data_type: numeric
+        semantic_type: measure
+      sale_price:
+        description: Giá bán hiện tại trong danh mục sản phẩm, không phải giá bán lịch sử của giao dịch.
+        data_type: numeric
+        semantic_type: measure
+      current_unit_margin:
+        description: Chênh lệch giá bán hiện tại trừ giá vốn hiện tại; không phải lợi nhuận lịch sử đã thực hiện.
+        data_type: numeric
+        semantic_type: measure
+      status:
+        description: Trạng thái hiện tại của sản phẩm trong danh mục.
+        data_type: text
+        semantic_type: dimension
+      created_at:
+        description: Thời điểm tạo bản ghi sản phẩm.
+        data_type: timestamp
+        semantic_type: time
+      updated_at:
+        description: Thời điểm cập nhật gần nhất bản ghi sản phẩm.
+        data_type: timestamp
+        semantic_type: time
+    distinct_allowed:
+      - category_code
+      - category_name
+      - brand_code
+      - brand_name
+      - supplier_code
+      - supplier_name
+      - status
+
+  sales_items:
+    description: Dữ liệu dòng sản phẩm đã làm giàu; mỗi dòng tương ứng một sản phẩm thuộc một đơn hàng.
+    primary_key: id
+    columns:
+      id:
+        description: Mã định danh duy nhất của dòng sản phẩm.
+        data_type: bigint
+        semantic_type: identifier
+      order_id:
+        description: Mã đơn hàng chứa dòng sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      customer_id:
+        description: Mã khách hàng của đơn hàng chứa dòng sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      employee_id:
+        description: Mã nhân viên xử lý đơn hàng chứa dòng sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      employee_code:
+        description: Mã nghiệp vụ nhân viên; ETL hiện tại nạp NULL vào trường này.
+        data_type: text
+        semantic_type: dimension
+      employee_name:
+        description: Tên nhân viên; ETL hiện tại nạp NULL vào trường này.
+        data_type: text
+        semantic_type: dimension
+      product_id:
+        description: Mã sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      qty:
+        description: Số lượng sản phẩm trên dòng.
+        data_type: numeric
+        semantic_type: measure
+      price_unit:
+        description: Đơn giá sản phẩm, đơn vị VND.
+        data_type: decimal(18,2)
+        semantic_type: measure
+      discount_amount:
+        description: Tiền giảm giá của dòng sản phẩm, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      tax_amount:
+        description: Tiền thuế của dòng sản phẩm, đơn vị VND.
+        data_type: numeric
+        semantic_type: measure
+      line_amount:
+        description: Giá trị cuối của dòng sản phẩm sau giảm giá và thuế, bằng qty nhân price_unit trừ discount_amount cộng tax_amount; không bao gồm phí giao hàng cấp đơn hàng.
+        data_type: decimal(18,2)
+        semantic_type: measure
+      location_id:
+        description: Mã cửa hàng phát sinh đơn hàng chứa dòng sản phẩm.
+        data_type: bigint
+        semantic_type: foreign_key
+      date_order:
+        description: Thời điểm ghi nhận đơn hàng, có múi giờ.
+        data_type: timestamptz
+        semantic_type: time
+      order_year:
+        description: Năm của đơn hàng theo múi giờ nghiệp vụ.
+        data_type: integer
+        semantic_type: time
+      order_quarter:
+        description: Quý của đơn hàng, từ 1 đến 4.
+        data_type: integer
+        semantic_type: time
+      order_month:
+        description: Tháng của đơn hàng, từ 1 đến 12.
+        data_type: integer
+        semantic_type: time
+      order_day:
+        description: Ngày trong tháng của đơn hàng; trường này có thể NULL.
+        data_type: integer
+        semantic_type: time
+      order_state:
+        description: Trạng thái của đơn hàng chứa dòng sản phẩm; gồm paid, cancelled và exchanged.
+        data_type: text
+        semantic_type: dimension
+      state_name:
+        description: Tên hiển thị của trạng thái đơn hàng chứa dòng sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      is_revenue_eligible:
+        description: Cờ cho biết dòng sản phẩm thuộc đơn hàng được tính doanh thu.
+        data_type: boolean
+        semantic_type: dimension
+      payment_method_code:
+        description: Mã phương thức thanh toán của đơn hàng chứa dòng sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      payment_method_name:
+        description: Tên phương thức thanh toán của đơn hàng chứa dòng sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      customer_source_code:
+        description: Mã nguồn tiếp cận khách hàng gắn với đơn hàng chứa dòng sản phẩm.
+        data_type: text
+        semantic_type: dimension
+      customer_source_name:
+        description: Tên nguồn tiếp cận khách hàng gắn với dòng bán hàng.
+        data_type: text
+        semantic_type: dimension
+      item_created_at:
+        description: Thời điểm tạo dòng sản phẩm trong giao dịch.
+        data_type: timestamptz
+        semantic_type: time
+    distinct_allowed:
+      - order_state
+      - state_name
+      - payment_method_code
+      - payment_method_name
+      - customer_source_code
+      - customer_source_name
+
+  customers:
+    description: Khách hàng đã chuẩn hóa và loại bỏ thông tin định danh trực tiếp.
+    primary_key: id
+    columns:
+      id:
+        description: Mã định danh duy nhất của khách hàng.
+        data_type: bigint
+        semantic_type: identifier
+      customer_code:
+        description: Customer business code; format is CUS- followed by 9 zero-padded digits.
+        data_type: text
+        semantic_type: dimension
+      customer_label:
+        description: Nhãn khách hàng an toàn dùng cho phân tích, không phải họ tên thật.
+        data_type: text
+        semantic_type: dimension
+      gender:
+        description: Giới tính của khách hàng.
+        data_type: text
+        semantic_type: dimension
+      birth_year:
+        description: Năm sinh của khách hàng.
+        data_type: integer
+        semantic_type: dimension
+      age_group:
+        description: Nhóm tuổi đã suy ra từ năm sinh.
+        data_type: text
+        semantic_type: dimension
+      province_id:
+        description: Mã tỉnh/thành phố của khách hàng.
+        data_type: bigint
+        semantic_type: foreign_key
+      province_code:
+        description: Mã tỉnh/thành phố.
+        data_type: text
+        semantic_type: dimension
+      province_name:
+        description: Tên tỉnh/thành phố.
+        data_type: text
+        semantic_type: dimension
+      customer_source_id:
+        description: Mã nguồn tiếp cận khách hàng.
+        data_type: bigint
+        semantic_type: foreign_key
+      customer_source_code:
+        description: Mã nguồn khách hàng, ví dụ Facebook hoặc Website.
+        data_type: text
+        semantic_type: dimension
+      customer_source_name:
+        description: Tên nguồn tiếp cận khách hàng.
+        data_type: text
+        semantic_type: dimension
+      registered_store_id:
+        description: Mã cửa hàng nơi khách hàng đăng ký.
+        data_type: bigint
+        semantic_type: foreign_key
+      registered_store_code:
+        description: Mã cửa hàng nơi khách hàng đăng ký.
+        data_type: text
+        semantic_type: dimension
+      registered_store_name:
+        description: Tên cửa hàng nơi khách hàng đăng ký.
+        data_type: text
+        semantic_type: dimension
+      registration_date:
+        description: Ngày khách hàng đăng ký.
+        data_type: date
+        semantic_type: time
+      registration_year:
+        description: Năm khách hàng đăng ký.
+        data_type: integer
+        semantic_type: time
+      registration_month:
+        description: Tháng khách hàng đăng ký.
+        data_type: integer
+        semantic_type: time
+      status:
+        description: Trạng thái hoạt động của khách hàng.
+        data_type: text
+        semantic_type: dimension
+    distinct_allowed:
+      - gender
+      - age_group
+      - province_name
+      - customer_source_code
+      - registered_store_name
+      - status
+
+relationships:
+  - from: orders.location_id
+    to: stores.id
+    cardinality: many-to-one
+    description: Mỗi đơn hàng thuộc một cửa hàng.
+  - from: sales_items.order_id
+    to: orders.id
+    cardinality: many-to-one
+    description: Một đơn hàng có thể có nhiều dòng sản phẩm.
+  - from: sales_items.product_id
+    to: products.id
+    cardinality: many-to-one
+    description: Mỗi dòng đơn hàng tham chiếu một sản phẩm.
+  - from: sales_items.location_id
+    to: stores.id
+    cardinality: many-to-one
+    description: Mỗi dòng bán hàng phát sinh tại một cửa hàng.
+  - from: orders.customer_id
+    to: customers.id
+    cardinality: many-to-one
+    description: Mỗi đơn hàng có thể thuộc một khách hàng.
+  - from: sales_items.customer_id
+    to: customers.id
+    cardinality: many-to-one
+    description: Mỗi dòng bán hàng có thể được liên kết với một khách hàng.
+
+metrics:
+  total_revenue:
+    description: Tổng giá trị các đơn hàng hợp lệ.
+    synonyms: [doanh thu, tổng doanh số, sales revenue]
+    source: orders
+    expression: SUM(o.amount_total)
+    time_column: orders.date_order
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    currency_from: business.currency
+  total_orders:
+    description: Số lượng đơn hàng hợp lệ.
+    synonyms: [số đơn hợp lệ, số đơn paid, đơn đã thanh toán, valid order count]
+    source: orders
+    expression: COUNT(o.id)
+    time_column: orders.date_order
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+  average_order_value:
+    description: Doanh thu hợp lệ chia cho số đơn hàng hợp lệ.
+    synonyms: [giá trị đơn trung bình, aov]
+    source: orders
+    formula: total_revenue / NULLIF(total_orders, 0)
+    time_column: orders.date_order
+    currency_from: business.currency
+  revenue_growth_pct:
+    description: Phần trăm tăng hoặc giảm doanh thu giữa kỳ hiện tại và kỳ so sánh.
+    synonyms:
+      - tăng trưởng doanh thu
+      - phần trăm tăng giảm doanh thu
+      - so sánh doanh thu
+      - revenue growth
+    source: orders
+    formula: (current_period_revenue - previous_period_revenue) / NULLIF(previous_period_revenue, 0) * 100
+    time_column: orders.date_order
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    unit: percent
+    comparison_strategy: conditional_aggregation
+    zero_denominator: return_null_and_explain
+  revenue_contribution_pct:
+    description: Tỷ trọng doanh thu của một cửa hàng trong tổng doanh thu cùng kỳ.
+    synonyms:
+      - đóng góp doanh thu
+      - tỷ trọng doanh thu
+      - chiếm bao nhiêu phần trăm doanh thu
+      - revenue contribution
+      - revenue share
+    source: orders
+    formula: dimension_revenue / NULLIF(total_period_revenue, 0) * 100
+    time_column: orders.date_order
+    required_dimension: stores.store_name
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    unit: percent
+    comparison_strategy: conditional_aggregation
+    zero_denominator: return_null_and_explain
+  total_orders_all_states:
+    description: Tổng số đơn hàng thuộc tất cả trạng thái.
+    synonyms:
+      - số đơn
+      - tổng số đơn
+      - tổng đơn hàng
+      - tất cả đơn hàng
+      - tổng đơn bao gồm đơn hủy
+      - order count
+      - all orders
+    source: orders
+    expression: COUNT(o.id)
+    time_column: orders.date_order
+  cancelled_orders:
+    description: Số đơn hàng có trạng thái cancelled.
+    synonyms:
+      - số đơn hủy
+      - đơn bị hủy
+      - đơn cancelled
+      - cancelled orders
+    source: orders
+    expression: SUM(CASE WHEN o.state = cancelled_state THEN 1 ELSE 0 END)
+    time_column: orders.date_order
+    required_state: cancelled
+  paid_orders:
+    description: Số đơn hàng có trạng thái paid.
+    synonyms:
+      - số đơn paid
+      - số đơn đã thanh toán
+      - số đơn thành công
+      - paid orders
+    source: orders
+    expression: SUM(CASE WHEN o.state = paid_state THEN 1 ELSE 0 END)
+    time_column: orders.date_order
+    required_state: paid
+  cancellation_rate_pct:
+    description: Tỷ lệ số đơn cancelled trên tổng số đơn thuộc tất cả trạng thái.
+    synonyms:
+      - tỷ lệ đơn hủy
+      - tỉ lệ đơn hủy
+      - phần trăm đơn hủy
+      - tỷ lệ hủy đơn
+      - cancellation rate
+    source: orders
+    formula: cancelled_orders / NULLIF(total_orders_all_states, 0) * 100
+    time_column: orders.date_order
+    numerator_state: cancelled
+    denominator_scope: all_order_states
+    unit: percent
+    zero_denominator: return_null_and_explain
+    calculation_strategy: conditional_aggregation
+  paid_order_rate_pct:
+    description: Tỷ lệ số đơn paid trên tổng số đơn thuộc tất cả trạng thái.
+    synonyms:
+      - tỷ lệ đơn thành công
+      - tỷ lệ đơn đã thanh toán
+      - phần trăm đơn paid
+      - paid order rate
+    source: orders
+    formula: paid_orders / NULLIF(total_orders_all_states, 0) * 100
+    time_column: orders.date_order
+    numerator_state: paid
+    denominator_scope: all_order_states
+    unit: percent
+    zero_denominator: return_null_and_explain
+    calculation_strategy: conditional_aggregation
+  order_state_rate_pct:
+    description: Tỷ lệ số đơn của một trạng thái được yêu cầu trên tổng số đơn.
+    synonyms:
+      - tỷ lệ theo trạng thái
+      - phần trăm theo trạng thái đơn
+      - tỷ trọng trạng thái đơn
+      - order status rate
+    source: orders
+    formula: requested_state_orders / NULLIF(total_orders_all_states, 0) * 100
+    time_column: orders.date_order
+    required_dimension: orders.state
+    denominator_scope: all_order_states
+    unit: percent
+    zero_denominator: return_null_and_explain
+    calculation_strategy: conditional_aggregation
+  orders_by_state:
+    description: Số lượng đơn hàng được phân nhóm theo trạng thái.
+    synonyms:
+      - số đơn theo trạng thái
+      - phân bố trạng thái đơn
+      - thống kê trạng thái đơn
+      - orders by status
+    source: orders
+    expression: COUNT(o.id)
+    time_column: orders.date_order
+    required_dimension: orders.state
+  order_value_by_state:
+    description: Tổng giá trị ghi nhận của đơn hàng, phân nhóm theo trạng thái; không đồng nghĩa doanh thu.
+    synonyms:
+      - tổng giá trị đơn theo trạng thái
+      - giá trị đơn hủy
+      - order value by status
+    source: orders
+    expression: SUM(o.amount_total)
+    time_column: orders.date_order
+    required_dimension: orders.state
+    currency_from: business.currency
+  average_order_amount_by_state:
+    description: Giá trị trung bình mỗi đơn hàng, phân nhóm theo trạng thái; không đồng nghĩa AOV doanh thu.
+    synonyms:
+      - giá trị trung bình đơn theo trạng thái
+      - trung bình giá trị đơn hủy
+      - average order amount by status
+    source: orders
+    expression: AVG(o.amount_total)
+    time_column: orders.date_order
+    required_dimension: orders.state
+    currency_from: business.currency
+  total_quantity_sold:
+    description: Tổng số lượng sản phẩm thuộc các đơn hàng hợp lệ.
+    synonyms:
+      - tổng số lượng sản phẩm bán
+      - số sản phẩm bán được
+      - số lượng hàng bán
+      - quantity sold
+    source: sales_items
+    expression: SUM(si.qty)
+    time_column: sales_items.date_order
+    required_filters:
+      - column: sales_items.order_state
+        operator: in
+        value_from: business.valid_order_states
+    unit: product_quantity
+  total_product_sales_value:
+    description: Tổng giá trị các dòng sản phẩm thuộc đơn hàng hợp lệ, đơn vị VND.
+    synonyms:
+      - giá trị sản phẩm bán
+      - doanh thu theo sản phẩm
+      - product sales value
+    source: sales_items
+    expression: SUM(si.line_amount)
+    time_column: sales_items.date_order
+    required_filters:
+      - column: sales_items.order_state
+        operator: in
+        value_from: business.valid_order_states
+    currency_from: business.currency
+  unique_paying_customers:
+    description: Số khách hàng duy nhất có ít nhất một đơn hàng hợp lệ.
+    synonyms:
+      - số khách mua hàng
+      - khách hàng có doanh thu
+      - unique paying customers
+    source: orders
+    expression: COUNT(DISTINCT o.customer_id)
+    time_column: orders.date_order
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    unit: customer
+  customer_revenue:
+    description: Tổng doanh thu hợp lệ được phân nhóm theo khách hàng.
+    synonyms:
+      - doanh thu theo khách hàng
+      - khách hàng mang lại doanh thu
+      - top khách hàng theo doanh thu
+      - customer revenue
+    source: orders
+    expression: SUM(o.amount_total)
+    time_column: orders.date_order
+    required_dimension: customers.customer_label
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    currency_from: business.currency
+  customer_rfm:
+    description: RFM thô của một khách hàng trên các đơn đủ điều kiện trong kỳ; R là số ngày từ lần mua gần nhất đến ngày chốt, F là số đơn, M là tổng tiền đơn.
+    synonyms:
+      - phân tích rfm
+      - chỉ số rfm
+      - recency frequency monetary
+      - recency frequency monetary value
+    source: orders
+    formula: R = DATE_DIFF(as_of_date, DATE(MAX(orders.date_order), business.timezone), DAY); F = COUNT(DISTINCT orders.id); M = SUM(orders.amount_total)
+    time_column: orders.date_order
+    required_dimension: customers.customer_code
+    required_filters:
+      - column: orders.state
+        operator: in
+        value_from: business.valid_order_states
+    currency_from: business.currency

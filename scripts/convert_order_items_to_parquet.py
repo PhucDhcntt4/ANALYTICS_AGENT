@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 import duckdb
 
@@ -20,6 +21,7 @@ OUTPUT_FILE = (
     / "bigquery_test_data"
     / "order_items.parquet"
 )
+PENDING_FILE = OUTPUT_FILE.with_name("order_items.pending.parquet")
 
 
 def sql_path(path: Path) -> str:
@@ -32,8 +34,7 @@ def main() -> None:
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    if OUTPUT_FILE.exists():
-        OUTPUT_FILE.unlink()
+    PENDING_FILE.unlink(missing_ok=True)
 
     connection = duckdb.connect()
     try:
@@ -41,7 +42,7 @@ def main() -> None:
         connection.execute("SET memory_limit = '2GB'")
 
         source = sql_path(SOURCE_FILE)
-        output = sql_path(OUTPUT_FILE)
+        output = sql_path(PENDING_FILE)
 
         print("Converting CSV to Parquet...")
         print(f"Source: {SOURCE_FILE}")
@@ -60,6 +61,8 @@ def main() -> None:
                     kenh,
                     cua_hang,
                     loai_don,
+                    TRY_CAST(NULLIF(is_ban_si, '') AS BOOLEAN)
+                        AS is_ban_si,
                     NULLIF(ma_don_goc, '') AS ma_don_goc,
                     NULLIF(ma_voucher, '') AS ma_voucher,
 
@@ -149,10 +152,25 @@ def main() -> None:
                 COUNT_IF(point IS NULL) AS missing_point,
                 COUNT(DISTINCT nvbh) AS employee_count,
                 MIN(point) AS min_point,
-                MAX(point) AS max_point
+                MAX(point) AS max_point,
+                COUNT_IF(
+                    order_source = 'sale'
+                    AND kenh = 'Ecom'
+                    AND cua_hang IN (
+                        'SHOPEE (SÀN)',
+                        'SHOPEE ZUCIA (SÀN)',
+                        'TIKTOK (SÀN)',
+                        'LAZADA (SÀN)',
+                        'TIKI (SÀN)'
+                    )
+                ) AS ecommerce_rows,
+                COUNT_IF(parent_category = 'TRE EM') AS children_rows,
+                COUNT_IF(category = 'PHIEU QUA TANG (PQT)') AS gift_voucher_rows
             FROM read_parquet('{output}')
             """
         ).fetchone()
+
+        os.replace(PENDING_FILE, OUTPUT_FILE)
 
         print("Parquet conversion OK")
         print(f"Rows: {result[0]:,}")
@@ -162,11 +180,15 @@ def main() -> None:
         print(f"Missing point: {result[5]:,}")
         print(f"Employees: {result[6]:,}")
         print(f"Point range: {result[7]} -> {result[8]}")
+        print(f"E-commerce rows: {result[9]:,}")
+        print(f"Children rows: {result[10]:,}")
+        print(f"Gift voucher rows: {result[11]:,}")
         print(
             f"Size: {OUTPUT_FILE.stat().st_size / (1024 ** 2):,.2f} MiB"
         )
     finally:
         connection.close()
+        PENDING_FILE.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

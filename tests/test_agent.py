@@ -1,8 +1,18 @@
 from datetime import datetime
+from types import SimpleNamespace
 
-from src.agent import _parse_parameters, ask_analytics
+import src.agent as agent_module
+from src.agent import (
+    _parse_parameters,
+    _rfm_followup_requires_general_sql_planner,
+    _requires_general_sql_planner,
+    ask_analytics,
+)
 from src.answerer import AnalysisAnswer
-from src.bigquery_runtime import BigQuerySQLRejected
+from src.bigquery_runtime import (
+    BigQueryExecutionError,
+    BigQuerySQLRejected,
+)
 from src.conversation_store import conversation_store
 from src.planner import SQLParameter, SQLPlan
 
@@ -20,6 +30,46 @@ def test_timestamp_parameter_keeps_timezone_for_bigquery() -> None:
 
     assert isinstance(values["start_date"], datetime)
     assert values["start_date"].utcoffset() is not None
+
+
+def test_advanced_statistics_are_routed_to_general_google_sql() -> None:
+    assert _requires_general_sql_planner(
+        "Tính trung vị doanh thu trên mỗi đơn Bán năm 2025"
+    )
+    assert _requires_general_sql_planner(
+        "Tính moving average doanh thu 3 tháng"
+    )
+    assert _requires_general_sql_planner(
+        "Phân tích RFM của tập khách hàng năm 2025"
+    )
+    assert _requires_general_sql_planner(
+        "Tính Recency, Frequency và Monetary cho từng khách"
+    )
+    assert not _requires_general_sql_planner(
+        "Tổng doanh thu theo từng tháng năm 2025"
+    )
+
+
+def test_rfm_confirmation_uses_conversation_history() -> None:
+    history = [
+        {
+            "role": "user",
+            "content": "Phân tích và phân khúc RFM năm 2025",
+        },
+        {
+            "role": "assistant",
+            "content": "Đề xuất chấm RFM 1-5 theo ngũ phân vị.",
+        },
+    ]
+
+    assert _rfm_followup_requires_general_sql_planner(
+        "Đồng ý, áp dụng đề xuất đó",
+        history,
+    )
+    assert not _rfm_followup_requires_general_sql_planner(
+        "Tổng doanh thu năm 2024 là bao nhiêu?",
+        history,
+    )
 
 
 def sql_plan() -> SQLPlan:
@@ -56,8 +106,13 @@ def sql_plan() -> SQLPlan:
     )
 
 
-def test_agent_executes_sql_plan() -> None:
+def test_agent_executes_sql_plan(monkeypatch) -> None:
     captured = {}
+    monkeypatch.setattr(
+        agent_module,
+        "load_settings",
+        lambda: SimpleNamespace(max_rows=5000),
+    )
 
     def fake_planner(question: str) -> SQLPlan:
         assert "doanh thu" in question.lower()
@@ -119,10 +174,147 @@ def test_agent_executes_sql_plan() -> None:
         captured["parameters"]["start_date"].utcoffset()
         is not None
     )
-
     assert captured["parameters"]["state"] == "paid"
-    assert captured["max_rows"] == 50
+    assert captured["max_rows"] == 5000
 
+
+def test_agent_uses_configured_planner_when_not_injected(monkeypatch) -> None:
+    monkeypatch.setattr(
+        agent_module,
+        "_configured_planner",
+        lambda: (lambda question: sql_plan()),
+    )
+    monkeypatch.setattr(
+        agent_module,
+        "load_settings",
+        lambda: SimpleNamespace(max_rows=5000),
+    )
+
+    result = ask_analytics(
+        "Tổng doanh thu tháng 10/2026?",
+        executor=lambda sql, parameters, max_rows: {
+            "columns": ["total_revenue"],
+            "rows": [{"total_revenue": "3500000.00"}],
+            "row_count": 1,
+            "row_limit": max_rows,
+            "truncated": False,
+            "sql_hash": "semantic-pipeline-hash",
+            "referenced_views": ["orders"],
+        },
+        answerer=lambda *_args: AnalysisAnswer(
+            answer="Tổng doanh thu là 3.500.000 VND.",
+            limitations=[],
+        ),
+    )
+
+    assert result["status"] == "ok"
+    assert result["sql_hash"] == "semantic-pipeline-hash"
+
+
+def test_agent_repairs_bigquery_execution_error_once() -> None:
+    planner_calls: list[str | None] = []
+    executor_calls = {"count": 0}
+
+    def repairable_planner(
+        question: str,
+        *,
+        correction_context: str | None = None,
+    ) -> SQLPlan:
+        planner_calls.append(correction_context)
+        return sql_plan()
+
+    def flaky_executor(
+        sql: str,
+        parameters: dict,
+        max_rows: int,
+    ) -> dict:
+        executor_calls["count"] += 1
+        if executor_calls["count"] == 1:
+            raise BigQueryExecutionError(
+                "BigQuery không thực thi được truy vấn",
+                sql=sql,
+                detail="DATE không thể so sánh với TIMESTAMP",
+            )
+        return {
+            "columns": ["total_revenue"],
+            "rows": [{"total_revenue": "3500000.00"}],
+            "row_count": 1,
+            "row_limit": max_rows,
+            "truncated": False,
+            "sql_hash": "repaired-hash",
+            "referenced_views": ["orders"],
+        }
+
+    result = ask_analytics(
+        "Tổng doanh thu tháng 10/2026?",
+        planner=repairable_planner,
+        executor=flaky_executor,
+        answerer=lambda *_args: AnalysisAnswer(
+            answer="Tổng doanh thu là 3.500.000 VND.",
+            limitations=[],
+        ),
+    )
+
+    assert result["status"] == "ok"
+    assert executor_calls["count"] == 2
+    assert len(planner_calls) == 2
+    assert planner_calls[0] is None
+    assert "DATE không thể so sánh với TIMESTAMP" in planner_calls[1]
+
+
+def test_agent_can_repair_two_consecutive_bigquery_errors() -> None:
+    planner_calls: list[str | None] = []
+    executor_calls = {"count": 0}
+
+    def repairable_planner(
+        question: str,
+        *,
+        correction_context: str | None = None,
+    ) -> SQLPlan:
+        planner_calls.append(correction_context)
+        return sql_plan()
+
+    def flaky_executor(
+        sql: str,
+        parameters: dict,
+        max_rows: int,
+    ) -> dict:
+        executor_calls["count"] += 1
+        if executor_calls["count"] <= 2:
+            raise BigQueryExecutionError(
+                "BigQuery rejected SQL",
+                sql=sql,
+                detail=(
+                    "TIMESTAMP type mismatch"
+                    if executor_calls["count"] == 1
+                    else "Unrecognized name: customer_id"
+                ),
+            )
+        return {
+            "columns": ["total_revenue"],
+            "rows": [{"total_revenue": "3500000.00"}],
+            "row_count": 1,
+            "row_limit": max_rows,
+            "truncated": False,
+            "sql_hash": "repaired-twice",
+            "referenced_views": ["orders"],
+        }
+
+    result = ask_analytics(
+        "Tổng doanh thu tháng 10/2026?",
+        planner=repairable_planner,
+        executor=flaky_executor,
+        answerer=lambda *_args: AnalysisAnswer(
+            answer="Tổng doanh thu là 3.500.000 VND.",
+            limitations=[],
+        ),
+    )
+
+    assert result["status"] == "ok"
+    assert executor_calls["count"] == 3
+    assert len(planner_calls) == 3
+    assert "TIMESTAMP type mismatch" in planner_calls[1]
+    assert "Unrecognized name: customer_id" in planner_calls[2]
 
 def test_agent_returns_clarification() -> None:
     def fake_planner(question: str) -> SQLPlan:

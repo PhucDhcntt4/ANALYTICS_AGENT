@@ -14,7 +14,7 @@ from starlette.staticfiles import StaticFiles
 
 from .analytics_client import AnalyticsMCPClient, AnalyticsServiceError
 from .config import get_settings
-from .schemas import ChatRequest
+from .schemas import ChatRequest, ConversationReference
 
 
 CLIENT_ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +60,30 @@ async def chat(request: Request) -> JSONResponse:
     return JSONResponse(result)
 
 
+async def delete_conversation(request: Request) -> JSONResponse:
+    try:
+        payload = ConversationReference.model_validate(
+            {"conversation_id": request.path_params["conversation_id"]}
+        )
+    except (ValidationError, ValueError, TypeError):
+        return JSONResponse(
+            {"detail": "Mã cuộc hội thoại không hợp lệ."},
+            status_code=422,
+        )
+
+    try:
+        result = await analytics_client.clear_conversation(
+            payload.conversation_id,
+        )
+    except AnalyticsServiceError as exc:
+        return JSONResponse(
+            {"detail": str(exc)},
+            status_code=503,
+        )
+
+    return JSONResponse(result)
+
+
 async def homepage(_request: Request) -> FileResponse:
     return FileResponse(FRONTEND_ROOT / "index.html")
 
@@ -67,6 +91,11 @@ async def homepage(_request: Request) -> FileResponse:
 routes = [
     Route("/api/health", health, methods=["GET"]),
     Route("/api/chat", chat, methods=["POST"]),
+    Route(
+        "/api/conversations/{conversation_id:str}",
+        delete_conversation,
+        methods=["DELETE"],
+    ),
     Mount(
         "/assets",
         app=StaticFiles(directory=FRONTEND_ROOT / "assets"),
@@ -87,6 +116,6 @@ app = Starlette(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:8200", "http://localhost:8200"],
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type"],
 )

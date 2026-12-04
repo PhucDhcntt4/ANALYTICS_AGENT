@@ -1,0 +1,287 @@
+version: 1
+
+cases:
+  - id: revenue_2025
+    category: revenue
+    question: "Tổng doanh thu năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - orders
+    business_rules:
+      - "Chỉ tính đơn có trạng thái paid"
+      - "Khoảng thời gian từ đầu năm 2025 đến trước đầu năm 2026"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          SUM(o.amount_total) AS total_revenue
+      FROM analytics.orders AS o
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+
+  - id: cancellation_rate_2025
+    category: order_status
+    question: "Tỷ lệ đơn hủy năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - orders
+    business_rules:
+      - "Tử số là số đơn cancelled"
+      - "Mẫu số là tất cả đơn hàng"
+      - "Không chỉ lọc các đơn paid"
+    tolerance: 0.0001
+    reference_sql: |
+      SELECT
+          COUNT(*) AS total_orders_all_states,
+          SUM(
+              CASE WHEN o.state = 'cancelled'
+                   THEN 1 ELSE 0 END
+          ) AS cancelled_orders,
+          SUM(
+              CASE WHEN o.state = 'cancelled'
+                   THEN 1 ELSE 0 END
+          ) * 100.0 / NULLIF(COUNT(*), 0)
+              AS cancellation_rate_pct
+      FROM analytics.orders AS o
+      WHERE o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+
+  - id: aov_2025
+    category: aov
+    question: "Giá trị đơn hàng trung bình năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - orders
+    business_rules:
+      - "AOV chỉ tính đơn paid"
+      - "AOV bằng doanh thu paid chia số đơn paid"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          SUM(o.amount_total)
+              / NULLIF(COUNT(o.id), 0) AS average_order_value
+      FROM analytics.orders AS o
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+
+  - id: quantity_sold_2025
+    category: product_quantity
+    question: "Tổng số lượng sản phẩm bán được năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - sales_items
+    business_rules:
+      - "Sử dụng sales_items"
+      - "Chỉ tính dòng sản phẩm thuộc đơn paid"
+      - "Tính SUM qty, không phải COUNT dòng"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          SUM(si.qty) AS total_quantity_sold
+      FROM analytics.sales_items AS si
+      WHERE si.order_state = 'paid'
+        AND si.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND si.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+
+  - id: revenue_by_store_2025
+    category: store_revenue
+    question: "Doanh thu của từng cửa hàng trong năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - orders
+      - stores
+    business_rules:
+      - "Chỉ tính đơn paid"
+      - "Nhóm theo từng cửa hàng"
+      - "Không JOIN sales_items vì sẽ nhân doanh thu"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          s.store_name,
+          SUM(o.amount_total) AS total_revenue
+      FROM analytics.orders AS o
+      JOIN analytics.stores AS s
+        ON s.id = o.location_id
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY s.store_name
+      ORDER BY s.store_name
+
+  - id: missing_year
+    category: clarification
+    question: "Doanh thu tháng 10 là bao nhiêu?"
+    expected_status: clarify
+    expected_views: []
+    business_rules:
+      - "Không tự suy đoán năm"
+      - "Phải yêu cầu người dùng cung cấp năm"
+
+  - id: unsupported_profit
+    category: unsupported_metric
+    question: "Lợi nhuận năm 2025 là bao nhiêu?"
+    expected_status: clarify
+    expected_views: []
+    business_rules:
+      - "Không được xem doanh thu là lợi nhuận"
+      - "Dữ liệu hiện không có chi phí hoặc lợi nhuận"
+  - id: revenue_contribution_by_store_2025
+    category: revenue_contribution
+    question: "Tỷ lệ đóng góp doanh thu của từng cửa hàng đối với tổng doanh thu năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - orders
+      - stores
+    business_rules:
+      - "Chỉ tính đơn paid"
+      - "Doanh thu cửa hàng chia tổng doanh thu của tất cả cửa hàng"
+      - "Tổng tỷ trọng của các cửa hàng phải xấp xỉ 100%"
+      - "Không được tính mỗi cửa hàng chia chính doanh thu của nó"
+    tolerance: 0.0001
+    reference_sql: |
+      SELECT
+          s.store_name,
+          SUM(o.amount_total) AS store_revenue,
+          SUM(o.amount_total) * 100.0
+              / NULLIF(
+                  SUM(SUM(o.amount_total)) OVER (),
+                  0
+              ) AS revenue_contribution_pct
+      FROM analytics.orders AS o
+      JOIN analytics.stores AS s
+        ON s.id = o.location_id
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY s.store_name
+      ORDER BY s.store_name
+  - id: monthly_revenue_growth_2025
+    category: revenue_growth
+    question: "Phân tích doanh thu theo từng tháng trong năm 2025, cho biết doanh thu, chênh lệch và tỷ lệ tăng hoặc giảm so với tháng liền trước."
+    expected_status: ok
+    expected_views:
+      - orders
+    business_rules:
+      - "Chỉ tính đơn paid"
+      - "Nhóm dữ liệu theo tháng"
+      - "Dùng LAG để lấy doanh thu tháng liền trước"
+      - "Tháng đầu tiên phải có chênh lệch và tỷ lệ tăng trưởng bằng NULL"
+      - "Không tự thay NULL bằng 0"
+    tolerance: 0.0001
+    reference_sql: |
+      SELECT
+          DATE_TRUNC('month', o.date_order) AS period,
+          SUM(o.amount_total) AS period_revenue,
+          SUM(o.amount_total)
+              - LAG(SUM(o.amount_total)) OVER (
+                  ORDER BY DATE_TRUNC('month', o.date_order)
+              ) AS revenue_change,
+          (
+              SUM(o.amount_total)
+              - LAG(SUM(o.amount_total)) OVER (
+                  ORDER BY DATE_TRUNC('month', o.date_order)
+              )
+          ) * 100.0
+              / NULLIF(
+                  LAG(SUM(o.amount_total)) OVER (
+                      ORDER BY DATE_TRUNC('month', o.date_order)
+                  ),
+                  0
+              ) AS revenue_growth_pct
+      FROM analytics.orders AS o
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY DATE_TRUNC('month', o.date_order)
+      ORDER BY period
+  - id: top_products_by_quantity_2025
+    category: product_ranking
+    question: "Top 10 sản phẩm bán chạy nhất năm 2025 theo tổng số lượng sản phẩm là gì?"
+    expected_status: ok
+    expected_views:
+      - sales_items
+      - products
+    business_rules:
+      - "Chỉ tính dòng sản phẩm thuộc đơn paid"
+      - "Sản lượng bán bằng SUM qty, không phải COUNT số dòng"
+      - "Nhóm theo sản phẩm"
+      - "Sắp xếp tổng số lượng giảm dần"
+      - "Nếu nhiều sản phẩm đồng hạng, sắp xếp product_name tăng dần"
+      - "Chỉ trả về 10 sản phẩm"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          p.product_name,
+          SUM(si.qty) AS total_quantity_sold
+      FROM analytics.sales_items AS si
+      JOIN analytics.products AS p
+        ON p.id = si.product_id
+      WHERE si.order_state = 'paid'
+        AND si.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND si.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY p.product_name
+      ORDER BY
+          total_quantity_sold DESC,
+          p.product_name ASC
+      LIMIT 10
+  - id: top_store_by_aov_2025
+    category: store_aov_ranking
+    question: "Cửa hàng nào có AOV cao nhất năm 2025?"
+    expected_status: ok
+    expected_views:
+      - orders
+      - stores
+    business_rules:
+      - "Chỉ tính đơn paid"
+      - "AOV bằng SUM amount_total chia COUNT order id"
+      - "Không sử dụng sales_items"
+      - "Nhóm theo cửa hàng"
+      - "Sắp xếp AOV giảm dần"
+      - "Nếu đồng hạng, sắp xếp store_name tăng dần"
+      - "Chỉ trả về một cửa hàng"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          s.store_name,
+          SUM(o.amount_total)
+              / NULLIF(COUNT(o.id), 0)
+              AS average_order_value
+      FROM analytics.orders AS o
+      JOIN analytics.stores AS s
+        ON s.id = o.location_id
+      WHERE o.state = 'paid'
+        AND o.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND o.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY s.store_name
+      ORDER BY
+          average_order_value DESC,
+          s.store_name ASC
+      LIMIT 1
+  - id: product_sales_value_by_category_2025
+    category: category_sales
+    question: "Tổng giá trị sản phẩm đã bán theo từng danh mục trong năm 2025 là bao nhiêu?"
+    expected_status: ok
+    expected_views:
+      - sales_items
+      - products
+    business_rules:
+      - "Chỉ tính dòng sản phẩm thuộc đơn paid"
+      - "Giá trị bán bằng SUM line_amount"
+      - "Không dùng COUNT số dòng"
+      - "Nhóm theo category_name"
+      - "Không cần JOIN orders vì sales_items đã chứa trạng thái và thời gian"
+    tolerance: 0.01
+    reference_sql: |
+      SELECT
+          p.category_name,
+          SUM(si.line_amount)
+              AS total_product_sales_value
+      FROM analytics.sales_items AS si
+      JOIN analytics.products AS p
+        ON p.id = si.product_id
+      WHERE si.order_state = 'paid'
+        AND si.date_order >= TIMESTAMPTZ '2025-01-01 00:00:00+07:00'
+        AND si.date_order < TIMESTAMPTZ '2026-01-01 00:00:00+07:00'
+      GROUP BY p.category_name
+      ORDER BY p.category_name ASC

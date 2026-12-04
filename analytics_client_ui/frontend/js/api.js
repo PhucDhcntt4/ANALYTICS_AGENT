@@ -46,3 +46,8 @@ export const askAnalytics = (query, conversationId, signal) =>
     }),
     signal,
   });
+
+export const deleteConversation = (conversationId) =>
+  request(`/api/conversations/${encodeURIComponent(conversationId)}`, {
+    method: "DELETE",
+  });

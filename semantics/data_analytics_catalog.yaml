@@ -9,6 +9,85 @@ business:
   timezone: Asia/Ho_Chi_Minh
   date_interval: half_open
 
+  # Cách người dùng thường gọi -> giá trị vật lý trong BigQuery.
+  # Danh sách giá trị thực tế được tạo riêng trong
+  # semantics/dimension_values.json sau mỗi lần import dữ liệu.
+  dimension_aliases:
+    customers.gioi_tinh:
+      "nữ": "nu"
+      "nữ giới": "nu"
+      "female": "nu"
+      "nam giới": "nam"
+      "male": "nam"
+    customers.tinh_thanh_moi:
+      "HCM": "Hồ Chí Minh"
+      "TPHCM": "Hồ Chí Minh"
+      "TP Hồ Chí Minh": "Hồ Chí Minh"
+      "Hồ Chí Minh": "Hồ Chí Minh"
+      "Sài Gòn": "Hồ Chí Minh"
+      "Hanoi": "Hà Nội"
+      "Dong Nai": "Đồng Nai"
+    customers.loai_khach:
+      "khách lẻ": "customer"
+      "khách thường": "customer"
+      "nhân viên": "employee"
+    order_items.order_source:
+      "POS": "pos"
+      "bán tại quầy": "pos"
+      "sale": "sale"
+      "bán từ xa": "sale"
+    order_items.kenh:
+      "offline": "Offline"
+      "Facebook": "Online"
+      "online": "Online"
+      "sàn": "Ecom"
+      "TMĐT": "Ecom"
+      "thương mại điện tử": "Ecom"
+      "E-commerce": "Ecom"
+      "ecommerce": "Ecom"
+      "S2D": "S2D"
+      "TTTM": "TTTM"
+
+  query_policy:
+    allow_cte: true
+    allow_subquery: true
+    allow_window_functions: true
+    allow_set_operations: true
+    allow_persistent_objects: false
+    allow_external_sources: false
+    complex_query_strategy:
+      - Lọc phạm vi và các điều kiện chung trong CTE base_data.
+      - Tính các cờ tồn tại và điều kiện nghiệp vụ ở grain thực thể trong CTE entity_flags.
+      - Tổng hợp metric trong CTE aggregated khi cần.
+      - Xếp hạng hoặc so sánh trong CTE ranked khi cần.
+      - SELECT cuối chỉ trả các cột người dùng yêu cầu.
+
+  # Chính sách mặc định khi người dùng hỏi RFM nhưng chưa cung cấp cách chấm
+  # điểm. Đây là một đề xuất phân tích, không phải phân khúc kinh doanh chính
+  # thức. Agent phải hỏi xác nhận trước khi áp dụng.
+  rfm_policy:
+    default_behavior: propose_then_confirm
+    raw_definition:
+      recency: Số ngày từ lần mua Bán gần nhất tới ngày chốt.
+      frequency: Số mã đơn Bán phân biệt trong kỳ phân tích.
+      monetary: Tổng thành tiền của các dòng thuộc đơn Bán trong kỳ phân tích.
+    suggested_scoring:
+      method: cohort_quintile
+      score_count: 5
+      tie_strategy: cume_dist
+      scoring_population: filtered_cohort
+      require_transaction_in_period: true
+      recency_direction: lower_is_better
+      frequency_direction: higher_is_better
+      monetary_direction: higher_is_better
+      require_confirmation: true
+    rules:
+      - Nếu người dùng chỉ yêu cầu R, F, M thô thì tính ngay, không cần hỏi cách chấm điểm.
+      - Nếu người dùng yêu cầu điểm hoặc phân khúc RFM nhưng chưa đưa quy tắc, đề xuất chấm điểm 1-5 theo ngũ phân vị trên chính tập khách đã lọc rồi hỏi xác nhận trước khi chạy.
+      - Dùng CUME_DIST để các khách có cùng giá trị nhận cùng điểm; R thấp được điểm cao, F và M cao được điểm cao.
+      - Không tự đặt tên hoặc ý nghĩa phân khúc RFM chính thức khi người dùng chưa cung cấp bảng ánh xạ đã duyệt.
+      - Nếu người dùng nói rõ tự đề xuất và áp dụng, hoặc xác nhận đề xuất trong lượt tiếp theo, được phép chạy cách chấm điểm đề xuất mà không hỏi lại.
+
   # Người dùng xác nhận nguồn này chỉ chứa đơn đã thanh toán.
   kpis_verified: true
   paid_only_source: true
@@ -19,6 +98,247 @@ business:
     - Đơn có điểm là đơn loại Bán có tổng point lớn hơn 0.
     - nvbh là nhân viên bán hàng; các dòng thuộc cùng một đơn sử dụng cùng một giá trị nvbh.
     - Dữ liệu nvbh và point hiện là dữ liệu mô phỏng phục vụ kiểm thử.
+    - Semantic Catalog chỉ định nghĩa ý nghĩa bảng, cột và giá trị; không tự động tạo điều kiện lọc. Mặc định tính trên toàn bộ dữ liệu thuộc phạm vi câu hỏi.
+    - Chỉ lọc customers.khong_phan_tich, order_items.la_qua_tang, order_items.la_dich_vu, order_items.is_ban_si, customers.loai_khach hoặc dimension/cờ khác khi câu hỏi hiện tại yêu cầu rõ ràng.
+    - order_items.is_ban_si = TRUE là bán sỉ; FALSE là bán lẻ hoặc không bán sỉ; NULL là chưa xác định và không được tự động xếp vào bán lẻ.
+    - Khách hàng mới được xác định theo đơn Bán hợp lệ đầu tiên trong toàn bộ lịch sử, không xác định theo customers.ngay_tao_khach.
+    - Mỗi khách hàng chỉ được tính mới đúng một lần, tại thời điểm phát sinh đơn Bán hợp lệ đầu tiên.
+    - Đơn dùng để xác định khách hàng mới phải có loai_don = 'Bán'; không tự loại quà tặng, dịch vụ hoặc khách không phân tích nếu câu hỏi không yêu cầu.
+    - Phải tìm đơn Bán hợp lệ đầu tiên trên toàn bộ lịch sử trước, sau đó mới lọc thời điểm đơn đầu tiên theo kỳ báo cáo; không được lọc kỳ trước khi tìm đơn đầu tiên.
+    - Nguồn hiện tại không có lịch sử trạng thái hủy, trả hàng hoặc hoàn tiền; không được suy đoán các trường hợp này khi tính khách hàng mới.
+    - Tháng khách hàng mới được xác định từ order_items.ngay_gio_don theo múi giờ Asia/Ho_Chi_Minh.
+    - order_items.order_source là nguồn tạo đơn vật lý, chỉ gồm pos và sale.
+    - order_items.kenh là nhóm kênh phân tích, gồm Offline, Online, Ecom, S2D và TTTM; nền tảng hoặc điểm bán chi tiết nằm ở order_items.cua_hang.
+    - Offline tại cửa hàng được xác định bằng order_source = 'pos' và kenh = 'Offline'; Online/Facebook bằng order_source = 'sale' và kenh = 'Online'; sàn TMĐT bằng order_source = 'sale' và kenh = 'Ecom'.
+    - Khi người dùng hỏi một sàn cụ thể, lọc thêm order_items.cua_hang; Shopee gồm 'SHOPEE (SÀN)' và 'SHOPEE ZUCIA (SÀN)', TikTok là 'TIKTOK (SÀN)', Lazada là 'LAZADA (SÀN)', Tiki là 'TIKI (SÀN)'.
+    - Báo cáo khách hàng sàn TMĐT theo tháng có phạm vi là khách phát sinh ít nhất một đơn Bán trong tháng với order_source = 'sale' và kenh = 'Ecom'; đếm DISTINCT customers.id theo từng period_month.
+    - Trong báo cáo sàn TMĐT, khách mới là khách có đơn Bán hợp lệ đầu tiên toàn lịch sử phát sinh trong chính tháng báo cáo và đơn đầu tiên đó thuộc sale/Ecom; khách trong cohort còn lại là khách cũ.
+    - Nguồn mua gần nhất trong báo cáo sàn TMĐT là nhóm suy ra từ order_source và kenh của đơn Bán hợp lệ gần nhất trước tháng kế tiếp; gán Offline cho pos/Offline, Online cho sale/Online, E-commerce cho sale/Ecom, S2D cho pos/S2D và TTTM cho pos/TTTM.
+    - Khách đã từng mua ở kênh khác trong báo cáo sàn TMĐT là khách trong cohort có ít nhất một đơn Bán hợp lệ trước đầu tháng và đơn đó không thuộc sale/Ecom.
+    - Các định nghĩa cho báo cáo sàn TMĐT đã đủ để lập báo cáo một hoặc nhiều tháng; không yêu cầu người dùng làm rõ lại khách mới/cũ, phone, nguồn mua gần nhất hay lịch sử mua kênh khác.
+    - Khách có phone khi customers.phone không NULL và không rỗng sau TRIM. Chưa có quy tắc kiểm tra định dạng số điện thoại chính thức; không tự suy đoán định dạng.
+    - customers.loai_khach chỉ gồm customer và employee; khách sỉ không được biểu diễn bằng loai_khach.
+    - Khách sỉ được xác định bằng order_items.is_ban_si = TRUE; khách lẻ dùng is_ban_si = FALSE, còn NULL là chưa xác định.
+    - Dữ liệu mô phỏng bảo đảm một khách có giá trị is_ban_si nhất quán trên toàn bộ lịch sử và khách sỉ không đồng thời là employee.
+    - Khi người dùng hỏi khách hàng đã mua, từng mua hoặc có lịch sử mua sản phẩm, giao dịch mua bắt buộc phải có order_items.loai_don = 'Bán'.
+    - Khi câu hỏi giới hạn sản phẩm hoặc danh mục, cờ từng mua, ngày mua gần nhất và tổng tiền đã mua phải dùng cùng điều kiện loai_don, sản phẩm hoặc danh mục và khoảng thời gian.
+    - Ngày mua sản phẩm gần nhất là MAX(order_items.ngay_gio_don) trên chính tập giao dịch mua hợp lệ; không được lấy MAX trên giao dịch Đổi, Trả, Sửa hoặc danh mục khác.
+    - Không được lấy MAX(ngay_gio_don) trên toàn bộ giao dịch trong khi chỉ áp dụng điều kiện mua sản phẩm cho SUM, COUNTIF hoặc HAVING.
+    - Khi người dùng yêu cầu ngày mua thay vì thời điểm mua, trả DATE(MAX(ngay_gio_don), 'Asia/Ho_Chi_Minh') sau khi đã lọc đúng tập giao dịch mua.
+    - Khi loại trừ một tập khách hàng, ưu tiên CTE khóa độc lập kết hợp LEFT JOIN và WHERE khóa IS NULL; không dùng correlated subquery và hạn chế NOT IN.
+    - Không tự loại khách không phân tích, nhân viên, khách sỉ, quà tặng hoặc dịch vụ nếu câu hỏi không yêu cầu rõ ràng.
+    - Truy vấn phức tạp được phép dùng CTE, subquery, aggregate và window function trong một SELECT chỉ đọc; Agent không được tạo view, function hoặc table vĩnh viễn.
+
+entities:
+  sales:
+    description: Hoạt động bán hàng ở cấp dòng sản phẩm.
+    aliases: [bán hàng, giao dịch bán, dòng sản phẩm]
+    type: sales
+    base_table: order_items
+    grain:
+      - order_items.order_id
+      - order_items.line_id
+    default_time_field: order_items.ngay_gio_don
+
+  order:
+    description: Đơn hàng duy nhất theo mã đơn.
+    aliases: [đơn hàng, hóa đơn, đơn bán]
+    type: order
+    base_table: order_items
+    grain:
+      - order_items.ma_don
+    default_time_field: order_items.ngay_gio_don
+
+  customer:
+    description: Khách hàng duy nhất.
+    aliases: [khách hàng, người mua, khách]
+    type: customer
+    base_table: customers
+    grain:
+      - customers.id
+
+dimensions:
+  period:
+    description: Thời điểm phát sinh giao dịch.
+    aliases: [thời gian, ngày, tháng, quý, năm, kỳ báo cáo]
+    field: order_items.ngay_gio_don
+    type: time
+    supported_grains:
+      - day
+      - week
+      - month
+      - quarter
+      - year
+
+  channel_group:
+    description: Nhóm kênh phân tích.
+    aliases: [kênh, nhóm kênh, kênh bán hàng]
+    field: order_items.kenh
+    type: categorical
+
+  order_source:
+    description: Nguồn vật lý tạo đơn.
+    aliases: [nguồn đơn, nguồn tạo đơn]
+    field: order_items.order_source
+    type: categorical
+
+  store:
+    description: Cửa hàng hoặc điểm bán.
+    aliases: [cửa hàng, kho, điểm bán, sàn]
+    field: order_items.cua_hang
+    type: categorical
+    value_groups:
+      Shopee:
+        - SHOPEE (SÀN)
+        - SHOPEE ZUCIA (SÀN)
+      TikTok:
+        - TIKTOK (SÀN)
+      Lazada:
+        - LAZADA (SÀN)
+      Tiki:
+        - TIKI (SÀN)
+
+  customer_province:
+    description: Tỉnh thành chuẩn hóa của khách hàng.
+    aliases: [tỉnh thành, tỉnh, thành phố, khu vực]
+    field: customers.tinh_thanh_moi
+    type: categorical
+
+  product_category:
+    description: Danh mục sản phẩm.
+    aliases: [danh mục, nhóm sản phẩm, loại sản phẩm]
+    field: order_items.category
+    type: categorical
+
+  brand:
+    description: Thương hiệu sản phẩm.
+    aliases: [thương hiệu, nhãn hàng, brand]
+    field: order_items.brand
+    type: categorical
+
+filter_rules:
+  customers.khong_phan_tich:
+    description: Cờ loại khách hàng khỏi phân tích.
+    type: exclusion_flag
+    true_meaning: excluded
+    false_meaning: included
+    null_as: false
+    apply_only_when_requested: true
+
+  order_items.is_ban_si:
+    description: Cờ phân loại giao dịch bán sỉ.
+    type: classification_flag
+    true_meaning: wholesale
+    false_meaning: retail
+    null_meaning: unknown
+    apply_only_when_requested: true
+
+  order_items.la_qua_tang:
+    description: Cờ dòng sản phẩm quà tặng.
+    type: classification_flag
+    true_meaning: gift
+    false_meaning: not_gift
+    null_meaning: unknown
+    apply_only_when_requested: true
+
+  order_items.la_dich_vu:
+    description: Cờ dòng dịch vụ.
+    type: classification_flag
+    true_meaning: service
+    false_meaning: not_service
+    null_meaning: unknown
+    apply_only_when_requested: true
+
+business_concepts:
+  customer_not_employee:
+    description: Loại khách có loại khách là nhân viên.
+    entity: customer
+    type: filter
+    aliases:
+      - không phải nhân viên
+      - loại nhân viên
+      - loại bỏ nhân viên
+      - không lấy nhân viên
+    required_filters:
+      - field: customers.loai_khach
+        operator: ne
+        value: employee
+        source: user
+
+  customer_not_wholesale:
+    description: Loại toàn bộ khách từng có dòng giao dịch được đánh dấu là bán sỉ.
+    entity: customer
+    type: event_exclusion
+    source: order_items
+    event_type: transaction
+    aliases:
+      - không phải khách sỉ
+      - loại khách sỉ
+      - loại bỏ khách sỉ
+      - không lấy khách sỉ
+    required_filters:
+      - field: order_items.is_ban_si
+        operator: eq
+        value: true
+        source: user
+
+  customer_eligible_for_analysis:
+    description: Chỉ lấy khách được phép phân tích; loại khách có cờ không phân tích bằng TRUE, còn FALSE hoặc NULL vẫn được giữ lại.
+    entity: customer
+    type: filter
+    aliases:
+      - không thuộc nhóm không phân tích
+      - loại khách không phân tích
+      - loại bỏ khách không phân tích
+      - bỏ khách không phân tích
+      - chỉ lấy khách được phân tích
+    required_filters:
+      - field: customers.khong_phan_tich
+        operator: eq
+        value: false
+        source: user
+
+  valid_sale:
+    description: Giao dịch bán hàng hợp lệ.
+    entity: sales
+    type: filter
+    required_filters:
+      - field: order_items.loai_don
+        operator: eq
+        value: Bán
+        source: business_rule
+
+  new_customer:
+    description: Khách có đơn Bán đầu tiên trong toàn bộ lịch sử phát sinh trong kỳ.
+    entity: customer
+    type: first_event
+    source_entity: order
+    customer_key: order_items.id
+    event_key: order_items.ma_don
+    event_time: order_items.ngay_gio_don
+    required_filters:
+      - field: order_items.loai_don
+        operator: eq
+        value: Bán
+        source: business_rule
+
+  customer_without_phone:
+    description: Khach hang khong co so dien thoai (NULL hoac rong).
+    entity: customer
+    type: field_presence
+    field: customers.phone
+    presence: missing
+    aliases: ["không có phone", "không có số điện thoại", "chưa có phone", "chưa có số điện thoại"]
+  customer_with_phone:
+    description: Khách hàng có số điện thoại không rỗng.
+    entity: customer
+    type: field_presence
+    field: customers.phone
+    aliases:
+      - chỉ lấy khách có phone
+      - khách có phone
+      - có số điện thoại
+      - phone hợp lệ
 
 tables:
   customers:
@@ -26,6 +346,7 @@ tables:
     primary_key: id
     distinct_allowed:
       - loai_khach
+      - khong_phan_tich
       - gioi_tinh
       - tinh_thanh
       - tinh_thanh_moi
@@ -37,11 +358,15 @@ tables:
       phone:
         data_type: STRING
         semantic_type: identifier
-        description: Số điện thoại khách hàng.
+        description: Số điện thoại khách hàng; NULL hoặc rỗng nghĩa là chưa có số điện thoại.
       loai_khach:
         data_type: STRING
         semantic_type: dimension
-        description: Loại khách hàng.
+        description: Loại khách hàng; dữ liệu hiện tại gồm customer là khách hàng và employee là nhân viên. Khách sỉ được xác định riêng bằng order_items.is_ban_si.
+      khong_phan_tich:
+        data_type: BOOL
+        semantic_type: dimension
+        description: Cờ LOẠI TRỪ khỏi phân tích. TRUE là khách không được phân tích; FALSE là khách được phân tích; NULL mặc định không bị loại. Khi yêu cầu loại/bỏ khách không phân tích, dùng COALESCE(khong_phan_tich, FALSE) = FALSE. Chỉ lọc TRUE khi người dùng yêu cầu lấy riêng nhóm bị loại. Không tự dùng cờ này nếu câu hỏi không yêu cầu.
       gioi_tinh:
         data_type: STRING
         semantic_type: dimension
@@ -69,12 +394,13 @@ tables:
 
   order_items:
     description: Chi tiết từng dòng sản phẩm trong đơn hàng; một đơn có thể có nhiều dòng.
-    primary_key: line_id
+    primary_key: [order_id, line_id]
     distinct_allowed:
       - order_source
       - kenh
       - cua_hang
       - loai_don
+      - is_ban_si
       - brand
       - category
       - parent_category
@@ -95,7 +421,7 @@ tables:
       order_source:
         data_type: STRING
         semantic_type: dimension
-        description: Nguồn tạo đơn hàng; giá trị pos là POS/Offline, giá trị sale là Facebook/Online.
+        description: Nguồn tạo đơn vật lý; pos là đơn tại quầy, sale là đơn Online hoặc sàn TMĐT.
       order_id:
         data_type: INTEGER
         semantic_type: identifier
@@ -111,7 +437,7 @@ tables:
       kenh:
         data_type: STRING
         semantic_type: dimension
-        description: Kênh bán hàng.
+        description: Nhóm kênh bán hàng, gồm Offline, Online, Ecom, S2D và TTTM. Nền tảng hoặc điểm bán cụ thể nằm ở cua_hang.
       cua_hang:
         data_type: STRING
         semantic_type: dimension
@@ -119,7 +445,11 @@ tables:
       loai_don:
         data_type: STRING
         semantic_type: dimension
-        description: Loại nghiệp vụ đơn hàng; dữ liệu hiện tại gồm Bán, Đổi và Trả đặt.
+        description: Loại nghiệp vụ đơn hàng; gồm Bán, Đổi, Nhận Sửa, Trả sửa, Trả đặt, Nhận Đặt, Trả, Đơn K, Hoàn tiền nhận sửa và Hoàn tiền nhận đặt. KPI doanh thu chỉ tính Bán.
+      is_ban_si:
+        data_type: BOOL
+        semantic_type: dimension
+        description: Cờ phân loại bán sỉ; TRUE là bán sỉ, FALSE là bán lẻ hoặc không bán sỉ, NULL là chưa xác định và không được coi là bán lẻ.
       ma_don_goc:
         data_type: STRING
         semantic_type: identifier
@@ -159,7 +489,7 @@ tables:
       category:
         data_type: STRING
         semantic_type: dimension
-        description: Danh mục sản phẩm.
+        description: Danh mục sản phẩm. Phiếu quà tặng có giá trị vật lý PHIEU QUA TANG (PQT); sản phẩm trẻ em được nhận diện ưu tiên bằng parent_category = TRE EM.
       parent_category:
         data_type: STRING
         semantic_type: dimension
@@ -212,43 +542,137 @@ relationships:
     description: Nhiều dòng sản phẩm có thể thuộc về cùng một khách hàng.
 
 metrics:
+  monthly_ecommerce_customer_report:
+    compiler:
+      type: monthly_ecommerce_customer_report
+      required_tables:
+        - order_items
+        - customers
+      output_fields:
+        - period_month
+        - total_customers
+        - customers_with_phone
+        - customers_without_phone
+        - new_customers
+        - returning_customers
+        - returning_with_phone
+        - returning_with_phone_latest_offline
+        - returning_with_phone_latest_online
+        - returning_with_phone_latest_ecommerce
+        - returning_with_phone_latest_s2d
+        - returning_with_phone_latest_tttm
+        - new_with_phone
+        - returning_without_phone
+        - new_without_phone
+        - bought_other_source_before_month
+        - customers_hcm
+        - customers_hanoi
+        - customers_dong_nai
+    description: Báo cáo cohort khách hàng sàn TMĐT theo từng tháng với các phân nhóm phone, mới/cũ, nguồn mua gần nhất, lịch sử mua nguồn khác và tỉnh thành.
+    source: order_items
+    formula: Mỗi period_month lập cohort DISTINCT customer_id có đơn Bán thuộc order_source sale và kenh Ecom; kết hợp đơn Bán hợp lệ đầu tiên toàn lịch sử, đơn gần nhất trước cuối từng tháng và cờ từng mua nguồn khác trước đầu tháng; trả một dòng mỗi tháng và ORDER BY period_month ASC.
+    time_column: order_items.ngay_gio_don
+
+  new_customer_count:
+    description: Số khách hàng có đơn Bán hợp lệ đầu tiên trong toàn bộ lịch sử phát sinh trong kỳ báo cáo; mỗi khách hàng chỉ được tính một lần.
+    aliases: [khách mới, số khách mới, khách mua lần đầu]
+    source: order_items
+    formula: Tìm từng đơn có loai_don = 'Bán' ở grain ma_don trên toàn bộ lịch sử; không tự loại theo cờ khách hàng, quà tặng, dịch vụ, nhân viên hoặc khách sỉ; chọn đơn đầu tiên của từng customers.id rồi COUNT(DISTINCT customer_id) nếu thời điểm đơn đầu tiên thuộc kỳ báo cáo. Chỉ thêm các bộ lọc trên khi câu hỏi yêu cầu.
+    time_column: order_items.ngay_gio_don
+
   gross_line_amount:
+    compiler:
+      operation: sum
+      field: order_items.thanh_tien
+      concept: valid_sale
     description: Tổng thành tiền dòng hàng của đơn đã thanh toán loại Bán.
     source: order_items
     expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))
     time_column: order_items.ngay_gio_don
 
   total_quantity:
+    compiler:
+      operation: sum
+      field: order_items.qty
+      concept: valid_sale
     description: Tổng số lượng trên các dòng thuộc đơn đã thanh toán loại Bán.
+    aliases: [tổng số lượng, số lượng bán, sản phẩm bán ra]
     source: order_items
     expression: SUM(IF(oi.loai_don = 'Bán', oi.qty, 0))
     time_column: order_items.ngay_gio_don
 
   order_count:
+    compiler:
+      operation: count_distinct
+      field: order_items.ma_don
+      concept: valid_sale
     description: Số mã đơn đã thanh toán loại Bán phân biệt.
+    aliases: [số đơn, tổng số đơn, số hóa đơn]
     source: order_items
     expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL))
     time_column: order_items.ngay_gio_don
 
+  unique_customer_count:
+    compiler:
+      operation: count_distinct
+      field: order_items.id
+      concept: valid_sale
+    description: Số khách hàng duy nhất có đơn Bán trong phạm vi phân tích; đếm DISTINCT order_items.id.
+    aliases: [số khách, tổng khách, khách duy nhất, unique customer]
+    source: order_items
+    expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.id, NULL))
+    time_column: order_items.ngay_gio_don
+
   average_order_value:
+    compiler:
+      type: ratio
+      concept: valid_sale
+      numerator:
+        operation: sum
+        field: order_items.thanh_tien
+      denominator:
+        operation: count_distinct
+        field: order_items.ma_don
     description: Tổng thành tiền đơn đã thanh toán loại Bán chia cho số mã đơn phân biệt.
+    aliases: [AOV, giá trị đơn hàng trung bình, trung bình đơn]
     source: order_items
     formula: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0)) / NULLIF(COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL)), 0)
     time_column: order_items.ngay_gio_don
 
   sales_amount:
+    compiler:
+      operation: sum
+      field: order_items.thanh_tien
+      concept: valid_sale
     description: Tổng thành tiền các dòng thuộc đơn loại Bán.
+    aliases: [doanh thu, doanh số, tổng doanh thu, tiền bán hàng]
     source: order_items
     expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))
     time_column: order_items.ngay_gio_don
 
+  revenue_contribution_pct:
+    description: Tỷ lệ phần trăm doanh thu của từng nhóm output trên tổng doanh thu của toàn bộ các nhóm trong cùng phạm vi truy vấn; dùng khi người dùng hỏi tỷ trọng, tỷ lệ đóng góp hoặc cơ cấu doanh thu. Giữ tên output là revenue_contribution_pct để giao diện nhận diện phần trăm.
+    aliases: [tỷ trọng doanh thu, tỷ lệ đóng góp, phần trăm doanh thu, cơ cấu doanh thu]
+    source: order_items
+    expression: 100 * SAFE_DIVIDE(SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0)), SUM(SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))) OVER ())
+    time_column: order_items.ngay_gio_don
+
   sales_order_count:
+    compiler:
+      operation: count_distinct
+      field: order_items.ma_don
+      concept: valid_sale
     description: Số mã đơn Bán phân biệt.
+    aliases: [số đơn bán, đơn bán hàng]
     source: order_items
     expression: COUNT(DISTINCT IF(oi.loai_don = 'Bán', oi.ma_don, NULL))
     time_column: order_items.ngay_gio_don
 
   paid_sales_revenue:
+    compiler:
+      operation: sum
+      field: order_items.thanh_tien
+      concept: valid_sale
     description: Doanh thu đơn hàng đã thanh toán. Nguồn hiện tại chỉ chứa đơn đã thanh toán; chỉ tính loại đơn Bán.
     source: order_items
     expression: SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))

@@ -188,7 +188,7 @@ SEMANTIC_PATH=semantics/data_analytics_catalog.yaml
 
 MCP_HOST=127.0.0.1
 MCP_PORT=8003
-MAX_ROWS=100
+MAX_ROWS=5000
 ```
 
 Không commit file `.env` lên Git.

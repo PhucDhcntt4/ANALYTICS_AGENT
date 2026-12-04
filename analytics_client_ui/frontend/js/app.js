@@ -1,4 +1,4 @@
-import { askAnalytics, getHealth } from "./api.js";
+import { askAnalytics, deleteConversation, getHealth } from "./api.js";
 import {
   formatCellValue,
   formatColumnLabel,
@@ -128,6 +128,67 @@ function selectConversation(id) {
   render();
 }
 
+async function removeConversation(id) {
+  const chat = state.chats.find((item) => item.id === id);
+  if (!chat) return;
+
+  if (state.busy && id === state.currentId) {
+    showToast("Hãy chờ câu trả lời hiện tại hoàn tất trước khi xóa.");
+    return;
+  }
+
+  if (!confirm(`Xóa cuộc trò chuyện “${chat.title}”?`)) return;
+
+  try {
+    await deleteConversation(id);
+  } catch (error) {
+    showToast(error?.message || "Không thể xóa cuộc trò chuyện.");
+    return;
+  }
+
+  const removedCurrent = state.currentId === id;
+  state.chats = state.chats.filter((item) => item.id !== id);
+
+  if (!state.chats.length) {
+    state.chats = [createChat()];
+  }
+
+  if (removedCurrent) {
+    state.currentId = state.chats[0].id;
+    state.scrollTarget = "bottom";
+  }
+
+  saveState();
+  render();
+  showToast("Đã xóa cuộc trò chuyện.");
+}
+
+async function clearAllConversations() {
+  if (state.busy) {
+    showToast("Hãy chờ câu trả lời hiện tại hoàn tất trước khi xóa.");
+    return;
+  }
+
+  if (!confirm("Xóa toàn bộ lịch sử và ngữ cảnh hội thoại?")) return;
+
+  try {
+    await Promise.all(
+      state.chats.map((chat) => deleteConversation(chat.id)),
+    );
+  } catch (error) {
+    showToast(error?.message || "Không thể xóa toàn bộ lịch sử.");
+    return;
+  }
+
+  const chat = createChat();
+  state.chats = [chat];
+  state.currentId = chat.id;
+  saveState();
+  closeHistory();
+  render();
+  showToast("Đã xóa toàn bộ lịch sử.");
+}
+
 function renderHistory() {
   const container = $("historyList");
   container.replaceChildren();
@@ -142,8 +203,11 @@ function renderHistory() {
   }
 
   for (const chat of visible) {
+    const row = document.createElement("div");
+    row.className = `history-item-row${chat.id === state.currentId ? " active" : ""}`;
+
     const button = document.createElement("button");
-    button.className = `history-item${chat.id === state.currentId ? " active" : ""}`;
+    button.className = "history-item";
     button.type = "button";
     button.addEventListener("click", () => selectConversation(chat.id));
 
@@ -152,13 +216,35 @@ function renderHistory() {
     const time = document.createElement("small");
     time.textContent = formatTime(chat.updatedAt);
     button.append(title, time);
-    container.append(button);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "history-delete-button";
+    removeButton.type = "button";
+    removeButton.title = "Xóa cuộc trò chuyện";
+    removeButton.setAttribute(
+      "aria-label",
+      `Xóa cuộc trò chuyện ${chat.title}`,
+    );
+    removeButton.append(icon("trash"));
+    removeButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      removeConversation(chat.id);
+    });
+
+    row.append(button, removeButton);
+    container.append(row);
   }
 }
 
-function renderDataTable(data) {
+function renderDataTable(data, onPageChange = null) {
   if (!data || !Array.isArray(data.rows) || !data.rows.length) return null;
 
+  const pageSizes = [10, 20, 50, 100];
+  const sourceRows = data.rows;
+  const metadataByName = new Map((data.column_metadata || []).map(item => [item.name, item]));
+  let pageSize = 20;
+  let currentPage = 1;
+  const activeFilters = new Map();
   const columns = Array.isArray(data.columns)
     ? data.columns
     : Object.keys(data.rows[0] || {});
@@ -172,8 +258,17 @@ function renderDataTable(data) {
   title.append(icon("table"), document.createTextNode("Dữ liệu truy vấn"));
   const count = document.createElement("span");
   count.className = "row-count";
-  count.textContent = `${data.row_count ?? data.rows.length} dòng${data.truncated ? " · đã giới hạn" : ""}`;
-  header.append(title, count);
+  count.textContent = data.truncated
+    ? `${sourceRows.length}+ dòng · đã chạm giới hạn an toàn`
+    : `${sourceRows.length} dòng`;
+  const headerActions = document.createElement("div");
+  headerActions.className = "data-card-actions";
+  const clearFiltersButton = document.createElement("button");
+  clearFiltersButton.type = "button";
+  clearFiltersButton.className = "clear-table-filters hidden";
+  clearFiltersButton.textContent = "Xóa bộ lọc";
+  headerActions.append(clearFiltersButton, count);
+  header.append(title, headerActions);
 
   const scroll = document.createElement("div");
   scroll.className = "table-scroll";
@@ -187,25 +282,211 @@ function renderDataTable(data) {
     th.title = column;
     headRow.append(th);
   }
-  thead.append(headRow);
+  const filterRow = document.createElement("tr");
+  filterRow.className = "table-filter-row";
+  const filterControls = new Map();
+
+  const normalizeFilterValue = (value) =>
+    String(value ?? "")
+      .trim()
+      .toLocaleLowerCase("vi");
+
+  for (const column of columns) {
+    const th = document.createElement("th");
+    const distinctValues = [
+      ...new Map(
+        sourceRows.map((row) => [String(row[column] ?? ""), row[column]]),
+      ).values(),
+    ];
+    let control;
+
+    if (distinctValues.length <= 30) {
+      control = document.createElement("select");
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = "Tất cả";
+      control.append(allOption);
+      distinctValues
+        .sort((left, right) =>
+          String(left ?? "").localeCompare(String(right ?? ""), "vi", {
+            numeric: true,
+          }),
+        )
+        .forEach((value) => {
+          const option = document.createElement("option");
+          option.value = String(value ?? "");
+          option.textContent =
+            value === null || value === undefined || value === ""
+              ? "(Trống)"
+              : formatCellValue(value, column, metadataByName.get(column) || null);
+          control.append(option);
+        });
+    } else {
+      control = document.createElement("input");
+      control.type = "search";
+      control.placeholder = "Lọc…";
+      control.autocomplete = "off";
+    }
+
+    control.className = "table-filter-control";
+    control.setAttribute("aria-label", `Lọc theo ${formatColumnLabel(column)}`);
+    control.dataset.column = column;
+    filterControls.set(column, control);
+    th.append(control);
+    filterRow.append(th);
+  }
+  thead.append(headRow, filterRow);
 
   const tbody = document.createElement("tbody");
-  for (const row of data.rows) {
-    const tr = document.createElement("tr");
-    for (const column of columns) {
-      const td = document.createElement("td");
-      const value = row[column];
-      td.textContent = formatCellValue(value, column);
-      if (value !== null && value !== undefined) {
-        td.title = String(value);
-      }
-      tr.append(td);
-    }
-    tbody.append(tr);
-  }
   table.append(thead, tbody);
   scroll.append(table);
-  card.append(header, scroll);
+
+  const pagination = document.createElement("div");
+  pagination.className = "table-pagination";
+
+  const rangeLabel = document.createElement("span");
+  rangeLabel.className = "pagination-range";
+
+  const pageSizeGroup = document.createElement("label");
+  pageSizeGroup.className = "page-size-control";
+  pageSizeGroup.append(document.createTextNode("Số dòng/trang"));
+  const pageSizeSelect = document.createElement("select");
+  pageSizeSelect.setAttribute("aria-label", "Số dòng mỗi trang");
+  for (const size of pageSizes) {
+    const option = document.createElement("option");
+    option.value = String(size);
+    option.textContent = String(size);
+    option.selected = size === pageSize;
+    pageSizeSelect.append(option);
+  }
+  pageSizeGroup.append(pageSizeSelect);
+
+  const navigation = document.createElement("div");
+  navigation.className = "pagination-navigation";
+  const previousButton = document.createElement("button");
+  previousButton.type = "button";
+  previousButton.className = "pagination-button";
+  previousButton.textContent = "‹";
+  previousButton.title = "Trang trước";
+  previousButton.setAttribute("aria-label", "Trang trước");
+  const pageLabel = document.createElement("span");
+  pageLabel.className = "pagination-page";
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.className = "pagination-button";
+  nextButton.textContent = "›";
+  nextButton.title = "Trang sau";
+  nextButton.setAttribute("aria-label", "Trang sau");
+  navigation.append(previousButton, pageLabel, nextButton);
+  pagination.append(rangeLabel, pageSizeGroup, navigation);
+
+  const filteredRows = () =>
+    sourceRows.filter((row) =>
+      [...activeFilters.entries()].every(([column, filter]) => {
+        const rawValue = String(row[column] ?? "");
+        if (filter.mode === "exact") return rawValue === filter.value;
+        return normalizeFilterValue(rawValue).includes(filter.value);
+      }),
+    );
+
+  const renderPage = () => {
+    const rows = filteredRows();
+    const totalRows = rows.length;
+    const totalPages = Math.max(1, Math.ceil(totalRows / pageSize));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = Math.min(startIndex + pageSize, totalRows);
+
+    const visibleRows = rows.slice(startIndex, endIndex);
+    tbody.replaceChildren();
+    if (!visibleRows.length) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.className = "empty-filter-result";
+      td.colSpan = columns.length;
+      td.textContent = "Không có dữ liệu phù hợp với bộ lọc.";
+      tr.append(td);
+      tbody.append(tr);
+    } else {
+      for (const row of visibleRows) {
+        const tr = document.createElement("tr");
+        for (const column of columns) {
+          const td = document.createElement("td");
+          const value = row[column];
+          td.textContent = formatCellValue(value, column, metadataByName.get(column) || null);
+          if (value !== null && value !== undefined) td.title = String(value);
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+    }
+
+    rangeLabel.textContent = totalRows
+      ? `Hiển thị ${startIndex + 1}–${endIndex} / ${totalRows}`
+      : `Hiển thị 0 / ${sourceRows.length}`;
+    pageLabel.textContent = `Trang ${currentPage} / ${totalPages}`;
+    previousButton.disabled = currentPage === 1;
+    nextButton.disabled = currentPage === totalPages;
+    clearFiltersButton.classList.toggle("hidden", activeFilters.size === 0);
+    count.textContent = activeFilters.size
+      ? `${totalRows} / ${sourceRows.length} dòng`
+      : data.truncated
+      ? `${sourceRows.length}+ dòng · đã chạm giới hạn an toàn`
+      : `${sourceRows.length} dòng`;
+    if (typeof onPageChange === "function") {
+      onPageChange(visibleRows, {
+        currentPage,
+        pageSize,
+        totalPages,
+        filteredRowCount: totalRows,
+        filters: Object.fromEntries(activeFilters),
+      });
+    }
+  };
+
+  for (const [column, control] of filterControls.entries()) {
+    const eventName = control.tagName === "SELECT" ? "change" : "input";
+    control.addEventListener(eventName, () => {
+      const value = String(control.value ?? "").trim();
+      if (!value) {
+        activeFilters.delete(column);
+      } else {
+        activeFilters.set(column, {
+          mode: control.tagName === "SELECT" ? "exact" : "contains",
+          value:
+            control.tagName === "SELECT"
+              ? value
+              : normalizeFilterValue(value),
+        });
+      }
+      currentPage = 1;
+      renderPage();
+    });
+  }
+
+  clearFiltersButton.addEventListener("click", () => {
+    activeFilters.clear();
+    for (const control of filterControls.values()) control.value = "";
+    currentPage = 1;
+    renderPage();
+  });
+
+  previousButton.addEventListener("click", () => {
+    currentPage -= 1;
+    renderPage();
+  });
+  nextButton.addEventListener("click", () => {
+    currentPage += 1;
+    renderPage();
+  });
+  pageSizeSelect.addEventListener("change", () => {
+    pageSize = Number(pageSizeSelect.value) || 20;
+    currentPage = 1;
+    renderPage();
+  });
+
+  renderPage();
+  card.append(header, scroll, pagination);
   return card;
 }
 
@@ -285,7 +566,10 @@ function renderAssistantMessage(message) {
   const chart = renderDataChart(message.result);
   if (chart) body.append(chart);
 
-  const table = renderDataTable(message.result?.data);
+  const table = renderDataTable(
+    message.result?.data,
+    (visibleRows) => chart?.updateRows?.(visibleRows),
+  );
   if (table) body.append(table);
   const details = renderQueryDetails(message.result);
   if (details) body.append(details);
@@ -585,16 +869,7 @@ function bindEvents() {
     newConversation();
   });
   $("themeButton").addEventListener("click", toggleTheme);
-  $("clearHistoryButton").addEventListener("click", () => {
-    if (!confirm("Xóa toàn bộ lịch sử trò chuyện trên trình duyệt này?"))
-      return;
-    const chat = createChat();
-    state.chats = [chat];
-    state.currentId = chat.id;
-    saveState();
-    closeHistory();
-    render();
-  });
+  $("clearHistoryButton").addEventListener("click", clearAllConversations);
 
   $("messageInput").addEventListener("input", resizeComposer);
   $("messageInput").addEventListener("keydown", (event) => {

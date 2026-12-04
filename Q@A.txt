@@ -1,0 +1,61 @@
+1.Báo cáo khách hàng mới theo từng tháng
+ 
+	định nghĩa khách hàng mới:
+	Khách hàng mới trong kỳ là khách hàng được tạo lần đầu trong lịch sử Odoo và có ít nhất một đơn hàng hoàn tất trong kỳ báo cáo 
+	(không tính nhân viên của công ty)
+	
+	***Đơn hàng hoàn tất chỉ bao gồm:
+	. Đơn bán và đơn đặt đã hoàn tất.
+	. Không tính đơn hoàn, hủy hoặc trả hàng.
+	. Không tính các đơn chỉ có quà tặng, dịch vụ hoặc sản phẩm linh tinh 
+	
+	Notes:
+	. BC đg dựa theo Ngày mua hàng đầu tiên của khách (ko quan tâm khách đc tạo ngày nào)
+	+ nếu có mua hoac đặt hoàn tất thì tính là khách mới (chỉ đơn hàng đầu tiên của khách)
+	+ nếu có mua/nhận đặt và trả/hoàn/hủy/hoàn tiền thì ko tính là khách mới (chỉ tính đơn đầu tiên của khách)
+	+ t/h khách mua online: ĐƠN HÀNG --> ĐÃ HỦY => ko tính là khách mới trong kỳ, sau đó khách có mua lại thì xem như khách cũ 
+	+ t/h khách mua online: Báo Giá (NHÁP)--> ĐÃ HỦY, sau đó khách có mua lại thì tính khách mới theo ngày mua lại (là đơn hàng xác nhận đầu tiên của khách)
+
+	***Báo cáo Số khách mới theo các chiều phân tích:
+	1. Thời gian: Theo month/year
+	2. Kênh: Offline, Online và E-commerce.
+	3. Điểm bán: Theo từng cửa hàng hoặc kênh bán.
+	4. Thông tin số điện thoại:
+			+ Khách hàng có số điện thoại.
+			+ Khách hàng không có số điện thoại
+	5. Thông tin ngày sinh:
+			+ Có ngày sinh. 
+			+ Không có ngày sinh.
+
+  
+2.Lọc Data khách hàng cho SMS campaign T11/2026
+
+	 Điều kiện chọn khách (chỉ lấy khách nữ, thỏa ít nhất 1 nhóm)
+	- Có hóa đơn mua trong tháng 11/2024 hoặc tháng 11/2025 (01–30/11)
+	- Từng mua sản phẩm danh mục Trẻ em, và có mua hàng từ 01/11/2024
+	- Sinh năm 1986–1998 (28–40 tuổi), và có mua hàng từ 01/11/2024
+	- Có mua Phiếu quà tặng (PQT) từ 01/01/2024 đến nay
+
+	 Điều kiện loại trừ
+	- Khách có hóa đơn mua từ 01/10/2026 đến ngày xuất data.
+	- Khách không ở HCM, Hanoi, Đông Nai
+	- Nhân viên (loai_khach = employee), mã khách dùng chung, khách sỉ.
+	- Khách dưới 22 tuổi.
+
+3.Khách hàng sàn TMĐT hàng tháng  (khách mua trên các kênh Shopee, Tiktok, Lazada, Tiki)
+
+	. Tháng-năm (vd, 10.2026)
+	. Tổng số khách (unique)
+	. Số khách có phone
+	. Số khách có phone - khách cũ
+		+ khách cũ có phone - lần mua gan nhat la mua offline
+		+ khách cũ có phone - lần mua gan nhat la mua online
+		+ khách cũ có phone - lần mua gan nhat la mua ecom
+	. Số khách có phone - khách mới	
+	. Số khách chưa có phone
+		+ Số khách chưa có phone - khách cũ
+		+ Số khách chưa có phone - khách mới
+	. Số khách đã từng mua ở kênh khác
+	. Số khách ở TPHCM
+	. Số khách ở Hà nội
+	. Số khách ở Đồng Nai

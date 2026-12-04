@@ -25,6 +25,17 @@ class BigQuerySQLRejected(ValueError):
 class BigQueryExecutionError(RuntimeError):
     """BigQuery query could not be executed."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        sql: str = "",
+        detail: str = "",
+    ) -> None:
+        super().__init__(message)
+        self.sql = sql
+        self.detail = detail or message
+
 
 def _project() -> str:
     return os.getenv("BIGQUERY_PROJECT_ID", "").strip()
@@ -74,8 +85,10 @@ def _jsonable(value: Any) -> Any:
 def _prepare_sql(sql: str) -> str:
     if not isinstance(sql, str) or not sql.strip():
         raise BigQuerySQLRejected("SQL không được rỗng")
-    if len(sql) > 12_000:
-        raise BigQuerySQLRejected("SQL vượt quá 12.000 ký tự")
+    # Do not impose an application-level limit on analytical complexity.
+    # Keep only a generous transport guard near BigQuery's query-size class.
+    if len(sql.encode("utf-8")) > 1_000_000:
+        raise BigQuerySQLRejected("SQL vượt quá 1 MB")
     # Planner prompts and older DuckDB plans can emit $$name or $name;
     # normalize both to GoogleSQL's named parameter syntax.
     normalized = re.sub(r"\$\$([A-Za-z_][A-Za-z0-9_]*)", r"@\1", sql)
@@ -164,7 +177,12 @@ def check_bigquery_sql(sql: str) -> tuple[str, list[str], str]:
             )
         if project and project != _project().lower():
             raise BigQuerySQLRejected("Không cho phép truy cập project BigQuery khác")
+        if not project:
+            # Default project is explicitly set by the configured BigQuery client.
+            # Do not change the SQL text here; job metadata identifies the project.
+            pass
         refs.add(name)
+
     if not refs:
         raise BigQuerySQLRejected(
             f"SQL phải đọc ít nhất một bảng trong dataset {_dataset()}"
@@ -174,7 +192,9 @@ def check_bigquery_sql(sql: str) -> tuple[str, list[str], str]:
     # GoogleSQL functions remain available for analysis.
     blocked_functions = {"EXTERNAL_QUERY", "ML.PREDICT", "ML.GENERATE_TEXT"}
     for fn in tree.find_all(exp.Func):
-        fn_name = fn.sql_name().upper()
+        fn_name = (fn.name if isinstance(fn, exp.Anonymous) else fn.sql_name()).upper()
+        if isinstance(fn.parent, exp.Dot):
+            raise BigQuerySQLRejected("Qualified routine calls are not allowed")
         if fn_name in blocked_functions or fn_name.startswith(("REMOTE_", "EXTERNAL_")):
             raise BigQuerySQLRejected(f"Hàm ngoài không được phép: {fn_name}")
 
@@ -184,8 +204,8 @@ def check_bigquery_sql(sql: str) -> tuple[str, list[str], str]:
 
 def _parameters(sql: str, values: dict[str, Any] | None) -> list[bigquery.ScalarQueryParameter]:
     parameters = values or {}
-    if not isinstance(parameters, dict) or len(parameters) > 30:
-        raise ValueError("parameters không hợp lệ hoặc vượt quá 30 giá trị")
+    if not isinstance(parameters, dict) or len(parameters) > 10_000:
+        raise ValueError("parameters không hợp lệ hoặc vượt quá 10.000 giá trị")
     used = set(re.findall(r"@([A-Za-z_][A-Za-z0-9_]*)", sql))
     if used != set(parameters):
         raise ValueError(
@@ -212,8 +232,8 @@ def _parameters(sql: str, values: dict[str, Any] | None) -> list[bigquery.Scalar
         elif isinstance(value, float):
             kind = "FLOAT64"
         elif isinstance(value, str):
-            if len(value) > 500:
-                raise ValueError(f"Parameter {name} vượt quá 500 ký tự")
+            if len(value.encode("utf-8")) > 1_000_000:
+                raise ValueError(f"Parameter {name} vượt quá 1 MB")
             kind = "STRING"
         else:
             raise ValueError(f"Kiểu parameter không hỗ trợ: {name}")
@@ -230,23 +250,48 @@ def execute_bigquery_sql(
     checked_sql, refs, fingerprint = check_bigquery_sql(sql)
     query_params = _parameters(checked_sql, parameters)
     row_limit = min(max(1, max_rows or settings.max_rows), settings.max_rows)
-    wrapped = f"SELECT * FROM ({checked_sql}) AS _agent_result LIMIT @__agent_row_limit"
-    query_params.append(bigquery.ScalarQueryParameter("__agent_row_limit", "INT64", row_limit + 1))
+    # Limit downloaded results rather than wrap the SQL: an outer SELECT
+    # would lose the ORDER BY guarantee of the approved query.
+    executed_sql = checked_sql
     config = bigquery.QueryJobConfig(query_parameters=query_params, use_legacy_sql=False)
+    if settings.maximum_bytes_billed is not None:
+        if settings.maximum_bytes_billed <= 0: raise ValueError("BIGQUERY_MAX_BYTES_BILLED must be positive")
+        config.maximum_bytes_billed = settings.maximum_bytes_billed
+    config.job_timeout_ms = settings.query_timeout_ms
     try:
-        job = _client().query(wrapped, job_config=config, location=_location())
-        row_iterator = job.result()
+        timeout = settings.query_timeout_ms / 1000
+        job = _client().query(executed_sql, job_config=config, location=_location(), timeout=timeout)
+        try:
+            row_iterator = job.result(timeout=timeout, max_results=row_limit + 1)
+        except TimeoutError:
+            job.cancel()
+            raise
         columns = [
             field.name
             for field in (getattr(row_iterator, "schema", None) or job.schema or [])
         ]
         rows = list(row_iterator)
     except GoogleAPICallError as exc:
-        raise BigQueryExecutionError("BigQuery không thực thi được truy vấn") from exc
-    truncated = len(rows) > row_limit
+        raw_detail = getattr(exc, "message", None) or str(exc)
+        safe_detail = re.sub(r"\s+", " ", raw_detail).strip()[:1200]
+        raise BigQueryExecutionError(
+            "BigQuery không thực thi được truy vấn: "
+            f"{safe_detail}",
+            sql=checked_sql,
+            detail=safe_detail,
+        ) from exc
+    total_rows = getattr(row_iterator, "total_rows", None)
+    truncated = len(rows) > row_limit or (total_rows is not None and total_rows > row_limit)
     chosen = rows[:row_limit]
     return {
         "sql": checked_sql,
+        "executed_sql": executed_sql,
+        "executed_sql_hash": fingerprint,
+        "total_rows": total_rows,
+        "bigquery_job_id": job.job_id,
+        "bytes_processed": job.total_bytes_processed,
+        "bytes_billed": job.total_bytes_billed,
+        "column_schema": [{"name": field.name, "data_type": field.field_type} for field in (getattr(row_iterator, "schema", None) or job.schema or [])],
         "columns": columns,
         "rows": [{name: _jsonable(row[name]) for name in columns} for row in chosen],
         "row_count": len(chosen),

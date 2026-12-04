@@ -87,7 +87,7 @@ function buildTitle(dimension, measure) {
   ).toLowerCase()}`;
 }
 
-export function buildChartSpec(result) {
+export function buildChartSpec(result, options = {}) {
   if (!result || !["ok", "partial"].includes(result.status)) {
     return null;
   }
@@ -98,18 +98,19 @@ export function buildChartSpec(result) {
     return null;
   }
 
-  const rows = data.rows.slice(0, 50);
+  const allRows = data.rows;
+  const probeRows = allRows.slice(0, 100);
 
   const columns = Array.isArray(data.columns)
     ? data.columns
-    : Object.keys(rows[0] || {});
+    : Object.keys(allRows[0] || {});
 
   if (columns.length < 2) {
     return null;
   }
 
   const dimensionColumns = columns.filter(
-    (column) => TIME_COLUMN.test(column) || !isNumericColumn(rows, column),
+    (column) => TIME_COLUMN.test(column) || !isNumericColumn(probeRows, column),
   );
 
   const dimension = dimensionColumns[0];
@@ -123,7 +124,7 @@ export function buildChartSpec(result) {
       (column) =>
         column !== dimension &&
         !IDENTIFIER_COLUMN.test(column) &&
-        isNumericColumn(rows, column),
+        isNumericColumn(probeRows, column),
     )
     .slice(0, 3);
 
@@ -133,15 +134,38 @@ export function buildChartSpec(result) {
 
   const primaryMeasure = measures[0];
   const isTimeSeries = TIME_COLUMN.test(dimension);
-  const chartRows = isTimeSeries
-    ? sortTimeSeriesRows(rows, dimension)
-    : rows;
+  const seriesDimension = isTimeSeries
+    ? dimensionColumns.find(
+        (column) => column !== dimension && !TIME_COLUMN.test(column),
+      ) || null
+    : null;
+  const orderedRows = isTimeSeries
+    ? sortTimeSeriesRows(allRows, dimension)
+    : allRows;
+  const requestedLimit = Number(options.rowLimit);
+  const rowLimit = Number.isFinite(requestedLimit) && requestedLimit > 0
+    ? Math.floor(requestedLimit)
+    : orderedRows.length;
+  const chartRows = orderedRows.slice(0, rowLimit);
+  const seriesValues = seriesDimension
+    ? [
+        ...new Set(
+          chartRows
+            .map((row) => row[seriesDimension])
+            .filter((value) => value !== null && value !== undefined && value !== "")
+            .map(String),
+        ),
+      ]
+    : [];
+  const isGroupedTimeSeries = Boolean(
+    isTimeSeries && seriesDimension && seriesValues.length > 0,
+  );
   const percentageMeasure = measures.find(
     (measure) =>
       detectValueFormat(measure) === "percent",
   );
   const percentageTotal = percentageMeasure
-    ? rows.reduce(
+    ? chartRows.reduce(
         (total, row) =>
           total + Number(row[percentageMeasure] || 0),
         0,
@@ -162,10 +186,10 @@ export function buildChartSpec(result) {
   } else if (
     measures.length === 1 &&
     (isPercentageShare ||
-      (isShareData && rows.length <= 8))
+      (isShareData && chartRows.length <= 8))
   ) {
     type = "doughnut";
-  } else if (PRODUCT_DIMENSION.test(dimension) || rows.length > 8) {
+  } else if (PRODUCT_DIMENSION.test(dimension) || chartRows.length > 8) {
     type = "bar";
     orientation = "horizontal";
   }
@@ -175,13 +199,18 @@ export function buildChartSpec(result) {
     orientation,
     title: buildTitle(dimension, primaryMeasure),
     dimension,
+    seriesDimension,
+    seriesValues,
     measures,
     isTimeSeries,
+    isGroupedTimeSeries,
     isPercentageShare,
     valueFormats: Object.fromEntries(
       measures.map((measure) => [measure, detectValueFormat(measure)]),
     ),
     rows: chartRows,
+    sourceRowCount: allRows.length,
+    displayedRowCount: chartRows.length,
     truncated: Boolean(data.truncated),
   };
 }

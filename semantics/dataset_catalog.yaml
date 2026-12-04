@@ -1,0 +1,424 @@
+version: 1
+engine: duckdb
+schema_name: analytics
+data_lake_root: data_lake
+
+datasets:
+  orders:
+    logical_name: analytics.orders
+    kind: fact
+    description: Một dòng tương ứng một đơn hàng đã chuẩn hóa.
+    grain: order
+    format: parquet
+    location: silver/facts/orders/year=*/month=*/part-*.parquet
+    manifest: manifests/silver/orders.json
+    hive_partitioning: true
+    primary_key: id
+
+    columns:
+      id:
+        type: BIGINT
+        nullable: false
+
+      order_code:
+        type: VARCHAR
+        nullable: false
+
+      customer_id:
+        type: BIGINT
+        nullable: true
+
+      location_id:
+        source: store_id
+        type: BIGINT
+        nullable: false
+
+      employee_id:
+        type: BIGINT
+        nullable: true
+
+      date_order:
+        source: order_date
+        type: TIMESTAMP WITH TIME ZONE
+        nullable: false
+
+      order_year:
+        type: INTEGER
+        nullable: false
+
+      order_quarter:
+        type: INTEGER
+        nullable: false
+
+      order_month:
+        type: INTEGER
+        nullable: false
+
+      subtotal:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      discount_amount:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      tax_amount:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      shipping_amount:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      amount_total:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      state:
+        source: state_code
+        type: VARCHAR
+        nullable: false
+
+      state_name:
+        type: VARCHAR
+        nullable: false
+
+      is_revenue_eligible:
+        type: BOOLEAN
+        nullable: false
+
+      payment_method_code:
+        type: VARCHAR
+        nullable: true
+
+      customer_source_code:
+        type: VARCHAR
+        nullable: true
+
+  sales_items:
+    logical_name: analytics.sales_items
+    kind: fact
+    description: Một dòng sản phẩm thuộc một đơn hàng đã chuẩn hóa.
+    grain: order_item
+    format: parquet
+    location: silver/facts/sales_items/year=*/month=*/part-*.parquet
+    manifest: manifests/silver/sales_items.json
+    hive_partitioning: true
+    primary_key: id
+
+    columns:
+      id:
+        type: BIGINT
+        nullable: false
+
+      order_id:
+        type: BIGINT
+        nullable: false
+
+      product_id:
+        type: BIGINT
+        nullable: false
+
+      customer_id:
+        type: BIGINT
+        nullable: true
+
+      location_id:
+        source: store_id
+        type: BIGINT
+        nullable: false
+
+      employee_id:
+        type: BIGINT
+        nullable: true
+
+      qty:
+        source: quantity
+        type: DECIMAL(18,3)
+        nullable: false
+
+      price_unit:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      discount_amount:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      tax_amount:
+        type: DECIMAL(18,2)
+        nullable: false
+
+      line_amount:
+        source: line_total
+        type: DECIMAL(18,2)
+        nullable: false
+
+      date_order:
+        source: order_date
+        type: TIMESTAMP WITH TIME ZONE
+        nullable: false
+
+      order_year:
+        type: INTEGER
+        nullable: false
+
+      order_quarter:
+        type: INTEGER
+        nullable: false
+
+      order_month:
+        type: INTEGER
+        nullable: false
+
+      order_state:
+        source: state_code
+        type: VARCHAR
+        nullable: false
+
+      state_name:
+        type: VARCHAR
+        nullable: false
+
+      is_revenue_eligible:
+        type: BOOLEAN
+        nullable: false
+
+      payment_method_code:
+        type: VARCHAR
+        nullable: true
+
+      customer_source_code:
+        type: VARCHAR
+        nullable: true
+
+  stores:
+    logical_name: analytics.stores
+    kind: dimension
+    description: Danh sách cửa hàng đã bổ sung tỉnh và quản lý.
+    grain: store
+    format: parquet
+    location: silver/dimensions/stores/stores.parquet
+    manifest: manifests/silver/stores.json
+    hive_partitioning: false
+    primary_key: id
+
+    columns:
+      id:
+        type: BIGINT
+        nullable: false
+
+      store_code:
+        type: VARCHAR
+        nullable: false
+
+      store_name:
+        type: VARCHAR
+        nullable: false
+
+      province_id:
+        type: BIGINT
+        nullable: false
+
+      province_code:
+        type: VARCHAR
+        nullable: false
+
+      province_name:
+        type: VARCHAR
+        nullable: false
+
+      manager_id:
+        type: BIGINT
+        nullable: true
+
+      manager_name:
+        type: VARCHAR
+        nullable: true
+
+      status:
+        type: VARCHAR
+        nullable: false
+
+  products:
+    logical_name: analytics.products
+    kind: dimension
+    description: Danh mục sản phẩm đã bổ sung danh mục, thương hiệu và nhà cung cấp.
+    grain: product
+    format: parquet
+    location: silver/dimensions/products/products.parquet
+    manifest: manifests/silver/products.json
+    hive_partitioning: false
+    primary_key: id
+
+    columns:
+      id:
+        type: BIGINT
+        nullable: false
+
+      sku:
+        type: VARCHAR
+        nullable: false
+
+      product_name:
+        type: VARCHAR
+        nullable: false
+
+      category_id:
+        type: BIGINT
+        nullable: true
+
+      category_name:
+        type: VARCHAR
+        nullable: true
+
+      brand_id:
+        type: BIGINT
+        nullable: true
+
+      brand_name:
+        type: VARCHAR
+        nullable: true
+
+      supplier_id:
+        type: BIGINT
+        nullable: true
+
+      supplier_name:
+        type: VARCHAR
+        nullable: true
+
+      cost_price:
+        type: DECIMAL(18,2)
+        nullable: true
+
+      sale_price:
+        type: DECIMAL(18,2)
+        nullable: true
+
+      current_unit_margin:
+        type: DECIMAL(19,2)
+        nullable: true
+
+      status:
+        type: VARCHAR
+        nullable: false
+
+  customers:
+    logical_name: analytics.customers
+    kind: dimension
+    description: Khách hàng đã chuẩn hóa và loại bỏ thông tin định danh trực tiếp.
+    grain: customer
+    format: parquet
+    location: silver/dimensions/customers/customers.parquet
+    manifest: manifests/silver/customers.json
+    hive_partitioning: false
+    primary_key: id
+
+    columns:
+      id:
+        type: BIGINT
+        nullable: false
+
+      customer_code:
+        type: VARCHAR
+        nullable: false
+
+      customer_label:
+        type: VARCHAR
+        nullable: false
+
+      gender:
+        type: VARCHAR
+        nullable: false
+
+      birth_year:
+        type: INTEGER
+        nullable: true
+
+      age_group:
+        type: VARCHAR
+        nullable: false
+
+      province_id:
+        type: BIGINT
+        nullable: true
+
+      province_code:
+        type: VARCHAR
+        nullable: true
+
+      province_name:
+        type: VARCHAR
+        nullable: true
+
+      customer_source_id:
+        type: BIGINT
+        nullable: true
+
+      customer_source_code:
+        type: VARCHAR
+        nullable: true
+
+      customer_source_name:
+        type: VARCHAR
+        nullable: true
+
+      registered_store_id:
+        type: BIGINT
+        nullable: true
+
+      registered_store_code:
+        type: VARCHAR
+        nullable: true
+
+      registered_store_name:
+        type: VARCHAR
+        nullable: true
+
+      registration_date:
+        type: DATE
+        nullable: false
+
+      registration_year:
+        type: INTEGER
+        nullable: false
+
+      registration_month:
+        type: INTEGER
+        nullable: false
+
+      status:
+        type: VARCHAR
+        nullable: false
+
+relationships:
+  - name: orders_store
+    from: orders.location_id
+    to: stores.id
+    relationship: many_to_one
+
+  - name: orders_customer
+    from: orders.customer_id
+    to: customers.id
+    relationship: many_to_one
+
+  - name: sales_items_order
+    from: sales_items.order_id
+    to: orders.id
+    relationship: many_to_one
+
+  - name: sales_items_product
+    from: sales_items.product_id
+    to: products.id
+    relationship: many_to_one
+
+  - name: sales_items_store
+    from: sales_items.location_id
+    to: stores.id
+    relationship: many_to_one
+
+  - name: sales_items_customer
+    from: sales_items.customer_id
+    to: customers.id
+    relationship: many_to_one

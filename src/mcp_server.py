@@ -8,7 +8,9 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 
 from .agent import ask_analytics
+from .ai_provider import validate_provider_credentials
 from .config import load_settings, validate_settings
+from .conversation_store import conversation_store
 
 
 server = MCPServer(
@@ -41,6 +43,19 @@ def ask_analytics_tool(
     )
 
 
+@server.tool(
+    name="clear_conversation",
+    description="Xóa lịch sử của một conversation_id khỏi RAM của Analytics Agent.",
+)
+def clear_conversation_tool(conversation_id: str) -> dict[str, Any]:
+    """Xóa đúng một cuộc hội thoại, không ảnh hưởng các cuộc khác."""
+
+    return {
+        "conversation_id": conversation_id,
+        "cleared": conversation_store.clear(conversation_id),
+    }
+
+
 def main() -> None:
     logging.basicConfig(
         level=logging.INFO,
@@ -49,10 +64,7 @@ def main() -> None:
     settings = load_settings()
     validate_settings(settings)
 
-    if not settings.gemini_api_key:
-        raise RuntimeError(
-            "Thiếu GEMINI_API_KEY trong file .env"
-        )
+    validate_provider_credentials(settings)
 
     server.run(
         transport="streamable-http",

@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS `project-72eb0aff-1f57-42cd-9a6.data_analytics.custom
   id INT64 NOT NULL,
   phone STRING,
   loai_khach STRING,
+  khong_phan_tich BOOL,
   gioi_tinh STRING,
   ngay_sinh DATE,
   ngay_tao_khach DATETIME,
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS `project-72eb0aff-1f57-42cd-9a6.data_analytics.order_
   kenh STRING,
   cua_hang STRING,
   loai_don STRING,
+  is_ban_si BOOL,
   ma_don_goc STRING,
   ma_voucher STRING,
 
@@ -64,3 +66,10 @@ CREATE TABLE IF NOT EXISTS `project-72eb0aff-1f57-42cd-9a6.data_analytics.order_
     NOT ENFORCED
 )
 CLUSTER BY cua_hang, loai_don, brand, kenh;
+
+-- Bổ sung cột cho các bảng đã tồn tại.
+ALTER TABLE `project-72eb0aff-1f57-42cd-9a6.data_analytics.customers`
+ADD COLUMN IF NOT EXISTS khong_phan_tich BOOL;
+
+ALTER TABLE `project-72eb0aff-1f57-42cd-9a6.data_analytics.order_items`
+ADD COLUMN IF NOT EXISTS is_ban_si BOOL;

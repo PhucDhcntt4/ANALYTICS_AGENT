@@ -16,7 +16,14 @@ def main() -> None:
     else:
         print(f"Paid-only source: {business.get('paid_only_source', False)}")
     print(f"Tables: {', '.join(sorted(data['tables']))}")
+    print(f"Entities: {', '.join(sorted(data.get('entities', {})))}")
+    print(f"Dimensions: {', '.join(sorted(data.get('dimensions', {})))}")
     print(f"Metrics: {', '.join(sorted(data['metrics']))}")
+    print(f"Filter rules: {len(data.get('filter_rules', {}))}")
+    print(
+        "Business concepts: "
+        f"{', '.join(sorted(data.get('business_concepts', {})))}"
+    )
     print(f"Relationships: {len(data['relationships'])}")
     print("Semantic Catalog OK")
 

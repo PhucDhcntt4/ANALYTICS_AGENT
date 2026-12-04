@@ -18,11 +18,18 @@ Copy-Item .env.example .env
 Copy-Item analytics_client_ui\backend\.env.example analytics_client_ui\backend\.env
 gcloud auth application-default login
 
-Mở file .env và khai báo tối thiểu:
+Mở file .env và khai báo tối thiểu. Chọn một AI provider:
 
 BIGQUERY_PROJECT_ID=your-google-cloud-project-id
 BIGQUERY_ANALYTICS_DATASET_ID=data_analytics
+AI_PROVIDER=gemini
 GEMINI_API_KEY=your-gemini-api-key
+
+Hoặc dùng OpenAI:
+
+AI_PROVIDER=openai
+OPENAI_API_KEY=your-openai-api-key
+OPENAI_MODEL=gpt-4.1-mini
 
 
 2. KHỞI CHẠY MCP SERVER

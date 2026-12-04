@@ -64,3 +64,37 @@ def test_chat_rejects_invalid_conversation_id() -> None:
         )
 
     assert response.status_code == 422
+
+
+def test_delete_conversation_proxies_mcp(monkeypatch) -> None:
+    async def fake_clear(conversation_id: str) -> dict:
+        return {
+            "conversation_id": conversation_id,
+            "cleared": True,
+        }
+
+    monkeypatch.setattr(
+        main.analytics_client,
+        "clear_conversation",
+        fake_clear,
+    )
+
+    with TestClient(main.app) as client:
+        response = client.delete(
+            "/api/conversations/chat-test-001"
+        )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "conversation_id": "chat-test-001",
+        "cleared": True,
+    }
+
+
+def test_delete_conversation_rejects_invalid_id() -> None:
+    with TestClient(main.app) as client:
+        response = client.delete(
+            "/api/conversations/invalid%20id"
+        )
+
+    assert response.status_code == 422

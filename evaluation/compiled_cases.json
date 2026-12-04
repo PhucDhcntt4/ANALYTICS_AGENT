@@ -1,0 +1,904 @@
+[
+  {
+    "id": "TC01",
+    "question": "Phân tích doanh thu đơn Bán theo từng tháng năm 2025. Sắp xếp tăng dần theo tháng.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "sales",
+      "metrics": [
+        {
+          "name": "sales_amount",
+          "alias": "doanh_thu",
+          "scope": null
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "order_items.ngay_gio_don",
+          "time_grain": "month",
+          "alias": "thang"
+        }
+      ],
+      "filters": [],
+      "calculations": [],
+      "event_conditions": [],
+      "concepts": [
+        "valid_sale"
+      ],
+      "scopes": [],
+      "event_any_groups": [],
+      "time_range": {
+        "field": "order_items.ngay_gio_don",
+        "start": "2025-01-01",
+        "end": "2026-01-01"
+      },
+      "sort": [
+        {
+          "field": "thang",
+          "direction": "asc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "SELECT DATE_TRUNC(DATE(oi.ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) AS thang,\n  SUM(IF((oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS doanh_thu\nFROM data_analytics.order_items AS oi\nWHERE ((oi.loai_don = @loai_don_1)) AND ((oi.ngay_gio_don >= @ngay_gio_don_2) AND (oi.ngay_gio_don < @ngay_gio_don_3))\nGROUP BY thang\nORDER BY thang ASC",
+    "parameters": [
+      {
+        "name": "loai_don_1",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_2",
+        "value": "2025-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_3",
+        "value": "2026-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      }
+    ],
+    "reference_sql": "SELECT DATE_TRUNC(DATE(ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) AS thang, SUM(thanh_tien) AS doanh_thu FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2025-01-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-01-01', 'Asia/Ho_Chi_Minh') GROUP BY thang ORDER BY thang"
+  },
+  {
+    "id": "TC02",
+    "question": "Phân tích doanh thu đơn Bán theo tháng năm 2025 chia theo Offline, Online, Ecom, S2D, TTTM.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "sales",
+      "metrics": [
+        {
+          "name": "sales_amount",
+          "alias": "doanh_thu",
+          "scope": null
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "order_items.ngay_gio_don",
+          "time_grain": "month",
+          "alias": "thang"
+        },
+        {
+          "field": "order_items.kenh",
+          "time_grain": null,
+          "alias": "kenh"
+        }
+      ],
+      "filters": [
+        {
+          "field": "order_items.kenh",
+          "operator": "in",
+          "value": [
+            "Offline",
+            "Online",
+            "Ecom",
+            "S2D",
+            "TTTM"
+          ],
+          "source": "user"
+        }
+      ],
+      "calculations": [],
+      "event_conditions": [],
+      "concepts": [
+        "valid_sale"
+      ],
+      "scopes": [],
+      "event_any_groups": [],
+      "time_range": {
+        "field": "order_items.ngay_gio_don",
+        "start": "2025-01-01",
+        "end": "2026-01-01"
+      },
+      "sort": [
+        {
+          "field": "thang",
+          "direction": "asc"
+        },
+        {
+          "field": "kenh",
+          "direction": "asc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "SELECT DATE_TRUNC(DATE(oi.ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) AS thang,\n  oi.kenh AS kenh,\n  SUM(IF((oi.loai_don = @loai_don_6), oi.thanh_tien, 0)) AS doanh_thu\nFROM data_analytics.order_items AS oi\nWHERE ((oi.kenh IN (@kenh_1, @kenh_2, @kenh_3, @kenh_4, @kenh_5)) AND (oi.loai_don = @loai_don_6)) AND ((oi.ngay_gio_don >= @ngay_gio_don_7) AND (oi.ngay_gio_don < @ngay_gio_don_8))\nGROUP BY thang, kenh\nORDER BY thang ASC, kenh ASC",
+    "parameters": [
+      {
+        "name": "kenh_1",
+        "value": "Offline",
+        "data_type": "string"
+      },
+      {
+        "name": "kenh_2",
+        "value": "Online",
+        "data_type": "string"
+      },
+      {
+        "name": "kenh_3",
+        "value": "Ecom",
+        "data_type": "string"
+      },
+      {
+        "name": "kenh_4",
+        "value": "S2D",
+        "data_type": "string"
+      },
+      {
+        "name": "kenh_5",
+        "value": "TTTM",
+        "data_type": "string"
+      },
+      {
+        "name": "loai_don_6",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_7",
+        "value": "2025-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_8",
+        "value": "2026-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      }
+    ],
+    "reference_sql": "SELECT DATE_TRUNC(DATE(ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) AS thang, kenh, SUM(thanh_tien) AS doanh_thu FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2025-01-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-01-01', 'Asia/Ho_Chi_Minh') AND kenh IN ('Offline','Online','Ecom','S2D','TTTM') GROUP BY thang,kenh ORDER BY thang,kenh"
+  },
+  {
+    "id": "TC03",
+    "question": "Theo từng tháng năm 2025, tính tổng doanh thu đơn Bán, chênh lệch và tỷ lệ so với tháng liền trước.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "sales",
+      "metrics": [
+        {
+          "name": "sales_amount",
+          "alias": "doanh_thu",
+          "scope": null
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "order_items.ngay_gio_don",
+          "time_grain": "month",
+          "alias": "thang"
+        }
+      ],
+      "filters": [],
+      "calculations": [],
+      "event_conditions": [],
+      "concepts": [
+        "valid_sale"
+      ],
+      "scopes": [],
+      "event_any_groups": [],
+      "time_range": {
+        "field": "order_items.ngay_gio_don",
+        "start": "2025-01-01",
+        "end": "2026-01-01"
+      },
+      "sort": [
+        {
+          "field": "thang",
+          "direction": "asc"
+        }
+      ],
+      "comparison": {
+        "mode": "previous_period",
+        "metric": "sales_amount",
+        "include_absolute_change": true,
+        "include_percentage_change": true
+      },
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "WITH calendar AS (SELECT thang FROM UNNEST(GENERATE_DATE_ARRAY(DATE(@ngay_gio_don_2, 'Asia/Ho_Chi_Minh'), DATE_SUB(DATE(@ngay_gio_don_3, 'Asia/Ho_Chi_Minh'), INTERVAL 1 MONTH), INTERVAL 1 MONTH)) AS thang),\nmonthly AS (SELECT DATE_TRUNC(DATE(oi.ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) AS thang, SUM(IF((oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS doanh_thu FROM data_analytics.order_items AS oi WHERE ((oi.loai_don = @loai_don_1)) AND (oi.ngay_gio_don >= @ngay_gio_don_2 AND oi.ngay_gio_don < @ngay_gio_don_3)\nGROUP BY thang),\nfilled AS (SELECT calendar.thang, COALESCE(monthly.doanh_thu, 0) AS doanh_thu FROM calendar LEFT JOIN monthly USING (thang)),\ncompared AS (SELECT thang, doanh_thu, LAG(doanh_thu, 1) OVER (ORDER BY thang) AS previous_value FROM filled)\nSELECT thang, doanh_thu, previous_value AS doanh_thu_previous, doanh_thu - previous_value AS doanh_thu_change, 100 * SAFE_DIVIDE(doanh_thu - previous_value, previous_value) AS doanh_thu_change_pct FROM compared WHERE thang >= DATE(@ngay_gio_don_4, 'Asia/Ho_Chi_Minh')\nORDER BY thang ASC",
+    "parameters": [
+      {
+        "name": "loai_don_1",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_2",
+        "value": "2024-12-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_3",
+        "value": "2026-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_4",
+        "value": "2025-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      }
+    ],
+    "reference_sql": "WITH monthly AS (SELECT DATE_TRUNC(DATE(ngay_gio_don, 'Asia/Ho_Chi_Minh'), MONTH) thang, SUM(thanh_tien) AS doanh_thu FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2024-12-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-01-01', 'Asia/Ho_Chi_Minh') GROUP BY thang), filled AS (SELECT month AS thang, COALESCE(m.doanh_thu,0) AS doanh_thu FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2024-12-01',DATE '2025-12-01',INTERVAL 1 MONTH)) month LEFT JOIN monthly m ON m.thang=month), prev AS (SELECT thang,doanh_thu,LAG(doanh_thu) OVER(ORDER BY thang) AS doanh_thu_previous FROM filled) SELECT thang,doanh_thu,doanh_thu_previous,doanh_thu-doanh_thu_previous AS doanh_thu_change,100*SAFE_DIVIDE(doanh_thu-doanh_thu_previous,doanh_thu_previous) AS doanh_thu_change_pct FROM prev WHERE thang>=DATE '2025-01-01' ORDER BY thang"
+  },
+  {
+    "id": "TC04",
+    "question": "Tính doanh thu và tỷ lệ đóng góp doanh thu của từng nhóm kênh vào tổng doanh thu năm 2025.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "sales",
+      "metrics": [
+        {
+          "name": "sales_amount",
+          "alias": "doanh_thu",
+          "scope": null
+        },
+        {
+          "name": "revenue_contribution_pct",
+          "alias": null,
+          "scope": null
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "order_items.kenh",
+          "time_grain": null,
+          "alias": "kenh"
+        }
+      ],
+      "filters": [],
+      "calculations": [],
+      "event_conditions": [],
+      "concepts": [
+        "valid_sale"
+      ],
+      "scopes": [],
+      "event_any_groups": [],
+      "time_range": {
+        "field": "order_items.ngay_gio_don",
+        "start": "2025-01-01",
+        "end": "2026-01-01"
+      },
+      "sort": [
+        {
+          "field": "doanh_thu",
+          "direction": "desc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "SELECT oi.kenh AS kenh,\n  SUM(IF((oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS doanh_thu,\n  100 * SAFE_DIVIDE(SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0)), SUM(SUM(IF(oi.loai_don = 'Bán', oi.thanh_tien, 0))) OVER ()) AS revenue_contribution_pct\nFROM data_analytics.order_items AS oi\nWHERE ((oi.loai_don = @loai_don_1)) AND ((oi.ngay_gio_don >= @ngay_gio_don_2) AND (oi.ngay_gio_don < @ngay_gio_don_3))\nGROUP BY kenh\nORDER BY doanh_thu DESC",
+    "parameters": [
+      {
+        "name": "loai_don_1",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_2",
+        "value": "2025-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_3",
+        "value": "2026-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      }
+    ],
+    "reference_sql": "WITH by_channel AS (SELECT kenh,SUM(thanh_tien) doanh_thu FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2025-01-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-01-01', 'Asia/Ho_Chi_Minh') GROUP BY kenh) SELECT kenh,doanh_thu,100*SAFE_DIVIDE(doanh_thu,(SELECT SUM(doanh_thu) FROM by_channel)) revenue_contribution_pct FROM by_channel ORDER BY doanh_thu DESC"
+  },
+  {
+    "id": "TC05",
+    "question": "Lọc khách nữ sinh 1986–1998 ở 3 tỉnh, từng có đơn Bán từ 01/11/2024 đến 30/09/2026, không mua tháng 10–11/2026, loại nhân viên, khách sỉ, khách không phân tích. Trả mã, phone, tỉnh, tổng đơn và doanh thu toàn lịch sử, ngày mua gần nhất.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "customer",
+      "metrics": [
+        {
+          "name": "sales_order_count",
+          "alias": "tong_so_don",
+          "scope": "lifetime"
+        },
+        {
+          "name": "sales_amount",
+          "alias": "tong_doanh_thu",
+          "scope": "lifetime"
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "customers.id",
+          "time_grain": null,
+          "alias": "ma_khach"
+        },
+        {
+          "field": "customers.phone",
+          "time_grain": null,
+          "alias": "phone"
+        },
+        {
+          "field": "customers.tinh_thanh_moi",
+          "time_grain": null,
+          "alias": "tinh_thanh"
+        }
+      ],
+      "filters": [
+        {
+          "field": "customers.gioi_tinh",
+          "operator": "eq",
+          "value": "nu",
+          "source": "user"
+        },
+        {
+          "field": "customers.tinh_thanh_moi",
+          "operator": "in",
+          "value": [
+            "Hồ Chí Minh",
+            "Hà Nội",
+            "Đồng Nai"
+          ],
+          "source": "user"
+        },
+        {
+          "field": "customers.loai_khach",
+          "operator": "ne",
+          "value": "employee",
+          "source": "user"
+        },
+        {
+          "field": "customers.khong_phan_tich",
+          "operator": "eq",
+          "value": false,
+          "source": "user"
+        },
+        {
+          "field": "customers.ngay_sinh",
+          "operator": "between",
+          "value": [
+            "1986-01-01",
+            "1998-12-31"
+          ],
+          "source": "user"
+        }
+      ],
+      "calculations": [
+        {
+          "alias": "ngay_mua_gan_nhat",
+          "operation": "max",
+          "field": "order_items.ngay_gio_don",
+          "filters": [],
+          "scope": "lifetime",
+          "event_type": null,
+          "output_type": "date"
+        }
+      ],
+      "event_conditions": [
+        {
+          "name": "purchased",
+          "source": "order_items",
+          "quantifier": "exists",
+          "filters": [],
+          "scope": "purchase",
+          "event_type": null
+        },
+        {
+          "name": "recent",
+          "source": "order_items",
+          "quantifier": "not_exists",
+          "filters": [],
+          "scope": "excluded",
+          "event_type": null
+        },
+        {
+          "name": "wholesale",
+          "source": "order_items",
+          "quantifier": "not_exists",
+          "filters": [
+            {
+              "field": "order_items.is_ban_si",
+              "operator": "eq",
+              "value": true,
+              "source": "user"
+            }
+          ],
+          "scope": null,
+          "event_type": null
+        }
+      ],
+      "concepts": [],
+      "scopes": [
+        {
+          "name": "purchase",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2024-11-01",
+            "end": "2026-10-01"
+          }
+        },
+        {
+          "name": "excluded",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-10-01",
+            "end": "2026-12-01"
+          }
+        },
+        {
+          "name": "lifetime",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": null
+        }
+      ],
+      "event_any_groups": [],
+      "time_range": null,
+      "sort": [
+        {
+          "field": "ma_khach",
+          "direction": "asc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "WITH fact_by_customer AS (\n  SELECT oi.id AS customer_id,\n    COUNT(DISTINCT IF((oi.loai_don = @loai_don_9), oi.ma_don, NULL)) AS tong_so_don,\n    SUM(IF((oi.loai_don = @loai_don_9), oi.thanh_tien, 0)) AS tong_doanh_thu,\n    DATE(MAX(IF((oi.loai_don = @loai_don_9), oi.ngay_gio_don, NULL)), 'Asia/Ho_Chi_Minh') AS ngay_mua_gan_nhat,\n    COUNTIF((oi.ngay_gio_don >= @ngay_gio_don_10) AND (oi.ngay_gio_don < @ngay_gio_don_11) AND (oi.loai_don = @loai_don_9)) > 0 AS purchased,\n    COUNTIF((oi.ngay_gio_don >= @ngay_gio_don_11) AND (oi.ngay_gio_don < @ngay_gio_don_12) AND (oi.loai_don = @loai_don_9)) > 0 AS recent,\n    COUNTIF((oi.is_ban_si = @is_ban_si_13)) > 0 AS wholesale\n  FROM data_analytics.order_items AS oi\n  GROUP BY oi.id\n)\nSELECT\n  c.id AS ma_khach,\n  c.phone AS phone,\n  c.tinh_thanh_moi AS tinh_thanh,\n  COALESCE(f.tong_so_don, 0) AS tong_so_don,\n  COALESCE(f.tong_doanh_thu, 0) AS tong_doanh_thu,\n  f.ngay_mua_gan_nhat AS ngay_mua_gan_nhat\nFROM data_analytics.customers AS c\nLEFT JOIN fact_by_customer AS f ON f.customer_id = c.id\nWHERE ((c.gioi_tinh = @gioi_tinh_1) AND (c.tinh_thanh_moi IN (@tinh_thanh_moi_2, @tinh_thanh_moi_3, @tinh_thanh_moi_4)) AND (c.loai_khach != @loai_khach_5) AND (COALESCE(c.khong_phan_tich, FALSE) = @khong_phan_tich_6) AND (c.ngay_sinh BETWEEN @ngay_sinh_7 AND @ngay_sinh_8))\n  AND (COALESCE(f.purchased, FALSE) IS TRUE)\n  AND (COALESCE(f.recent, FALSE) IS FALSE)\n  AND (COALESCE(f.wholesale, FALSE) IS FALSE)\nORDER BY ma_khach ASC",
+    "parameters": [
+      {
+        "name": "gioi_tinh_1",
+        "value": "nu",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_2",
+        "value": "Hồ Chí Minh",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_3",
+        "value": "Hà Nội",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_4",
+        "value": "Đồng Nai",
+        "data_type": "string"
+      },
+      {
+        "name": "loai_khach_5",
+        "value": "employee",
+        "data_type": "string"
+      },
+      {
+        "name": "khong_phan_tich_6",
+        "value": "false",
+        "data_type": "boolean"
+      },
+      {
+        "name": "ngay_sinh_7",
+        "value": "1986-01-01",
+        "data_type": "date"
+      },
+      {
+        "name": "ngay_sinh_8",
+        "value": "1998-12-31",
+        "data_type": "date"
+      },
+      {
+        "name": "loai_don_9",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_10",
+        "value": "2024-11-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_11",
+        "value": "2026-10-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_12",
+        "value": "2026-12-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "is_ban_si_13",
+        "value": "true",
+        "data_type": "boolean"
+      }
+    ],
+    "reference_sql": "WITH selected AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2024-11-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh')), recent AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-12-01', 'Asia/Ho_Chi_Minh')), wholesale AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE is_ban_si=TRUE), amounts AS (SELECT id,COUNT(DISTINCT ma_don) tong_so_don,SUM(thanh_tien) tong_doanh_thu,DATE(MAX(ngay_gio_don),'Asia/Ho_Chi_Minh') ngay_mua_gan_nhat FROM data_analytics.order_items WHERE loai_don='Bán' GROUP BY id) SELECT c.id ma_khach,c.phone,c.tinh_thanh_moi tinh_thanh,a.tong_so_don,a.tong_doanh_thu,a.ngay_mua_gan_nhat FROM data_analytics.customers c JOIN selected s ON c.id=s.id LEFT JOIN recent r ON c.id=r.id LEFT JOIN wholesale w ON c.id=w.id JOIN amounts a ON c.id=a.id WHERE c.gioi_tinh='nu' AND c.tinh_thanh_moi IN ('Hồ Chí Minh','Hà Nội','Đồng Nai') AND c.loai_khach!='employee' AND NOT COALESCE(c.khong_phan_tich,FALSE) AND c.ngay_sinh BETWEEN DATE '1986-01-01' AND DATE '1998-12-31' AND r.id IS NULL AND w.id IS NULL ORDER BY ma_khach"
+  },
+  {
+    "id": "TC06",
+    "question": "Tìm khách hàng nữ từng mua TRE EM 01/11/2024–30/09/2026, không có đơn Bán tháng 10–11/2026; có phone, ở HCM/HN/Đồng Nai, không nhân viên, khách sỉ, không phân tích.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "customer",
+      "metrics": [],
+      "dimensions": [
+        {
+          "field": "customers.id",
+          "time_grain": null,
+          "alias": "ma_khach"
+        },
+        {
+          "field": "customers.phone",
+          "time_grain": null,
+          "alias": "phone"
+        },
+        {
+          "field": "customers.tinh_thanh_moi",
+          "time_grain": null,
+          "alias": "tinh_thanh"
+        }
+      ],
+      "filters": [
+        {
+          "field": "customers.gioi_tinh",
+          "operator": "eq",
+          "value": "nu",
+          "source": "user"
+        },
+        {
+          "field": "customers.tinh_thanh_moi",
+          "operator": "in",
+          "value": [
+            "Hồ Chí Minh",
+            "Hà Nội",
+            "Đồng Nai"
+          ],
+          "source": "user"
+        },
+        {
+          "field": "customers.loai_khach",
+          "operator": "ne",
+          "value": "employee",
+          "source": "user"
+        },
+        {
+          "field": "customers.khong_phan_tich",
+          "operator": "eq",
+          "value": false,
+          "source": "user"
+        }
+      ],
+      "calculations": [],
+      "event_conditions": [
+        {
+          "name": "purchased_kids",
+          "source": "order_items",
+          "quantifier": "exists",
+          "filters": [],
+          "scope": "kids",
+          "event_type": null
+        },
+        {
+          "name": "recent",
+          "source": "order_items",
+          "quantifier": "not_exists",
+          "filters": [],
+          "scope": "excluded",
+          "event_type": null
+        },
+        {
+          "name": "wholesale",
+          "source": "order_items",
+          "quantifier": "not_exists",
+          "filters": [
+            {
+              "field": "order_items.is_ban_si",
+              "operator": "eq",
+              "value": true,
+              "source": "user"
+            }
+          ],
+          "scope": null,
+          "event_type": null
+        }
+      ],
+      "concepts": [
+        "customer_with_phone"
+      ],
+      "scopes": [
+        {
+          "name": "kids",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [
+            {
+              "field": "order_items.parent_category",
+              "operator": "eq",
+              "value": "TRE EM",
+              "source": "user"
+            }
+          ],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2024-11-01",
+            "end": "2026-10-01"
+          }
+        },
+        {
+          "name": "excluded",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-10-01",
+            "end": "2026-12-01"
+          }
+        }
+      ],
+      "event_any_groups": [],
+      "time_range": null,
+      "sort": [
+        {
+          "field": "ma_khach",
+          "direction": "asc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "WITH fact_by_customer AS (\n  SELECT oi.id AS customer_id,\n    COUNTIF((oi.parent_category = @parent_category_7) AND (oi.ngay_gio_don >= @ngay_gio_don_8) AND (oi.ngay_gio_don < @ngay_gio_don_9) AND (oi.loai_don = @loai_don_10)) > 0 AS purchased_kids,\n    COUNTIF((oi.ngay_gio_don >= @ngay_gio_don_9) AND (oi.ngay_gio_don < @ngay_gio_don_11) AND (oi.loai_don = @loai_don_10)) > 0 AS recent,\n    COUNTIF((oi.is_ban_si = @is_ban_si_12)) > 0 AS wholesale\n  FROM data_analytics.order_items AS oi\n  GROUP BY oi.id\n)\nSELECT\n  c.id AS ma_khach,\n  c.phone AS phone,\n  c.tinh_thanh_moi AS tinh_thanh\nFROM data_analytics.customers AS c\nLEFT JOIN fact_by_customer AS f ON f.customer_id = c.id\nWHERE ((c.gioi_tinh = @gioi_tinh_1) AND (c.tinh_thanh_moi IN (@tinh_thanh_moi_2, @tinh_thanh_moi_3, @tinh_thanh_moi_4)) AND (c.loai_khach != @loai_khach_5) AND (COALESCE(c.khong_phan_tich, FALSE) = @khong_phan_tich_6))\n  AND (NULLIF(TRIM(CAST(c.phone AS STRING)), '') IS NOT NULL)\n  AND (COALESCE(f.purchased_kids, FALSE) IS TRUE)\n  AND (COALESCE(f.recent, FALSE) IS FALSE)\n  AND (COALESCE(f.wholesale, FALSE) IS FALSE)\nORDER BY ma_khach ASC",
+    "parameters": [
+      {
+        "name": "gioi_tinh_1",
+        "value": "nu",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_2",
+        "value": "Hồ Chí Minh",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_3",
+        "value": "Hà Nội",
+        "data_type": "string"
+      },
+      {
+        "name": "tinh_thanh_moi_4",
+        "value": "Đồng Nai",
+        "data_type": "string"
+      },
+      {
+        "name": "loai_khach_5",
+        "value": "employee",
+        "data_type": "string"
+      },
+      {
+        "name": "khong_phan_tich_6",
+        "value": "false",
+        "data_type": "boolean"
+      },
+      {
+        "name": "parent_category_7",
+        "value": "TRE EM",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_8",
+        "value": "2024-11-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_9",
+        "value": "2026-10-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "loai_don_10",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_11",
+        "value": "2026-12-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "is_ban_si_12",
+        "value": "true",
+        "data_type": "boolean"
+      }
+    ],
+    "reference_sql": "WITH selected AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2024-11-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh') AND parent_category='TRE EM'), recent AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-12-01', 'Asia/Ho_Chi_Minh')), wholesale AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE is_ban_si=TRUE) SELECT c.id ma_khach,c.phone,c.tinh_thanh_moi tinh_thanh FROM data_analytics.customers c JOIN selected s ON c.id=s.id LEFT JOIN recent r ON c.id=r.id LEFT JOIN wholesale w ON c.id=w.id WHERE c.gioi_tinh='nu' AND c.tinh_thanh_moi IN ('Hồ Chí Minh','Hà Nội','Đồng Nai') AND c.loai_khach!='employee' AND NOT COALESCE(c.khong_phan_tich,FALSE) AND r.id IS NULL AND w.id IS NULL AND NULLIF(TRIM(c.phone),'') IS NOT NULL ORDER BY ma_khach"
+  },
+  {
+    "id": "TC07",
+    "question": "Lọc khách từng mua PQT 01/01/2024–30/09/2026, không có đơn Bán tháng 10–11/2026. Trả mã, phone, tỉnh, ngày mua PQT gần nhất, tiền PQT trong kỳ, doanh thu toàn lịch sử.",
+    "analysis_plan": {
+      "status": "analysis",
+      "entity": "customer",
+      "metrics": [
+        {
+          "name": "sales_amount",
+          "alias": "tong_doanh_thu_toan_lich_su",
+          "scope": "lifetime"
+        }
+      ],
+      "dimensions": [
+        {
+          "field": "customers.id",
+          "time_grain": null,
+          "alias": "ma_khach"
+        },
+        {
+          "field": "customers.phone",
+          "time_grain": null,
+          "alias": "phone"
+        },
+        {
+          "field": "customers.tinh_thanh_moi",
+          "time_grain": null,
+          "alias": "tinh_thanh"
+        }
+      ],
+      "filters": [],
+      "calculations": [
+        {
+          "alias": "ngay_mua_pqt_gan_nhat",
+          "operation": "max",
+          "field": "order_items.ngay_gio_don",
+          "filters": [],
+          "scope": "pqt",
+          "event_type": null,
+          "output_type": "date"
+        },
+        {
+          "alias": "tong_tien_pqt",
+          "operation": "sum",
+          "field": "order_items.thanh_tien",
+          "filters": [],
+          "scope": "pqt",
+          "event_type": null,
+          "output_type": "native"
+        }
+      ],
+      "event_conditions": [
+        {
+          "name": "purchased_pqt",
+          "source": "order_items",
+          "quantifier": "exists",
+          "filters": [],
+          "scope": "pqt",
+          "event_type": null
+        },
+        {
+          "name": "recent",
+          "source": "order_items",
+          "quantifier": "not_exists",
+          "filters": [],
+          "scope": "excluded",
+          "event_type": null
+        }
+      ],
+      "concepts": [],
+      "scopes": [
+        {
+          "name": "pqt",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [
+            {
+              "field": "order_items.category",
+              "operator": "eq",
+              "value": "PHIEU QUA TANG (PQT)",
+              "source": "user"
+            }
+          ],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2024-01-01",
+            "end": "2026-10-01"
+          }
+        },
+        {
+          "name": "excluded",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-10-01",
+            "end": "2026-12-01"
+          }
+        },
+        {
+          "name": "lifetime",
+          "source": "order_items",
+          "event_type": "purchase",
+          "filters": [],
+          "time_range": null
+        }
+      ],
+      "event_any_groups": [],
+      "time_range": null,
+      "sort": [
+        {
+          "field": "ma_khach",
+          "direction": "asc"
+        }
+      ],
+      "comparison": null,
+      "limit": null,
+      "clarification": "",
+      "explanation": ""
+    },
+    "sql": "WITH fact_by_customer AS (\n  SELECT oi.id AS customer_id,\n    SUM(IF((oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS tong_doanh_thu_toan_lich_su,\n    DATE(MAX(IF((oi.category = @category_2) AND (oi.ngay_gio_don >= @ngay_gio_don_3) AND (oi.ngay_gio_don < @ngay_gio_don_4) AND (oi.loai_don = @loai_don_1), oi.ngay_gio_don, NULL)), 'Asia/Ho_Chi_Minh') AS ngay_mua_pqt_gan_nhat,\n    SUM(IF((oi.category = @category_2) AND (oi.ngay_gio_don >= @ngay_gio_don_3) AND (oi.ngay_gio_don < @ngay_gio_don_4) AND (oi.loai_don = @loai_don_1), oi.thanh_tien, 0)) AS tong_tien_pqt,\n    COUNTIF((oi.category = @category_2) AND (oi.ngay_gio_don >= @ngay_gio_don_3) AND (oi.ngay_gio_don < @ngay_gio_don_4) AND (oi.loai_don = @loai_don_1)) > 0 AS purchased_pqt,\n    COUNTIF((oi.ngay_gio_don >= @ngay_gio_don_4) AND (oi.ngay_gio_don < @ngay_gio_don_5) AND (oi.loai_don = @loai_don_1)) > 0 AS recent\n  FROM data_analytics.order_items AS oi\n  GROUP BY oi.id\n)\nSELECT\n  c.id AS ma_khach,\n  c.phone AS phone,\n  c.tinh_thanh_moi AS tinh_thanh,\n  COALESCE(f.tong_doanh_thu_toan_lich_su, 0) AS tong_doanh_thu_toan_lich_su,\n  f.ngay_mua_pqt_gan_nhat AS ngay_mua_pqt_gan_nhat,\n  COALESCE(f.tong_tien_pqt, 0) AS tong_tien_pqt\nFROM data_analytics.customers AS c\nLEFT JOIN fact_by_customer AS f ON f.customer_id = c.id\nWHERE (TRUE)\n  AND (COALESCE(f.purchased_pqt, FALSE) IS TRUE)\n  AND (COALESCE(f.recent, FALSE) IS FALSE)\nORDER BY ma_khach ASC",
+    "parameters": [
+      {
+        "name": "loai_don_1",
+        "value": "Bán",
+        "data_type": "string"
+      },
+      {
+        "name": "category_2",
+        "value": "PHIEU QUA TANG (PQT)",
+        "data_type": "string"
+      },
+      {
+        "name": "ngay_gio_don_3",
+        "value": "2024-01-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_4",
+        "value": "2026-10-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "ngay_gio_don_5",
+        "value": "2026-12-01T00:00:00+07:00",
+        "data_type": "timestamp"
+      }
+    ],
+    "reference_sql": "WITH pqt AS (SELECT id,DATE(MAX(ngay_gio_don),'Asia/Ho_Chi_Minh') ngay_mua_pqt_gan_nhat,SUM(thanh_tien) tong_tien_pqt FROM data_analytics.order_items WHERE loai_don='Bán' AND category='PHIEU QUA TANG (PQT)' AND ngay_gio_don >= TIMESTAMP('2024-01-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh') GROUP BY id), recent AS (SELECT DISTINCT id FROM data_analytics.order_items WHERE loai_don='Bán' AND ngay_gio_don >= TIMESTAMP('2026-10-01', 'Asia/Ho_Chi_Minh') AND ngay_gio_don < TIMESTAMP('2026-12-01', 'Asia/Ho_Chi_Minh')), lifetime AS (SELECT id,SUM(thanh_tien) tong_doanh_thu_toan_lich_su FROM data_analytics.order_items WHERE loai_don='Bán' GROUP BY id) SELECT c.id ma_khach,c.phone,c.tinh_thanh_moi tinh_thanh,l.tong_doanh_thu_toan_lich_su,p.ngay_mua_pqt_gan_nhat,p.tong_tien_pqt FROM data_analytics.customers c JOIN pqt p ON c.id=p.id LEFT JOIN recent r ON c.id=r.id JOIN lifetime l ON c.id=l.id WHERE r.id IS NULL ORDER BY ma_khach"
+  }
+]
