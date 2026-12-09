@@ -1,11 +1,8 @@
 """Regression for orphan scope definitions from live model output."""
-from types import SimpleNamespace
-
 import pytest
 
 from evaluation.semantic_cases import cases, scope, event, f, d
 from src.analysis_plan import AnalysisPlan, FilterCondition
-from src.analysis_planner import plan_analysis
 from src.analysis_validator import AnalysisValidationError, validate_analysis_plan
 from src.semantic import catalog
 from src.semantic_resolver import (
@@ -18,15 +15,6 @@ from src.structured_sql_compiler import compile_plan
 
 def approved(case_id):
     return next(x['plan'] for x in cases() if x['id'] == case_id)
-
-
-def fake_provider(plans):
-    responses = iter(plans)
-    calls = []
-    def generate_content(**kwargs):
-        calls.append(kwargs)
-        return SimpleNamespace(text=next(responses).model_dump_json())
-    return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)), calls
 
 
 def assert_same_sql(actual, expected):
@@ -130,34 +118,5 @@ def test_duplicate_scope_names_not_silently_repaired():
         validate_analysis_plan(bad,catalog())
 
 
-def test_planner_removes_redundant_scope_without_retry():
-    p = approved('TC07')
-    extra = p.scopes[0].model_copy(update={'name':'unused_duplicate'})
-    bad = p.model_copy(update={'scopes':p.scopes+[extra]})
-    fake,calls = fake_provider([bad])
-    result = plan_analysis('Lọc khách từng mua PQT và tính doanh thu.', ai_client=fake, semantic_catalog=catalog())
-    assert result == p and len(calls) == 1
-    assert_same_sql(result,p)
+# End of Pipeline v2 scope-normalization regressions.
 
-
-def test_planner_retries_with_previous_json_and_precise_scope_error():
-    p = approved('TC07')
-    # The excluded time window is defined but its intended reference is lost.
-    broken_event = p.event_conditions[1].model_copy(update={'scope':None, 'event_type':'purchase'})
-    bad = p.model_copy(update={'event_conditions':[p.event_conditions[0], broken_event]})
-    fake,calls = fake_provider([bad,p])
-    result = plan_analysis('Lọc khách từng mua PQT và không phát sinh đơn Bán trong tháng 10–11/2026.', ai_client=fake, semantic_catalog=catalog())
-    assert result == p and len(calls) == 2
-    assert "unused=['excluded']" in calls[1]['contents']
-    assert 'JSON AnalysisPlan trước:' in calls[1]['contents']
-    assert '"name":"excluded"' in calls[1]['contents']
-    assert_same_sql(result,p)
-
-
-def test_planner_stops_if_unique_scope_remains_unreferenced():
-    p = approved('TC07')
-    bad = p.model_copy(update={'event_conditions':[p.event_conditions[0]]})
-    fake,calls = fake_provider([bad,bad,bad])
-    with pytest.raises(AnalysisValidationError,match=r"unused=\['excluded'\]"):
-        plan_analysis('Lọc khách từng mua PQT.',ai_client=fake,semantic_catalog=catalog())
-    assert len(calls) == 3

@@ -89,11 +89,12 @@ def test_rejects_field_outside_table_column_format(invalid_field: str) -> None:
         )
 
 
-def test_rejects_analysis_plan_without_metric() -> None:
+def test_rejects_analysis_plan_without_output_field() -> None:
     payload = valid_monthly_revenue_plan()
     payload["metrics"] = []
+    payload["dimensions"] = []
 
-    with pytest.raises(ValidationError, match="ít nhất một metric"):
+    with pytest.raises(ValidationError, match="at least one output field"):
         AnalysisPlan.model_validate(payload)
 
 

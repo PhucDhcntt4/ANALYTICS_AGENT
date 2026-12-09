@@ -150,6 +150,7 @@ def test_event_time_range_rejects_between_operator() -> None:
                     "name": "excluded_period",
                     "source": "order_items",
                     "quantifier": "not_exists",
+                        "event_type": "transaction",
                     "filters": [
                         {
                             "field": "order_items.ngay_gio_don",

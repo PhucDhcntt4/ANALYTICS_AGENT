@@ -42,7 +42,7 @@
 	- Nhân viên (loai_khach = employee), mã khách dùng chung, khách sỉ.
 	- Khách dưới 22 tuổi.
 
-3.Khách hàng sàn TMĐT hàng tháng  (khách mua trên các kênh Shopee, Tiktok, Lazada, Tiki)
+3. Khách hàng sàn TMĐT hàng tháng  (khách mua trên các kênh Shopee, Tiktok, Lazada, Tiki)
 
 	. Tháng-năm (vd, 10.2026)
 	. Tổng số khách (unique)

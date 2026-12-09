@@ -61,6 +61,22 @@ function formatAxisValue(value) {
   }).format(numeric);
 }
 
+function aggregateRows(rows, measure, valueFormat) {
+  const values = rows
+    .map((row) => toNumber(row[measure]))
+    .filter((value) => value !== null);
+
+  if (!values.length) return null;
+  if (valueFormat === "percent") {
+    return values.reduce((total, value) => total + value, 0) / values.length;
+  }
+  return values.reduce((total, value) => total + value, 0);
+}
+
+function columnMetadata(spec, column) {
+  return spec.columnMetadata?.[column] || null;
+}
+
 function buildToolbox(colors) {
   return {
     show: true,
@@ -118,7 +134,7 @@ function buildCartesianOption(spec, colors) {
     axisLabel: {
       color: colors.muted,
       interval: 0,
-      rotate: !horizontal && categories.length > 8 ? 28 : 0,
+      rotate: !horizontal && categories.length > 10 ? 32 : 0,
       width: horizontal ? 150 : 90,
       overflow: "truncate",
     },
@@ -149,7 +165,7 @@ function buildCartesianOption(spec, colors) {
   const buildSeriesStyle = (name, index, data, measure) => ({
     name,
     type: spec.type,
-    smooth: spec.type === "line",
+    smooth: spec.type === "line" ? 0.18 : false,
     showSymbol: spec.type === "line" && categories.length <= 20,
     symbolSize: 7,
     barMaxWidth: 26,
@@ -189,17 +205,26 @@ function buildCartesianOption(spec, colors) {
 
   const series = spec.isGroupedTimeSeries
     ? spec.seriesValues.flatMap((seriesValue, seriesIndex) =>
-        spec.measures.map((measure) =>
+        spec.measures.map((measure, measureIndex) =>
           buildSeriesStyle(
-            seriesValue,
-            seriesIndex,
+            spec.measures.length > 1
+              ? `${seriesValue} · ${formatColumnLabel(
+                  measure,
+                  columnMetadata(spec, measure),
+                )}`
+              : seriesValue,
+            seriesIndex * spec.measures.length + measureIndex,
             rawCategories.map((category) => {
-              const row = spec.rows.find(
+              const matchingRows = spec.rows.filter(
                 (candidate) =>
                   String(candidate[spec.dimension] ?? "—") === String(category) &&
                   String(candidate[spec.seriesDimension] ?? "—") === seriesValue,
               );
-              return row ? toNumber(row[measure]) : null;
+              return aggregateRows(
+                matchingRows,
+                measure,
+                spec.valueFormats[measure],
+              );
             }),
             measure,
           ),
@@ -207,7 +232,7 @@ function buildCartesianOption(spec, colors) {
       )
     : spec.measures.map((measure, index) =>
         buildSeriesStyle(
-          formatColumnLabel(measure),
+          formatColumnLabel(measure, columnMetadata(spec, measure)),
           index,
           spec.rows.map((row) => toNumber(row[measure])),
           measure,
@@ -225,17 +250,26 @@ function buildCartesianOption(spec, colors) {
 
     if (spec.isGroupedTimeSeries) {
       const category = rawCategories[first.dataIndex];
-      const measure = spec.measures[0];
       const lines = [formatTimeDimensionValue(category, spec.dimension)];
       for (const item of items) {
-        const row = spec.rows.find(
+        const measure = spec.measures[item.seriesIndex % spec.measures.length];
+        const seriesName = spec.measures.length > 1
+          ? String(item.seriesName).split(" · ")[0]
+          : item.seriesName;
+        const matchingRows = spec.rows.filter(
           (candidate) =>
             String(candidate[spec.dimension] ?? "—") === String(category) &&
-            String(candidate[spec.seriesDimension] ?? "—") === item.seriesName,
+            String(candidate[spec.seriesDimension] ?? "—") === seriesName,
         );
-        if (!row) continue;
+        const value = aggregateRows(
+          matchingRows,
+          measure,
+          spec.valueFormats[measure],
+        );
+        if (value === null) continue;
         lines.push(
-          `${item.seriesName}: ${formatCellValue(row[measure], measure)}`,
+          `${spec.measures.length > 1 ? item.seriesName : seriesName}: ` +
+            formatCellValue(value, measure, columnMetadata(spec, measure)),
         );
       }
       return lines.join("\n");
@@ -253,7 +287,11 @@ function buildCartesianOption(spec, colors) {
 
       lines.push(
         `${formatColumnLabel(measure)}: ` +
-          formatCellValue(row[measure], measure),
+          formatCellValue(
+            row[measure],
+            measure,
+            columnMetadata(spec, measure),
+          ),
       );
     }
 
@@ -402,7 +440,11 @@ function buildDoughnutOption(spec, colors) {
         return [
           String(row[spec.dimension] ?? "—"),
           `${formatColumnLabel(measure)}: ` +
-            formatCellValue(row[measure], measure),
+            formatCellValue(
+              row[measure],
+              measure,
+              columnMetadata(spec, measure),
+            ),
         ].join("\n");
       },
       backgroundColor: colors.surface,
@@ -502,32 +544,41 @@ function renderDataChartCard(result, rowLimit) {
   const title = document.createElement("strong");
   title.className = "chart-card-title";
 
-  const percentMeasures = spec.measures.filter(
-    (measure) => spec.valueFormats[measure] === "percent",
-  );
-  const primaryMeasures = spec.measures.filter(
-    (measure) => spec.valueFormats[measure] !== "percent",
-  );
-  const hasSecondaryPercentage =
-    percentMeasures.length > 0 && primaryMeasures.length > 0;
+  const measureGroups = [...spec.measures.reduce((groups, measure) => {
+    const format = spec.valueFormats[measure] || "number";
+    // Hai chỉ số tiền tệ (ví dụ doanh thu và chênh lệch) thường lệch nhau
+    // nhiều bậc độ lớn. Tách chúng ra để đường nhỏ không bị ép sát trục 0.
+    const groupKey = format === "currency_vnd"
+      ? `${format}:${measure}`
+      : format;
+    if (!groups.has(groupKey)) groups.set(groupKey, []);
+    groups.get(groupKey).push(measure);
+    return groups;
+  }, new Map()).entries()];
+  const hasMixedUnits = measureGroups.length > 1;
   const isGroupedMonthlyReport =
     spec.isGroupedTimeSeries && spec.measures.length > 1;
 
   title.textContent = isGroupedMonthlyReport
-    ? `${formatColumnLabel(spec.dimension)} theo ${formatColumnLabel(
+    ? `${formatColumnLabel(
+        spec.dimension,
+        columnMetadata(spec, spec.dimension),
+      )} theo ${formatColumnLabel(
         spec.seriesDimension,
+        columnMetadata(spec, spec.seriesDimension),
       ).toLowerCase()}`
-    : hasSecondaryPercentage
-    ? `${formatColumnLabel(primaryMeasures[0])} và ${formatColumnLabel(
-        percentMeasures[0],
-      )}`
+    : hasMixedUnits
+    ? `${formatColumnLabel(
+        spec.dimension,
+        columnMetadata(spec, spec.dimension),
+      )} · ${spec.measures.length} chỉ số`
     : spec.title;
 
   const type = document.createElement("span");
   type.className = "chart-type";
   type.textContent = isGroupedMonthlyReport
     ? `${spec.measures.length} biểu đồ`
-    : CHART_LABELS[hasSecondaryPercentage ? "combined" : spec.type] || "Biểu đồ";
+    : CHART_LABELS[hasMixedUnits ? "combined" : spec.type] || "Biểu đồ";
 
   header.append(title, type);
 
@@ -548,7 +599,13 @@ function renderDataChartCard(result, rowLimit) {
 
     const container = document.createElement("div");
     container.className = "result-chart";
-    container.style.height = "380px";
+    const categoryCount = panelSpec.isGroupedTimeSeries
+      ? new Set(panelSpec.rows.map((row) => row[panelSpec.dimension])).size
+      : panelSpec.rows.length;
+    const dynamicHeight = panelSpec.orientation === "horizontal"
+      ? Math.min(560, Math.max(320, 150 + categoryCount * 25))
+      : 380;
+    container.style.height = `${dynamicHeight}px`;
     panel.append(container);
     layout.append(panel);
     renderPlans.push({ container, spec: panelSpec });
@@ -567,27 +624,38 @@ function renderDataChartCard(result, rowLimit) {
         orientation: "vertical",
       });
     }
-  } else if (hasSecondaryPercentage) {
-    layout.classList.add("has-secondary");
+  } else if (hasMixedUnits) {
+    layout.classList.add(measureGroups.length === 2
+      ? "has-secondary"
+      : "is-stacked-report");
 
-    appendPanel("Giá trị", {
-      ...spec,
-      measures: primaryMeasures,
-      type: spec.type === "doughnut" ? "bar" : spec.type,
-    });
+    measureGroups.forEach(([, measures], index) => {
+      const format = spec.valueFormats[measures[0]] || "number";
+      const useDoughnut =
+        format === "percent" &&
+        !spec.isTimeSeries &&
+        spec.isPercentageShare &&
+        measures.length === 1;
 
-    const useDoughnut =
-      !spec.isTimeSeries &&
-      spec.isPercentageShare &&
-      percentMeasures.length === 1;
-
-    appendPanel(useDoughnut ? "Cơ cấu tỷ trọng" : "Tỷ lệ phần trăm", {
-      ...spec,
-      measures: percentMeasures,
-      type: useDoughnut ? "doughnut" : spec.isTimeSeries ? "line" : "bar",
-      orientation: "vertical",
-      compact: useDoughnut,
-      colorOffset: 2,
+      appendPanel(
+        measures
+          .map((measure) =>
+            formatColumnLabel(measure, columnMetadata(spec, measure)),
+          )
+          .join(" · "),
+        {
+          ...spec,
+          measures,
+          type: useDoughnut
+            ? "doughnut"
+            : spec.type === "doughnut"
+              ? "bar"
+              : spec.type,
+          orientation: useDoughnut ? "vertical" : spec.orientation,
+          compact: useDoughnut,
+          colorOffset: index * 2,
+        },
+      );
     });
   } else {
     appendPanel("", spec);

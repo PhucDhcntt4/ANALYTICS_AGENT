@@ -1,58 +1,82 @@
-HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY NHANH
-=======================================
+HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY
+================================
 
 Yêu cầu:
-- Python 3.11 trở lên
-- Google Cloud CLI
-- Quyền truy cập BigQuery
+- Python 3.11 trở lên.
+- Quyền đọc dữ liệu BigQuery.
+- API key Gemini hoặc OpenAI.
 
 
 1. CÀI ĐẶT
 -----------
 
-Mở PowerShell tại thư mục gốc dự án và chạy lần lượt:
+Mở PowerShell tại thư mục dự án và chạy:
 
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 Copy-Item analytics_client_ui\backend\.env.example analytics_client_ui\backend\.env
+
+
+2. ĐĂNG NHẬP GOOGLE CLOUD
+-------------------------
+
+Nếu chạy trên máy cá nhân:
+
 gcloud auth application-default login
 
-Mở file .env và khai báo tối thiểu. Chọn một AI provider:
+Khi deploy, hãy dùng Service Account có quyền BigQuery Job User và
+BigQuery Data Viewer. Không đưa file khóa vào mã nguồn.
+
+3. CẤU HÌNH ANALYTICS AGENT
+---------------------------
+
+Mở file .env và điền tối thiểu:
 
 BIGQUERY_PROJECT_ID=your-google-cloud-project-id
 BIGQUERY_ANALYTICS_DATASET_ID=data_analytics
+BIGQUERY_LOCATION=asia-southeast1
+
 AI_PROVIDER=gemini
 GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash-lite
 
-Hoặc dùng OpenAI:
+Nếu dùng OpenAI, đổi thành:
 
 AI_PROVIDER=openai
 OPENAI_API_KEY=your-openai-api-key
 OPENAI_MODEL=gpt-4.1-mini
 
 
-2. KHỞI CHẠY MCP SERVER
------------------------
+4. KHỞI CHẠY HỆ THỐNG
+---------------------
 
-Mở Terminal 1 và chạy:
+Terminal 1 - chạy Analytics MCP Server:
 
 .\.venv\Scripts\python.exe -X utf8 -m src.mcp_server
 
+Terminal 2 - chạy giao diện web:
 
-3. KHỞI CHẠY GIAO DIỆN WEB
---------------------------
-
-Mở Terminal 2 tại thư mục gốc dự án và chạy:
-
-.\.venv\Scripts\python.exe -X utf8 -m uvicorn analytics_client_ui.backend.app.main:app --host 127.0.0.1 --port 8200 --reload
+.\.venv\Scripts\python.exe -X utf8 -m uvicorn analytics_client_ui.backend.app.main:app --host 127.0.0.1 --port 8200
 
 Mở trình duyệt tại:
 
 http://127.0.0.1:8200
 
 
-4. CHẠY KIỂM TRA
-----------------
+5. KIỂM TRA NHANH
+-----------------
 
-.\.venv\Scripts\python.exe -X utf8 -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -m scripts.show_catalog
+.\.venv\Scripts\python.exe -X utf8 -m scripts.ask_direct "Tổng doanh thu năm 2025 là bao nhiêu?"
+
+Nếu hai lệnh trên trả kết quả bình thường thì hệ thống đã sẵn sàng.
+
+
+LƯU Ý
+-----
+
+- Không chia sẻ file .env hoặc API key.
+- MCP Server phải chạy trước khi mở giao diện.
+- Khi deploy, dùng host 0.0.0.0 và cấu hình ANALYTICS_MCP_URL trỏ đến
+  địa chỉ MCP Server thực tế.

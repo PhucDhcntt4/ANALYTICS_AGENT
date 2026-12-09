@@ -1,4 +1,4 @@
-"""Pretty-print the append-only SQL audit log."""
+"""Pretty-print the Pipeline v2 SQL audit log."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from src.sql_audit import (
-    migrate_legacy_sql_audit,
     read_sql_audit_records,
     sql_audit_path,
 )
@@ -46,21 +45,13 @@ def main() -> None:
     )
     parser.add_argument(
         "--event",
-        choices=[
-            "sql_candidate",
-            "sql_validation_failed",
-            "sql_generated",
-            "sql_executed",
-            "sql_execution_failed",
-            "sql_rejected",
-        ],
-        help="Chỉ hiển thị một loại sự kiện.",
+        help="Chỉ hiển thị một loại sự kiện Pipeline v2.",
     )
     args = parser.parse_args()
     if args.tail < 1:
         parser.error("--tail phải lớn hơn hoặc bằng 1")
 
-    path = migrate_legacy_sql_audit() or sql_audit_path()
+    path = sql_audit_path()
     if path is None:
         raise SystemExit("SQL audit log đang bị tắt trong cấu hình.")
     if not path.is_file():

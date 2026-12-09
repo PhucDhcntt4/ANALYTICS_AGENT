@@ -1,0 +1,472 @@
+KIẾN TRÚC HIỆN TẠI CỦA ANALYTICS MCP AGENT
+===========================================
+
+Kiến trúc vận hành: Adaptive Analytics Agent - Pipeline v2
+Nguồn truy vấn runtime: Google BigQuery
+Dataset phân tích: data_analytics
+Múi giờ nghiệp vụ: Asia/Ho_Chi_Minh
+
+Tài liệu này chỉ mô tả kiến trúc đang được sử dụng trong runtime hiện tại.
+
+
+1. MỤC TIÊU HỆ THỐNG
+--------------------
+
+Hệ thống cho phép người dùng đặt câu hỏi phân tích bằng tiếng Việt thay vì
+tự viết SQL. Analytics Agent có trách nhiệm:
+
+- Hiểu câu hỏi và ngữ cảnh hội thoại.
+- Nhận diện chỉ số, chiều phân tích, bộ lọc, kỳ thời gian và grain.
+- Hỏi lại khi thiếu thông tin có thể làm thay đổi kết quả.
+- Tạo GoogleSQL chỉ đọc bằng compiler hoặc AI.
+- Kiểm tra an toàn, kỹ thuật và logic nghiệp vụ trước khi trả lời.
+- Truy vấn BigQuery và không tự ước lượng số liệu.
+- Trả kết quả dạng văn bản, bảng, SQL, tham số và biểu đồ.
+
+Nguyên tắc cốt lõi: AI hiểu yêu cầu và chọn phương pháp; Python điều
+phối và kiểm soát; BigQuery tính số liệu; kết quả chỉ được trả về sau
+khi vượt qua các lớp kiểm chứng bắt buộc.
+
+
+2. SƠ ĐỒ KIẾN TRÚC HIỆN TẠI
+---------------------------
+
+Người dùng
+    |
+    v
+Analytics Client UI (:8200)
+    |
+    v
+MCP Server (:8003/mcp)
+    |
+    v
+Analytics Agent
+    |-- Conversation Memory trong RAM
+    |-- Request Policy + Clarification Gate
+    |-- Unified Planner + Semantic Catalog
+    |       |
+    |       +-- Compiler Strategy
+    |       `-- Flexible GoogleSQL Strategy
+    |
+    |-- SQL Plan Contract + BigQuery SQL Guard
+    |-- BigQuery Dry Run
+    |-- Independent Semantic Reviewer
+    |-- BigQuery Execution
+    |-- Risk Engine
+    |       +-- Grouped Reference Verification
+    |       `-- Scalar Reference Verification
+    |-- SQL Self-Repair khi có lỗi
+    `-- Answer Formatter
+            |
+            v
+Google BigQuery
+BIGQUERY_PROJECT_ID.data_analytics
+    |-- customers
+    `-- order_items
+
+Đây là đường xử lý duy nhất được mô tả và vận hành trong tài liệu này.
+
+
+3. CÁC THÀNH PHẦN CHÍNH
+----------------------
+
+3.1. Analytics Client UI
+
+Giao diện web thực hiện:
+
+- Gửi câu hỏi và conversation_id tới backend.
+- Hiển thị câu trả lời Markdown có tiêu đề, danh sách và nhấn mạnh.
+- Hiển thị bảng có phân trang, chọn số dòng/trang và bộ lọc phân loại.
+- Tự chọn biểu đồ cột, đường, tròn hoặc kết hợp theo metadata kết quả.
+- Giữ thứ tự thời gian trên trục X và phân tách đúng đơn vị VND, %, count.
+- Cho phép xem SQL, parameters, cách tính, trạng thái và thời gian xử lý.
+
+Thư mục chính: analytics_client_ui/
+
+
+3.2. MCP Server và Agent Orchestrator
+
+MCP Server là điểm kết nối giữa Client UI và Agent. Agent Orchestrator:
+
+- Tạo request_id cho mỗi câu hỏi.
+- Nạp cấu hình, Semantic Catalog và lịch sử hội thoại.
+- Chuyển yêu cầu vào pipeline v2.
+- Theo dõi thời gian Planner, Dry Run, BigQuery, Reviewer và Answerer.
+- Không cho lỗi AI hoặc SQL làm Agent tự bịa số liệu.
+
+File điều phối chính:
+
+- src/agent.py
+- src/mcp_server.py
+- src/pipeline_v2/runtime.py
+
+
+3.3. Conversation Memory
+
+Memory được lưu trong RAM theo conversation_id, dùng để hiểu câu hỏi nối tiếp.
+
+Ví dụ:
+
+Lượt 1: "Doanh thu năm 2025 theo kênh."
+Lượt 2: "Chỉ lấy Online."
+
+Lượt 2 được hiểu là tiếp tục phân tích doanh thu năm 2025 nhưng giới hạn
+kênh Online. Memory chỉ cung cấp ngữ cảnh; không phải nơi lưu kết quả chính
+thức và không được dùng thay cho truy vấn BigQuery.
+
+Khi khởi động lại backend, memory trong RAM sẽ bị xóa.
+
+
+3.4. Request Policy và Clarification Gate
+
+Request Policy xác định các quy tắc chỉ áp dụng cho câu hỏi hiện tại:
+
+- Bộ lọc mặc định nào được bật hoặc tắt.
+- Trường nào được người dùng yêu cầu tường minh.
+- Doanh thu có bị giới hạn theo loại đơn hay không.
+- Yêu cầu có cho phép bỏ các loại trừ mặc định hay không.
+
+Clarification Gate hỏi lại một câu ngắn khi thiếu thông tin làm thay đổi
+đáng kể kết quả, ví dụ:
+
+- Doanh thu theo kỳ nào?
+- Lần mua gần nhất được xét đến thời điểm nào?
+- Quy tắc chấm điểm RFM nào được áp dụng?
+
+Hệ thống không được tự chọn một phạm vi mơ hồ rồi trả số liệu như thật.
+
+
+3.5. Semantic Catalog
+
+File semantics/data_analytics_catalog.yaml là hợp đồng ngữ nghĩa giữa người dùng,
+AI, compiler và dữ liệu. Catalog lưu:
+
+- Danh sách bảng, cột và kiểu dữ liệu.
+- Quan hệ customers.id với order_items.id.
+- Entity, grain, dimension và các giá trị phân loại hợp lệ.
+- Metric, công thức, đơn vị, trường thời gian và nguồn dữ liệu.
+- Business concept, bộ lọc mặc định và định nghĩa nghiệp vụ.
+- Múi giờ Asia/Ho_Chi_Minh và tiền tệ VND.
+- Khả năng compiler đã được phê duyệt.
+
+Catalog giúp Agent hiểu "doanh thu", "khách mới", "nhóm kênh" hoặc "khách
+không phân tích" có ý nghĩa gì. Catalog không tự chạy SQL và không chứa
+kết quả tính sẵn.
+
+
+4. ADAPTIVE PLANNING
+--------------------
+
+Unified Planner đọc câu hỏi, history, schema, Semantic Catalog, Request Policy và
+giá trị dimension đã khám phá. Planner trả một UnifiedQueryPlan và chọn một
+trong hai route.
+
+
+4.1. Route Compiler
+
+Compiler dùng AnalysisPlan có cấu trúc thay vì nhận SQL tự do. Python biên dịch
+AnalysisPlan thành GoogleSQL xác định.
+
+Phù hợp với:
+
+- Tổng hợp doanh thu, số đơn, số lượng và các KPI đã khai báo.
+- Phân nhóm theo tháng, kênh, cửa hàng, danh mục hoặc dimension khác.
+- Tỷ trọng doanh thu theo nhóm.
+- So sánh previous-period hoặc year-over-year.
+- Doanh thu tháng chia theo nhiều dimension và LAG độc lập trong từng nhóm.
+- Báo cáo khách mới theo first-event đã định nghĩa.
+- Báo cáo E-commerce và RFM có compiler phù hợp.
+
+Ưu điểm:
+
+- Cùng một AnalysisPlan luôn sinh cùng một SQL.
+- Giảm lỗi alias, tham số, DATE/DATETIME/TIMESTAMP và window partition.
+- Dễ viết unit test và regression test.
+- Ổn định cho dashboard và báo cáo lặp lại.
+
+Compiler không phải danh sách giới hạn câu hỏi. Nếu compiler không biểu diễn
+đủ yêu cầu, pipeline chuyển sang Flexible SQL thay vì bỏ yêu cầu nghiệp vụ.
+
+
+4.2. Route Flexible GoogleSQL
+
+AI tự thiết kế GoogleSQL khi yêu cầu cần:
+
+- Nhiều CTE và nhiều phạm vi thời gian độc lập.
+- EXISTS/NOT EXISTS, cohort hoặc first/last event tùy chỉnh.
+- Window function, rank, tie-break hoặc denominator tùy chỉnh.
+- Lọc danh sách khách hàng có nhiều điều kiện chọn và loại trừ.
+- Các câu hỏi mới chưa có compiler xác định.
+
+Flexible SQL vẫn bị giới hạn bởi schema/catalog, chỉ đọc và phải qua tất cả
+lớp Guard, Dry Run, Reviewer và Verification. AI không có quyền tự tạo bảng,
+view, function hoặc thay đổi dữ liệu.
+
+
+5. LUỒNG XỬ LÝ MỘT CÂU HỎI
+-------------------------
+
+1. Client gửi câu hỏi và conversation_id đến MCP Server.
+2. Agent ghép các lượt hội thoại liên quan nhưng ưu tiên yêu cầu hiện tại.
+3. Request Policy xác định default; Clarification Gate kiểm tra ambiguity.
+4. Unified Planner xác định entity, metric, dimension, filter, time range và comparison.
+5. Planner chọn Compiler hoặc Flexible SQL.
+6. Hệ thống kiểm tra SQLPlan contract, bảng, cột, alias và parameters.
+7. SQL Guard xác nhận truy vấn chỉ đọc và đúng phạm vi.
+8. BigQuery Dry Run kiểm tra cú pháp, schema, type và chi phí dự kiến.
+9. Semantic Reviewer kiểm tra logic nghiệp vụ.
+10. BigQuery thực thi SQL với giới hạn dòng và timeout.
+11. Risk Engine chọn grouped/scalar verification nếu cần.
+12. Answerer chỉ dùng kết quả công cụ để viết kết luận.
+13. UI hiển thị answer, table, pagination, filter, chart, SQL và diagnostic.
+
+
+6. CÁC LỚP AN TOÀN VÀ KIỂM CHỨNG
+----------------------------------
+
+6.1. SQL Guard
+
+Cho phép SELECT, WITH/CTE, JOIN, aggregate, CASE, window function và subquery
+chỉ đọc. Từ chối INSERT, UPDATE, DELETE, MERGE, TRUNCATE, DROP, ALTER,
+CREATE TABLE/VIEW/FUNCTION và truy cập ngoài catalog.
+
+6.2. BigQuery Dry Run
+
+Kiểm tra cú pháp GoogleSQL, bảng/cột, alias, parameter, DATE/DATETIME/TIMESTAMP,
+signature hàm và dung lượng dữ liệu dự kiến đọc mà chưa lấy kết quả.
+
+6.3. Semantic Reviewer
+
+Kiểm tra metric, population, grain, filter, time scope, numerator, denominator,
+fanout, first-event và last-event. SQL chạy được nhưng sai nghiệp vụ vẫn bị từ chối.
+
+6.4. Independent Reference Verification
+
+- Grouped verification so sánh toàn bộ khóa grain và từng measure.
+- Scalar verification đối chiếu KPI tổng hợp bằng truy vấn độc lập.
+- Nếu hai kết quả không thống nhất, Agent không trả số liệu chưa kiểm chứng.
+
+
+7. SQL SELF-REPAIR
+------------------
+
+Pipeline phân loại lỗi từ SQLGlot, SQL Guard, BigQuery Dry Run, Execution,
+Semantic Reviewer và Reference Verification. Mỗi lần sửa nhận SQL gần nhất,
+vị trí lỗi, thông báo đầy đủ, schema liên quan, Unified Plan và lịch sử
+các lần sửa thất bại trong cùng request.
+
+Python kiểm soát vòng lặp:
+
+- Ưu tiên sửa có mục tiêu thay vì sinh lại toàn bộ SQL.
+- Phát hiện SQL/lỗi trùng lặp để dừng gọi API không cần thiết.
+- Bảo toàn KPI, filter, time range, grain, scope và yêu cầu output.
+- Có thể chuyển model nếu đã cấu hình provider dự phòng.
+- SQL sau sửa phải chạy lại Guard, Dry Run, Reviewer và Verification.
+
+
+8. MÔ HÌNH DỮ LIỆU RUNTIME
+--------------------------
+
+8.1. customers
+
+Grain: một dòng cho một khách hàng.
+
+- Định danh: id, phone.
+- Phân loại: loai_khach, gioi_tinh, khong_phan_tich.
+- Thời gian: ngay_sinh, ngay_tao_khach.
+- Khu vực: tinh_thanh, tinh_thanh_moi.
+- Kỹ thuật: synced_at.
+
+8.2. order_items
+
+Grain: một dòng sản phẩm trong đơn hàng.
+
+- Khách và đơn: id, order_id, line_id, ma_don, ma_don_goc.
+- Thời gian: ngay_gio_don, ngay_tao_sp, ngay_ra_mat.
+- Nguồn bán: order_source, kenh, cua_hang, loai_don.
+- Sản phẩm: SKU, ma_bien_the, brand, category, parent_category.
+- Giá trị: qty, gia_ban, thanh_tien.
+- Nghiệp vụ: is_ban_si, point, ma_voucher, la_qua_tang, la_dich_vu.
+- Kỹ thuật: synced_at.
+
+Quan hệ: order_items.id (nhiều dòng) --> customers.id (một khách).
+
+Lưu ý: order_items.id là mã khách trong mô hình hiện tại. Grain dòng giao dịch
+được phân biệt bằng khóa dòng đơn phù hợp như order_id/line_id.
+
+
+9. QUY TẮC NGHIỆP VỤ MẶC ĐỊNH
+-----------------------------
+
+- Doanh thu mặc định là SUM(thanh_tien) có dấu trong phạm vi phân tích.
+- Không tự giới hạn doanh thu vào loai_don = 'Bán' nếu câu hỏi không yêu cầu.
+- Mặc định loại dòng bán sỉ, trừ khi người dùng hỏi rõ về bán sỉ.
+- Khi truy vấn customers, mặc định loại khách khong_phan_tich = TRUE.
+- Dòng có id NULL tính vào doanh thu nhưng không tính vào chỉ số khách.
+- Kênh phân tích lấy từ kenh; nguồn tạo đơn lấy từ order_source.
+- Phân nhóm sản phẩm nam, nữ và trẻ em dựa trên parent_category.
+- Mọi mốc ngày dùng Asia/Ho_Chi_Minh và khoảng start-inclusive/end-exclusive.
+- Khi áp dụng default, câu trả lời phải công bố default đã dùng.
+
+Nguồn xác định cuối cùng của các quy tắc này là Semantic Catalog và
+Request Policy, không phải nội dung hardcode trong prompt.
+
+
+10. KẾT QUẢ VÀ VISUALIZATION
+----------------------------
+
+Kết quả chuẩn gồm status, answer, SQL, parameters, explanation, limitations,
+columns, rows, row_count, truncated, engine, sql_hash, request_id, timing và metadata.
+
+UI chọn biểu đồ theo hình dạng dữ liệu:
+
+- Chuỗi thời gian: biểu đồ đường, sắp xếp theo thời gian.
+- Dimension + measure: biểu đồ cột/thanh.
+- Tỷ trọng phần trăm: biểu đồ tròn khi phù hợp.
+- Giá trị + phần trăm: biểu đồ kết hợp với trục đơn vị riêng.
+- Tháng + kênh + measure: mỗi kênh là một series theo thời gian.
+
+Bảng dữ liệu hỗ trợ phân trang, chọn số dòng/trang và bộ lọc phân loại.
+
+
+11. LOGGING VÀ QUAN SÁT
+-----------------------
+
+File logs/sql_queries.json ghi log JSON theo request_id, bao gồm:
+
+- Câu hỏi, Unified Plan và route.
+- SQL, parameters, SQL hash và compiler strategy.
+- Kết quả Dry Run, Reviewer và BigQuery job ID.
+- Row count, reference query và sai lệch nếu có.
+- Diagnostic, repair history, provider/model và số lần gọi AI.
+
+Không ghi API key hoặc credential vào log. Khi chia sẻ log, cần kiểm tra SQL có
+chứa dữ liệu nhạy cảm hoặc identifier của khách hàng hay không.
+
+
+12. CẤU HÌNH RUNTIME
+---------------------
+
+- BIGQUERY_PROJECT_ID: project Google Cloud.
+- BIGQUERY_ANALYTICS_DATASET_ID: dataset phân tích.
+- BIGQUERY_LOCATION: region BigQuery.
+- AI_PROVIDER: gemini hoặc openai.
+- AI_FALLBACK_MODELS: chuỗi provider/model dự phòng.
+- GEMINI_API_KEY, GEMINI_MODEL.
+- OPENAI_API_KEY, OPENAI_MODEL.
+- SEMANTIC_PATH: đường dẫn Semantic Catalog.
+- MCP_HOST, MCP_PORT.
+- QUERY_TIMEOUT_MS, MAX_ROWS.
+- SQL_AUDIT_LOG_PATH.
+- ADAPTIVE_MAX_ATTEMPTS.
+- ADAPTIVE_GROUPED_REFERENCE_MAX_ROWS.
+
+Không commit file .env có API key hoặc thông tin xác thực lên Git.
+
+
+13. MỞ RỘNG HỆ THỐNG
+---------------------
+
+13.1. Thêm field mới
+
+1. Thêm field và dữ liệu vào BigQuery.
+2. Khai báo field, data type, semantic type và description trong catalog.
+3. Thêm distinct_allowed nếu field là dimension phân loại.
+4. Bổ sung synonym/business note khi tên nghiệp vụ khác tên cột.
+5. Thêm test cho schema, policy và truy vấn liên quan.
+
+13.2. Thêm bảng mới
+
+1. Tạo bảng BigQuery và xác định grain/khóa.
+2. Khai báo bảng, cột và relationship trong Semantic Catalog.
+3. Cho phép bảng trong SQL Guard/runtime discovery.
+4. Kiểm tra JOIN không tạo fanout.
+5. Thêm test truy vấn, Guard, Dry Run và Reviewer.
+
+13.3. Thêm KPI hoặc định nghĩa nghiệp vụ
+
+1. Xác định population, grain, numerator, denominator, time scope và đơn vị.
+2. Khai báo metric/business concept trong Semantic Catalog.
+3. KPI lặp lại, công thức ổn định thì bổ sung compiler.
+4. KPI tùy biến thì dùng Flexible SQL nhưng giữ đầy đủ verification.
+5. Thêm golden case và regression test.
+
+
+14. KIỂM THỬ
+-------------
+
+Các nhóm test bắt buộc:
+
+- Unit test cho AnalysisPlan, compiler, SQL Guard và parameter.
+- Regression test cho các lỗi GoogleSQL đã từng gặp.
+- Test Dry Run và self-repair.
+- Test Semantic Reviewer và grouped/scalar verification.
+- Golden case cho KPI và nghiệp vụ quan trọng.
+- Test conversation follow-up và clarification.
+- Test UI table, pagination, filter và chart.
+- Test timeout, provider failover và BigQuery error.
+
+Lệnh kiểm tra:
+
+    .\.venv\Scripts\python.exe -X utf8 -m pytest -q
+
+Lệnh chạy Agent trực tiếp:
+
+    .\.venv\Scripts\python.exe -X utf8 -m scripts.ask_direct "Câu hỏi"
+
+Lệnh chạy MCP Server:
+
+    .\.venv\Scripts\python.exe -X utf8 -m src.mcp_server
+
+
+15. VÍ DỤ LUỒNG PHÂN TÍCH
+-------------------------
+
+Câu hỏi:
+
+"Phân tích doanh thu theo từng tháng năm 2025, chia theo nhóm kênh; với mỗi
+kênh tính chênh lệch và tỷ lệ tăng giảm so với tháng trước."
+
+Luồng xử lý:
+
+1. Planner nhận diện sales_amount, month, kenh và previous_period.
+2. Yêu cầu được chuyển cho deterministic compiler.
+3. Compiler lấy thêm tháng 12/2024 làm baseline cho tháng 01/2025.
+4. Compiler tạo calendar đầy đủ và tập nhóm kênh.
+5. Doanh thu được tính theo từng tháng và kênh.
+6. LAG partition theo kênh nên không so sánh chéo giữa các kênh.
+7. Guard, Dry Run và Reviewer kiểm tra truy vấn.
+8. BigQuery thực thi SQL.
+9. Grouped Reference đối chiếu khóa (tháng, kênh) và từng measure.
+10. Answerer viết kết luận và UI hiển thị bảng/biểu đồ.
+
+
+16. GIỚI HẠN VẬN HÀNH
+----------------------
+
+- Memory chỉ lưu trong RAM, không bền vững sau khi khởi động lại server.
+- Flexible SQL vẫn phụ thuộc model nên phải giữ các lớp kiểm tra.
+- Independent reference có thể tăng thời gian và chi phí truy vấn.
+- Câu hỏi mơ hồ có thể cần thêm một lượt làm rõ.
+- Kết quả phụ thuộc chất lượng và độ đầy đủ của dữ liệu BigQuery.
+- Thêm schema/KPI mới vẫn cần cập nhật Catalog và test tương ứng.
+
+
+17. TÓM TẮT
+------------
+
+Hệ thống hiện tại là Adaptive Analytics Agent - Pipeline v2:
+
+- AI hiểu câu hỏi, ngữ cảnh và chọn phương pháp.
+- Deterministic Compiler tạo SQL ổn định cho hình dạng đã có hợp đồng.
+- Flexible SQL giải quyết câu hỏi mới và phức tạp.
+- Python điều phối, áp dụng policy và kiểm soát an toàn.
+- SQL Guard và BigQuery Dry Run kiểm tra kỹ thuật.
+- Semantic Reviewer và Reference Verification kiểm tra nghiệp vụ.
+- SQL Self-Repair sửa lỗi có mục tiêu mà không làm mất yêu cầu.
+- BigQuery là nơi duy nhất tính và trả số liệu runtime.
+- Client UI biến kết quả thành câu trả lời, bảng và biểu đồ.
+
+Mục tiêu của kiến trúc không phải cho AI tự do tạo mọi SQL mà không
+kiểm soát. Mục tiêu là cho AI đủ linh hoạt để hiểu và giải quyết yêu cầu
+mới, trong khi mọi kết quả vẫn có thể truy vết, kiểm chứng và bảo vệ dữ liệu gốc.

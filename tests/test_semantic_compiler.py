@@ -173,19 +173,9 @@ def test_bad_dataset_rejected(data):
     with pytest.raises(ValueError): compile_plan(p,data,'data_analytics;DROP')
 
 
-def test_planner_metadata_and_injected_provider(data):
-    from types import SimpleNamespace
-    from src.analysis_planner import build_analysis_metadata, plan_analysis
+def test_unified_planner_metadata(data):
+    from src.semantic_metadata import build_analysis_metadata
+
     meta=build_analysis_metadata(data)
     assert meta['business_notes'] and meta['query_policy']
-    case=next(x for x in cases() if x['id']=='TC06')
-    p=case['plan'].model_copy(update={'concepts':[]})
-    captured=[]
-    def generate_content(**kwargs):
-        captured.append(kwargs)
-        return SimpleNamespace(text=p.model_dump_json())
-    fake=SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
-    parsed=plan_analysis('Tìm khách nữ từng mua TRE EM từ 01/11/2024 đến hết tháng 09/2026, không có đơn Bán từ 01/10/2026 đến hết 30/11/2026. Chỉ lấy khách có phone.',ai_client=fake,semantic_catalog=data)
-    assert 'customer_with_phone' in parsed.concepts
-    assert 'business_notes' in captured[0]['contents']
-    assert compile_plan(parsed,data,'data_analytics') is not None
+    assert meta['tables'] and meta['metrics']

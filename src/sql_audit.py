@@ -29,23 +29,17 @@ def sql_audit_path() -> Path | None:
 
 
 def read_sql_audit_records(path: Path) -> list[dict[str, Any]]:
-    """Read either the current JSON array or the previous JSONL format."""
+    """Read the current formatted JSON audit array."""
 
     if not path.is_file():
         return []
     content = path.read_text(encoding="utf-8").strip()
     if not content:
         return []
-    if content.startswith("["):
-        value = json.loads(content)
-        if not isinstance(value, list):
-            raise ValueError("SQL audit JSON phải là một mảng")
-        return value
-    return [
-        json.loads(line)
-        for line in content.splitlines()
-        if line.strip()
-    ]
+    value = json.loads(content)
+    if not isinstance(value, list):
+        raise ValueError("SQL audit JSON phải là một mảng")
+    return value
 
 
 def _write_records(path: Path, records: list[dict[str, Any]]) -> None:
@@ -60,24 +54,6 @@ def _write_records(path: Path, records: list[dict[str, Any]]) -> None:
         encoding="utf-8",
     )
     os.replace(temporary_path, path)
-
-
-def migrate_legacy_sql_audit() -> Path | None:
-    """Convert the previous default JSONL log into formatted JSON once."""
-
-    path = sql_audit_path()
-    if path is None or path.is_file():
-        return path
-    legacy_path = path.with_suffix(".jsonl")
-    if not legacy_path.is_file():
-        return path
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with _WRITE_LOCK:
-            _write_records(path, read_sql_audit_records(legacy_path))
-    except (OSError, ValueError, json.JSONDecodeError):
-        return path
-    return path
 
 
 def write_sql_audit(
@@ -115,10 +91,6 @@ def write_sql_audit(
         path.parent.mkdir(parents=True, exist_ok=True)
         with _WRITE_LOCK:
             records = read_sql_audit_records(path)
-            # Migrate the old default JSONL file on the first write.
-            legacy_path = path.with_suffix(".jsonl")
-            if not records and not path.exists() and legacy_path.is_file():
-                records = read_sql_audit_records(legacy_path)
             records.append(record)
             _write_records(path, records)
     except (OSError, ValueError, json.JSONDecodeError):

@@ -201,6 +201,7 @@ def explain_result(
     data: dict[str, Any],
     *,
     ai_client: Any | None = None,
+    prompt_name: str = "answerer.txt",
 ) -> AnalysisAnswer:
     """Giải thích kết quả phân tích; không thực thi SQL."""
 
@@ -252,7 +253,7 @@ def explain_result(
         "business_notes": business.get("notes", []),
     }
 
-    instructions = load_prompt("result_answerer.txt")
+    instructions = load_prompt(prompt_name)
 
     ai_handle = create_ai_client(
         settings,

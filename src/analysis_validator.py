@@ -303,13 +303,10 @@ def validate_analysis_plan(
                 f"Event source {event.source!r} không tồn tại"
             )
         used_tables.add(event.source)
-        for condition in scoped_filters(plan, event.scope, event.filters, event.event_type, event.source, metadata):
-            filter_table = _validate_filter(condition, metadata)
-            if filter_table != event.source:
-                raise AnalysisValidationError(
-                    f"Event {event.name!r} chỉ được lọc field thuộc "
-                    f"source {event.source!r}"
-                )
+        # Reject ambiguous closed time ranges before semantic scope expansion.
+        # This keeps the half-open interval contract explicit even when an
+        # event is also missing its purchase/transaction classification.
+        for condition in event.filters:
             _, _, event_column = _column(metadata, condition.field)
             if (
                 _data_kind(str(event_column["data_type"])) == "time"
@@ -318,6 +315,13 @@ def validate_analysis_plan(
                 raise AnalysisValidationError(
                     f"Event {event.name!r} không dùng BETWEEN cho thời gian; "
                     "hãy dùng gte(start) và lt(end) để tạo khoảng nửa mở"
+                )
+        for condition in scoped_filters(plan, event.scope, event.filters, event.event_type, event.source, metadata):
+            filter_table = _validate_filter(condition, metadata)
+            if filter_table != event.source:
+                raise AnalysisValidationError(
+                    f"Event {event.name!r} chỉ được lọc field thuộc "
+                    f"source {event.source!r}"
                 )
             used_tables.add(filter_table)
 

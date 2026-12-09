@@ -11,7 +11,7 @@ import json
 import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict
 
 from .sql_plan import SQLPlan, validate_sql_plan_contract
 
@@ -20,29 +20,15 @@ class ContractError(ValueError):
     pass
 
 
+class OutputMetadataError(ContractError):
+    """A declared aggregation contract conflicts with the materialized shape."""
+    def __init__(self, fields):
+        self.fields = tuple(fields)
+        super().__init__("Repeated summary is not constant: " + ", ".join(self.fields))
+
+
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-
-class Intent(StrictModel):
-    status: Literal["analysis", "clarify"]
-    route: Literal["compiler", "sql"]
-    method: str
-    requirements: list[str]
-    assumptions: list[str]
-    discovery_fields: list[str]
-    clarification: str
-
-    @model_validator(mode="after")
-    def validate_intent(self):
-        if len(self.discovery_fields) > 3 or len(self.discovery_fields) != len(set(self.discovery_fields)):
-            raise ValueError("At most three distinct discovery fields")
-        if self.status == "analysis":
-            if not self.method.strip() or not self.requirements or self.clarification.strip():
-                raise ValueError("Analysis requires method and requirements, without clarification")
-        elif not self.clarification.strip():
-            raise ValueError("Clarify requires a genuine question")
-        return self
 
 
 class Column(StrictModel):
@@ -92,6 +78,165 @@ class Review(StrictModel):
     verification: Verification | None
 
 
+class SemanticReview(StrictModel):
+    """Independent business review without AI-authored result metadata.
+
+    Output aliases, SQL types, grain and UI filterability are deterministic
+    properties of the executed query. Asking the model to reproduce them made
+    harmless representation mistakes fail otherwise valid analytics requests.
+    """
+
+    decision: Literal["approve", "revise_sql", "replan", "clarify"]
+    reasons: list[str]
+    clarification: str
+    method_summary: str
+    applied_defaults: list[str]
+    assumptions: list[str]
+
+
+def validate_semantic_review(review: SemanticReview, candidate: SQLPlan | None) -> None:
+    if review.decision != "approve":
+        if not review.reasons:
+            raise ContractError("A rejected candidate requires reasons")
+        if review.decision == "clarify" and not review.clarification.strip():
+            raise ContractError("Clarify requires a question")
+        return
+    if candidate is None or candidate.status != "sql" or review.clarification.strip():
+        raise ContractError("Cannot approve without executable SQL")
+    validate_sql_plan_contract(candidate)
+    if not review.method_summary.strip():
+        raise ContractError("Approved review requires a method summary")
+
+
+def coerce_semantic_review(value: SemanticReview | Review | dict) -> SemanticReview:
+    """Normalize a provider response to the semantic review contract."""
+    if isinstance(value, SemanticReview):
+        return value
+    payload = value.model_dump(mode="python") if hasattr(value, "model_dump") else value
+    return SemanticReview.model_validate(
+        {
+            key: payload[key]
+            for key in (
+                "decision",
+                "reasons",
+                "clarification",
+                "method_summary",
+                "applied_defaults",
+                "assumptions",
+            )
+        }
+    )
+
+
+def _semantic_type(name: str, data_type: str) -> str:
+    folded = name.casefold()
+    upper = data_type.upper()
+    if any(token in folded for token in ("pct", "percent", "percentage", "ty_le", "ti_le")) or any(
+        token in folded for token in ("share", "contribution", "ratio", "rate")
+    ):
+        return "percentage"
+    if any(token in folded for token in ("revenue", "amount", "monetary", "aov", "doanh_thu", "thanh_tien", "tong_tien")):
+        return "currency"
+    if any(token in folded for token in ("count", "frequency", "quantity", "qty", "so_luong", "so_don", "so_khach")):
+        return "count"
+    if folded == "id" or folded.endswith("_id") or folded.startswith("ma_") or folded.endswith("_code"):
+        return "identifier"
+    # Derived numeric aliases can contain a dimension word, for example
+    # ``customers_with_phone``. The BigQuery type is the reliable signal: the
+    # value is a measure and must not become part of the output grain.
+    if upper in {"INT64", "INTEGER", "FLOAT64", "FLOAT", "NUMERIC", "BIGNUMERIC", "DECIMAL"}:
+        if any(
+            token in folded
+            for token in (
+                "customer",
+                "khach",
+                "order",
+                "don",
+                "row",
+                "frequency",
+                "quantity",
+                "qty",
+            )
+        ):
+            return "count"
+        return "number"
+    if "phone" in folded or "dien_thoai" in folded:
+        return "phone"
+    if upper == "DATE":
+        return "date"
+    if upper in {"DATETIME", "TIMESTAMP", "TIME"}:
+        return "time"
+    if upper in {"BOOL", "BOOLEAN"}:
+        return "boolean"
+    if upper in {"STRING", "VARCHAR"}:
+        return "dimension"
+    return "unknown"
+
+
+def build_deterministic_review(
+    semantic: SemanticReview,
+    result: dict,
+    catalog: dict,
+) -> Review:
+    """Build the full output contract from the materialized BigQuery schema."""
+    schema = {
+        str(item.get("name")): str(item.get("data_type") or "")
+        for item in result.get("column_schema", [])
+        if item.get("name")
+    }
+    names = [str(name) for name in result.get("columns", [])]
+    physical_by_suffix: dict[str, list[str]] = defaultdict(list)
+    for table_name, table in catalog.get("tables", {}).items():
+        for field_name in table.get("columns", {}):
+            physical_by_suffix[field_name].append(f"{table_name}.{field_name}")
+
+    columns: list[Column] = []
+    grain: list[str] = []
+    for name in names:
+        semantic_type = _semantic_type(name, schema.get(name, ""))
+        matches = physical_by_suffix.get(name, [])
+        source = matches[0] if len(matches) == 1 else None
+        filterable = False
+        if source and semantic_type == "dimension":
+            table_name, field_name = source.split(".", 1)
+            filterable = field_name in catalog["tables"][table_name].get(
+                "distinct_allowed", []
+            )
+        columns.append(
+            Column(
+                name=name,
+                semantic_type=semantic_type,
+                unit=("VND" if semantic_type == "currency" else "%" if semantic_type == "percentage" else None),
+                source_field=source,
+                filterable=filterable,
+                aggregation="none",
+            )
+        )
+        if semantic_type in {
+            "identifier",
+            "phone",
+            "dimension",
+            "date",
+            "time",
+            "boolean",
+            "text",
+        }:
+            grain.append(name)
+
+    return Review(
+        decision=semantic.decision,
+        reasons=semantic.reasons,
+        clarification=semantic.clarification,
+        method_summary=semantic.method_summary,
+        applied_defaults=semantic.applied_defaults,
+        assumptions=semantic.assumptions,
+        columns=columns,
+        grain=grain,
+        checks=[],
+        verification=None,
+    )
+
+
 def _unique_names(names, label):
     if len(names) != len(set(names)) or any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) for n in names):
         raise ContractError(f"Invalid or duplicate {label}")
@@ -136,6 +281,87 @@ def normalize_review_filterability(review: Review, catalog: dict) -> tuple[Revie
             col = col.model_copy(update={"filterable": False})
         columns.append(col)
     return review.model_copy(update={"columns": columns}), disabled
+
+
+def normalize_review_metadata(review: Review, catalog: dict) -> tuple[Review, list[str]]:
+    """Repair representation-only Reviewer metadata without changing semantics.
+
+    The Reviewer sometimes reports a CTE alias such as ``aggregated.revenue``
+    as ``source_field`` or uses a dotted physical field in ``grain``. Neither
+    changes the approved SQL, but both violate the UI/output contract. Resolve
+    an unambiguous physical field by its column suffix; otherwise mark the
+    derived output as having no direct source. Grain keys are normalized to
+    final output aliases and deduplicated. SQL, filters and calculations are
+    deliberately untouched.
+    """
+    if review.decision != "approve":
+        return review, []
+
+    physical_fields = {
+        f"{table_name}.{column_name}"
+        for table_name, table in catalog.get("tables", {}).items()
+        for column_name in table.get("columns", {})
+    }
+    fields_by_suffix: dict[str, list[str]] = defaultdict(list)
+    for field in sorted(physical_fields):
+        fields_by_suffix[field.rsplit(".", 1)[-1]].append(field)
+
+    changes: list[str] = []
+    columns: list[Column] = []
+    for column in review.columns:
+        source = column.source_field
+        if source and source not in physical_fields:
+            suffix = source.rsplit(".", 1)[-1]
+            matches = fields_by_suffix.get(suffix, [])
+            replacement = matches[0] if len(matches) == 1 else None
+            changes.append(
+                f"source_field:{column.name}:{source}->{replacement or 'null'}"
+            )
+            column = column.model_copy(
+                update={
+                    "source_field": replacement,
+                    "filterable": column.filterable if replacement else False,
+                }
+            )
+        columns.append(column)
+
+    names = {column.name for column in columns}
+    alias_by_source = {
+        column.source_field: column.name
+        for column in columns
+        if column.source_field
+    }
+    aliases_by_suffix: dict[str, list[str]] = defaultdict(list)
+    for column in columns:
+        aliases_by_suffix[column.name].append(column.name)
+        if column.source_field:
+            aliases_by_suffix[column.source_field.rsplit(".", 1)[-1]].append(
+                column.name
+            )
+
+    grain: list[str] = []
+    for key in review.grain:
+        mapped = key if key in names else alias_by_source.get(key)
+        if mapped is None:
+            matches = list(dict.fromkeys(aliases_by_suffix.get(key.rsplit(".", 1)[-1], [])))
+            mapped = matches[0] if len(matches) == 1 else None
+        if mapped and mapped not in grain:
+            grain.append(mapped)
+
+    if not grain and review.grain:
+        grain = [
+            column.name
+            for column in columns
+            if column.aggregation == "none"
+            and column.semantic_type
+            in {"identifier", "phone", "dimension", "date", "time", "boolean", "text"}
+        ]
+    if grain != review.grain:
+        changes.append(
+            "grain:" + repr(review.grain) + "->" + repr(grain)
+        )
+
+    return review.model_copy(update={"columns": columns, "grain": grain}), changes
 
 
 def validate_review(review: Review, candidate: SQLPlan | None, catalog: dict):
@@ -294,9 +520,10 @@ def validate_result(review: Review, result: dict) -> None:
         keys = [_key(r, review.grain) for r in rows]
         if len(set(keys)) != len(keys):
             raise ContractError(f"Duplicate output grain: {review.grain}")
-    for col in review.columns:
-        if col.aggregation == 'constant' and len({_key(r, [col.name]) for r in rows}) > 1:
-            raise ContractError(f"Repeated summary is not constant: {col.name}")
+    inconsistent = [col.name for col in review.columns if col.aggregation == 'constant'
+                    and len({_key(r, [col.name]) for r in rows}) > 1]
+    if inconsistent:
+        raise OutputMetadataError(inconsistent)
     for check in review.checks:
         groups = defaultdict(list)
         for row in rows:
@@ -414,3 +641,14 @@ def verify_comparisons(verification: Verification, main: dict, reference: dict) 
         expected = _finite_decimal(ref[0][c.verification_column])
         if abs(actual - expected) > _finite_decimal(c.tolerance):
             raise ContractError(f"Independent verification failed: {c.main_column or c.reduction}")
+
+
+__all__ = [
+    "Column",
+    "Comparison",
+    "ContractError",
+    "Review",
+    "SemanticReview",
+    "Verification",
+]
+

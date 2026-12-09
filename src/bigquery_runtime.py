@@ -104,6 +104,19 @@ def _prepare_sql(sql: str) -> str:
     normalized = re.sub(r"(?<!\$)\$([A-Za-z_][A-Za-z0-9_]*)", r"@\1", normalized)
     # Accept SQLAlchemy-style binds that older planner responses may emit.
     normalized = re.sub(r"(?<![:A-Za-z0-9_]):([A-Za-z_][A-Za-z0-9_]*)", r"@\1", normalized)
+    # sqlglot 30.27 may parse an untyped temporal array at top level but fail
+    # for the same valid BigQuery expression inside a CTE, for example:
+    #   UNNEST([DATE('2026-01-01'), DATE('2026-02-01')])
+    # Make the element type explicit before parsing.  This is representation
+    # only and preserves every value and its order.
+    normalized = re.sub(
+        r"(?is)(\bUNNEST\s*\(\s*)\[\s*(DATE|DATETIME|TIMESTAMP)\s*\(",
+        lambda match: (
+            f"{match.group(1)}ARRAY<{match.group(2).upper()}>["
+            f"{match.group(2).upper()}("
+        ),
+        normalized,
+    )
     return re.sub(r"(?<![A-Za-z0-9_.])analytics\.", f"{_dataset()}.", normalized)
 
 
@@ -125,6 +138,31 @@ def check_bigquery_sql(sql: str) -> tuple[str, list[str], str]:
     if len(statements) != 1 or not isinstance(statements[0], exp.Query):
         raise BigQuerySQLRejected("Chỉ cho phép một câu SELECT")
     tree = statements[0]
+
+    # BigQuery only accepts non-ASCII identifier characters when the
+    # identifier is quoted with backticks. Models may produce a readable
+    # Vietnamese output alias such as `san_tmđt` and then reference that alias
+    # in GROUP BY/ORDER BY without quoting it. sqlglot accepts that syntax but
+    # BigQuery rejects the first UTF-8 byte (for example \304). Quote every
+    # non-ASCII identifier consistently in the AST. This changes only the
+    # representation of names; string literals and business logic are intact.
+    for identifier in tree.find_all(exp.Identifier):
+        if not str(identifier.this).isascii():
+            identifier.set("quoted", True)
+
+    # GENERATE_*_ARRAY already returns an ARRAY. Models occasionally emit
+    # UNNEST([GENERATE_DATE_ARRAY(...)]) which constructs ARRAY<ARRAY<...>> and
+    # BigQuery rejects nested arrays. This is a representation-only repair;
+    # removing the redundant array constructor preserves every generated date.
+    generated_array_types = (exp.GenerateDateArray, exp.GenerateTimestampArray)
+    for array in list(tree.find_all(exp.Array)):
+        values = list(array.expressions)
+        if (
+            isinstance(array.parent, exp.Unnest)
+            and len(values) == 1
+            and isinstance(values[0], generated_array_types)
+        ):
+            array.replace(values[0].copy())
 
     # A planner may mistakenly wrap an already-typed DATETIME/TIMESTAMP in
     # TIMESTAMP(..., timezone) while calculating recency. Correct MAX(time)
@@ -284,7 +322,7 @@ def execute_bigquery_sql(
         rows = list(row_iterator)
     except GoogleAPICallError as exc:
         raw_detail = getattr(exc, "message", None) or str(exc)
-        safe_detail = re.sub(r"\s+", " ", raw_detail).strip()[:1200]
+        safe_detail = re.sub(r"\s+", " ", raw_detail).strip()
         raise BigQueryExecutionError(
             "BigQuery không thực thi được truy vấn: "
             f"{safe_detail}",
@@ -311,6 +349,54 @@ def execute_bigquery_sql(
         "sql_hash": fingerprint,
         "referenced_views": refs,
         "engine": "bigquery",
+    }
+
+
+def dry_run_bigquery_sql(
+    sql: str,
+    parameters: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Validate GoogleSQL against BigQuery without reading result rows.
+
+    BigQuery remains the authoritative checker for column resolution,
+    function signatures and DATE/DATETIME/TIMESTAMP compatibility.  The job
+    is dry-run only: it does not execute the query or mutate source data.
+    """
+    settings = load_settings()
+    checked_sql, refs, fingerprint = check_bigquery_sql(sql)
+    query_params = _parameters(checked_sql, parameters)
+    config = bigquery.QueryJobConfig(
+        query_parameters=query_params,
+        use_legacy_sql=False,
+        dry_run=True,
+        use_query_cache=False,
+    )
+    if settings.maximum_bytes_billed is not None:
+        if settings.maximum_bytes_billed <= 0:
+            raise ValueError("BIGQUERY_MAX_BYTES_BILLED must be positive")
+        config.maximum_bytes_billed = settings.maximum_bytes_billed
+    try:
+        job = _client().query(
+            checked_sql,
+            job_config=config,
+            location=_location(),
+            timeout=settings.query_timeout_ms / 1000,
+        )
+    except GoogleAPICallError as exc:
+        raw_detail = getattr(exc, "message", None) or str(exc)
+        safe_detail = re.sub(r"\s+", " ", raw_detail).strip()
+        raise BigQueryExecutionError(
+            "BigQuery Dry Run từ chối truy vấn: " + safe_detail,
+            sql=checked_sql,
+            detail=safe_detail,
+        ) from exc
+    return {
+        "sql": checked_sql,
+        "sql_hash": fingerprint,
+        "referenced_views": refs,
+        "bigquery_job_id": getattr(job, "job_id", None),
+        "bytes_processed": getattr(job, "total_bytes_processed", None),
+        "dry_run": True,
     }
 
 

@@ -178,6 +178,7 @@ def test_monthly_ecommerce_report_compiles_all_documented_outputs() -> None:
 
     assert result is not None
     assert "GENERATE_DATE_ARRAY" in result.sql
+    validate_generated_sql(plan, result, catalog())
     assert "cohort AS" in result.sql
     assert "first_orders AS" in result.sql
     assert "latest_orders AS" in result.sql
@@ -203,6 +204,183 @@ def test_monthly_ecommerce_report_compiles_all_documented_outputs() -> None:
     assert fields[0]["name"] == "period_month"
     assert fields[-1]["name"] == "customers_dong_nai"
     validate_generated_sql(plan, result, metadata)
+
+
+def test_monthly_ecommerce_compiler_accepts_repeated_canonical_rules() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "customer",
+            "metrics": [{"name": "monthly_ecommerce_customer_report"}],
+            "dimensions": [
+                {
+                    "field": "order_items.ngay_gio_don",
+                    "time_grain": "month",
+                    "alias": "period_month",
+                }
+            ],
+            "filters": [
+                {
+                    "field": "order_items.order_source",
+                    "operator": "eq",
+                    "value": "sale",
+                    "source": "metric",
+                },
+                {
+                    "field": "order_items.kenh",
+                    "operator": "eq",
+                    "value": "Ecom",
+                    "source": "metric",
+                },
+                {
+                    "field": "order_items.loai_don",
+                    "operator": "eq",
+                    "value": "Bán",
+                    "source": "business_rule",
+                },
+            ],
+            "concepts": ["valid_sale"],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2026-01-01",
+                "end": "2026-11-01",
+            },
+            "sort": [{"field": "period_month", "direction": "asc"}],
+            "clarification": "",
+            "explanation": "Canonical monthly ecommerce cohort.",
+        }
+    )
+
+    result = compile_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "GENERATE_DATE_ARRAY" in result.sql
+    assert "COUNTIF(is_new) AS new_customers" in result.sql
+    validate_generated_sql(plan, result, catalog())
+
+
+def test_monthly_ecommerce_compiler_rejects_additional_filter() -> None:
+    payload = {
+        "status": "analysis",
+        "entity": "customer",
+        "metrics": [{"name": "monthly_ecommerce_customer_report"}],
+        "dimensions": [
+            {
+                "field": "order_items.ngay_gio_don",
+                "time_grain": "month",
+                "alias": "period_month",
+            }
+        ],
+        "filters": [
+            {
+                "field": "customers.tinh_thanh_moi",
+                "operator": "eq",
+                "value": "Hồ Chí Minh",
+                "source": "user",
+            }
+        ],
+        "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-01-01",
+            "end": "2026-11-01",
+        },
+        "sort": [{"field": "period_month", "direction": "asc"}],
+        "clarification": "",
+        "explanation": "Filtered monthly ecommerce cohort.",
+    }
+
+    assert compile_plan(
+        AnalysisPlan.model_validate(payload), catalog(), "data_analytics"
+    ) is None
+
+
+def test_monthly_ecommerce_compiler_rejects_list_filter_without_type_error() -> None:
+    payload = {
+        "status": "analysis",
+        "entity": "customer",
+        "metrics": [{"name": "monthly_ecommerce_customer_report"}],
+        "dimensions": [
+            {
+                "field": "order_items.ngay_gio_don",
+                "time_grain": "month",
+                "alias": "period_month",
+            }
+        ],
+        "filters": [
+            {
+                "field": "order_items.kenh",
+                "operator": "in",
+                "value": ["Ecom", "Online"],
+                "source": "user",
+            }
+        ],
+        "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-01-01",
+            "end": "2026-11-01",
+        },
+        "sort": [{"field": "period_month", "direction": "asc"}],
+        "clarification": "",
+        "explanation": "List-valued channel filter.",
+    }
+
+    result = compile_plan(
+        AnalysisPlan.model_validate(payload), catalog(), "data_analytics"
+    )
+
+    assert result is None
+
+
+def test_monthly_ecommerce_compiler_accepts_duplicate_time_between_filter() -> None:
+    payload = {
+        "status": "analysis",
+        "entity": "customer",
+        "metrics": [
+            {"name": "monthly_ecommerce_customer_report", "alias": "report"}
+        ],
+        "dimensions": [
+            {
+                "field": "order_items.ngay_gio_don",
+                "time_grain": "month",
+                "alias": "period_month",
+            }
+        ],
+        "filters": [
+            {
+                "field": "order_items.ngay_gio_don",
+                "operator": "between",
+                "value": ["2026-01-01T00:00:00", "2026-11-01T00:00:00"],
+                "source": "user",
+            },
+            {
+                "field": "order_items.order_source",
+                "operator": "eq",
+                "value": "sale",
+                "source": "business_rule",
+            },
+            {
+                "field": "order_items.kenh",
+                "operator": "eq",
+                "value": "Ecom",
+                "source": "business_rule",
+            },
+        ],
+        "time_range": {
+            "field": "order_items.ngay_gio_don",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-11-01T00:00:00",
+        },
+        "sort": [{"field": "period_month", "direction": "asc"}],
+        "clarification": "",
+        "explanation": "Duplicate explicit reporting range.",
+    }
+    plan = AnalysisPlan.model_validate(payload)
+
+    result = compile_plan(plan, catalog(), "data_analytics")
+
+    assert result is not None
+    assert "GENERATE_DATE_ARRAY" in result.sql
+    validate_generated_sql(plan, result, catalog())
 
 
 def test_new_customer_platform_cohort_finds_first_order_before_period_filter() -> None:
@@ -360,6 +538,53 @@ def test_monthly_revenue_comparison_validates_aggregate_lineage_through_ctes() -
         parameter.value == "2024-12-01T00:00:00+07:00"
         for parameter in result.parameters
     )
+    validate_generated_sql(plan, result, metadata)
+
+
+def test_monthly_revenue_comparison_can_partition_by_channel() -> None:
+    plan = AnalysisPlan.model_validate(
+        {
+            "status": "analysis",
+            "entity": "sales",
+            "metrics": [{"name": "sales_amount", "alias": "doanh_thu"}],
+            "dimensions": [
+                {
+                    "field": "order_items.ngay_gio_don",
+                    "time_grain": "month",
+                    "alias": "thang",
+                },
+                {"field": "order_items.kenh", "alias": "kenh"},
+            ],
+            "time_range": {
+                "field": "order_items.ngay_gio_don",
+                "start": "2025-01-01T00:00:00+07:00",
+                "end": "2026-01-01T00:00:00+07:00",
+            },
+            "sort": [
+                {"field": "thang", "direction": "asc"},
+                {"field": "kenh", "direction": "asc"},
+            ],
+            "comparison": {
+                "mode": "previous_period",
+                "metric": "sales_amount",
+                "include_absolute_change": True,
+                "include_percentage_change": True,
+            },
+            "explanation": "Monthly revenue growth for every channel.",
+        }
+    )
+    metadata = catalog()
+
+    result = compile_plan(plan, metadata, "data_analytics")
+
+    assert result is not None
+    assert "dimension_values AS (SELECT DISTINCT kenh FROM monthly)" in result.sql
+    assert "CROSS JOIN dimension_values AS dv" in result.sql
+    assert "LEFT JOIN monthly USING (thang, kenh)" in result.sql
+    assert "PARTITION BY kenh ORDER BY thang" in result.sql
+    assert "doanh_thu - previous_value AS doanh_thu_change" in result.sql
+    assert "SAFE_DIVIDE(doanh_thu - previous_value, previous_value)" in result.sql
+    assert "TIMESTAMP_ADD" not in result.sql
     validate_generated_sql(plan, result, metadata)
 
 

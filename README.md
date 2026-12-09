@@ -17,11 +17,13 @@ MCP Server (:8003/mcp)
     |
     v
 Analytics Agent
-    |-- Semantic Planner + Business Dictionary + AI
-    |-- AnalysisPlan Validator + SQL Generator
-    |-- BigQuery SQL Guard
+    |-- Unified Planner + Semantic Catalog + Request Policy
+    |-- Strategy Compiler hoặc GoogleSQL read-only linh hoạt
+    |-- BigQuery SQL Guard + BigQuery Dry Run
+    |-- Independent Reviewer + Result Contract
+    |-- Risk Engine -> đối chiếu Grouped/Scalar khi rủi ro cao
     |-- BigQuery Runtime
-    `-- Answerer + Gemini
+    `-- Answerer + Gemini/OpenAI
              |
              v
 Google BigQuery
@@ -29,8 +31,19 @@ project.DATASET: data_analytics
 tables: customers, order_items
 ```
 
-BigQuery là nguồn truy vấn duy nhất khi Agent hoạt động. Dự án không
-dùng PostgreSQL hoặc DuckDB trong luồng trả lời câu hỏi.
+BigQuery là nguồn truy vấn duy nhất khi Agent hoạt động.
+
+Runtime chỉ dùng Pipeline v2. Hệ thống có bốn vai trò AI: `planner`, `reviewer`,
+`reference` và `answerer`. Các quyết định
+an toàn, mức rủi ro, giới hạn dòng và phạm vi đối chiếu do Python quyết định,
+không giao cho prompt.
+
+Trong v2, Reviewer chỉ duyệt logic nghiệp vụ: metric, filter, scope,
+thời gian, numerator và denominator. Reviewer không sinh metadata trình bày.
+Sau khi BigQuery trả kết quả, Python tự tạo `columns`, data type, `grain`,
+`source_field` và `filterable` từ schema thực tế và Semantic Catalog.
+Vì vậy lỗi biểu diễn metadata không thể làm hỏng một SQL đúng
+nghiệp vụ.
 
 ## 2. Hệ thống làm được gì?
 
@@ -121,14 +134,28 @@ KPI đã khai báo:
 
 ```text
 1. Client gửi câu hỏi đến MCP tool ask_analytics.
-2. Semantic Planner đọc Catalog, Business Dictionary và tạo AnalysisPlan.
-3. Validator kiểm tra field, metric, scope, mốc thời gian và quy tắc nghiệp vụ.
-4. SQL Generator biên dịch AnalysisPlan thành GoogleSQL có parameter.
-5. SQL Guard kiểm tra SQL chỉ đọc, bảng và cột được phép.
-6. BigQuery Runtime bind parameter và thực thi truy vấn.
-7. Answerer diễn giải kết quả mà không tự suy đoán số liệu.
-8. Client hiển thị câu trả lời, bảng, SQL, thời gian và biểu đồ.
+2. Unified Planner tạo đúng một QueryPlan và chọn compiler hoặc SQL linh hoạt.
+3. Strategy Compiler xử lý dạng chuẩn; dạng phức tạp dùng GoogleSQL read-only.
+4. SQL Guard kiểm tra SQL chỉ đọc, bảng, cột và parameter được phép.
+5. BigQuery Dry Run kiểm tra cú pháp, alias, chữ ký hàm và tương thích kiểu dữ liệu mà không đọc kết quả.
+6. Nếu Guard hoặc Dry Run lỗi kỹ thuật, SQL Repair sửa có mục tiêu trên SQL gần nhất rồi chạy lại Guard và Dry Run.
+7. Reviewer độc lập kiểm tra nghiệp vụ, grain, thời gian và join.
+8. BigQuery Runtime bind parameter và thực thi truy vấn đã qua kiểm tra; lỗi kỹ thuật khi thực thi cũng đi qua SQL Repair.
+9. Risk Engine chỉ yêu cầu reference query cho báo cáo rủi ro cao phù hợp; reference cũng phải qua Guard, Dry Run và vòng sửa cục bộ riêng.
+10. Scalar đơn giản được định dạng trực tiếp; báo cáo phức tạp qua Answerer.
+11. Client hiển thị câu trả lời, bảng, SQL, thời gian và biểu đồ.
 ```
+
+### SQL Self-Repair của pipeline v2
+
+- Phân loại riêng lỗi SQLGlot, SQL Guard, hợp đồng parameter, BigQuery Dry Run, BigQuery Execution và lỗi kiểm chứng nghiệp vụ.
+- Mỗi lần sửa nhận SQL gần nhất, vị trí và thông báo lỗi, schema liên quan, hợp đồng nghiệp vụ bất biến và lịch sử sửa thất bại của chính request đó.
+- Chỉ sửa kỹ thuật tối thiểu; không được đổi KPI, bộ lọc, grain, khoảng thời gian, mẫu số hoặc cột đầu ra.
+- SQL trùng với ứng viên đã thất bại và chữ ký lỗi lặp lại được phát hiện để dừng vòng gọi thừa.
+- Khi `AI_FALLBACK_MODELS` có cấu hình, bộ điều phối có thể chuyển sang model kế tiếp sau lỗi sửa lặp; lỗi API tạm thời vẫn dùng cơ chế failover riêng.
+- Sau sửa, SQL luôn phải chạy lại SQL Guard, Dry Run và Semantic Reviewer. Không có đường tắt bỏ qua lớp an toàn.
+- UI nhận `error_type=technical_sql` cho lỗi kỹ thuật và `error_type=business_verification` cho lỗi đối chiếu nghiệp vụ.
+- Audit log ghi các event `v2_repair_diagnostic`, `v2_sql_repaired`, `v2_repair_model_switched`, `v2_repair_loop_stopped` và các event tương ứng của reference query.
 
 ## 6. An toàn truy vấn
 
@@ -141,6 +168,7 @@ Lớp bảo vệ có các nhiệm vụ chính:
 - Từ chối DDL/DML làm thay đổi dữ liệu.
 - Chỉ cho truy cập bảng đã khai báo trong Semantic Catalog.
 - Kiểm tra parameter trong SQL khớp với parameter của SQLPlan.
+- Dry Run với BigQuery trước khi thực thi để phát hiện DATE/DATETIME/TIMESTAMP, alias, field và chữ ký hàm không hợp lệ.
 - Giới hạn số dòng kết quả trả về cho Agent.
 - Trả `sql_hash` để hỗ trợ theo dõi truy vấn.
 
@@ -185,6 +213,7 @@ BIGQUERY_ANALYTICS_DATASET_ID=data_analytics
 BIGQUERY_LOCATION=asia-southeast1
 
 AI_PROVIDER=gemini
+AI_FALLBACK_MODELS=
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 GEMINI_MODEL=gemini-3.5-flash
 OPENAI_API_KEY=
@@ -194,7 +223,18 @@ SEMANTIC_PATH=semantics/data_analytics_catalog.yaml
 MCP_HOST=127.0.0.1
 MCP_PORT=8003
 MAX_ROWS=5000
+ADAPTIVE_MAX_ATTEMPTS=3
+ADAPTIVE_GROUPED_REFERENCE_MAX_ROWS=100
 ```
+
+`AI_FALLBACK_MODELS` la danh sach `provider:model` phan tach bang dau phay.
+Fallback chi xay ra voi loi ha tang tam thoi (408, 429, 5xx, timeout/connection),
+khong che loi schema, xac thuc, phan quyen hoac SQL. De rong neu khong muon gui
+request sang provider/model khac.
+
+`ADAPTIVE_GROUPED_REFERENCE_MAX_ROWS` bat doi chieu doc lap toan bo khoa grain
+va moi cot dau ra cho bao cao phang, day du, khong truncated co toi da N dong.
+Dat `0` de tat; gia tri khuyen nghi la `100`.
 
 Không commit file `.env` lên Git.
 
@@ -339,7 +379,7 @@ Kiểm tra riêng catalog:
 ```text
 analytics_agent_mcp/
 |-- analytics_client_ui/       # Client backend và giao diện web
-|-- prompts/                   # Prompt Analysis Planner, SQL Generator và Answerer
+|-- prompts/                   # 5 prompt v2: Planner, Reviewer, Reference, SQL Repair, Answerer
 |-- scripts/                   # CLI, MCP test và tạo dữ liệu mô phỏng
 |-- semantics/                 # Semantic Catalog hiện tại
 |-- src/                       # Agent, semantic pipeline, SQL Guard, BigQuery, MCP
@@ -357,7 +397,8 @@ Thực hiện theo thứ tự:
 1. Tạo hoặc thay đổi schema thật trên BigQuery.
 2. Cập nhật `schema.sql` để DDL có thể tái tạo.
 3. Khai báo bảng, cột, quan hệ và KPI trong Semantic Catalog.
-4. Cập nhật prompt nếu có quy tắc nghiệp vụ mới.
+4. Chỉ cập nhật prompt khi cần thay đổi cách AI diễn giải hợp đồng; quy tắc
+   nghiệp vụ phải nằm trong Semantic Catalog hoặc Request Policy.
 5. Bổ sung test catalog, SQL Guard và Planner.
 6. Chạy `scripts.show_catalog`, kiểm tra bảng runtime và chạy `pytest`.
 

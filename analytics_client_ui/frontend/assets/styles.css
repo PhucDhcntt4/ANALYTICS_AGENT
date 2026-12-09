@@ -1369,7 +1369,7 @@ svg {
   border-radius: 14px;
   background: var(--surface);
   box-shadow:
-    0 8px 24px
+    0 12px 32px
     color-mix(
       in srgb,
       var(--text) 5%,
@@ -1404,7 +1404,7 @@ svg {
   gap: 8px;
   overflow: hidden;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 720;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1471,8 +1471,8 @@ svg {
 .chart-layout.has-secondary {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.6fr)
-    minmax(280px, 0.9fr);
+    minmax(0, 1.25fr)
+    minmax(300px, 1fr);
 }
 
 .chart-layout.is-stacked-report {
@@ -1491,6 +1491,12 @@ svg {
 .chart-panel {
   min-width: 0;
   position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-soft) 28%, transparent),
+      transparent 96px
+    );
 }
 
 .chart-layout.has-secondary
@@ -1506,7 +1512,7 @@ svg {
   border-radius: 7px;
   color: var(--muted);
   background: var(--surface-soft);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.03em;
 }

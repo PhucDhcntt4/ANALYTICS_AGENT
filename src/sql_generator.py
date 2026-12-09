@@ -1,35 +1,25 @@
-"""Compile a validated AnalysisPlan into guarded BigQuery SQL."""
+"""Validate compiler output against an approved AnalysisPlan."""
 
 from __future__ import annotations
 
-import json
-import logging
 import re
 from types import SimpleNamespace
 from typing import Any, Iterable
 
 import sqlglot
-from pydantic import ValidationError
 from sqlglot import exp
 
-from .ai_provider import close_ai_client, create_ai_client, generate_structured
 from .analysis_plan import AnalysisPlan, FilterCondition
-from .analysis_validator import resolve_dimension_spec, validate_analysis_plan
+from .analysis_validator import validate_analysis_plan
 from .bigquery_runtime import bigquery_dataset_id, check_bigquery_sql
-from .config import load_settings
-from .prompt_loader import render_prompt
 from .semantic import catalog
 from .sql_plan import SQLPlan, validate_sql_plan_contract
-from .sql_audit import write_sql_audit
 from .structured_sql_compiler import compile_plan
 from .semantic_resolver import default_business_filters
 
 
 class SQLGenerationError(ValueError):
     """Generated SQL does not implement the validated AnalysisPlan."""
-
-
-logger = logging.getLogger(__name__)
 
 
 def _field_table(reference: str) -> str:
@@ -69,62 +59,6 @@ def _required_tables(plan: AnalysisPlan, metadata: dict[str, Any]) -> set[str]:
         for condition in concept.get("required_filters", []):
             result.add(_field_table(condition["field"]))
     return result
-
-
-def build_sql_metadata(
-    plan: AnalysisPlan,
-    semantic_catalog: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """Return only metadata required to compile this validated plan."""
-
-    data = semantic_catalog or catalog()
-    validate_analysis_plan(plan, data)
-    required_tables = _required_tables(plan, data)
-    selected_dimensions = {}
-    for request in plan.dimensions:
-        name, spec = resolve_dimension_spec(data, request.field)
-        selected_dimensions[request.field] = {"name": name, **spec}
-    resolved_default_filters = {
-        source: [
-            condition.model_dump(mode="json")
-            for condition in default_business_filters(plan, source, data)
-        ]
-        for source in required_tables
-    }
-    resolved_default_filters = {
-        source: conditions
-        for source, conditions in resolved_default_filters.items()
-        if conditions
-    }
-    return {
-        "dataset": bigquery_dataset_id(),
-        "timezone": data["business"]["timezone"],
-        "currency": data["business"]["currency"],
-        "entity": data["entities"][plan.entity],
-        "metrics": {
-            request.name: data["metrics"][request.name]
-            for request in plan.metrics
-        },
-        "dimensions": selected_dimensions,
-        "business_notes": data["business"].get("notes", []),
-        "concepts": {
-            name: data["business_concepts"][name]
-            for name in plan.concepts
-        },
-        "filter_rules": {
-            reference: spec
-            for reference, spec in data.get("filter_rules", {}).items()
-            if _field_table(reference) in required_tables
-        },
-        "default_filters": resolved_default_filters,
-        "tables": {name: data["tables"][name] for name in required_tables},
-        "relationships": [
-            relation
-            for relation in data.get("relationships", [])
-            if _field_table(relation["from"]) in required_tables
-            and _field_table(relation["to"]) in required_tables
-        ],
-    }
 
 
 def _output_aliases(sql: str) -> set[str]:
@@ -394,149 +328,5 @@ def validate_generated_sql(
                 )
 
 
-def generate_sql(
-    analysis_plan: AnalysisPlan,
-    *,
-    ai_client: Any | None = None,
-    semantic_catalog: dict[str, Any] | None = None,
-    execution_feedback: str | None = None,
-    max_attempts: int = 3,
-    audit_context: dict[str, str] | None = None,
-) -> SQLPlan:
-    """Generate guarded SQL from a validated AnalysisPlan only."""
+__all__ = ["SQLGenerationError", "validate_generated_sql"]
 
-    if not 1 <= max_attempts <= 5:
-        raise ValueError("max_attempts must be between 1 and 5")
-    data = semantic_catalog or catalog()
-    validate_analysis_plan(analysis_plan, data)
-    if analysis_plan.status == "clarify":
-        return SQLPlan(
-            status="clarify",
-            sql="",
-            parameters=[],
-            clarification=analysis_plan.clarification,
-            explanation=analysis_plan.explanation,
-        )
-
-    deterministic = compile_plan(
-        analysis_plan,
-        data,
-        bigquery_dataset_id(),
-    )
-    if deterministic is not None:
-        if execution_feedback:
-            raise SQLGenerationError("Deterministic compiler failed at execution; inspect compiler/metadata instead of retrying identical SQL")
-        validate_generated_sql(analysis_plan, deterministic, data)
-        return deterministic
-
-    if not load_settings().allow_llm_sql_fallback:
-        return SQLPlan(status="clarify", sql="", parameters=[], clarification="Phép phân tích này chưa được compiler hỗ trợ đầy đủ. Hệ thống không chạy SQL chưa kiểm chứng nghiệp vụ.", explanation="Unsupported deterministic capability")
-    metadata = build_sql_metadata(analysis_plan, data)
-    generator_input = {
-        "analysis_plan": analysis_plan.model_dump(mode="json"),
-        "metadata": metadata,
-    }
-    if execution_feedback:
-        generator_input["execution_feedback"] = execution_feedback[:8000]
-    instructions = render_prompt(
-        "sql_generator.txt",
-        dataset=bigquery_dataset_id(),
-    )
-    contents = json.dumps(generator_input, ensure_ascii=False, indent=2)
-    handle = create_ai_client(load_settings(), injected_client=ai_client)
-
-    try:
-        for attempt in range(max_attempts):
-            sql_plan = None
-            try:
-                sql_plan = generate_structured(
-                    handle,
-                    instructions=instructions,
-                    contents=contents,
-                    output_model=SQLPlan,
-                )
-                if audit_context:
-                    write_sql_audit(
-                        event="sql_candidate",
-                        request_id=audit_context["request_id"],
-                        question=audit_context["question"],
-                        sql=sql_plan.sql,
-                        parameters={
-                            parameter.name: parameter.value
-                            for parameter in sql_plan.parameters
-                        },
-                        attempt=attempt + 1,
-                        explanation=sql_plan.explanation,
-                    )
-                validate_generated_sql(analysis_plan, sql_plan, data)
-                return sql_plan
-            except (ValidationError, ValueError) as exc:
-                if sql_plan is not None and audit_context:
-                    write_sql_audit(
-                        event="sql_validation_failed",
-                        request_id=audit_context["request_id"],
-                        question=audit_context["question"],
-                        sql=sql_plan.sql,
-                        parameters={
-                            parameter.name: parameter.value
-                            for parameter in sql_plan.parameters
-                        },
-                        attempt=attempt + 1,
-                        explanation=sql_plan.explanation,
-                        details={"error": str(exc)},
-                    )
-                if sql_plan is not None:
-                    logger.debug(
-                        "Generated SQLPlan attempt %s failed validation: %s; plan=%s",
-                        attempt + 1,
-                        exc,
-                        sql_plan.model_dump_json(),
-                    )
-                if attempt == max_attempts - 1:
-                    raise
-                required_filter_checklist = [
-                    condition.model_dump(mode="json")
-                    for condition in analysis_plan.filters
-                ]
-                default_filter_checklist = {
-                    source: [
-                        condition.model_dump(mode="json")
-                        for condition in default_business_filters(
-                            analysis_plan,
-                            source,
-                            data,
-                        )
-                    ]
-                    for source in _required_tables(analysis_plan, data)
-                }
-                default_filter_checklist = {
-                    source: conditions
-                    for source, conditions in default_filter_checklist.items()
-                    if conditions
-                }
-                time_range_checklist = (
-                    analysis_plan.time_range.model_dump(mode="json")
-                    if analysis_plan.time_range
-                    else None
-                )
-                contents = (
-                    "Validated AnalysisPlan and metadata:\n"
-                    f"{json.dumps(generator_input, ensure_ascii=False, indent=2)}\n\n"
-                    f"Previous SQLPlan was invalid: {exc}\n"
-                    "Mandatory user-filter checklist (every item must be "
-                    "represented exactly in the regenerated SQL):\n"
-                    f"{json.dumps(required_filter_checklist, ensure_ascii=False, indent=2)}\n"
-                    "Mandatory default business-filter checklist (every item "
-                    "must be represented exactly; these are resolved defaults, "
-                    "not optional suggestions):\n"
-                    f"{json.dumps(default_filter_checklist, ensure_ascii=False, indent=2)}\n"
-                    "Mandatory time-range checklist:\n"
-                    f"{json.dumps(time_range_checklist, ensure_ascii=False, indent=2)}\n"
-                    "Regenerate the complete SQLPlan while preserving the AnalysisPlan. "
-                    "Do not add tables, metrics, dimensions, or filters beyond "
-                    "the AnalysisPlan and resolved default business filters."
-                )
-    finally:
-        close_ai_client(handle)
-
-    raise RuntimeError("Could not generate SQLPlan")

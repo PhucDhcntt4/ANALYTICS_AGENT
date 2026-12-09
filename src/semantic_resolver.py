@@ -311,7 +311,7 @@ def normalize_redundant_scopes(plan: AnalysisPlan, metadata):
     def remember(filters):
         active.add(_predicate_signature(filters, metadata))
 
-    # Actual, independent event predicates, including inline legacy form.
+    # Actual, independent event predicates, including inline event filters.
     for e in plan.event_conditions:
         if e.source == 'order_items':
             remember(scoped_filters(plan, e.scope, e.filters, e.event_type, e.source, metadata))

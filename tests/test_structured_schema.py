@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from src.adaptive_contract import Intent, Review, Verification
+from src.adaptive_contract import Review, Verification
 from src.ai_provider import AIClientHandle, generate_structured
 from src.analysis_plan import AnalysisPlan, FilterCondition
 from src.analysis_validator import AnalysisValidationError, _validate_filter
@@ -19,7 +19,7 @@ from src.sql_plan import SQLPlan
 from src.structured_sql_compiler import compile_plan
 
 CATALOG = load_catalog(Path(__file__).resolve().parents[1] / 'semantics/data_analytics_catalog.yaml')
-MODELS = [AnalysisPlan, Intent, Review, Verification, SQLPlan, AnalysisAnswer]
+MODELS = [AnalysisPlan, Review, Verification, SQLPlan, AnalysisAnswer]
 
 
 def assert_typed_schema(node, path='$', *, strict=False):

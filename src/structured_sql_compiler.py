@@ -724,13 +724,24 @@ def compile_aggregate_plan(plan, metadata, dataset):
             where.append(_filters_sql(time_filters(plan.time_range),table_alias='oi',parameters=parameters,metadata=metadata))
         sql='SELECT '+',\n  '.join(dim_sql+metric_sql)+'\n'+from_sql+'\nWHERE '+' AND '.join(f'({w})' for w in where)+group+_order_limit(plan)
         return SQLPlan(status='sql',sql=sql,parameters=parameters.parameters,clarification='',explanation='Deterministic grouped aggregation; share denominator is all groups in report scope.')
-    # Current implementation intentionally only supports one additive metric,
-    # one month dimension, full calendar month boundaries, no extra dimensions.
+    # Monthly comparisons support one additive metric, one monthly time
+    # dimension and optional categorical dimensions.  Keeping this in the
+    # deterministic compiler prevents flexible SQL from accidentally shifting
+    # timestamps twice or comparing one channel against another.
     comp=plan.comparison
-    if len(plan.metrics)!=1 or plan.calculations or len(plan.dimensions)!=1 or plan.dimensions[0].time_grain!='month' or not plan.time_range or comp.mode not in {'previous_period','year_over_year'}:
+    time_dimensions = [d for d in plan.dimensions if d.time_grain]
+    categorical_dimensions = [d for d in plan.dimensions if not d.time_grain]
+    if (len(plan.metrics)!=1 or plan.calculations
+            or len(time_dimensions)!=1
+            or time_dimensions[0].time_grain!='month'
+            or any(d.field.split('.')[0] != 'order_items'
+                   for d in categorical_dimensions)
+            or not plan.time_range
+            or comp.mode not in {'previous_period','year_over_year'}):
         return None
     metric=plan.metrics[0]; spec=metadata['metrics'][metric.name].get('compiler',{})
-    if metric.name!=comp.metric or spec.get('operation')!='sum' or plan.time_range.field!=plan.dimensions[0].field:
+    if (metric.name!=comp.metric or spec.get('operation')!='sum'
+            or plan.time_range.field!=time_dimensions[0].field):
         return None
     from datetime import date
     from calendar import monthrange
@@ -746,18 +757,58 @@ def compile_aggregate_plan(plan, metadata, dataset):
     # Use calendar dates as typed DATE params via separate calendar CTE bounds.
     # TIMESTAMP params already represent the business timezone.
     date_start=parameters.add(field,plan.time_range.start)
-    timezone=metadata['business']['timezone']; month=dims[0]; alias=metric.alias or metric.name
+    timezone=metadata['business']['timezone']
+    month = time_dimensions[0].alias or time_dimensions[0].field.split('.')[-1]
+    categorical_aliases = [
+        dimension.alias or dimension.field.split('.')[-1]
+        for dimension in categorical_dimensions
+    ]
+    alias=metric.alias or metric.name
     dtype=metadata['tables']['order_items']['columns'][field.split('.')[1]]['data_type'].upper()
     def date_param(param): return f"DATE(@{param}, '{timezone}')" if dtype in {'TIMESTAMP','TIMESTAMPTZ'} else f'DATE(@{param})'
     baseline=date_param(prior_param); finish=date_param(end_param); report_start=date_param(date_start)
-    outputs=[month,alias,f'previous_value AS {alias}_previous']
+    outputs=[month,*categorical_aliases,alias,f'previous_value AS {alias}_previous']
     if comp.include_absolute_change: outputs.append(f'{alias} - previous_value AS {alias}_change')
     if comp.include_percentage_change: outputs.append(f'100 * SAFE_DIVIDE({alias} - previous_value, previous_value) AS {alias}_change_pct')
+    monthly = (
+        'monthly AS (SELECT ' + ', '.join(dim_sql + metric_sql) + ' '
+        + from_sql + ' WHERE '
+        + ' AND '.join(f'({item})' for item in where) + group + ')'
+    )
+    if categorical_aliases:
+        dimension_list = ', '.join(categorical_aliases)
+        using_columns = ', '.join([month, *categorical_aliases])
+        scaffold_columns = ', '.join(
+            [f'calendar.{month}', *[f'dv.{name}' for name in categorical_aliases]]
+        )
+        filled_columns = ', '.join(
+            [f'scaffold.{month}', *[f'scaffold.{name}' for name in categorical_aliases]]
+        )
+        partition = 'PARTITION BY ' + dimension_list + ' '
+        scaffold = (
+            f'dimension_values AS (SELECT DISTINCT {dimension_list} FROM monthly),\n'
+            f'scaffold AS (SELECT {scaffold_columns} FROM calendar '
+            'CROSS JOIN dimension_values AS dv),\n'
+        )
+        filled = (
+            f'filled AS (SELECT {filled_columns}, '
+            f'COALESCE(monthly.{alias}, 0) AS {alias} FROM scaffold '
+            f'LEFT JOIN monthly USING ({using_columns}))'
+        )
+    else:
+        scaffold = ''
+        partition = ''
+        filled = (
+            f'filled AS (SELECT calendar.{month}, '
+            f'COALESCE(monthly.{alias}, 0) AS {alias} FROM calendar '
+            f'LEFT JOIN monthly USING ({month}))'
+        )
     sql=(f'WITH calendar AS (SELECT {month} FROM UNNEST(GENERATE_DATE_ARRAY({baseline}, DATE_SUB({finish}, INTERVAL 1 MONTH), INTERVAL 1 MONTH)) AS {month}),\n'
-         +'monthly AS (SELECT '+', '.join(dim_sql+metric_sql)+' '+from_sql+' WHERE '+' AND '.join(f'({w})' for w in where)+group+'),\n'
-         +f'filled AS (SELECT calendar.{month}, COALESCE(monthly.{alias}, 0) AS {alias} FROM calendar LEFT JOIN monthly USING ({month})),\n'
-         +f'compared AS (SELECT {month}, {alias}, LAG({alias}, {offset}) OVER (ORDER BY {month}) AS previous_value FROM filled)\n'
-         +'SELECT '+', '.join(outputs)+f' FROM compared WHERE {month} >= {report_start}'+(_order_limit(plan) if plan.sort else f' ORDER BY {month} ASC'+(f' LIMIT {plan.limit}' if plan.limit else '')))
+         + monthly + ',\n' + scaffold + filled + ',\n'
+         +f'compared AS (SELECT {month}'
+         + ''.join(f', {name}' for name in categorical_aliases)
+         +f', {alias}, LAG({alias}, {offset}) OVER ({partition}ORDER BY {month}) AS previous_value FROM filled)\n'
+         +'SELECT '+', '.join(outputs)+f' FROM compared WHERE {month} >= {report_start}'+(_order_limit(plan) if plan.sort else f' ORDER BY {month} ASC'+''.join(f', {name} ASC' for name in categorical_aliases)+(f' LIMIT {plan.limit}' if plan.limit else '')))
     return SQLPlan(status='sql',sql=sql,parameters=parameters.parameters,clarification='',explanation='Deterministic monthly comparison with complete calendar and prior-period baseline.')
 
 
@@ -780,13 +831,48 @@ def compile_monthly_ecommerce_customer_report(plan, metadata, dataset):
     ]
     if len(plan.metrics) != 1 or len(matching) != 1:
         return None
+    # The semantic planner may explicitly repeat the canonical predicates
+    # already owned by this catalog metric. Treat only those exact predicates
+    # and the matching valid-sale concept as idempotent. Any additional user
+    # filter still falls back to flexible SQL instead of being silently lost.
+    canonical_filters = {
+        ("order_items.order_source", "eq", "sale"),
+        ("order_items.kenh", "eq", "Ecom"),
+        ("order_items.loai_don", "eq", "Bán"),
+    }
+    def is_canonical_filter(condition):
+        # The planner may repeat the same half-open reporting range as a
+        # BETWEEN filter as well as time_range. It is idempotent and already
+        # represented by this deterministic compiler.
+        if isinstance(condition.value, list):
+            return bool(
+                plan.time_range
+                and condition.field == plan.time_range.field
+                and condition.operator == "between"
+                and condition.value
+                == [plan.time_range.start, plan.time_range.end]
+            )
+        # Other scalar filters are accepted only when they exactly repeat the
+        # catalog metric's canonical predicates.
+        if condition.value is None:
+            return False
+        return (
+            condition.field,
+            condition.operator,
+            condition.value,
+        ) in canonical_filters
+
+    has_only_canonical_filters = all(
+        is_canonical_filter(condition) for condition in plan.filters
+    )
+    has_only_canonical_concepts = set(plan.concepts) <= {"valid_sale"}
     if (
         plan.status != "analysis"
         or plan.entity != "customer"
         or not plan.time_range
         or plan.time_range.field != "order_items.ngay_gio_don"
-        or plan.filters
-        or plan.concepts
+        or not has_only_canonical_filters
+        or not has_only_canonical_concepts
         or plan.scopes
         or plan.event_conditions
         or plan.event_any_groups

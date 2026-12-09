@@ -279,7 +279,7 @@ function renderDataTable(data, onPageChange = null) {
   const headRow = document.createElement("tr");
   for (const column of columns) {
     const th = document.createElement("th");
-    th.textContent = formatColumnLabel(column);
+    th.textContent = formatColumnLabel(column, metadataByName.get(column) || null);
     th.title = column;
     headRow.append(th);
   }
@@ -391,7 +391,10 @@ function renderDataTable(data, onPageChange = null) {
       });
 
     control.className = "table-filter-control";
-    control.setAttribute("aria-label", `Lọc theo ${formatColumnLabel(column)}`);
+    control.setAttribute(
+      "aria-label",
+      `Lọc theo ${formatColumnLabel(column, metadataByName.get(column) || null)}`,
+    );
     control.dataset.column = column;
     filterControls.set(column, control);
     th.append(control);
@@ -554,7 +557,9 @@ function renderDataTable(data, onPageChange = null) {
 }
 
 function renderQueryDetails(result) {
-  if (!result?.sql && !result?.explanation) return null;
+  if (!result?.sql && !result?.explanation && !result?.repair_diagnostic) {
+    return null;
+  }
 
   const details = document.createElement("details");
   details.className = "query-details";
@@ -585,6 +590,27 @@ function renderQueryDetails(result) {
     const params = document.createElement("pre");
     params.textContent = JSON.stringify(result.parameters, null, 2);
     content.append(paramsLabel, params);
+  }
+  if (result.repair_diagnostic) {
+    const diagnosticLabel = document.createElement("p");
+    diagnosticLabel.className = "query-subtitle";
+    diagnosticLabel.textContent =
+      result.error_type === "technical_sql"
+        ? "Chẩn đoán lỗi kỹ thuật SQL"
+        : "Chẩn đoán kiểm chứng nghiệp vụ";
+    const diagnostic = document.createElement("pre");
+    diagnostic.textContent = JSON.stringify(
+      {
+        source: result.repair_diagnostic.source,
+        phase: result.repair_diagnostic.phase,
+        category: result.repair_diagnostic.category,
+        location: result.repair_diagnostic.location,
+        message: result.repair_diagnostic.message,
+      },
+      null,
+      2,
+    );
+    content.append(diagnosticLabel, diagnostic);
   }
   details.append(content);
   return details;
@@ -642,7 +668,12 @@ function renderAssistantMessage(message) {
   const badge = document.createElement("span");
   const status = message.result?.status || "answered";
   badge.className = `status-badge ${status === "ok" ? "" : status}`;
-  badge.textContent = status;
+  badge.textContent =
+    message.result?.error_type === "technical_sql"
+      ? "SQL_ERROR"
+      : message.result?.error_type === "business_verification"
+        ? "VERIFY_ERROR"
+        : status;
 
   const responseTime = document.createElement("span");
   responseTime.className = "response-time";

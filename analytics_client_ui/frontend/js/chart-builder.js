@@ -11,6 +11,9 @@ const MONEY_COLUMN =
 const PERCENT_COLUMN =
   /(_pct|percent|percentage|rate|ratio|contribution|growth|ty_le)/i;
 
+const SHARE_MEASURE =
+  /(contribution|share|ty_trong|dong_gop|co_cau)/i;
+
 const COUNT_COLUMN = /(count|orders|qty|quantity|units|so_luong|total_qty)/i;
 
 const IDENTIFIER_COLUMN = /(^id$|_id$)/i;
@@ -19,6 +22,19 @@ const PRODUCT_DIMENSION = /(product|category|san_pham|danh_muc)/i;
 
 const SHARE_DIMENSION =
   /(state|status|contribution|share|trang_thai|ty_trong)/i;
+
+const NUMERIC_SEMANTIC_TYPES = new Set([
+  "currency",
+  "count",
+  "number",
+  "percentage",
+]);
+
+const DIMENSION_SEMANTIC_TYPES = new Set([
+  "dimension",
+  "text",
+  "boolean",
+]);
 
 function timeSortValue(value) {
   if (value === null || value === undefined || value === "") {
@@ -65,16 +81,40 @@ function isNumericColumn(rows, column) {
   return values.length > 0 && values.every(isNumericValue);
 }
 
-function detectValueFormat(column) {
-  if (PERCENT_COLUMN.test(column)) {
+function metadataMap(data) {
+  return new Map(
+    (Array.isArray(data.column_metadata) ? data.column_metadata : [])
+      .filter((item) => item && item.name)
+      .map((item) => [item.name, item]),
+  );
+}
+
+function semanticType(metadata) {
+  return String(metadata?.semantic_type || "").toLowerCase();
+}
+
+function isTimeColumn(column, metadata) {
+  return ["date", "time"].includes(semanticType(metadata)) ||
+    TIME_COLUMN.test(column);
+}
+
+function isIdentifierColumn(column, metadata) {
+  return ["identifier", "phone"].includes(semanticType(metadata)) ||
+    IDENTIFIER_COLUMN.test(column);
+}
+
+function detectValueFormat(column, metadata = null) {
+  const type = semanticType(metadata);
+
+  if (type === "percentage" || PERCENT_COLUMN.test(column)) {
     return "percent";
   }
 
-  if (MONEY_COLUMN.test(column)) {
+  if (type === "currency" || MONEY_COLUMN.test(column)) {
     return "currency_vnd";
   }
 
-  if (COUNT_COLUMN.test(column)) {
+  if (type === "count" || COUNT_COLUMN.test(column)) {
     return "number";
   }
 
@@ -109,11 +149,21 @@ export function buildChartSpec(result, options = {}) {
     return null;
   }
 
-  const dimensionColumns = columns.filter(
-    (column) => TIME_COLUMN.test(column) || !isNumericColumn(probeRows, column),
+  const metadataByName = metadataMap(data);
+  const timeColumns = columns.filter((column) =>
+    isTimeColumn(column, metadataByName.get(column)),
   );
+  const categoricalColumns = columns.filter((column) => {
+    const metadata = metadataByName.get(column);
+    if (isTimeColumn(column, metadata) || isIdentifierColumn(column, metadata)) {
+      return false;
+    }
+    return DIMENSION_SEMANTIC_TYPES.has(semanticType(metadata)) ||
+      !isNumericColumn(probeRows, column);
+  });
 
-  const dimension = dimensionColumns[0];
+  // Ưu tiên trục thời gian, sau đó mới đến chiều phân loại.
+  const dimension = timeColumns[0] || categoricalColumns[0];
 
   if (!dimension) {
     return null;
@@ -121,23 +171,27 @@ export function buildChartSpec(result, options = {}) {
 
   const measures = columns
     .filter(
-      (column) =>
-        column !== dimension &&
-        !IDENTIFIER_COLUMN.test(column) &&
-        isNumericColumn(probeRows, column),
+      (column) => {
+        const metadata = metadataByName.get(column);
+        if (column === dimension || isIdentifierColumn(column, metadata)) {
+          return false;
+        }
+        const type = semanticType(metadata);
+        return NUMERIC_SEMANTIC_TYPES.has(type) ||
+          ((!type || type === "unknown") &&
+            isNumericColumn(probeRows, column));
+      },
     )
-    .slice(0, 3);
+    .slice(0, 4);
 
   if (!measures.length) {
     return null;
   }
 
   const primaryMeasure = measures[0];
-  const isTimeSeries = TIME_COLUMN.test(dimension);
+  const isTimeSeries = isTimeColumn(dimension, metadataByName.get(dimension));
   const seriesDimension = isTimeSeries
-    ? dimensionColumns.find(
-        (column) => column !== dimension && !TIME_COLUMN.test(column),
-      ) || null
+    ? categoricalColumns.find((column) => column !== dimension) || null
     : null;
   const orderedRows = isTimeSeries
     ? sortTimeSeriesRows(allRows, dimension)
@@ -157,12 +211,16 @@ export function buildChartSpec(result, options = {}) {
         ),
       ]
     : [];
+  const usableSeriesDimension = seriesValues.length <= 16
+    ? seriesDimension
+    : null;
+  const usableSeriesValues = usableSeriesDimension ? seriesValues : [];
   const isGroupedTimeSeries = Boolean(
-    isTimeSeries && seriesDimension && seriesValues.length > 0,
+    isTimeSeries && usableSeriesDimension && usableSeriesValues.length > 0,
   );
   const percentageMeasure = measures.find(
     (measure) =>
-      detectValueFormat(measure) === "percent",
+      detectValueFormat(measure, metadataByName.get(measure)) === "percent",
   );
   const percentageTotal = percentageMeasure
     ? chartRows.reduce(
@@ -173,7 +231,8 @@ export function buildChartSpec(result, options = {}) {
     : 0;
   const isPercentageShare = Boolean(
     percentageMeasure &&
-      Math.abs(percentageTotal - 100) <= 1,
+      (SHARE_MEASURE.test(percentageMeasure) ||
+        Math.abs(percentageTotal - 100) <= 1),
   );
   const isShareData =
     PERCENT_COLUMN.test(primaryMeasure) || SHARE_DIMENSION.test(dimension);
@@ -199,14 +258,20 @@ export function buildChartSpec(result, options = {}) {
     orientation,
     title: buildTitle(dimension, primaryMeasure),
     dimension,
-    seriesDimension,
-    seriesValues,
+    seriesDimension: usableSeriesDimension,
+    seriesValues: usableSeriesValues,
     measures,
     isTimeSeries,
     isGroupedTimeSeries,
     isPercentageShare,
+    columnMetadata: Object.fromEntries(
+      columns.map((column) => [column, metadataByName.get(column) || null]),
+    ),
     valueFormats: Object.fromEntries(
-      measures.map((measure) => [measure, detectValueFormat(measure)]),
+      measures.map((measure) => [
+        measure,
+        detectValueFormat(measure, metadataByName.get(measure)),
+      ]),
     ),
     rows: chartRows,
     sourceRowCount: allRows.length,

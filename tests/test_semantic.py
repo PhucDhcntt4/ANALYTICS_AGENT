@@ -108,7 +108,7 @@ def test_new_customer_metric_uses_first_valid_order_rule() -> None:
     assert "COUNT(DISTINCT customer_id)" in metric["formula"]
     assert "không xác định theo customers.ngay_tao_khach" in notes
     assert "không được lọc kỳ trước khi tìm đơn đầu tiên" in notes
-    assert "không có lịch sử trạng thái hủy" in notes
+    assert "Không suy đoán trạng thái hủy" in notes
 
 
 def test_catalog_defines_consistent_product_purchase_scope() -> None:

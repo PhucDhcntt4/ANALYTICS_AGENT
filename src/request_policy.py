@@ -44,10 +44,12 @@ class RequestPolicy:
     guarded_fields: tuple[str, ...]
     explicitly_mentioned_fields: tuple[str, ...]
     terms: dict[str, tuple[str, ...]]
+    unrestricted_revenue_guard: bool = False
 
     def payload(self) -> dict:
         return {
             'blanket_default_filter_optout': self.blanket_optout,
+            'unrestricted_revenue_guard': self.unrestricted_revenue_guard,
             'suppressed_default_fields': list(self.suppressed_fields),
             'guarded_fields': list(self.guarded_fields),
             'explicitly_mentioned_fields': list(self.explicitly_mentioned_fields),
@@ -77,7 +79,19 @@ def resolve_request_policy(question: str, metadata: dict) -> RequestPolicy:
     mentioned = tuple(sorted(field for field, names in terms.items() if _mentions(text, names)))
     suppressed = tuple(sorted(terms)) if blanket else ()
     guarded = tuple(field for field in suppressed if field not in mentioned)
-    return RequestPolicy(blanket, suppressed, guarded, mentioned, terms)
+    # Conservative standalone revenue-only guard, driven by catalog terminology.
+    # Mixed event/metric questions remain the responsibility of scoped review
+    # and independent reference. Never infer an order-type restriction from
+    # "ban si"/"ban le": these are business segments, not loai_don values.
+    rule = business.get('unrestricted_revenue_guard', {})
+    stripped = text
+    for term in sorted((_fold(t) for t in rule.get('segment_terms', [])), key=len, reverse=True):
+        stripped = re.sub(r'(?<![a-z0-9_])' + re.escape(term) + r'(?![a-z0-9_])', ' ', stripped)
+    revenue_terms = tuple(_fold(t) for t in metadata.get('metrics', {}).get('sales_amount', {}).get('aliases', []))
+    exceptions = tuple(_fold(t) for t in rule.get('scope_exception_terms', []))
+    pure_revenue = bool(rule.get('enabled') and _mentions(text, revenue_terms)
+                        and not _mentions(stripped, exceptions))
+    return RequestPolicy(blanket, suppressed, guarded, mentioned, terms, pure_revenue)
 
 
 # This token scanner is deliberately conservative: on a SQL already accepted
@@ -102,9 +116,11 @@ def _identifier_tokens(sql: str) -> set[str]:
 
 
 def validate_policy_sql(policy: RequestPolicy, sql: str) -> None:
-    if not policy.guarded_fields:
+    if not policy.guarded_fields and not policy.unrestricted_revenue_guard:
         return
     identifiers = _identifier_tokens(sql)
+    if policy.unrestricted_revenue_guard and "loai_don" in identifiers:
+        raise ContractError("Unrestricted revenue policy: this standalone revenue request does not request any order-type restriction or breakdown. Remove loai_don references; use signed SUM(thanh_tien) across all order types.")
     violations = [field for field in policy.guarded_fields if field.rsplit('.', 1)[-1].casefold() in identifiers]
     if violations:
         raise ContractError(

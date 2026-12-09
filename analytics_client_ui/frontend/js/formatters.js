@@ -1,18 +1,66 @@
 const COLUMN_LABELS = {
+  period: "Kỳ",
+  period_month: "Tháng",
+  month: "Tháng",
+  quarter: "Quý",
+  date: "Ngày",
   id: "Mã khách hàng",
+  ma_khach_hang: "Mã khách hàng",
   customer_id: "Mã khách hàng",
+  customer_code: "Mã khách hàng",
+  customer_name: "Khách hàng",
+  phone: "Số điện thoại",
+  province: "Tỉnh thành",
+  province_name: "Tỉnh thành",
+  tinh_thanh: "Tỉnh thành",
+  tinh_thanh_moi: "Tỉnh thành",
   order_id: "Mã đơn hàng",
+  ma_don: "Mã đơn hàng",
   line_id: "Mã dòng hàng",
+  order_source: "Nguồn đơn hàng",
+  kenh: "Nhóm kênh",
+  channel: "Nhóm kênh",
+  cua_hang: "Cửa hàng",
   store_name: "Cửa hàng",
   product_name: "Sản phẩm",
+  product: "Sản phẩm",
+  category: "Danh mục",
   category_name: "Danh mục",
+  parent_category: "Danh mục cha",
+  brand: "Thương hiệu",
+  supplier: "Nhà cung cấp",
   year: "Năm",
   state: "Trạng thái",
+  loai_don: "Loại đơn",
+  sales_amount: "Doanh thu",
+  doanh_thu: "Doanh thu",
+  tong_doanh_thu: "Tổng doanh thu",
   total_revenue: "Tổng doanh thu",
   revenue: "Doanh thu",
+  revenue_share_pct: "Tỷ trọng doanh thu",
+  contribution_pct: "Tỷ lệ đóng góp",
   total_orders: "Tổng số đơn",
   total_orders_all_states: "Tổng số đơn",
   order_count: "Số đơn",
+  sales_order_count: "Số đơn bán",
+  total_customers: "Tổng số khách hàng",
+  unique_customers: "Khách hàng duy nhất",
+  customers_with_phone: "Khách có số điện thoại",
+  customers_without_phone: "Khách không có số điện thoại",
+  new_customers: "Khách hàng mới",
+  returning_customers: "Khách hàng cũ",
+  old_customers: "Khách hàng cũ",
+  returning_offline: "Khách cũ - lần mua gần nhất Offline",
+  returning_online: "Khách cũ - lần mua gần nhất Online",
+  returning_ecom: "Khách cũ - lần mua gần nhất E-commerce",
+  returning_s2d: "Khách cũ - lần mua gần nhất S2D",
+  returning_tttm: "Khách cũ - lần mua gần nhất TTTM",
+  frequency: "Tần suất mua hàng",
+  monetary: "Giá trị chi tiêu",
+  recency_days: "Số ngày từ lần mua gần nhất",
+  r_score: "Điểm R",
+  f_score: "Điểm F",
+  m_score: "Điểm M",
   cancelled_orders: "Số đơn hủy",
   paid_orders: "Số đơn đã thanh toán",
   cancellation_rate_pct: "Tỷ lệ đơn hủy",
@@ -33,6 +81,73 @@ const COLUMN_LABELS = {
   current_revenue: "Doanh thu kỳ hiện tại",
   revenue_growth_pct: "Tăng/giảm doanh thu",
   revenue_contribution_pct: "Tỷ trọng doanh thu",
+};
+
+// Dùng cho alias do AI sinh động. Từ điển này chỉ đổi nhãn
+// hiển thị; tên cột thật và giá trị gửi lại bộ lọc không thay đổi.
+const COLUMN_WORDS = {
+  total: "tổng",
+  count: "số lượng",
+  unique: "duy nhất",
+  customer: "khách hàng",
+  customers: "khách hàng",
+  new: "mới",
+  returning: "cũ",
+  old: "cũ",
+  with: "có",
+  without: "không có",
+  phone: "số điện thoại",
+  order: "đơn hàng",
+  orders: "đơn hàng",
+  sales: "bán hàng",
+  revenue: "doanh thu",
+  amount: "giá trị",
+  contribution: "đóng góp",
+  share: "tỷ trọng",
+  rate: "tỷ lệ",
+  percentage: "tỷ lệ",
+  pct: "(%)",
+  growth: "tăng trưởng",
+  change: "chênh lệch",
+  diff: "chênh lệch",
+  previous: "kỳ trước",
+  current: "kỳ hiện tại",
+  period: "kỳ",
+  month: "tháng",
+  quarter: "quý",
+  year: "năm",
+  date: "ngày",
+  latest: "gần nhất",
+  first: "đầu tiên",
+  last: "gần nhất",
+  purchase: "mua hàng",
+  quantity: "số lượng",
+  qty: "số lượng",
+  product: "sản phẩm",
+  category: "danh mục",
+  parent: "cha",
+  store: "cửa hàng",
+  channel: "kênh",
+  source: "nguồn",
+  province: "tỉnh thành",
+  name: "tên",
+  code: "mã",
+  score: "điểm",
+  average: "trung bình",
+  value: "giá trị",
+  rank: "xếp hạng",
+  offline: "Offline",
+  online: "Online",
+  ecom: "E-commerce",
+  s2d: "S2D",
+  tttm: "TTTM",
+};
+
+const DISPLAY_VALUES = {
+  true: "Có",
+  false: "Không",
+  nu: "Nữ",
+  nam: "Nam",
 };
 
 const NUMERIC_VALUE = /^-?\d+(?:\.\d+)?$/;
@@ -106,11 +221,20 @@ export function formatTimeDimensionValue(value, column) {
   return raw;
 }
 
-export function formatColumnLabel(column) {
+export function formatColumnLabel(column, metadata = null) {
+  const declaredLabel = metadata?.label || metadata?.display_label;
+  if (declaredLabel) return String(declaredLabel);
+
   const key = String(column || "").toLowerCase();
   if (COLUMN_LABELS[key]) return COLUMN_LABELS[key];
 
-  const words = key.replaceAll("_", " ").trim();
+  const words = key
+    .replaceAll(".", "_")
+    .split("_")
+    .filter(Boolean)
+    .map((word) => COLUMN_WORDS[word] || word)
+    .join(" ")
+    .trim();
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Giá trị";
 }
 
@@ -119,6 +243,9 @@ export function formatCellValue(value, column, metadata = null) {
 
   const raw = String(value).trim();
   const columnName = String(column || "");
+
+  const displayValue = DISPLAY_VALUES[raw.toLowerCase()];
+  if (displayValue) return displayValue;
 
   // ID/mã là nhãn phân loại: 1255 phải hiển thị là "1255",
   // không phải "1.255"; phone "090..." phải giữ số 0 đầu.

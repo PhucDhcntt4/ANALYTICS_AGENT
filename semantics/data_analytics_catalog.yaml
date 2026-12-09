@@ -27,8 +27,93 @@ business:
   # Alias ngôn ngữ của các bộ lọc mặc định (chỉ để nhận biết yêu cầu
   # tường minh; không dùng để suy luận phương pháp phân tích).
   default_filter_terms:
-    order_items.is_ban_si: [bán sỉ, đơn sỉ, khách sỉ, đơn bán sỉ, khách bán sỉ, bán lẻ, đơn bán lẻ, wholesale, retail, DIRECT]
-    customers.khong_phan_tich: [không phân tích, cờ phân tích, cờ loại trừ, khách bị loại, excluded customers]
+    order_items.is_ban_si:
+      [
+        bán sỉ,
+        đơn sỉ,
+        khách sỉ,
+        đơn bán sỉ,
+        khách bán sỉ,
+        bán lẻ,
+        đơn bán lẻ,
+        wholesale,
+        retail,
+        DIRECT,
+      ]
+    customers.khong_phan_tich:
+      [
+        không phân tích,
+        cờ phân tích,
+        cờ loại trừ,
+        khách bị loại,
+        excluded customers,
+      ]
+
+  # Conservative guard only for standalone revenue-only requests. Mixed
+  # event/metric questions use independent scope review instead of this shortcut.
+  unrestricted_revenue_guard:
+    enabled: true
+    segment_terms: [bán sỉ, bán lẻ, wholesale, retail]
+    scope_exception_terms:
+      [
+        loai_don,
+        loại đơn,
+        loại giao dịch,
+        nghiệp vụ,
+        đơn,
+        bán,
+        mua,
+        trả,
+        đổi,
+        sửa,
+        đặt,
+        hoàn,
+        giao dịch đầu tiên,
+        lần đầu,
+        lần cuối,
+        quay lại,
+        khách mới,
+        khách cũ,
+        tái kích hoạt,
+        retention,
+        cohort,
+        rfm,
+        aov,
+        frequency,
+        recency,
+        monetary,
+        order,
+        sale,
+        return,
+        exchange,
+        purchase,
+        giao dịch trước,
+        kỳ trước đó,
+        nhóm trên,
+        như trên,
+        vừa rồi,
+        ở trên,
+        như cũ,
+        tiếp tục,
+        tương tự,
+        thay đổi,
+        lọc thêm,
+        giữ nguyên,
+        thêm điều kiện,
+        những khách này,
+        các khách này,
+        nhóm này,
+        khách đã lọc,
+        kết quả trên,
+        giai đoạn trên,
+        phạm vi trước,
+        prior,
+        previous,
+        same,
+        above,
+        those,
+        earlier,
+      ]
 
   # Cách người dùng thường gọi -> giá trị vật lý trong BigQuery.
   # Danh sách giá trị thực tế được tạo riêng trong
@@ -361,7 +446,13 @@ business_concepts:
     type: field_presence
     field: customers.phone
     presence: missing
-    aliases: ["không có phone", "không có số điện thoại", "chưa có phone", "chưa có số điện thoại"]
+    aliases:
+      [
+        "không có phone",
+        "không có số điện thoại",
+        "chưa có phone",
+        "chưa có số điện thoại",
+      ]
   customer_with_phone:
     description: Khách hàng có số điện thoại không rỗng.
     entity: customer
@@ -711,7 +802,13 @@ metrics:
 
   revenue_contribution_pct:
     description: Tỷ lệ phần trăm doanh thu của từng nhóm output trên tổng doanh thu của toàn bộ các nhóm trong cùng phạm vi truy vấn; dùng khi người dùng hỏi tỷ trọng, tỷ lệ đóng góp hoặc cơ cấu doanh thu. Giữ tên output là revenue_contribution_pct để giao diện nhận diện phần trăm.
-    aliases: [tỷ trọng doanh thu, tỷ lệ đóng góp, phần trăm doanh thu, cơ cấu doanh thu]
+    aliases:
+      [
+        tỷ trọng doanh thu,
+        tỷ lệ đóng góp,
+        phần trăm doanh thu,
+        cơ cấu doanh thu,
+      ]
     source: order_items
     expression: 100 * SAFE_DIVIDE(SUM(COALESCE(oi.thanh_tien, 0)), SUM(SUM(COALESCE(oi.thanh_tien, 0))) OVER ())
     time_column: order_items.ngay_gio_don

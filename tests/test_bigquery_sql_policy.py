@@ -1,8 +1,11 @@
 import pytest
+from types import SimpleNamespace
 
+import src.bigquery_runtime as bigquery_runtime
 from src.bigquery_runtime import (
     BigQuerySQLRejected,
     check_bigquery_sql,
+    dry_run_bigquery_sql,
 )
 
 
@@ -37,6 +40,110 @@ def test_accepts_multi_stage_readonly_ctes() -> None:
     assert "WITH base_data AS" in checked
     assert references == ["order_items"]
     assert len(fingerprint) == 16
+
+
+def test_removes_redundant_array_around_generate_date_array() -> None:
+    sql = """
+        WITH months AS (
+            SELECT month_start
+            FROM UNNEST([
+                GENERATE_DATE_ARRAY('2026-01-01', '2026-10-01', INTERVAL 1 MONTH)
+            ]) AS month_start
+        )
+        SELECT month_start, COUNT(*) AS row_count
+        FROM months
+        CROSS JOIN data_analytics.order_items AS oi
+        GROUP BY month_start
+    """
+
+    checked, references, _ = check_bigquery_sql(sql)
+
+    assert "UNNEST(GENERATE_DATE_ARRAY" in checked
+    assert "UNNEST([GENERATE_DATE_ARRAY" not in checked
+    assert references == ["order_items"]
+
+
+def test_normalizes_untyped_date_array_inside_cte_before_parsing() -> None:
+    sql = """
+        WITH months AS (
+            SELECT period_month
+            FROM UNNEST([
+                DATE('2026-01-01'),
+                DATE('2026-02-01'),
+                DATE('2026-03-01'),
+                DATE('2026-04-01'),
+                DATE('2026-05-01'),
+                DATE('2026-06-01'),
+                DATE('2026-07-01'),
+                DATE('2026-08-01'),
+                DATE('2026-09-01'),
+                DATE('2026-10-01')
+            ]) AS period_month
+        )
+        SELECT m.period_month, COUNT(*) AS row_count
+        FROM months AS m
+        CROSS JOIN data_analytics.order_items AS oi
+        GROUP BY m.period_month
+    """
+
+    checked, references, _ = check_bigquery_sql(sql)
+
+    assert "ARRAY<DATE>" in checked
+    assert references == ["order_items"]
+
+
+def test_quotes_non_ascii_output_alias_and_its_references() -> None:
+    sql = """
+        SELECT cua_hang AS san_tmđt, SUM(thanh_tien) AS doanh_thu
+        FROM data_analytics.order_items
+        GROUP BY san_tmđt
+        ORDER BY san_tmđt
+    """
+
+    checked, references, _ = check_bigquery_sql(sql)
+
+    assert "AS `san_tmđt`" in checked
+    assert "GROUP BY `san_tmđt`" in checked
+    assert "ORDER BY `san_tmđt`" in checked
+    assert references == ["order_items"]
+
+
+def test_bigquery_dry_run_never_fetches_rows(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured = {}
+
+    class FakeClient:
+        def query(self, sql, *, job_config, location, timeout):
+            captured.update(
+                sql=sql,
+                dry_run=job_config.dry_run,
+                use_query_cache=job_config.use_query_cache,
+                location=location,
+                timeout=timeout,
+            )
+            return SimpleNamespace(
+                job_id="dry-job",
+                total_bytes_processed=456,
+            )
+
+    monkeypatch.setattr(bigquery_runtime, "_client", lambda: FakeClient())
+    monkeypatch.setattr(
+        bigquery_runtime,
+        "load_settings",
+        lambda: SimpleNamespace(
+            maximum_bytes_billed=None,
+            query_timeout_ms=5000,
+        ),
+    )
+
+    result = dry_run_bigquery_sql(
+        "SELECT COUNT(*) AS total FROM data_analytics.order_items",
+        {},
+    )
+
+    assert captured["dry_run"] is True
+    assert captured["use_query_cache"] is False
+    assert result["dry_run"] is True
+    assert result["bytes_processed"] == 456
 
 
 @pytest.mark.parametrize(
